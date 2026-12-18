@@ -956,8 +956,6 @@ body.sub .review .rnum i{display:none}
 .frozen .mock-frames i{transition:none}
 /* The Herbarium index keeps the height the five entries had, whatever the number of entries. */
 @media(min-width:761px){#book{margin-top:clamp(24px,calc(7.6vh*5/var(--rows,5)),88px)}#book button{height:clamp(36px,calc(6.3vh*5/var(--rows,5)),64px);min-height:36px}}
-/* Phone: the mobile now spans x 105 to 985 of its 1000-unit drawing, so it draws a little smaller and shifts left to stay whole. */
-@media(max-width:760px){#hanger svg{width:106%;translate:-4.4% 0}}
 /* Libraries past five entries wrap into balanced rows. In Equilibrium each entry carries its own length of beam, so every row hangs from a continuous bar. */
 @media(min-width:761px){
  .exhibit{flex-wrap:wrap;row-gap:48px}

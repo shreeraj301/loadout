@@ -163,23 +163,27 @@ stage.onpointercancel=()=>{dragging=false;pan=0;place()}
 const artwork={"flower0": "/objects/leaf0.webp", "flower1": "/objects/leaf1.webp", "flower2": "/objects/leaf2.webp", "flower3": "/objects/leaf3.webp", "flower4": "/objects/leaf4.webp", "lacquer": "/objects/lacquer.webp", "ring": "/objects/ring.webp", "shell": "/objects/shell.webp", "silver": "/objects/silver.webp", "stone2": "/objects/stone2.webp", "flower5": "/objects/leaf5.webp", "die": "/objects/die.webp", "flower6": "/objects/leaf6.webp", "flower7": "/objects/leaf7.webp", "puck": "/objects/puck.webp", "top": "/objects/top.webp"};
 const flowers=skills.map((_,j)=>artwork['flower'+j]),pad=i=>String(i+1).padStart(2,'0')
 let plant=0,spin=0,track=0,playing=false,dragDial=false
+// Herbarium's home index holds at most ten skills, each with its flower. The rest live in the Library.
+const HOME_MAX=10,homeSet=()=>skills.map((_,j)=>j).slice(0,HOME_MAX),homeStep=v=>{const h=homeSet(),k=h.indexOf(plant);return h[((k<0?0:k)+v+h.length)%h.length]}
 function newFrames(){
- if(mode===2)$('bloom').innerHTML=flowers.map((url,i)=>'<img src="'+url+'" alt="" draggable="false" class="'+(i===plant?'visible':'')+'">').join('')
- $('book').style.setProperty('--rows',skills.length);$('book').innerHTML=skills.map(([name],j)=>`<button aria-label="View ${name}" onpointerenter="if(event.pointerType==='mouse')grow(${j})" onfocus="grow(${j})" onclick="if(innerWidth>760)skill(${j});else grow(${j})"><strong>${pad(j)}</strong><span>${name}</span>${glyph('out',20)}</button>`).join('')
- $('bloom').onclick=()=>grow((plant+1)%skills.length)
+ if(mode===2)$('bloom').innerHTML=homeSet().map(j=>'<img src="'+flowers[j]+'" data-j="'+j+'" alt="" draggable="false" class="'+(j===plant?'visible':'')+'">').join('')
+ $('book').style.setProperty('--rows',homeSet().length);$('book').innerHTML=homeSet().map(j=>[skills[j][0],j]).map(([name,j])=>`<button data-j="${j}" aria-label="View ${name}" onpointerenter="if(event.pointerType==='mouse')grow(${j})" onfocus="grow(${j})" onclick="if(innerWidth>760)skill(${j});else grow(${j})"><strong>${pad(j)}</strong><span>${name}</span>${glyph('out',20)}</button>`).join('')
+ $('bloom').onclick=()=>grow(homeStep(1))
 
  if(mode===3)mobileBuild();
 }
 function grow(j){
+ if(!homeSet().includes(j))j=homeSet()[0]
  plant=j
- all('#bloom img').forEach((p,i)=>p.classList.toggle('visible',j===i))
- all('#book button').forEach((p,i)=>{p.classList.toggle('open',j===i);p.setAttribute('aria-pressed',String(i===j))})
+ all('#bloom img').forEach(p=>p.classList.toggle('visible',+p.dataset.j===j))
+ all('#book button').forEach(p=>{const on=+p.dataset.j===j;p.classList.toggle('open',on);p.setAttribute('aria-pressed',String(on))})
  $('specimen').innerHTML=btn('Open '+skills[j][0],'skill('+j+')','<span class="meta">'+(innerWidth<761?skills[j][0]:skills[j][1])+'</span>')+btn(kit.includes(j)?'Remove from kit':'Add to kit','toggle('+j+')',kit.includes(j)?glyph('check',16)+'Equipped':glyph('add',16)+'Equip','underline')
 }
-let ba=[0,0,0,0,0,0],vel=[0,0,0,0,0,0],sw=skills.map(()=>0),sv=skills.map(()=>0),pin=-1,bx,by,distance,pressed,rotating=false
-const pendula=[[224,160,345,226,'ring',.419],[398,177,308,138,'shell',.415],[720,356,446,212,'stone2',.139],[363,526,667,176,'lacquer',.43],[575,606,739,192,'silver',.418],[880,582,700,184,'die',.397],[224,446,512,150,'puck',.312],[930,344,475,200,'top',.444]]
-// which rod each weight hangs from: 0 roda, 2 rodc, 3 rodd, 5 rodf. The puck hangs on a short wire below the ring.
-const parentRod=[0,0,5,2,3,3,0,5]
+let ba=[0,0,0],vel=[0,0,0],sw=skills.map(()=>0),sv=skills.map(()=>0),pin=-1,bx,by,distance,pressed,rotating=false
+// The mobile holds the original five weights and never grows. Entries after the fifth only give
+// the image and hook point for that skill's weight on its library and skill pages.
+const MOBILE=5
+const pendula=[[224,160,345,226,'ring',.419],[398,177,308,138,'shell',.415],[808,310,452,212,'stone2',.139],[363,526,667,176,'lacquer',.43],[651,550,691,192,'silver',.418],[0,0,0,184,'die',.397],[0,0,0,150,'puck',.312],[0,0,0,200,'top',.444]]
 function mobileBuild(){
  function disk(x,y,r=6){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#steel)"/>'}
  function beam(x1,y1,x2,y2,x3,y3){return '<path class="rod" d="M'+x1+' '+y1+'L'+x2+' '+y2+'"/>'+disk(x3,y3,8)+disk(x1,y1)+disk(x2,y2)}
@@ -195,11 +199,9 @@ function mobileBuild(){
  <linearGradient id="barfill" x2="0%" y2="100%"><stop stop-color="#1a1a1b"/><stop offset=".28" stop-color="#73777c"/><stop offset=".56" stop-color="#333538"/><stop offset="1" stop-color="#101011"/></linearGradient>
  <radialGradient id="steel" cx="34%" cy="24%" r="76%"><stop stop-color="#f4f4f5"/><stop offset=".29" stop-color="#9c9d9e"/><stop offset=".45" stop-color="#292b2b"/><stop offset=".83" stop-color="#101010"/><stop offset="1" stop-color="#5c5c5c"/></radialGradient>
  </defs>
- <path class="wire" d="M538 -520V190"/><g id="roda">${beam(224,160,733,209,538,190)}${pend(0)}${pend(6)}${pend(1)}
- <g id="linkb"><path class="wire" d="M733 209V326"/><g id="rodb">${beam(503,375,808,310,733,326)}
- <g id="linkf"><path class="wire" d="M808 310V350"/><g id="rodf">${beam(720,356,930,344,808,350)}${pend(2)}${pend(7)}</g></g>
- <g id="linkc"><path class="wire" d="M503 375V538"/><g id="rodc">${beam(363,526,651,550,503,538)}${pend(3)}
- <g id="linkd"><path class="wire" d="M651 550V594"/><g id="rodd">${beam(575,606,880,582,651,594)}${pend(4)}${pend(5)}</g></g></g></g></g></g></g></svg>`
+ <path class="wire" d="M538 -520V190"/><g id="roda">${beam(224,160,733,209,538,190)}${pend(0)}${pend(1)}
+ <g id="linkb"><path class="wire" d="M733 209V326"/><g id="rodb">${beam(503,375,808,310,733,326)}${pend(2)}
+ <g id="linkc"><path class="wire" d="M503 375V538"/><g id="rodc">${beam(363,526,651,550,503,538)}${pend(3)}${pend(4)}</g></g></g></g></g></svg>`
 }
 function mobileLabel(j){
  let label=$('hoverName');label.hidden=j<0;if(j<0)return
@@ -216,7 +218,7 @@ document.addEventListener('pointermove',e=>{
  distance=Math.abs(e.clientX-bx)+Math.abs(e.clientY-by)
  if(distance>6&&!still){let r=$('kinetic').getBoundingClientRect()
  sw[pin]=lim(-100*(e.clientX-bx)/r.width,-22,22);sv[pin]=0
- vel[parentRod[pin]]+=lim((e.clientY-by)*.008,-.45,.45)
+ vel[pin<2?0:pin===2?1:2]+=lim((e.clientY-by)*.008,-.45,.45)
  mobileLabel(pin)}
  }})
 window.addEventListener('pointerup',e=>{if(pin>=0){let j=pin;pin=-1;if(distance<=6)toggle(j);mobileLabel(-1)}dragDial=false})
@@ -225,27 +227,25 @@ function mobileScene(){
  if(!$('kinetic'))mobileBuild();
  let a=kit.map(i=>skills[i][4]);let t=cost()
  $('counter').innerHTML='<strong>'+tok(t)+'</strong><small>tokens · est.</small><i>'+rep(6,i=>'<b class="'+(i<kit.length?'on':'')+'"></b>')+'</i>'
- for(let i=0;i<skills.length;i++){$('weight'+i).toggleAttribute('data-out',!kit.includes(i));$('swing'+i).setAttribute('aria-pressed',kit.includes(i))}
+ for(let i=0;i<MOBILE;i++){$('weight'+i).toggleAttribute('data-out',!kit.includes(i));$('swing'+i).setAttribute('aria-pressed',kit.includes(i))}
 }
 function moveMobile(dt){
- // Level for the starting kit. A removal lightens its side, an addition (weighted .45) loads it; sub-arms pass their total up.
- let m=skills.map((s,i)=>((kit.includes(i)?0:1)-(i<5?0:1))*s[4]),t=clock,lowD=m[4]+.45*m[5],lowA=m[0]+.45*m[6],lowF=m[2]+.45*m[7]
- let target=[lowA*1.25+.65*m[1]-1.5*lowF-.65*m[3]-.9*lowD,m[3]*1.5+lowD*1.2-1.9*lowF,m[3]*4.8-lowD*7.2,m[4]*1.6-m[5]*1.9,0,m[2]*1.6-m[7]*1.9]
- for(let i=0;i<6;i++){
+ let m=skills.map((s,i)=>kit.includes(i)?0:s[4]),t=clock
+ let target=[m[0]*1.25+.65*m[1]-1.5*m[2]-.65*m[3]-.9*m[4],m[3]*1.5+m[4]*1.2-1.9*m[2],m[3]*4.8-m[4]*7.2]
+ for(let i=0;i<3;i++){
  if(still){ba[i]=target[i];vel[i]=0;continue}
  let ideal=target[i]+Math.sin(t*(.49+i*.13)+2*i)*1.28+mx*(i===1?-2:1.5)
  vel[i]+=(ideal-ba[i])*14*dt;vel[i]*=Math.exp(-dt*3.6);ba[i]=lim(ba[i]+vel[i]*dt,-8,8)
  }
  let rot=(name,a,x,y)=>$(name).setAttribute('transform','rotate('+a+' '+x+' '+y+')')
- let [a,b,c,d,e,f]=ba
- rot('roda',a,538,190);rot('linkb',-a,733,209);rot('rodb',b,733,326);rot('linkc',-b,503,375);rot('rodc',c,503,538);rot('linkd',-c,651,550);rot('rodd',d,651,594);rot('linkf',-b,808,310);rot('rodf',f,808,350)
- for(let j=0;j<skills.length;j++){
+ let [a,b,c]=ba
+ rot('roda',a,538,190);rot('linkb',-a,733,209);rot('rodb',b,733,326);rot('linkc',-b,503,375);rot('rodc',c,503,538)
+ for(let j=0;j<5;j++){
  let [x,y]=pendula[j]
  if(still)sw[j]=sv[j]=0
- else if(pin!==j){let equilibrium=1.25*Math.sin(t*(.71+.075*j)+j*1.37)+mx*1.3+vel[parentRod[j]]*.14
+ else if(pin!==j){let equilibrium=1.25*Math.sin(t*(.71+.075*j)+j*1.37)+mx*1.3+vel[j<2?0:j===2?1:2]*.14
  sv[j]+=(equilibrium-sw[j])*(21+2*j)*dt;sv[j]*=Math.exp(-dt*1.74);sw[j]+=sv[j]*dt}
- if(j===6)$('swing6').setAttribute('transform','rotate('+(sw[0]-a)+' 224 160) rotate('+(sw[6]-sw[0])+' '+x+' '+y+')') // follows the ring it hangs from
- else rot('swing'+j,sw[j]-ba[parentRod[j]],x,y)
+ rot('swing'+j,sw[j]-(j<2?a:j===2?b:c),x,y)
  }
 }
 function syncScene(){
@@ -332,7 +332,7 @@ document.addEventListener('keydown',e=>{
  if(k==='[')go(-1);if(k===']')go(1)
  if(k==='escape'&&route!=='home'){returnPage();return}
  if(k==='arrowleft'||k==='arrowright'){
- if(route!=='home'){if(route==='skill'){e.preventDefault();advanceSkill(k==='arrowleft'?-1:1)}return}e.preventDefault();let v=k==='arrowleft'?-1:1;if(mode===1)piece(idx+v);else if(mode===2)grow((plant+skills.length+v)%skills.length);else go(v)}
+ if(route!=='home'){if(route==='skill'){e.preventDefault();advanceSkill(k==='arrowleft'?-1:1)}return}e.preventDefault();let v=k==='arrowleft'?-1:1;if(mode===1)piece(idx+v);else if(mode===2)grow(homeStep(v));else go(v)}
 })
 
 

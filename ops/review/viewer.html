@@ -23,16 +23,12 @@
   .frame { flex: none; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .12), 0 20px 50px rgb(0 0 0 / .14); transform-origin: top center; }
   .frame.phone { border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 10px #1d1d1f, 0 24px 60px rgb(0 0 0 / .25); margin-top: 10px; }
   iframe { display: block; width: 100%; height: 100%; border: 0; }
-  .stage.all { display: grid; grid-template-columns: auto auto; justify-content: center; align-content: start; gap: 28px 20px; }
-  .cell { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-  .cell span { color: #6b6b6b; font-size: 12px; }
-  .cell .box { overflow: hidden; }
 </style>
 </head>
 <body>
   <div class="bar" role="toolbar" aria-label="preview options">
     <b>review</b>
-    <span class="grp" data-g="dev"><button data-dev="desktop" aria-pressed="true">desktop 1440</button><button data-dev="laptop" aria-pressed="false">laptop 1280</button><button data-dev="tablet" aria-pressed="false">tablet 834</button><button data-dev="phone" aria-pressed="false">phone 390</button><button data-dev="all" aria-pressed="false">all four</button></span>
+    <span class="grp" data-g="dev"><button data-dev="desktop" aria-pressed="true">desktop 1440</button><button data-dev="laptop" aria-pressed="false">laptop 1280</button><button data-dev="tablet" aria-pressed="false">tablet 834</button><button data-dev="phone" aria-pressed="false">phone 390</button></span>
     <span class="grp" data-g="world"><button data-world="-1" aria-pressed="false">entrance</button><button data-world="0" aria-pressed="true">blind emboss</button><button data-world="1" aria-pressed="false">porcelain</button><button data-world="2" aria-pressed="false">herbarium</button><button data-world="3" aria-pressed="false">equilibrium</button></span>
     <span class="grp" data-g="theme"><button data-theme="default" aria-pressed="true">world's own</button><button data-theme="day" aria-pressed="false">light</button><button data-theme="night" aria-pressed="false">dark</button></span>
     <span class="grp" data-g="still"><button data-still="0" aria-pressed="true">motion</button><button data-still="1" aria-pressed="false">still</button></span>
@@ -49,9 +45,9 @@
   const KEY = 'loadout:visitor:1', OWN = [false, true, true, false]; // each world's own theme: night or not
   let s = { dev: 'desktop', world: '0', theme: 'default', still: '0', path: '/' };
   try { s = Object.assign(s, JSON.parse(localStorage.getItem('review') || '{}')); } catch (e) {}
-  // a link can set the view: /?path=/library&dev=all&world=2&theme=night&still=1 (the path box was removed 18 Dec, his call)
+  // a link can set the view: /?path=/library&dev=phone&world=2&theme=night&still=1 (the path box was removed 18 Dec, his call)
   { const q = new URLSearchParams(location.search); ['path', 'dev', 'world', 'theme', 'still'].forEach((k) => { if (q.get(k)) s[k] = q.get(k); }); }
-  if (!DEV[s.dev] && s.dev !== 'all') s.dev = 'desktop';
+  if (!DEV[s.dev]) s.dev = 'desktop'; // one size at a time, never all four at once (his rule, 18 Dec)
   if (!['-1', '0', '1', '2', '3'].includes(s.world)) s.world = '0';
   const frame = document.getElementById('frame'), view = document.getElementById('view'), stage = document.getElementById('stage'), sel = document.getElementById('page');
   const press = (g, v) => document.querySelectorAll(`[data-g=${g}] button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[g] === v)));
@@ -77,25 +73,9 @@
     frame.style.marginBottom = k < 1 ? `${-(1 - k) * height}px` : '';
     document.getElementById('size').textContent = `${w} × ${Math.round(height)}${k < 1 ? `, shown at ${Math.round(k * 100)}%` : ''}`;
   };
-  const ORDER = ['desktop', 'laptop', 'tablet', 'phone'];
-  const four = () => {
-    stage.classList.add('all'); stage.innerHTML = '';
-    const k = Math.min(1, (stage.clientWidth - 60) / (DEV.desktop[0] + DEV.laptop[0]));
-    const u = new URL(s.path, BASE);
-    ORDER.forEach((d) => {
-      const [w, h] = DEV[d], c = document.createElement('div'); c.className = 'cell';
-      c.innerHTML = `<span>${d} ${w}</span>`;
-      const box = document.createElement('div'); box.className = 'box'; box.style.width = w * k + 'px'; box.style.height = h * k + 'px';
-      const f = document.createElement('div'); f.className = 'frame' + (d === 'phone' ? ' phone' : ''); f.style.width = w + 'px'; f.style.height = h + 'px'; f.style.transform = `scale(${k})`; f.style.transformOrigin = 'top left'; f.style.margin = 0;
-      const i = document.createElement('iframe'); i.title = `the site at ${d} width`; i.src = u.href; f.appendChild(i); box.appendChild(f); c.appendChild(box); stage.appendChild(c);
-    });
-    document.getElementById('size').textContent = `four layouts, shown at ${Math.round(k * 100)}%`;
-  };
   const sync = () => { press('dev', s.dev); press('world', s.world); press('theme', s.theme); press('still', s.still); options(); pick(); };
   const load = () => {
     save(); prefer(); sync();
-    if (s.dev === 'all') { four(); return; }
-    if (stage.classList.contains('all')) { stage.classList.remove('all'); stage.innerHTML = ''; stage.appendChild(frame); }
     frame.classList.toggle('phone', s.dev === 'phone');
     fit();
     view.src = new URL(s.path, BASE).href;
@@ -121,7 +101,7 @@
       w.history.replaceState = function () { const r = replace.apply(this, arguments); setTimeout(track); return r; };
     } catch (e) {}
   });
-  addEventListener('resize', () => (s.dev === 'all' ? four() : fit()));
+  addEventListener('resize', fit);
   load();
 </script>
 </body>

@@ -21,11 +21,14 @@
       }
     ],
     "allowJs": true,
-    "incremental": true
+    "incremental": true,
+    "allowImportingTsExtensions": true
   },
   "include": [
     "app/**/*.tsx",
     "src/*.ts",
+    "src/site/**/*.ts",
+    "src/site/**/*.tsx",
     "next-env.d.ts",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"

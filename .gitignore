@@ -12,3 +12,5 @@ public/loadout.css
 public/font-notices.txt
 art/*.png
 
+src/site/snapshot.generated.json
+src/site/forms.generated.js

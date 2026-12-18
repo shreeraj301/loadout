@@ -1,0 +1,49 @@
+// Everything the pages derive from the snapshot, as pure functions. Same rules as the old fixture.js:
+// nothing about a skill is written here, order comes from data/listing.json.
+import type {Snapshot,SiteSkill} from '../catalog'
+
+export type Forms = Record<string,(u:number,t:number,v:number,h:Helpers)=>number[]>
+export type Helpers = {knot:(z:number)=>number[],norm:(a:number[])=>number[],cross:(a:number[],b:number[])=>number[],minus:(a:number[],b:number[])=>number[]}
+
+export const WORLDS = ['Blind Emboss','Porcelain','Herbarium','Equilibrium'] as const
+export const BODY = ['plain','obj','botany','bal'] as const
+export const SECTION = ['emboss','objects','garden','balance'] as const
+export const OWN_NIGHT = [false,true,true,false]
+export const SLOTS = 6
+export const SAMPLE_TASK = 'redo my pricing page so it feels premium'
+export const ROUTE_LABEL: Record<string,string> = {home:'Home',library:'Library',skill:'Skill',test:'Will it fire?',map:'Clash map',rules:'Rules',duel:'Duel',scan:'Stack scan',kit:'Kit'}
+
+export function model(snap:Snapshot){
+ const rows = snap.skills
+ const at = (id:string)=>rows.findIndex(r=>r.id===id)
+ const names = rows.map(r=>r.id)
+ const total = (r:SiteSkill)=>((r.tokens.always??0)+(r.tokens.fires??0))/1000
+ const tokens = rows.map(total)
+ const matchers = rows.map(r=>new RegExp(r.matcher,'i'))
+ const weightOf = (j:number)=>Math.min(4,Math.max(.5,.7+.8*Math.log2(Math.max(1,tokens[j]*1000)/700)))
+ const pic = (j:number,m:number)=>{const a=rows[j].art;return [a.seal,a.form,a.flower,a.weight][m]}
+ const command = (j:number)=>rows[j].install||'npx skills add '+rows[j].repo+' --skill '+rows[j].id
+ const clashAt = rows.findIndex(r=>r.clash&&at(r.clash.with)>=0)
+ const CLASH = clashAt<0?null:{pair:[clashAt,at(rows[clashAt].clash!.with)] as [number,number],word:rows[clashAt].clash!.word,label:rows[clashAt].clash!.label}
+ const counts:Record<string,number> = {}
+ for(const r of rows)counts[r.category]=(counts[r.category]||0)+1
+ const FILTERS = ['All',...Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([k])=>k),'Equipped']
+ const auditSummary = (j:number)=>{
+  const a=rows[j].audits.map(x=>x.status),count=(v:string,w:string)=>{const k=a.filter(x=>x===v).length;return k?k+' '+w+(k>1&&w!=='pass'?'s':''):''}
+  return a.length?[count('Pass','pass'),count('Fail','fail'),count('Warning','warning')].filter(Boolean).join(', '):'Not listed'
+ }
+ const stampTurn = (j:number)=>[...(rows[j].revision||rows[j].id)].reduce((v,c)=>v+c.charCodeAt(0),0)%32
+ const pad = (i:number)=>String(i+1).padStart(2,'0')
+ const home = snap.home.map(at).filter(j=>j>=0)
+ const mobile = snap.mobile.map(s=>({...s,j:at(s.id)}))
+ return {snap,rows,at,names,tokens,matchers,weightOf,pic,command,CLASH,FILTERS,auditSummary,stampTurn,pad,home,mobile,
+  hits:(task:string)=>rows.map((_,j)=>matchers[j].test(task)?j:-1).filter(j=>j>=0),
+  cost:(kit:number[])=>kit.reduce((v,j)=>v+tokens[j],0),
+  loaded:(kit:number[])=>kit.reduce((v,j)=>v+(rows[j].tokens.always??0),0),
+  heft:(kit:number[])=>kit.reduce((v,j)=>v+weightOf(j),0),
+  whole:(kit:number[])=>kit.map(command).join(' && '),
+ }
+}
+export type Model = ReturnType<typeof model>
+export const perRow = (n:number)=>n<=5?Math.max(1,n):Math.ceil(n/2)
+export const tok = (v:number)=>v.toFixed(1)+'k'

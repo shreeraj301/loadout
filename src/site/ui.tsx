@@ -1,0 +1,58 @@
+'use client'
+// Small shared pieces. Markup and class names match the old reader exactly, so experience.css applies unchanged.
+import NumberFlow from '@number-flow/react'
+import type {ReactNode,MouseEvent,CSSProperties} from 'react'
+import {useSite} from './store'
+
+const P=(d:string)=>`<path d="${d}"/>`,circle=(x:number,y:number,r:number)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`
+export const rep=(n:number,fn:(i:number)=>string)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const GLYPHS:Record<string,string>={sun:circle(12,12,4)+rep(8,i=>'<g transform="rotate('+i*45+' 12 12)">'+P('M12 2v2')+'</g>'),moon:P('M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z'),left:P('M15 6l-6 6 6 6'),right:P('M9 6l6 6-6 6'),arrow:P('M4 12h16m-7-7 7 7-7 7'),up:P('M12 20V4m-7 7 7-7 7 7'),search:circle(10.5,10.5,7)+P('m16 16 5 5'),play:P('M6 4l13 8-13 8Z'),pause:P('M8 5v14M16 5v14'),add:P('M5 12h14M12 5v14'),minus:P('M5 12h14'),check:P('M4 12l5 5L20 6'),close:P('M5 5l14 14M19 5 5 19'),menu:P('M2 9h20M2 15h20'),out:P('M5 19 19 5M5 5h14v14'),copy:'<rect x="8" y="8" width="13" height="13" rx="3"/>'+P('M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1'),kit:P('M3 8l9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 17l9 5 9-5'),
+ sort:P('M5 5v14m-4-4 4 4 4-4M18 19V5m-4 4 4-4 4 4'),lens:circle(10.5,10.5,7)+P('m16 5 5 5M8 10.5h5M10.5 8v5'),spare:circle(16,16,13)+P('M11 16h10M16 11v10')}
+
+export function Icon({inner,size=20,box=24,dash}:{inner:string,size?:number,box?:number,dash?:boolean}){
+ return <svg width={size} height={size} viewBox={`0 0 ${box} ${box}`} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" strokeDasharray={dash?'2.4 2.4':undefined} dangerouslySetInnerHTML={{__html:inner}}/>
+}
+export const Glyph=({name,size=20}:{name:string,size?:number})=><Icon inner={GLYPHS[name]} size={size}/>
+
+// A skill's mark, from art/marks/<id>.svg (already inlined in the snapshot). -1 is the empty slot.
+export function Seal({j,size=24}:{j:number,size?:number}){
+ const {m}=useSite()
+ if(j<0)return <Icon inner={GLYPHS.spare} size={size} box={32} dash/>
+ const svg=m.rows[j].art.mark
+ const inner=svg.slice(svg.indexOf('>')+1,svg.lastIndexOf('</svg>'))
+ return <svg width={size} height={size} viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{__html:inner}}/>
+}
+export function Mark({j,size=24}:{j:number,size?:number}){
+ const {m}=useSite()
+ return <span className="imprint" style={{rotate:m.stampTurn(j)+'deg'}}><Seal j={j} size={size}/></span>
+}
+
+export function Btn({label,onClick,children,className='',...rest}:{label:string,onClick?:(e:MouseEvent<HTMLButtonElement>)=>void,children?:ReactNode,className?:string,style?:CSSProperties,disabled?:boolean,'aria-pressed'?:boolean,'data-id'?:number,tabIndex?:number,onPointerEnter?:(e:any)=>void,onFocus?:()=>void}){
+ return <button type="button" title={label} aria-label={label} className={className} onClick={onClick} {...rest}>{children}</button>
+}
+
+// One skill picture in the current world (or a given one).
+export function Pic({j,cls='',world}:{j:number,cls?:string,world?:number}){
+ const {m,mode}=useSite()
+ return <img alt="" draggable={false} className={'pic '+cls} src={m.pic(j,world??mode)}/>
+}
+
+export const Kv=({n,children}:{n:string,children:ReactNode})=><div className="kv"><span>{n}</span><span>{children}</span></div>
+export const Outside=({href,children}:{href:string,children:ReactNode})=><a className="outside" href={href} target="_blank" rel="noopener noreferrer">{children}<Glyph name="out" size={14}/></a>
+
+// Numbers roll with NumberFlow when the value changes while on screen; first render is still. Unknown stays words.
+const FMT={compact:{notation:'compact',maximumFractionDigits:1},k:{minimumFractionDigits:1,maximumFractionDigits:1},int:{},pad:{minimumIntegerDigits:2}} as const
+const PACE:[number,string][]=[[420,'cubic-bezier(.2,.7,.2,1)'],[640,'cubic-bezier(.22,.75,.22,1)'],[720,'cubic-bezier(.16,.76,.25,1)'],[980,'cubic-bezier(.34,1.18,.42,1)']]
+export function Num({v,f='int',k=false}:{v:number|null|undefined,f?:keyof typeof FMT,k?:boolean}){
+ const {mode,still}=useSite()
+ if(v==null)return <>Not listed</>
+ const [ms,easing]=PACE[Math.max(0,mode)]
+ return <NumberFlow value={k?Math.round(v*10)/10:v} format={FMT[k?"k":f] as any} locales="en-US" suffix={k?'k':undefined}
+  animated={!still} transformTiming={{duration:ms,easing}} spinTiming={{duration:ms,easing}} opacityTiming={{duration:Math.round(ms/2),easing:'ease-out'}}/>
+}
+
+export function Equip({j,large=false}:{j:number,large?:boolean}){
+ const {kit,toggle,m}=useSite(),on=kit.includes(j)
+ return <Btn label={(on?'Remove ':'Equip ')+m.names[j]+(on?' from kit':'')} onClick={()=>toggle(j)} className={large?'xbtn '+(on?'':'solid'):'disc '+(on?'on':'off')}>
+  <Glyph name={on?large?'check':'minus':'add'} size={16}/>{large?(on?'Equipped':'Equip'):null}</Btn>
+}

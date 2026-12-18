@@ -1,13 +1,15 @@
 export const worlds = ['Blind Emboss','Porcelain','Herbarium','Equilibrium'] as const
 export const gates = ['Still Life','Aperture','Atlas','Dial'] as const
-export const ids = ['frontend-design','taste-skill','emil-design-eng','gsap-scrolltrigger','squeeze'] as const
+export const ids = ['frontend-design','taste-skill','emil-design-eng','gsap-scrolltrigger','squeeze','algorithmic-art'] as const
+// The review starts with the original five equipped, leaving the sixth slot open.
+export const startingKit:readonly string[] = ids.slice(0,5)
 export type Position = {route:string, current:number, y?:number, tab?:string, path?:[string,number,number,string][]}
 export type Preference = {version:1, mode:number, gate:number, kit:string[], themes:boolean[], still:boolean}
 export const pages = ['home','library','skill','kit','test','rules','map','duel','scan'] as const
 export const isIndex=(x:unknown):x is number=>Number.isInteger(x)&&Number(x)>=0&&Number(x)<4
 export function decodePreference(value:unknown, initialStill:boolean):Preference {
  const p=(value && typeof value==='object' && (value as Preference).version===1 ? value : {}) as Partial<Preference>
- const validKit=Array.isArray(p.kit)?Array.from(new Set(p.kit.filter(s=>ids.some(id=>id===s)))):[...ids]
+ const validKit=Array.isArray(p.kit)?Array.from(new Set(p.kit.filter(s=>ids.some(id=>id===s)))):[...startingKit]
  return {version:1,mode:isIndex(p.mode)?p.mode:-1,gate:isIndex(p.gate)?p.gate:1,kit:validKit,
  themes:[false,true,true,false].map((b,i)=>typeof p.themes?.[i]==='boolean'?p.themes[i]:b),
  still:typeof p.still==='boolean'?p.still:initialStill}

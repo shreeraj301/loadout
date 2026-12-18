@@ -929,3 +929,10 @@ body.sub .review .rnum i{display:none}
 .obj .specArt {aspect-ratio:1}
 #pages .profile .specArt>.pic{position:absolute;inset:0}
 #pages .profile .folioStudy .specArt>.pic{position:relative}
+.mock-seed{position:absolute;inset:0;display:grid;place-items:center}
+.mock-seed svg{grid-area:1/1;width:min(64%,288px);aspect-ratio:1;fill:currentColor;transition:opacity .24s ease-out}
+.mock-seed .seeded,.polished .mock-seed .loose{opacity:0}
+.polished .mock-seed .seeded{opacity:1}
+.mock-seed span{position:absolute;left:16px;bottom:16px;font-size:12px;letter-spacing:.02em;opacity:0;transition:opacity .24s ease-out}
+.polished .mock-seed span{opacity:.72}
+.frozen .mock-seed svg,.frozen .mock-seed span{transition:none}

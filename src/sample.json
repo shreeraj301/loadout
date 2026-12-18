@@ -242,6 +242,51 @@
       ],
       "source": "https://shreerajnarwade.com/skills/squeeze/",
       "matcher": "overflow|mobile|resize|clipp|overlap|responsive|breakpoint"
+    },
+    {
+      "id": "algorithmic-art",
+      "maker": "Anthropic",
+      "summary": "Seeded generative art in p5.js.",
+      "repo": "anthropics/skills",
+      "installs": "108.1K",
+      "stars": "209.1K",
+      "alias": "algorithmic-art",
+      "tokens": {
+        "status": "estimate",
+        "total": 2100,
+        "baseline": 100
+      },
+      "first": "Jan 20, 2026",
+      "category": "Design",
+      "intro": "Write a short philosophy for a piece, then grow it from a seed you can share and replay.",
+      "example": "Make a seeded flow-field poster",
+      "ships": "SKILL.md, viewer template, generator",
+      "shell": "None bundled",
+      "network": "Documentation links",
+      "audits": [
+        "Pass",
+        "Pass",
+        "Pass"
+      ],
+      "history": [
+        [
+          "Apr 20, 2026",
+          "Filled in the licence notice.",
+          "https://github.com/anthropics/skills/commit/b9e19e6f44773509fbdd7001d77ff41a49a486c1"
+        ],
+        [
+          "Jan 20, 2026",
+          "First listed on skills.sh.",
+          "https://skills.sh/anthropics/skills/algorithmic-art"
+        ]
+      ],
+      "revision": "20.04",
+      "rules": [
+        "Begin from a written philosophy, not a template.",
+        "Seed every random choice so a piece can be replayed."
+      ],
+      "source": "https://skills.sh/anthropics/skills/algorithmic-art",
+      "matcher": "generative|algorithmic|p5|flow.?field|particle|seeded|noise field"
     }
   ]
 }

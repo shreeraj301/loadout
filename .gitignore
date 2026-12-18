@@ -6,10 +6,6 @@ tmp/
 !.env.example
 *.tsbuildinfo
 next-env.d.ts
-public/loadout-reader.js
-public/loadout-gates.js
-public/loadout.css
-public/font-notices.txt
 art/*.png
 
 src/site/snapshot.generated.json

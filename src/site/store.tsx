@@ -5,18 +5,12 @@
 import {createContext,useContext,useEffect,useMemo,useRef,useState,useCallback,type ReactNode} from 'react'
 import {usePathname,useRouter} from 'next/navigation'
 import type {Snapshot} from '../catalog'
-import {model,OWN_NIGHT,SLOTS,type Model} from './model'
+import {model} from './model'
+import {KEY,SLOTS,OWN_NIGHT,decode,encode,nextKit,routeOf as route0,pathOf as path0} from './prefs'
 
 export type Pane={kind:'menu'|'about'|'lab'|'inspect',j?:number}|null
-const KEY='loadout:visitor:1'
-
-function routeOf(path:string,m:Model):{route:string,current:number}{
- const [key,slug]=path.replace(/^\//,'').split('/')
- if(key==='skills'){const j=m.at(m.snap.aliases[slug]||slug);return j>=0?{route:'skill',current:j}:{route:'missing',current:m.snap.focus}}
- if(!key)return {route:'home',current:m.snap.focus}
- return {route:['library','kit','test','rules','map','duel','scan'].includes(key)?key:'missing',current:m.snap.focus}
-}
-const pathOf=(key:string,j:number,m:Model)=>key==='home'?'/':key==='skill'?'/skills/'+m.names[j]:'/'+key
+const routeOf=(path:string,m:ReturnType<typeof model>)=>route0(path,m.at,m.snap.aliases,m.snap.focus)
+const pathOf=(key:string,j:number,m:ReturnType<typeof model>)=>path0(key,j,m.names)
 
 function useSiteState(snap:Snapshot){
  const m=useMemo(()=>model(snap),[snap])
@@ -28,29 +22,24 @@ function useSiteState(snap:Snapshot){
  const [still,setStill]=useState(false)
  const [kit,setKit]=useState<number[]>(()=>snap.startingKit.map(m.at).filter(j=>j>=0))
  const [ready,setReady]=useState(false)
+ const gate=useRef(1)
  // first visit: no saved world yet, so the Aperture entrance is shown (the server renders it; CSS hides it unless the
  // early script in the layout found no saved world)
  const [choosing,setChoosing]=useState(true)
  useEffect(()=>{
-  let p:any=null;try{p=JSON.parse(localStorage.getItem(KEY)||'null')}catch{}
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
-  const known=!!(p&&p.version===1&&Number.isInteger(p.mode)&&p.mode>=0&&p.mode<4)
-  setChoosing(!known)
-  if(!known)document.documentElement.classList.add('gating')
-  if(p&&p.version===1){
-   if(known)setMode(p.mode)
-   if(Array.isArray(p.themes)&&p.themes.length===4)setThemes(p.themes.map((b:unknown,i:number)=>typeof b==='boolean'?b:OWN_NIGHT[i]))
-   setStill(typeof p.still==='boolean'?p.still:reduce)
-   if(Array.isArray(p.kit))setKit([...new Set(p.kit as string[])].map(m.at).filter(j=>j>=0).slice(0,SLOTS))
-  }else setStill(reduce)
+  let p:unknown=null;try{p=JSON.parse(localStorage.getItem(KEY)||'null')}catch{}
+  const saved=decode(p,matchMedia('(prefers-reduced-motion: reduce)').matches)
+  setChoosing(!saved.known)
+  if(!saved.known)document.documentElement.classList.add('gating')
+  setMode(saved.mode);setThemes(saved.themes);setStill(saved.still)
+  if(saved.kit)setKit(saved.kit.map(m.at).filter(j=>j>=0).slice(0,SLOTS))
+  gate.current=saved.gate
   setReady(true)
   document.documentElement.classList.remove('pending')
  },[m])
- const gate=useRef(1)
  useEffect(()=>{
   if(!ready)return
-  try{const old=JSON.parse(localStorage.getItem(KEY)||'{}');if(Number.isInteger(old.gate))gate.current=old.gate}catch{}
-  try{localStorage.setItem(KEY,JSON.stringify({version:1,mode:choosing?-1:mode,gate:gate.current,kit:kit.map(j=>m.names[j]),themes,still}))}catch{}
+  try{localStorage.setItem(KEY,JSON.stringify(encode({choosing,mode,gate:gate.current,kit:kit.map(j=>m.names[j]),themes,still})))}catch{}
  },[ready,choosing,mode,themes,still,kit,m])
  const enter=useCallback((n:number)=>{setMode(n);setChoosing(false);document.documentElement.classList.remove('gating')},[])
 
@@ -98,8 +87,8 @@ function useSiteState(snap:Snapshot){
 
  const toggle=useCallback((j:number)=>{
   setKit(k=>{
-   if(!k.includes(j)&&k.length>=SLOTS){flash('Kit is full. Remove a skill to equip '+m.names[j]+'.');return k}
-   const next=k.includes(j)?k.filter(x=>x!==j):k.concat(j)
+   const {kit:next,full}=nextKit(k,j)
+   if(full){flash('Kit is full. Remove a skill to equip '+m.names[j]+'.');return k}
    const on=next.includes(j)
    if(route!=='home')flash(m.names[j]+(on?' equipped':' removed'))
    else if(mode===3)flash(m.names[j]+(on?' added':' removed'),1200)

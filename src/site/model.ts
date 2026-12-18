@@ -8,8 +8,7 @@ export type Helpers = {knot:(z:number)=>number[],norm:(a:number[])=>number[],cro
 export const WORLDS = ['Blind Emboss','Porcelain','Herbarium','Equilibrium'] as const
 export const BODY = ['plain','obj','botany','bal'] as const
 export const SECTION = ['emboss','objects','garden','balance'] as const
-export const OWN_NIGHT = [false,true,true,false]
-export const SLOTS = 6
+export {OWN_NIGHT,SLOTS} from './prefs'
 export const SAMPLE_TASK = 'redo my pricing page so it feels premium'
 export const ROUTE_LABEL: Record<string,string> = {home:'Home',library:'Library',skill:'Skill',test:'Will it fire?',map:'Clash map',rules:'Rules',duel:'Duel',scan:'Stack scan',kit:'Kit'}
 

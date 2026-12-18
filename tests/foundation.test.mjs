@@ -1,41 +1,47 @@
+// What the visitor's browser keeps, how addresses resolve, and the six-slot kit. Pure rules from src/site/prefs.ts.
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {decodePreference,address,identify,ids,worlds,gates,startingKit} from '../src/session.ts'
-test('Both build modes address the same skill across every direction',()=>{
- assert.equal(worlds.length*gates.length,16)
- for(const [current,id] of ids.entries()){
-  const key='/skills/'+id
-  assert.equal(address({route:'skill',current}),key)
-  for(const href of [key,'#'+key])assert.deepEqual(identify(href),{route:'skill',current})
+import {decode,encode,nextKit,routeOf,pathOf,SLOTS} from '../src/site/prefs.ts'
+
+const json=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'))
+const ids=json('data/listing.json').skills
+const aliases=Object.fromEntries(json('core/data/catalog.json').skills.filter(s=>ids.includes(s.id)).flatMap(s=>(s.aliases||[]).map(a=>[a,s.id])))
+const at=id=>ids.indexOf(id)
+const route=p=>routeOf(p,at,aliases,0)
+
+test('Every skill has one address, and the address leads back to it',()=>{
+ for(const [j,id] of ids.entries()){
+  assert.deepEqual(route('/skills/'+id),{route:'skill',current:j})
+  assert.equal(pathOf('skill',j,ids),'/skills/'+id)
  }
- assert.equal(identify('/skills/design-taste-frontend').current,ids.indexOf('taste-skill'))
+ assert.ok(Object.keys(aliases).length,'the catalogue lists aliases')
+ for(const [alias,id] of Object.entries(aliases))assert.equal(route('/skills/'+alias).current,at(id),alias)
+ assert.equal(route('/skills/absent').route,'missing')
+ assert.equal(route('/unknown').route,'missing')
+ assert.equal(route('/').route,'home')
 })
-test('Corrupt storage and unknown paths have safe defaults',()=>{
- for(const val of [null, false, {version:1,mode:19,gate:-1},'broken']){
-  const p=decodePreference(val,true)
-  assert.equal(p.mode,-1)
-  assert.equal(p.gate,1)
-  assert.equal(p.still,true)
+test('Corrupt storage is a first visit with safe defaults',()=>{
+ for(const val of [null,false,'broken',{version:2,mode:1},{version:1,mode:19,gate:-1.5}]){
+  const p=decode(val,true)
+  assert.equal(p.known,false,'the entrance shows')
+  assert.equal(p.mode,0);assert.equal(p.gate,1);assert.equal(p.still,true);assert.equal(p.kit,null)
+  assert.deepEqual(p.themes,[false,true,true,false])
  }
- assert.equal(identify('/skills/absent').route,'home')
- assert.equal(identify('/unknown').route,'home')
+ assert.equal(decode({version:1,mode:3},false).known,true)
 })
-test('Private drafts never go in the preference object',()=>{
- const p=decodePreference({version:1,mode:3,task:'secret',stackText:'secret',kit:['squeeze','squeeze','absent']},false)
- assert.equal(p.mode,3)
+test('Nothing typed on the site is ever saved',()=>{
+ const p=decode({version:1,mode:3,task:'secret',stackText:'secret',kit:['squeeze','squeeze',7]},false)
  assert.deepEqual(p.kit,['squeeze'])
- assert(!JSON.stringify(p).includes('secret'))
- assert.deepEqual(decodePreference({...p,kit:[]},false).kit,[])
+ const saved=encode({choosing:false,mode:p.mode,gate:p.gate,kit:p.kit,themes:p.themes,still:p.still,task:'secret'})
+ assert.deepEqual(Object.keys(saved).sort(),['gate','kit','mode','still','themes','version'])
+ assert(!JSON.stringify(saved).includes('secret'))
+ assert.equal(encode({...saved,choosing:true}).mode,-1,'still choosing: the entrance shows next time too')
 })
-test('Added skills resolve everywhere and the review still starts with the starting kit',()=>{
- for(const id of ids)assert.equal(address(identify('/skills/'+id)),'/skills/'+id)
- assert.equal(identify('/skills/algorithmic-art').current,ids.indexOf('algorithmic-art'))
- assert.deepEqual(decodePreference(null,false).kit,[...startingKit])
- assert.deepEqual(decodePreference({version:1,kit:['algorithmic-art','squeeze']},false).kit,['algorithmic-art','squeeze'])
-})
-test('The reader refuses a seventh skill instead of evicting one',()=>{
- const src=readFileSync(new URL('../src/experience.js',import.meta.url),'utf8')
- assert.match(src,/kit\.length>=SLOTS\)\{fullKit\(j\);return false\}/)
- assert.match(src,/const SLOTS=6/)
+test('A seventh skill is refused, never swapped in for one',()=>{
+ const full=[0,1,2,3,4,5]
+ assert.equal(SLOTS,6)
+ assert.deepEqual(nextKit(full,6),{kit:full,full:true})
+ assert.deepEqual(nextKit(full,2),{kit:[0,1,3,4,5],full:false})
+ assert.deepEqual(nextKit([0],1),{kit:[0,1],full:false})
 })

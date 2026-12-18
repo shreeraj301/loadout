@@ -63,10 +63,16 @@ test("Herbarium's home: this week's three trending first, then by installs, ten 
  assert.equal(homeOrder(many).length,10)
 })
 
-test('The reader holds no per-skill tables of its own',()=>{
- const src=readFileSync(join(root,'src/experience.js'),'utf8')
- for(const pattern of [/\[1,0,3,2/,/'\/objects\/form0\.webp'/,/'\/objects\/leaf/,/\[672,368/,/\[8,6,12,5,7/,/'Gen Agent Trust Hub','Socket','Snyk'/,/12k/,/kit\.includes\(0\)/])
-  assert.doesNotMatch(src,pattern)
+// Every page file under src/site: none may carry its own per-skill tables (ids, images, numbers, audit names).
+const siteFiles=()=>execFileSync('git',['ls-files','src/site','app'],{cwd:root,encoding:'utf8'}).split('\n').filter(f=>/\.(ts|tsx)$/.test(f))
+test('The pages hold no per-skill tables of their own',()=>{
+ const ids=listing.skills
+ for(const f of siteFiles()){
+  const src=readFileSync(join(root,f),'utf8')
+  for(const pattern of [/'\/objects\/form0\.webp'/,/'\/objects\/leaf\d/,/\[672,368/,/\[8,6,12,5,7/,/'Gen Agent Trust Hub','Socket','Snyk'/,/kit\.includes\(0\)/])
+   assert.doesNotMatch(src,pattern,f)
+  for(const id of ids)assert.doesNotMatch(src,new RegExp(`['"\`]${id}['"\`]`),`${f} names ${id}`)
+ }
 })
 
 // The whole point: a new skill arrives as data and art files, and the build picks it up in all four worlds.
@@ -83,23 +89,21 @@ test('A skill added as files alone reaches all four worlds',{timeout:120000},()=
   const r=JSON.parse(readFileSync(join(dir,'art/registry.json'),'utf8'))
   r.skills[id]={...r.skills.squeeze,seal:'/objects/seal-test.webp',mark:`marks/${id}.svg`,porcelain:{...r.skills.squeeze.porcelain,module:`porcelain/${id}.js`}}
   writeFileSync(join(dir,'art/registry.json'),JSON.stringify(r))
-  execFileSync(process.execPath,['--experimental-strip-types','--no-warnings','ops/assemble.mjs'],{cwd:dir,stdio:'pipe'})
-  const reader=readFileSync(join(dir,'public/loadout-reader.js'),'utf8')
-  assert.match(reader,/"id":"find-skills"/);assert.match(reader,/"find-skills":\(/,'its Porcelain form is in the inspector');assert.match(reader,/seal-test\.webp/)
+  const build=()=>execFileSync(process.execPath,['--experimental-strip-types','--no-warnings','ops/build-data.mjs'],{cwd:dir,stdio:'pipe'})
+  build()
+  const snap=JSON.parse(readFileSync(join(dir,'src/site/snapshot.generated.json'),'utf8'))
+  const added=snap.skills.find(s=>s.id===id)
+  assert.ok(added,'it is in the snapshot every world reads')
+  assert.match(JSON.stringify(added),/seal-test\.webp/)
+  assert.match(readFileSync(join(dir,'src/site/forms.generated.js'),'utf8'),/"find-skills":/,'its Porcelain form is in the inspector')
   // and a missing image stops the build
   rmSync(join(dir,'public/objects/seal-test.webp'))
-  assert.throws(()=>execFileSync(process.execPath,['--experimental-strip-types','--no-warnings','ops/assemble.mjs'],{cwd:dir,stdio:'pipe'}),/seal-test\.webp/)
+  assert.throws(build,/seal-test\.webp/)
  }finally{rmSync(dir,{recursive:true,force:true})}
 })
 
 test('The rolling numbers read the same as the catalogue formats them',()=>{
  const f=new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1})
  for(const n of [547200,1300000,914300,25100,108100,2500])assert.equal(f.format(n),compact(n))
- const src=readFileSync(join(root,'src/experience.js'),'utf8')
- assert.match(src,/v==null\?'Not listed'/,'unknown stays words, never a rolling zero')
-})
-
-test('The assembled reader parses',()=>{
- execFileSync(process.execPath,['--experimental-strip-types','--no-warnings','ops/assemble.mjs'],{cwd:root,stdio:'pipe'})
- execFileSync(process.execPath,['--check','public/loadout-reader.js'],{cwd:root,stdio:'pipe'})
+ assert.match(readFileSync(join(root,'src/site/ui.tsx'),'utf8'),/v==null\)return <>Not listed<\/>/,'unknown stays words, never a rolling zero')
 })

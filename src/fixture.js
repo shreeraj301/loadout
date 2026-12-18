@@ -6,5 +6,5 @@ const directory=sampleRows.map(r=>r.source)
 const stamps=sampleRows.map(r=>r.revision)
 const changes=sampleRows.map(r=>r.history)
 const principles=sampleRows.map(r=>r.rules)
-const medals=['/objects/seal0.webp','/objects/seal1.webp','/objects/seal2.webp','/objects/seal3.webp','/objects/seal4.webp','/objects/seal5.webp']
+const medals=['/objects/seal0.webp','/objects/seal1.webp','/objects/seal2.webp','/objects/seal3.webp','/objects/seal4.webp','/objects/seal5.webp','/objects/seal6.webp','/objects/seal7.webp']
 

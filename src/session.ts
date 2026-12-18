@@ -1,6 +1,6 @@
 export const worlds = ['Blind Emboss','Porcelain','Herbarium','Equilibrium'] as const
 export const gates = ['Still Life','Aperture','Atlas','Dial'] as const
-export const ids = ['frontend-design','taste-skill','emil-design-eng','gsap-scrolltrigger','squeeze','algorithmic-art'] as const
+export const ids = ['frontend-design','taste-skill','emil-design-eng','gsap-scrolltrigger','squeeze','algorithmic-art','fixing-accessibility','remotion-best-practices'] as const
 // The review starts with the original five equipped, leaving the sixth slot open.
 export const startingKit:readonly string[] = ids.slice(0,5)
 export type Position = {route:string, current:number, y?:number, tab?:string, path?:[string,number,number,string][]}

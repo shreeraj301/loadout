@@ -936,3 +936,32 @@ body.sub .review .rnum i{display:none}
 .mock-seed span{position:absolute;left:16px;bottom:16px;font-size:12px;letter-spacing:.02em;opacity:0;transition:opacity .24s ease-out}
 .polished .mock-seed span{opacity:.72}
 .frozen .mock-seed svg,.frozen .mock-seed span{transition:none}
+.mock-dialog{position:absolute;inset:0;display:grid;place-items:center}
+.dlg{width:min(76%,320px);background:#f4f4f3;color:#18191a;padding:16px;display:grid;gap:12px}
+.dlgHead{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.dlg p{margin:0;font-size:13px;line-height:1.45;opacity:.72}
+.dlgActs{display:flex;gap:8px;justify-content:flex-end}
+.dBtn{font-size:13px;padding:8px 12px;border:1px solid #c9cacb}
+.dBtn:last-child{background:#18191a;color:#f4f4f3;border-color:#18191a}
+.xclose{position:relative;display:grid;place-items:center;width:24px;height:24px}
+.xclose em{position:absolute;right:0;top:calc(100% + 8px);white-space:nowrap;font-style:normal;font-size:12px;background:#18191a;color:#f4f4f3;padding:4px 8px;opacity:0}
+.polished .xclose em{opacity:1}
+.polished .dBtn.first{outline:2px solid #18191a;outline-offset:2px}
+.dNote{position:absolute;left:16px;bottom:16px;font-size:12px;opacity:0}
+.polished .dNote{opacity:.72}
+.mock-frames{position:absolute;inset:16px}
+.mock-frames i{position:absolute;left:var(--jx);top:var(--y);width:14px;height:14px;margin:-7px;border-radius:50%;background:currentColor;opacity:var(--o);transition:left .24s ease-out}
+.polished .mock-frames i{left:var(--x)}
+.mock-frames span{position:absolute;left:0;bottom:0;font-size:12px;opacity:.72}
+.frozen .mock-frames i{transition:none}
+/* The Herbarium index keeps the height the five entries had, whatever the number of entries. */
+@media(min-width:761px){#book{margin-top:clamp(24px,calc(7.6vh*5/var(--rows,5)),88px)}#book button{height:clamp(36px,calc(6.3vh*5/var(--rows,5)),64px);min-height:36px}}
+/* Phone: the mobile now spans x 105 to 985 of its 1000-unit drawing, so it draws a little smaller and shifts left to stay whole. */
+@media(max-width:760px){#hanger svg{width:106%;translate:-4.4% 0}}
+/* Libraries past five entries wrap into balanced rows. In Equilibrium each entry carries its own length of beam, so every row hangs from a continuous bar. */
+@media(min-width:761px){
+ .exhibit{flex-wrap:wrap;row-gap:48px}
+ .plinth{flex:0 1 min(20%,calc((100% - (var(--per,5) - 1)*16px)/var(--per,5)))}
+ .balanceRack{flex-wrap:wrap;justify-content:center;gap:48px 0;border-top:0}
+ .scaleEntry{flex:0 1 calc(100%/var(--per,5));border-top:2px solid var(--ink);padding-inline:16px}
+}

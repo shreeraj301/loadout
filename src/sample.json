@@ -287,6 +287,101 @@
       ],
       "source": "https://skills.sh/anthropics/skills/algorithmic-art",
       "matcher": "generative|algorithmic|p5|flow.?field|particle|seeded|noise field"
+    },
+    {
+      "id": "fixing-accessibility",
+      "maker": "Julien Thibeaut",
+      "summary": "Fix ARIA, keyboard and focus problems.",
+      "repo": "ibelick/skills",
+      "installs": "25.1K",
+      "stars": "12.4K",
+      "alias": "fixing-accessibility",
+      "tokens": {
+        "status": "estimate",
+        "total": 900,
+        "baseline": 100
+      },
+      "first": "Jan 22, 2026",
+      "category": "Testing",
+      "intro": "Find what keeps people out of an interface, then fix labels, keyboard paths, focus and contrast in place.",
+      "example": "Make this dialog work with a keyboard",
+      "ships": "SKILL.md only",
+      "shell": "None bundled",
+      "network": "None required",
+      "audits": [
+        "Pass",
+        "Pass",
+        "Pass"
+      ],
+      "history": [
+        [
+          "Nov 30, 2026",
+          "Moved from ibelick/ui-skills into the new skills collection.",
+          "https://github.com/ibelick/skills/commit/1018bb9fe7"
+        ],
+        [
+          "Jan 22, 2026",
+          "First listed on skills.sh.",
+          "https://skills.sh/ibelick/ui-skills/fixing-accessibility"
+        ]
+      ],
+      "revision": "30.11",
+      "rules": [
+        "Every control gets a name a screen reader can say.",
+        "Focus never disappears and never gets trapped."
+      ],
+      "source": "https://skills.sh/ibelick/ui-skills/fixing-accessibility",
+      "matcher": "accessib|a11y|aria|keyboard|focus|screen ?reader|wcag|contrast"
+    },
+    {
+      "id": "remotion-best-practices",
+      "maker": "Remotion",
+      "summary": "Make videos in React with Remotion.",
+      "repo": "remotion-dev/skills",
+      "installs": "1.1M",
+      "stars": "9.6K",
+      "alias": "remotion-best-practices",
+      "tokens": {
+        "status": "estimate",
+        "total": 1200,
+        "baseline": 100
+      },
+      "first": "Jan 19, 2026",
+      "category": "Motion",
+      "intro": "Build video the way you build a page: components, props and a timeline, rendered frame by frame.",
+      "example": "Turn this changelog into a 20 second video",
+      "ships": "Guides, templates, map scripts",
+      "shell": "Node scripts",
+      "network": "Map and data services",
+      "audits": [
+        "Pass",
+        "Pass",
+        "Fail"
+      ],
+      "history": [
+        [
+          "Dec 14, 2026",
+          "Updated the template.",
+          "https://github.com/remotion-dev/skills/commit/5aa7ec5dea"
+        ],
+        [
+          "Dec 7, 2026",
+          "Updated the template.",
+          "https://github.com/remotion-dev/skills/commit/95b307d6c8"
+        ],
+        [
+          "Jan 19, 2026",
+          "First listed on skills.sh.",
+          "https://skills.sh/remotion-dev/skills/remotion-best-practices"
+        ]
+      ],
+      "revision": "14.12",
+      "rules": [
+        "Drive every animation from the current frame, never from timers.",
+        "Keep compositions pure so any frame renders the same way twice."
+      ],
+      "source": "https://skills.sh/remotion-dev/skills/remotion-best-practices",
+      "matcher": "remotion|video|render (a |the )?(clip|video)|frames?\\b|timeline|mp4"
     }
   ]
 }

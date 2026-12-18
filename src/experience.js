@@ -1,7 +1,7 @@
 
 
 const $=s=>document.getElementById(s),all=s=>document.querySelectorAll(s),min=Math.min,max=Math.max,lim=(v,a=0,b=1)=>min(b,max(a,v)),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
-const pics=['/objects/form0.webp','/objects/form1.webp','/objects/form2.webp','/objects/form3.webp','/objects/form4.webp','/objects/form5.webp'],studies=['Blind Emboss','Porcelain','Herbarium','Equilibrium'],ids=['emboss','objects','garden','balance']
+const pics=['/objects/form0.webp','/objects/form1.webp','/objects/form2.webp','/objects/form3.webp','/objects/form4.webp','/objects/form5.webp','/objects/form6.webp','/objects/form7.webp'],studies=['Blind Emboss','Porcelain','Herbarium','Equilibrium'],ids=['emboss','objects','garden','balance']
 const sample='redo my pricing page so it feels premium',qBrand='Loadout',pane=$('pane')
 let mode=-1,themes=[false,true,true,false],night=false,still=matchMedia('(prefers-reduced-motion: reduce)').matches,kit=[0,1,2,3,4],task='',hover=-1,active='',clock=0,last=0,raf=0,dirty=true,mx=0,my=0,tx=0,ty=0
 const hits=()=>skills.map((s,j)=>s[6].test(task)?j:-1).filter(j=>j>=0),clash=()=>kit.includes(0)&&kit.includes(1)&&/premium/i.test(task),tok=v=>v.toFixed(1)+'k',cost=()=>kit.reduce((v,j)=>v+skills[j][4],0)
@@ -23,7 +23,7 @@ source.onload=()=>{
 let g=prog($('relief'),'attribute vec2 pair;varying vec2 uv;void main(){gl_Position=vec4(pair,0.,1.);uv=vec2(pair.x,-pair.y)*.5+.5;}',`precision highp float;
 varying vec2 uv;
 uniform sampler2D map;
-uniform float dark,t,focus,amount,tones[6];
+uniform float dark,t,focus,amount,tones[${skills.length}];
 uniform vec2 mouse;
 void main(){
  vec2 pos=uv;
@@ -34,7 +34,7 @@ void main(){
  float d=p.z;
  float gx=focus<0.?-.75:focus;
  float dist=abs(gx-uv.x);
- float touch=exp(-dist*dist*56.); for(int j=0;j<6;j++){float q=(float(j)+.5)/6.-uv.x;touch=max(touch,tones[j]*exp(-q*q*62.));}
+ float touch=exp(-dist*dist*56.); for(int j=0;j<${skills.length};j++){float q=(float(j)+.5)/${skills.length}.-uv.x;touch=max(touch,tones[j]*exp(-q*q*62.));}
  float dx=mouse.x*.28+.065*sin(t*.37)+.11*sin(uv.x*5.+t*.22);
  float light=dot(vec3(m,z),vec3(-.6+dx,.52+mouse.y*.18,.40));
  float l=(light-.47)*(.42+.45*d);
@@ -88,7 +88,9 @@ window.addEventListener('resize',()=>{dirty=true;place()})
 const icon=(s,size=20,b=24,style='')=>`<svg width="${size}" height="${size}" viewBox="0 0 ${b} ${b}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${style}>${s}</svg>`,P=d=>'<path d="'+d+'"/>',circle=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`,rep=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const glyph=(name,size)=>icon(({sun:circle(12,12,4)+rep(8,i=>'<g transform="rotate('+i*45+' 12 12)">'+P('M12 2v2')+'</g>'),moon:P('M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z'),left:P('M15 6l-6 6 6 6'),right:P('M9 6l6 6-6 6'),arrow:P('M4 12h16m-7-7 7 7-7 7'),up:P('M12 20V4m-7 7 7-7 7 7'),search:circle(10.5,10.5,7)+P('m16 16 5 5'),play:P('M6 4l13 8-13 8Z'),pause:P('M8 5v14M16 5v14'),add:P('M5 12h14M12 5v14'),minus:P('M5 12h14'),check:P('M4 12l5 5L20 6'),close:P('M5 5l14 14M19 5 5 19'),menu:P('M2 9h20M2 15h20'),out:P('M5 19 19 5M5 5h14v14'),copy:'<rect x="8" y="8" width="13" height="13" rx="3"/>'+P('M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1'),kit:P('M3 8l9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 17l9 5 9-5')})[name],size)
 function seal(j,size=24){
- const n=[8,6,12,5,7,0][j]
+ const n=[8,6,12,5,7,0,0,0][j]
+ if(j===6)return icon(rep(10,i=>{const a=i*Math.PI/5;return [[0,0],[1,1]].map(([c,r])=>'<circle cx="'+(16+11*Math.cos(a)+(c-.5)*2.6*Math.sin(a)-(1-r)*2.6*Math.cos(a)).toFixed(2)+'" cy="'+(16+11*Math.sin(a)-(c-.5)*2.6*Math.cos(a)-(1-r)*2.6*Math.sin(a)).toFixed(2)+'" r="1.25" fill="currentColor" stroke="none"/>').join('')})+circle(16,16,2.4),size,32)
+ if(j===7)return icon(rep(7,i=>'<g transform="rotate('+(150-i*17)+' 16 16)" opacity="'+(.3+i*.1).toFixed(2)+'"><ellipse cx="16" cy="7.6" rx="2.3" ry="6.4" fill="currentColor" stroke="none"/></g>'),size,32)
  if(j===5)return icon(rep(34,i=>{const r=2.05*Math.sqrt(i+1),a=i*2.39996;return '<circle cx="'+(16+r*Math.cos(a)).toFixed(2)+'" cy="'+(16+r*Math.sin(a)).toFixed(2)+'" r="'+(.55+i*.028).toFixed(2)+'" fill="currentColor" stroke="none"/>'}),size,32)
  if(j===-1)return icon(circle(16,16,13)+P('M11 16h10M16 11v10'),size,32,'stroke-dasharray="2.4 2.4"')
  let form=['<path d="M16 14L12 4L18 1L19 13Z" fill="currentColor" stroke="none"/>','<ellipse cx="16" cy="9" rx="4.6" ry="7.6" stroke-width="1.9"/>','<path d="M16 10V2" stroke-width="3"/>','<path d="M15 17C5 5 20 -7 18 14L18 15Z" stroke-width="1.8"/>','<path d="M16 13Q28 -1 13 4L16 13" fill="currentColor" stroke="none"/>'][j]
@@ -158,12 +160,12 @@ stage.onpointerup=e=>{
  else place()
 }
 stage.onpointercancel=()=>{dragging=false;pan=0;place()}
-const artwork={"flower0": "/objects/leaf0.webp", "flower1": "/objects/leaf1.webp", "flower2": "/objects/leaf2.webp", "flower3": "/objects/leaf3.webp", "flower4": "/objects/leaf4.webp", "lacquer": "/objects/lacquer.webp", "ring": "/objects/ring.webp", "shell": "/objects/shell.webp", "silver": "/objects/silver.webp", "stone2": "/objects/stone2.webp", "flower5": "/objects/leaf5.webp", "die": "/objects/die.webp"};
+const artwork={"flower0": "/objects/leaf0.webp", "flower1": "/objects/leaf1.webp", "flower2": "/objects/leaf2.webp", "flower3": "/objects/leaf3.webp", "flower4": "/objects/leaf4.webp", "lacquer": "/objects/lacquer.webp", "ring": "/objects/ring.webp", "shell": "/objects/shell.webp", "silver": "/objects/silver.webp", "stone2": "/objects/stone2.webp", "flower5": "/objects/leaf5.webp", "die": "/objects/die.webp", "flower6": "/objects/leaf6.webp", "flower7": "/objects/leaf7.webp", "puck": "/objects/puck.webp", "top": "/objects/top.webp"};
 const flowers=skills.map((_,j)=>artwork['flower'+j]),pad=i=>String(i+1).padStart(2,'0')
 let plant=0,spin=0,track=0,playing=false,dragDial=false
 function newFrames(){
  if(mode===2)$('bloom').innerHTML=flowers.map((url,i)=>'<img src="'+url+'" alt="" draggable="false" class="'+(i===plant?'visible':'')+'">').join('')
- $('book').innerHTML=skills.map(([name],j)=>`<button aria-label="View ${name}" onpointerenter="if(event.pointerType==='mouse')grow(${j})" onfocus="grow(${j})" onclick="if(innerWidth>760)skill(${j});else grow(${j})"><strong>${pad(j)}</strong><span>${name}</span>${glyph('out',20)}</button>`).join('')
+ $('book').style.setProperty('--rows',skills.length);$('book').innerHTML=skills.map(([name],j)=>`<button aria-label="View ${name}" onpointerenter="if(event.pointerType==='mouse')grow(${j})" onfocus="grow(${j})" onclick="if(innerWidth>760)skill(${j});else grow(${j})"><strong>${pad(j)}</strong><span>${name}</span>${glyph('out',20)}</button>`).join('')
  $('bloom').onclick=()=>grow((plant+1)%skills.length)
 
  if(mode===3)mobileBuild();
@@ -174,8 +176,10 @@ function grow(j){
  all('#book button').forEach((p,i)=>{p.classList.toggle('open',j===i);p.setAttribute('aria-pressed',String(i===j))})
  $('specimen').innerHTML=btn('Open '+skills[j][0],'skill('+j+')','<span class="meta">'+(innerWidth<761?skills[j][0]:skills[j][1])+'</span>')+btn(kit.includes(j)?'Remove from kit':'Add to kit','toggle('+j+')',kit.includes(j)?glyph('check',16)+'Equipped':glyph('add',16)+'Equip','underline')
 }
-let ba=[0,0,0,0],vel=[0,0,0,0],sw=skills.map(()=>0),sv=skills.map(()=>0),pin=-1,bx,by,distance,pressed,rotating=false
-const pendula=[[224,160,345,226,'ring',.419],[398,177,308,138,'shell',.415],[808,310,452,212,'stone2',.139],[363,526,667,176,'lacquer',.43],[575,606,739,192,'silver',.418],[880,582,700,184,'die',.397]]
+let ba=[0,0,0,0,0,0],vel=[0,0,0,0,0,0],sw=skills.map(()=>0),sv=skills.map(()=>0),pin=-1,bx,by,distance,pressed,rotating=false
+const pendula=[[224,160,345,226,'ring',.419],[398,177,308,138,'shell',.415],[720,356,446,212,'stone2',.139],[363,526,667,176,'lacquer',.43],[575,606,739,192,'silver',.418],[880,582,700,184,'die',.397],[224,446,512,150,'puck',.312],[930,344,475,200,'top',.444]]
+// which rod each weight hangs from: 0 roda, 2 rodc, 3 rodd, 5 rodf. The puck hangs on a short wire below the ring.
+const parentRod=[0,0,5,2,3,3,0,5]
 function mobileBuild(){
  function disk(x,y,r=6){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#steel)"/>'}
  function beam(x1,y1,x2,y2,x3,y3){return '<path class="rod" d="M'+x1+' '+y1+'L'+x2+' '+y2+'"/>'+disk(x3,y3,8)+disk(x1,y1)+disk(x2,y2)}
@@ -191,8 +195,9 @@ function mobileBuild(){
  <linearGradient id="barfill" x2="0%" y2="100%"><stop stop-color="#1a1a1b"/><stop offset=".28" stop-color="#73777c"/><stop offset=".56" stop-color="#333538"/><stop offset="1" stop-color="#101011"/></linearGradient>
  <radialGradient id="steel" cx="34%" cy="24%" r="76%"><stop stop-color="#f4f4f5"/><stop offset=".29" stop-color="#9c9d9e"/><stop offset=".45" stop-color="#292b2b"/><stop offset=".83" stop-color="#101010"/><stop offset="1" stop-color="#5c5c5c"/></radialGradient>
  </defs>
- <path class="wire" d="M538 -520V190"/><g id="roda">${beam(224,160,733,209,538,190)}${pend(0)}${pend(1)}
- <g id="linkb"><path class="wire" d="M733 209V326"/><g id="rodb">${beam(503,375,808,310,733,326)}${pend(2)}
+ <path class="wire" d="M538 -520V190"/><g id="roda">${beam(224,160,733,209,538,190)}${pend(0)}${pend(6)}${pend(1)}
+ <g id="linkb"><path class="wire" d="M733 209V326"/><g id="rodb">${beam(503,375,808,310,733,326)}
+ <g id="linkf"><path class="wire" d="M808 310V350"/><g id="rodf">${beam(720,356,930,344,808,350)}${pend(2)}${pend(7)}</g></g>
  <g id="linkc"><path class="wire" d="M503 375V538"/><g id="rodc">${beam(363,526,651,550,503,538)}${pend(3)}
  <g id="linkd"><path class="wire" d="M651 550V594"/><g id="rodd">${beam(575,606,880,582,651,594)}${pend(4)}${pend(5)}</g></g></g></g></g></g></g></svg>`
 }
@@ -211,7 +216,7 @@ document.addEventListener('pointermove',e=>{
  distance=Math.abs(e.clientX-bx)+Math.abs(e.clientY-by)
  if(distance>6&&!still){let r=$('kinetic').getBoundingClientRect()
  sw[pin]=lim(-100*(e.clientX-bx)/r.width,-22,22);sv[pin]=0
- vel[pin<2?0:pin===2?1:pin===3?2:3]+=lim((e.clientY-by)*.008,-.45,.45)
+ vel[parentRod[pin]]+=lim((e.clientY-by)*.008,-.45,.45)
  mobileLabel(pin)}
  }})
 window.addEventListener('pointerup',e=>{if(pin>=0){let j=pin;pin=-1;if(distance<=6)toggle(j);mobileLabel(-1)}dragDial=false})
@@ -223,22 +228,24 @@ function mobileScene(){
  for(let i=0;i<skills.length;i++){$('weight'+i).toggleAttribute('data-out',!kit.includes(i));$('swing'+i).setAttribute('aria-pressed',kit.includes(i))}
 }
 function moveMobile(dt){
- let m=skills.map((s,i)=>((kit.includes(i)?0:1)-(i<5?0:1))*s[4]),t=clock,low=m[4]+.45*m[5]
- let target=[m[0]*1.25+.65*m[1]-1.5*m[2]-.65*m[3]-.9*low,m[3]*1.5+low*1.2-1.9*m[2],m[3]*4.8-low*7.2,m[4]*1.6-m[5]*1.9]
- for(let i=0;i<4;i++){
+ // Level for the starting kit. A removal lightens its side, an addition (weighted .45) loads it; sub-arms pass their total up.
+ let m=skills.map((s,i)=>((kit.includes(i)?0:1)-(i<5?0:1))*s[4]),t=clock,lowD=m[4]+.45*m[5],lowA=m[0]+.45*m[6],lowF=m[2]+.45*m[7]
+ let target=[lowA*1.25+.65*m[1]-1.5*lowF-.65*m[3]-.9*lowD,m[3]*1.5+lowD*1.2-1.9*lowF,m[3]*4.8-lowD*7.2,m[4]*1.6-m[5]*1.9,0,m[2]*1.6-m[7]*1.9]
+ for(let i=0;i<6;i++){
  if(still){ba[i]=target[i];vel[i]=0;continue}
  let ideal=target[i]+Math.sin(t*(.49+i*.13)+2*i)*1.28+mx*(i===1?-2:1.5)
  vel[i]+=(ideal-ba[i])*14*dt;vel[i]*=Math.exp(-dt*3.6);ba[i]=lim(ba[i]+vel[i]*dt,-8,8)
  }
  let rot=(name,a,x,y)=>$(name).setAttribute('transform','rotate('+a+' '+x+' '+y+')')
- let [a,b,c,d]=ba
- rot('roda',a,538,190);rot('linkb',-a,733,209);rot('rodb',b,733,326);rot('linkc',-b,503,375);rot('rodc',c,503,538);rot('linkd',-c,651,550);rot('rodd',d,651,594)
+ let [a,b,c,d,e,f]=ba
+ rot('roda',a,538,190);rot('linkb',-a,733,209);rot('rodb',b,733,326);rot('linkc',-b,503,375);rot('rodc',c,503,538);rot('linkd',-c,651,550);rot('rodd',d,651,594);rot('linkf',-b,808,310);rot('rodf',f,808,350)
  for(let j=0;j<skills.length;j++){
  let [x,y]=pendula[j]
  if(still)sw[j]=sv[j]=0
- else if(pin!==j){let equilibrium=1.25*Math.sin(t*(.71+.075*j)+j*1.37)+mx*1.3+vel[j<2?0:j===2?1:j===3?2:3]*.14
+ else if(pin!==j){let equilibrium=1.25*Math.sin(t*(.71+.075*j)+j*1.37)+mx*1.3+vel[parentRod[j]]*.14
  sv[j]+=(equilibrium-sw[j])*(21+2*j)*dt;sv[j]*=Math.exp(-dt*1.74);sw[j]+=sv[j]*dt}
- rot('swing'+j,sw[j]-(j<2?a:j===2?b:j===3?c:d),x,y)
+ if(j===6)$('swing6').setAttribute('transform','rotate('+(sw[0]-a)+' 224 160) rotate('+(sw[6]-sw[0])+' '+x+' '+y+')') // follows the ring it hangs from
+ else rot('swing'+j,sw[j]-ba[parentRod[j]],x,y)
  }
 }
 function syncScene(){
@@ -293,13 +300,17 @@ async function copyInstall(b,j){
  catch{let el=$('code');el.open=true;let r=document.createRange();r.selectNodeContents(el.querySelector('code'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Select and copy'}
 }
 let noteTime
+const SLOTS=6
 function toggle(j){
+ if(!kit.includes(j)&&kit.length>=SLOTS){fullKit(j);return false}
  kit=kit.includes(j)?kit.filter(x=>x!==j):kit.concat(j)
  hover=-1;nav();syncArt();piece();syncScene()
  if(active==='skill')skill(j)
  else if(active){let y=pane.scrollTop,last=$('find')?.value;openPane(active);if(last&&$('find')){$('find').value=last;filter(last)}pane.scrollTop=y}
  else if(mode===3&&route==='home'){clearTimeout(noteTime);$('notice').hidden=false;$('notice').textContent=skills[j][0]+(kit.includes(j)?' added':' removed');noteTime=setTimeout(()=>$('notice').hidden=true,1200)}
 }
+// Nothing is evicted silently: a full kit refuses and says what to do.
+function fullKit(j){flash('Kit is full. Remove a skill to equip '+skills[j][0]+'.')}
 function openPane(k){active=k
  switch(k){
  case 'menu':show('Loadout',navLink('home','Home')+navLink('duel','Duel')+navLink('scan','Stack scan')+navLink('library','Library')+navLink('rules','Rules')+navLink('map','Map')+navLink('test','Will it fire?')+navLink('about','About'));break
@@ -395,7 +406,7 @@ function renderPage(keep=true){
  if(!keep&&route!=='home')pages.focus({preventScroll:true})
 }
 toggle=function(j){
- prevToggle(j);if(route!=='home'){renderPage();flash(names[j]+(kit.includes(j)?' equipped':' removed'))}
+ if(prevToggle(j)===false)return;if(route!=='home'){renderPage();flash(names[j]+(kit.includes(j)?' equipped':' removed'))}
 }
 updateTask=function(v){prevUpdate(v);if(route==='test'&&$('xresult'))$('xresult').innerHTML=trial()}
 function startExperience(){
@@ -428,13 +439,15 @@ function libraryItems(){
  const each=fn=>set.map(j=>fn(j,...skills[j])).join('')
  const open=(j,content,cl='')=>btn('Open '+names[j],`skill(${j})`,content,'openSkill '+cl)
  if(mode===0)return `<div class="indexline headings"><span>Skill</span><span>Maker</span><span>Installs</span><span>Repo stars</span><span>Tokens est.</span><span>Kit</span></div>`+each((j,n,m,a,r,t)=>`<div class="indexline">${open(j,img(j)+`<span>${n}<small>${m}</small></span>`)}<span>${m}</span><span>${a}</span><span>${r}</span><span>${tok(t)}</span>${equip(j)}</div>`)
- if(mode===1)return `<div class="exhibit" style="--count:${set.length}">${each((j,n,m,a)=>`<div class="plinth">${open(j,`<span class="sculpt">${img(j)}</span><strong>${n}</strong><small>${m}</small>`)}<div class="pedestal">${equip(j,true)}</div></div>`)}</div>`
+ if(mode===1)return `<div class="exhibit" style="--count:${set.length};--per:${perRow(set.length)}">${each((j,n,m,a)=>`<div class="plinth">${open(j,`<span class="sculpt">${img(j)}</span><strong>${n}</strong><small>${m}</small>`)}<div class="pedestal">${equip(j,true)}</div></div>`)}</div>`
  if(mode===2){
  if(!set.includes(gardenFocus))gardenFocus=set[0]
  return `<div class="ledger">${each((j,n,m)=>`<div data-id="${j}" class="${j===gardenFocus?'held':''}" onpointerenter="if(event.pointerType==='mouse')leafOver(${j})" onfocusin="leafOver(${j})">${open(j,`<small>${pad(j)}</small>${img(j,'leaflet')}<span>${n}<small>${m}</small></span>${glyph('out',20)}`)}${equip(j)}</div>`)}</div><div class="fieldfigure">${each((j,n,m)=>`<button data-id="${j}" title="${n}" tabindex="${j===gardenFocus?0:-1}" class="${j===gardenFocus?'held':''}" onclick="skill(${j})">${img(j)}<span>Fig. ${pad(j)} 　${m}</span></button>`)}</div>`
  }
- return `<div class="balanceRack">${each((j,n,m,a,r,t)=>`<div class="scaleEntry" style="--drop:${Math.round(t*10)*4}px;--idx:${j};--wt:${t};--hook:${(0.5-pendula[j][5])*100}%">${open(j,`<span class="weightCase"><span class="suspended">${img(j)}</span></span><span class="reading">${tok(t)} <small>est.</small></span><span class="ruler"><i style="width:${t*25}%"></i></span><strong>${n}</strong><small>${m}</small>`)}${equip(j)}</div>`)}</div>`
+ return `<div class="balanceRack" style="--per:${perRow(set.length)}">${each((j,n,m,a,r,t)=>`<div class="scaleEntry" style="--drop:${Math.round(t*10)*4}px;--idx:${j};--wt:${t};--hook:${(0.5-pendula[j][5])*100}%">${open(j,`<span class="weightCase"><span class="suspended">${img(j)}</span></span><span class="reading">${tok(t)} <small>est.</small></span><span class="ruler"><i style="width:${t*25}%"></i></span><strong>${n}</strong><small>${m}</small>`)}${equip(j)}</div>`)}</div>`
 }
+// up to five in one row, then two balanced rows
+const perRow=n=>n<=5?Math.max(1,n):Math.ceil(n/2)
 function cta(j=-1){
  if(j<0&&!kit.length)return goTo('library','Browse skills','xbtn solid',glyph('arrow',16))
  return btn(j<0?'Copy kit command':'Copy install command',`copyInstall(this,${j})`,glyph('copy',16)+'Copy install','xbtn solid')
@@ -442,7 +455,7 @@ function cta(j=-1){
 function commandLine(j=-1){
  return j===-1&&!kit.length?'':`<details id="code"><summary>Install command</summary><code>${esc(j<0?whole():command(j))}</code></details>`
 }
-function duelOf(j){partners=[j,[1,0,3,2,0,0][j]];visit('duel')}
+function duelOf(j){partners=[j,[1,0,3,2,0,0,4,3][j]];visit('duel')}
 function testPhrase(j){updateTask(j<0?sample:records[j][3]);visit('test')}
 function descHead(j){
  let [name,maker,a,r]=skills[j]
@@ -460,7 +473,7 @@ function chronology(j){
 function scenarios(j){
  return `<div class="trythis"><h3>Try a task</h3>${btn('Test this task',`testPhrase(${j})`,records[j][3]+glyph('arrow',16))}${btn('Before and after','lab('+j+')','Before &amp; after '+glyph('out',14),'sampleAction underline')}</div>`
 }
-function related(j){let k=[1,0,3,2,0,0][j];return `<div class="relations">${btn('Compare these skills',`duelOf(${j})`,'Duel with '+names[k]+glyph('arrow',16),'underline')}${goTo('kit','View kit','underline',glyph('kit',16))}</div>`}
+function related(j){let k=[1,0,3,2,0,0,4,3][j];return `<div class="relations">${btn('Compare these skills',`duelOf(${j})`,'Duel with '+names[k]+glyph('arrow',16),'underline')}${goTo('kit','View kit','underline',glyph('kit',16))}</div>`}
 function detailImage(j){
  return `<button class="viewer" aria-label="Inspect ${names[j]}" onclick="inspect(${j})"><span class="specArt" style="--hook:${(0.5-pendula[j][5])*100}%">${img(j)}</span><span class="inspectIcon">${icon(circle(10.5,10.5,7)+P('m16 5 5 5M8 10.5h5M10.5 8v5'),16)}${mode===1&&spinEnabled?'Inspect in 3D':'Inspect'}</span></button>`
 }
@@ -553,7 +566,9 @@ function sampleDemo(j) {
  `<button type="button" class="drawerControl" aria-expanded="${drawerOpen}" onclick="drawerOpen=!drawerOpen;this.setAttribute('aria-expanded',drawerOpen);this.parentNode.classList.toggle('pushed',drawerOpen)">${glyph('menu',20)} Menu</button><div class="mock-drawer"><span>Collection</span><span>Journal</span><span>About</span></div>`,
  `<div class="mock-slider" style="--position:${after?testWidth/100:Math.round(testWidth/50)/2}">${[0,1,3].map(k=>img(k,'',1)).join('')}</div>`,
  `<div class="mock-window" style="width:${52+testWidth*.48}%"><div class="mock-strip ${large?'':'narrow'}"><strong>Collection</strong><span>Exhibits　 Journal　 About</span>${glyph('menu',20)}</div>${img(2,'',1)}</div>`,
- `<div class="mock-seed"><svg class="loose" viewBox="0 0 100 100" aria-label="Unseeded dots">${rep(89,()=>'<circle cx="'+(8+Math.random()*84).toFixed(1)+'" cy="'+(8+Math.random()*84).toFixed(1)+'" r="1.6"/>')}</svg><svg class="seeded" viewBox="0 0 100 100" aria-label="Seeded dots">${rep(89,i=>{const r=4.6*Math.sqrt(i+.5),a=i*2.39996;return '<circle cx="'+(50+r*Math.cos(a)).toFixed(1)+'" cy="'+(50+r*Math.sin(a)).toFixed(1)+'" r="'+(.8+i*.016).toFixed(2)+'"/>'})}</svg><span>Seed 1597</span></div>`
+ `<div class="mock-seed"><svg class="loose" viewBox="0 0 100 100" aria-label="Unseeded dots">${rep(89,()=>'<circle cx="'+(8+Math.random()*84).toFixed(1)+'" cy="'+(8+Math.random()*84).toFixed(1)+'" r="1.6"/>')}</svg><svg class="seeded" viewBox="0 0 100 100" aria-label="Seeded dots">${rep(89,i=>{const r=4.6*Math.sqrt(i+.5),a=i*2.39996;return '<circle cx="'+(50+r*Math.cos(a)).toFixed(1)+'" cy="'+(50+r*Math.sin(a)).toFixed(1)+'" r="'+(.8+i*.016).toFixed(2)+'"/>'})}</svg><span>Seed 1597</span></div>`,
+ `<div class="mock-dialog"><div class="dlg"><div class="dlgHead"><strong>Delete draft?</strong><span class="xclose">${glyph('close',16)}<em>Close dialog</em></span></div><p>This removes it from every device.</p><div class="dlgActs"><span class="dBtn first">Cancel</span><span class="dBtn">Delete</span></div></div><span class="dNote">Tab</span></div>`,
+ `<div class="mock-frames">${rep(13,i=>{const t=i/12,jit=[0,.02,-.05,.07,0,-.08,.05,0,.09,-.04,.03,-.06,0][i],e=t<.5?2*t*t:1-2*(1-t)*(1-t),x=8+84*t,y=74-56*Math.sin(Math.PI*e);return '<i style="--x:'+x.toFixed(1)+'%;--y:'+y.toFixed(1)+'%;--jx:'+(8+84*(t+jit)).toFixed(1)+'%;--o:'+(.25+.75*t).toFixed(2)+'"></i>'})}<span>Frame ${pad(11)} of 13</span></div>`
  ][j]
  return `<div class="labFrame ${after?'polished':''} ${drawerOpen?'pushed':''} demo${j}">${example}</div>`
 }
@@ -573,7 +588,7 @@ function updateDemo(j,v){
 }
 function lab(j){
  testStage='after';drawerOpen=false;testWidth=42;active='lab'
- show(['Landing page','Visual hierarchy','Menu easing','Scroll scrubbing','Responsive header','Seeded pattern'][j],`<div id="lab"><div class="labControls"><span>Example</span><div class="switcher">${['before','after'].map((v,i)=>`<button data-stage="${v}" aria-pressed="${i===1}" onclick="replay(${j},'${v}')">${i?'After':'Before'}</button>`).join('')}</div></div>${sampleDemo(j)}${j>=3&&j<5?`<label class="labBar">${j===3?'Scroll':'Width'}<input type="range" min="0" max="100" value="${testWidth}" oninput="updateDemo(${j},this.value)"></label>`:''}</div>`,'labDialog')
+ show(['Landing page','Visual hierarchy','Menu easing','Scroll scrubbing','Responsive header','Seeded pattern','Dialog focus','Frame-driven motion'][j],`<div id="lab"><div class="labControls"><span>Example</span><div class="switcher">${['before','after'].map((v,i)=>`<button data-stage="${v}" aria-pressed="${i===1}" onclick="replay(${j},'${v}')">${i?'After':'Before'}</button>`).join('')}</div></div>${sampleDemo(j)}${j>=3&&j<5?`<label class="labBar">${j===3?'Scroll':'Width'}<input type="range" min="0" max="100" value="${testWidth}" oninput="updateDemo(${j},this.value)"></label>`:''}</div>`,'labDialog')
 }
 
 
@@ -708,7 +723,7 @@ function spinArt(canvas,j){
  const {sin,cos,PI,hypot}=Math,tau=PI*2
  const minus=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{let w=hypot(...a)||1;return a.map(z=>z/w)}
  const knot=z=>[(1.32+.45*cos(3*z))*cos(2*z),(1.32+.45*cos(3*z))*sin(2*z),.57*sin(3*z)]
- let U=[672,368,240,720,696,520][j],V=[108,104,96,132,92,260][j],open=j===0||j===3||j===5
+ let U=[672,368,240,720,696,560,560,360][j],V=[108,104,96,132,92,280,220,700][j],open=j===0||j===3||j===5||j===7
  let data=new Float32Array(U*V*6),elements=new Uint32Array(U*(V-Number(open))*6),q=0
  for(let i=0;i<U;i++){
  let u=i*tau/U,cu=cos(u),su=sin(u),d,g,h,p
@@ -720,7 +735,15 @@ function spinArt(canvas,j){
  if(j===2){r=.61+.19*cos(3*u)+.055*cos(2*v+u*2);w=1.28+.08*sin(3*u)+r*cos(v);co=[w*cu,w*su,r*sin(v)+.66*sin(3*u)]}
  if(j===3){w=cos(v)**.45*(1.2+.28*cos(4*u+2.6*v)+.055*cos(60*(u+v*.65)))*(1-.26*cos(3.4*v));co=[w*cu,w*su,sin(v)*1.92]}
  if(j===4){r=.49+.16*(.5+.5*cos(58*u))**.32+.15*cos(2*u);w=1.17+r*cos(v+u*.6);co=[w*cu,w*su,r*sin(v+u*.6)+.23*cos(2*u)]}
- if(j===5){let p=[cos(v)*cu,cos(v)*su,sin(v)],d=9;for(const q of SITES)d=min(d,hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]));r=.88+.12*min(1,d/.5)**1.6;co=[p[0]*r*1.75,p[1]*r*1.15,p[2]*r*1.02]}
+ if(j===5){let p=[cos(v)*cu,cos(v)*su,sin(v)],d=9,d2=9,n=0;SITES.forEach((q,m)=>{let e=hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);if(e<d){d2=d;d=e;n=m}else if(e<d2)d2=e})
+ let c=SITES[n],g=[cos(n*2.39996),sin(n*2.39996),cos(n*1.3)],ax=norm(cross(g,c)),st=norm([c[0]+ax[0]*.36,c[1]+ax[1]*.36,c[2]+ax[2]*.36]),ds=hypot(p[0]-st[0],p[1]-st[1],p[2]-st[2])
+ let fade=min(1,(d2-d)/.05)**.8*(1-min(1,max(0,(ds-.5)/.4)))
+ r=.88+.12*min(1,d/.5)**1.6+.0019*sin(ds*74+n)*fade;let x=p[0]*r,y=p[1]*r,z=p[2]*r
+ co=[x*1.78*(1+.1*z),y*1.12*(1-.06*x),z+.06*x*x]}
+ if(j===6){let cw=cos(v),sw=sin(v),h=1.02*sw,rad=1.3+.5*cw*(1-.18*sw*sw);if(cw<0)rad+=.36*cw*(1-sw*sw)**1.4;rad+=.012*(.5+.5*cos(70*u))**3*max(0,cw)**2;co=[rad*cu,rad*su,h*(1+.08*cw)]}
+ if(j===7){let tt=k/(V-1),n=7,z=1.95-3.9*tt,kk=tt>0?Math.trunc(tt*n-1e-9):0,ph=tt*n-kk,lens=Math.abs(sin(PI*ph))**.42,end=(kk===0&&ph<.5)||(kk===n-1&&ph>=.5)
+ r=((end?0:.22)+(end?1.2:.98)*lens)*(1+.04*sin(3*u+kk));r+=.008*(.5+.5*cos(90*ph))*lens
+ co=[.42*sin(tt*2.6-1.1)+r*cu,.18*cos(tt*3.1)+r*su*.82,z+.06*r*cu*(kk%2?1:-1)]}
  data.set(co,(i*V+k)*6)
  }}
  const pt=(i,k)=>{let b=((i+U)%U*V+(open?lim(k,0,V-1):(k+V)%V))*6;return data.subarray(b,b+3)}
@@ -734,7 +757,7 @@ function spinArt(canvas,j){
  gl.bindBuffer(type,gl.createBuffer());gl.bufferData(type,arr,gl.STATIC_DRAW)}
  for(let i=0;i<2;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,i*12)}
  const uni=k=>gl.getUniformLocation(prog,k)
- gl.uniform3fv(uni('turn'),[[.02,-.32,.1],[1.54,.44,.05],[1.06,-.62,.05],[.05,0,.03],[1.43,.84,-.36],[.5,.35,.25]][j])
+ gl.uniform3fv(uni('turn'),[[.02,-.32,.1],[1.54,.44,.05],[1.06,-.62,.05],[.05,0,.03],[1.43,.84,-.36],[.5,.35,.25],[1.05,.25,.45],[.12,-.15,.3]][j])
  const scale=uni('size'),rot=uni('drag')
  return {paint(x,y,z){
  let k=min(2,window.devicePixelRatio,1500/max(canvas.clientWidth,canvas.clientHeight)),w=Math.round(k*canvas.clientWidth),h=Math.round(k*canvas.clientHeight)

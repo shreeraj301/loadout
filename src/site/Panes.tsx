@@ -22,7 +22,7 @@ function NavLink({to,label}:{to:string,label:string}){
 export function Panes(){
  const {pane}=useSite()
  if(!pane)return <dialog id="pane"/>
- if(pane.kind==='menu')return <Frame title="Loadout">{[['home','Home'],['library','Library'],['map','Map'],['test','Will it fire?'],['about','About']].map(([k,l])=><NavLink key={k} to={k} label={l}/>)}</Frame>
+ if(pane.kind==='menu')return <Frame title="Loadout">{[['home','Home'],['library','Library'],['test','Will it fire?'],['about','About']].map(([k,l])=><NavLink key={k} to={k} label={l}/>)}</Frame>
  if(pane.kind==='about')return <Frame title="Loadout"><p>Hand-picked skills by <a href="https://shreerajnarwade.com" target="_blank" rel="noopener">Shreeraj Narwade</a>.</p><NavLink to="library" label="Library"/><p><small>Token costs are estimates.</small></p></Frame>
  if(pane.kind==='lab')return <Lab j={pane.j!}/>
  if(pane.kind==='inspect')return <Inspect j={pane.j!}/>

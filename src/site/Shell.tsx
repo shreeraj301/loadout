@@ -22,7 +22,7 @@ function Header({onSwitch}:{onSwitch:()=>void}){
  return <header id="header">
   <Btn label="Loadout" onClick={()=>route==='home'?openPane('about'):visit('home')} className="brand"><Logo/></Btn>
   <nav className="nav">
-   {['Library','Map'].map(n=><button key={n} type="button" title={n} aria-label={n} className="underline" aria-current={cur(n.toLowerCase())} onClick={()=>openPane(n.toLowerCase())}>{n}</button>)}
+   <button type="button" title="Library" aria-label="Library" className="underline" aria-current={cur('library')} onClick={()=>openPane('library')}>Library</button>
   </nav>
   <div className="right row">
    <Btn label="Library" onClick={()=>visit('library')} className="smalllib">Library</Btn>

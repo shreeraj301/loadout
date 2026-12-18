@@ -40,7 +40,7 @@
   const BASE = location.origin; // serve.mjs passes every other path to the site on :4420
   const SKILLS = __SKILLS__;
   const PAGES = [['/', 'home'], ['/library', 'library'], ...SKILLS.map((id) => ['/skills/' + id, 'skill: ' + id]),
-    ['/kit', 'kit'], ['/test', 'task tester'], ['/map', 'map'], ['/nope', '404']];
+    ['/kit', 'kit'], ['/test', 'task tester'], ['/nope', '404']];
   const DEV = { desktop: [1440, 900], laptop: [1280, 800], tablet: [834, 1112], phone: [390, 844] };
   const KEY = 'loadout:visitor:1', OWN = [false, true, true, false]; // each world's own theme: night or not
   let s = { dev: 'desktop', world: '0', theme: 'default', still: '0', path: '/' };

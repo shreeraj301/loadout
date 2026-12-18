@@ -65,16 +65,11 @@ export function Gate(){
   frame.current=requestAnimationFrame(()=>{frame.current=0;ref.current?.style.setProperty('--x',x.toFixed(3));ref.current?.style.setProperty('--y',y.toFixed(3))})
  }
  const leave=()=>{ref.current?.style.setProperty('--x','0');ref.current?.style.setProperty('--y','0')}
- const fullscreen=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}catch{}}
 
  return <main id="gates" ref={ref} tabIndex={-1} aria-label="Choose your experience" aria-busy={picked!==null||undefined}
   className={'gate gate1'+(still?' g-still':'')} data-focus={focus??undefined} onPointerMove={move} onPointerLeave={leave}>
   <div className="g-light"></div>
-  <div className="g-top"><div className="g-word"><Logo/></div>
-   <div className="g-help">
-    <button type="button" title={still?'Play motion':'Pause motion'} aria-label={still?'Play motion':'Pause motion'} onClick={s.motion}>{esvg(still?'<path d="M7 4v16l12-8Z"/>':'<path d="M8 5v14M16 5v14"/>',17)}</button>
-    <button type="button" className="g-expand" title="Toggle fullscreen" aria-label="Toggle fullscreen" onClick={fullscreen}>{esvg('<path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>',18)}</button>
-   </div></div>
+  <div className="g-top"><div className="g-word"><Logo/></div></div>
   <div className="gateMain"><h1>Choose your experience</h1><div className="gateUnits">
    {WORLDS.map((w,i)=><button key={w} type="button" data-world={i} aria-label={'Enter '+w} className={'gate-choice g-film'+(picked===i?' picked':'')}
     onClick={()=>choose(i)}

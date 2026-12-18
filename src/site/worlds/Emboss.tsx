@@ -3,7 +3,7 @@
 // The shader and its loop are moved as they were; they start here and stop when the world changes.
 import {useEffect,useRef} from 'react'
 import {useSite} from '../store'
-import {Btn,Glyph,Seal,Num} from '../ui'
+import {Glyph,Seal} from '../ui'
 import {SAMPLE_TASK} from '../model'
 
 const FRAG=(n:number)=>`precision highp float;
@@ -103,16 +103,13 @@ export function TaskEntry({id}:{id:string}){
 }
 
 export function EmbossHome(){
- const s=useSite(),{m,kit,task,setTask,openPane,toggle,skill,setHover}=s,CLASH_word=m.CLASH?.word
- const hs=m.hits(task),clash=!!m.CLASH&&m.CLASH.pair.every(j=>kit.includes(j))&&new RegExp(m.CLASH.word,'i').test(task)
+ const s=useSite(),{m,kit,task,setTask,openPane,toggle,skill,setHover}=s
+ const hs=m.hits(task)
  const empty=m.rows.findIndex((_,j)=>!kit.includes(j))
  return <>
   <Relief/>
   <div className="askbox"><div id="crest"><svg width="52" height={52*.8} viewBox="0 0 64 52" aria-hidden="true" dangerouslySetInnerHTML={{__html:CREST}}/></div><h1>Skills worth equipping.</h1>
    <form className="entry" id="task" onSubmit={e=>{e.preventDefault();if(!task.trim())setTask(SAMPLE_TASK);openPane('test')}}><TaskEntry id="ask"/></form>
-   <button className="sample" id="example" onClick={()=>{if(task.trim())openPane('test');else{setTask(SAMPLE_TASK);openPane('test')}}}>
-    {task.trim()?<>{clash?'Clash on “'+CLASH_word+'”':hs.length?<><Num v={hs.length}/>{' match'+(hs.length>1?'es':'')}</>:'No match'}<Glyph name="arrow" size={14}/></>:<>Will it fire? <Glyph name="out" size={12}/></>}
-   </button>
   </div>
   <div className="dock" id="dock">{Array.from({length:6},(_,i)=>{
    const j=kit[i]??-1,n=j===-1?(i===kit.length&&empty>=0?'Add '+m.names[empty]:'Browse library'):m.names[j]

@@ -56,8 +56,8 @@ function Scenarios({j}:{j:number}){
  return <div className="trythis"><h3>Try a task</h3><Btn label="Test this task" onClick={()=>{setTask(m.rows[j].example);visit('test')}}>{m.rows[j].example}<Glyph name="arrow" size={16}/></Btn><Btn label="Before and after" onClick={()=>openPane('lab',j)} className="sampleAction underline">Before &amp; after <Glyph name="out" size={14}/></Btn></div>
 }
 function Related({j}:{j:number}){
- const {m,visit,setPartners}=useSite(),k=m.at(m.rows[j].compare)
- return <div className="relations"><Btn label="Compare these skills" onClick={()=>{setPartners([j,k]);visit('duel')}} className="underline">{'Duel with '+m.names[k]}<Glyph name="arrow" size={16}/></Btn><Btn label="View kit" onClick={()=>visit('kit')} className="underline">View kit<Glyph name="kit" size={16}/></Btn></div>
+ const {visit}=useSite()
+ return <div className="relations"><Btn label="View kit" onClick={()=>visit('kit')} className="underline">View kit<Glyph name="kit" size={16}/></Btn></div>
 }
 function DetailImage({j}:{j:number}){
  const {m,mode,openPane}=useSite()
@@ -70,7 +70,7 @@ function DetailTabs({j}:{j:number}){
 }
 
 export function Skill(){
- const s=useSite(),{current:j,mode,m,visit,returnPage,backTo,setPartners}=s,r=m.rows[j]
+ const s=useSite(),{current:j,mode,m,visit,returnPage,backTo}=s,r=m.rows[j]
  const back=backTo()
  const ref=useRef<HTMLDivElement>(null)
  // the picture flies in from where it was clicked in the Library, as before
@@ -89,8 +89,7 @@ export function Skill(){
  },[j])
  const nav=<div className="detailNav">{back.route==='library'
   ?<Btn label={'Back to '+ROUTE_LABEL.library} onClick={returnPage} className="xback"><Glyph name="left" size={16}/>Library</Btn>
-  :<Btn label="Library" onClick={()=>visit('library')} className="xback">Library<Glyph name="out" size={14}/></Btn>}
-  <Btn label="Compare with another skill" onClick={()=>{setPartners([j,m.at(r.compare)]);visit('duel')}} className="xback">Duel <Glyph name="out" size={14}/></Btn></div>
+  :<Btn label="Library" onClick={()=>visit('library')} className="xback">Library<Glyph name="out" size={14}/></Btn>}</div>
  const art=<DetailImage j={j}/>
  let body
  if(mode===0)body=<><div className="stampHero">{art}<div><DescHead j={j}/></div></div><div className="spreadsheet"><div><h3>Skill label</h3><LabelTable j={j}/></div><div><Scenarios j={j}/><Chronology j={j}/><Related j={j}/></div></div></>

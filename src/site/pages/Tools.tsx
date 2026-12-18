@@ -1,5 +1,5 @@
 'use client'
-// Kit, Will it fire?, Rules, Clash map, Duel and Stack scan. Same markup as before in every world.
+// Kit, Will it fire? and Clash map. Same markup as before in every world.
 import type {ReactNode} from 'react'
 import {useSite} from '../store'
 import {Btn,Glyph,Icon,Pic,Num,Equip,Seal} from '../ui'
@@ -49,7 +49,7 @@ export function Kit(){
 }
 
 function Utility({k,children}:{k:string,children:ReactNode}){
- return <div className={'wrap utility '+k}><div className="utilityhead"><h1>{ROUTE_LABEL[k]}</h1><div className="utilityLinks">{['rules','test','map','duel','scan'].filter(v=>v!==k).map(v=><Go key={v} to={v} cl="underline"/>)}</div></div><div className="workbench">{children}</div></div>
+ return <div className={'wrap utility '+k}><div className="utilityhead"><h1>{ROUTE_LABEL[k]}</h1><div className="utilityLinks">{['test','map'].filter(v=>v!==k).map(v=><Go key={v} to={v} cl="underline"/>)}</div></div><div className="workbench">{children}</div></div>
 }
 
 export function Test(){
@@ -64,37 +64,13 @@ export function Test(){
   <div id="xresult" aria-live="polite">{result}</div><div className="pair minor"><small>Local keyword preview</small><Go to="kit" label="View kit" cl="underline"><Glyph name="out" size={16}/></Go></div></Utility>
 }
 
-export function Rules(){
- const {m,phrase,setPhrase,skill,setTask,visit}=useSite(),q=phrase.toLowerCase().trim()
- const found=m.rows.map((_,j)=>j).filter(j=>[...m.rows[j].rules.map(x=>x.text),m.names[j],m.rows[j].example].join(' ').toLowerCase().includes(q))
- return <Utility k="rules"><label className="locate"><Glyph name="search" size={16}/><input type="search" aria-label="Search rules" placeholder="Search rules" value={phrase} onChange={e=>setPhrase(e.target.value)}/></label>
-  <div id="ruledata">{found.length?found.map(j=><article key={j}><Btn label={'Read '+m.names[j]} onClick={()=>skill(j)} className="readrule"><Pic j={j}/>{m.names[j]}<Glyph name="out" size={16}/></Btn>{m.rows[j].rules.map((x,i)=><p key={i}>{x.text}</p>)}<Btn label="Try example" onClick={()=>{setTask(m.rows[j].example);visit('test')}} className="trigger">{m.rows[j].example}<Glyph name="arrow" size={16}/></Btn></article>):<p>No matching rules.</p>}</div></Utility>
-}
-
 export function ClashMap(){
- const {m,kit,skill,setTask,visit,setPartners}=useSite()
+ const {m,kit,skill,setTask,visit}=useSite()
  if(!m.CLASH)return <Utility k="map"><p>No clashes between listed skills.</p></Utility>
  const shared=m.CLASH.pair.filter(j=>kit.includes(j))
  return <Utility k="map"><div className="conflict"><div>{m.CLASH.pair.map(j=><article key={j} className={kit.includes(j)?'included':'absent'}><Btn label={'Open '+m.names[j]} onClick={()=>skill(j)}><Pic j={j}/>{m.names[j]}</Btn><Equip j={j} large/></article>)}</div><div className="join"/>
   <Btn label="Test the phrase" onClick={()=>{setTask(SAMPLE_TASK);visit('test')}}>{'“'+m.CLASH.label+'” '}<Glyph name="arrow" size={16}/></Btn>
   <p>{shared.length===2?'Both skills would fire.':shared.length===1?'Only '+m.names[shared[0]]+' would fire.':'Neither skill is equipped.'}</p></div>
-  <div className="pair"><Btn label="Compare" onClick={()=>{setPartners([m.CLASH!.pair[0],m.at(m.rows[m.CLASH!.pair[0]].compare)]);visit('duel')}} className="underline">Compare <Glyph name="out" size={16}/></Btn><Go to="kit" label="View kit" cl="xbtn solid"/></div></Utility>
+  <div className="pair"><Go to="kit" label="View kit" cl="xbtn solid"/></div></Utility>
 }
 
-export function Duel(){
- const {m,partners,setPartners,skill}=useSite()
- const setPeer=(i:number,j:number)=>setPartners(p=>p[1-i]===j?[p[1],p[0]]:(i===0?[j,p[1]]:[p[0],j]))
- const rows:[string,(j:number,i:number)=>ReactNode][]=[['Maker',j=>m.rows[j].maker],['Installs',j=><Num v={m.rows[j].installCount} f="compact"/>],['Repo stars',j=><Num v={m.rows[j].starCount} f="compact"/>],['Tokens est.',j=><Num v={m.tokens[j]} k/>],['Security',j=>m.auditSummary(j)],['Ships',j=>m.rows[j].ships]]
- return <Utility k="duel"><div className="faceoff">{partners.map((j,i)=><article key={i}><select aria-label={'Skill '+(i+1)} value={j} onChange={e=>setPeer(i,+e.target.value)}>{m.names.map((n,k)=><option key={k} value={k}>{n}</option>)}</select><Btn label={'Open '+m.names[j]} onClick={()=>skill(j)} className="duelArt"><Pic j={j}/></Btn><Equip j={j} large/><p>{m.rows[j].summary}</p></article>)}</div>
-  {rows.map(([label,f])=><div className="duelRow" key={label}><small>{label}</small>{partners.map((j,i)=><span key={i}>{f(j,i)}</span>)}</div>)}
-  <div className="pair minor"><Go to="library" label="Library" cl="underline"><Glyph name="out" size={16}/></Go><Go to="kit" label="View kit" cl="underline"><Glyph name="out" size={16}/></Go></div></Utility>
-}
-
-export function Scan(){
- const {m,kit,stackText,setStackText,toggle}=useSite(),t=stackText.toLowerCase()
- const found=m.rows.map((_,j)=>j).filter(j=>[m.names[j],...m.rows[j].aliases].some(n=>t.includes(n.toLowerCase())))
- const added=found.filter(j=>!kit.includes(j))
- return <Utility k="scan"><textarea id="stackbox" aria-label="Paste a skill list" placeholder="Paste skill names or install commands" value={stackText} onChange={e=>setStackText(e.target.value)}/>
-  <div className="pair minor"><small>Checked locally against {m.rows.length} skills</small><Btn label="Use sample stack" onClick={()=>setStackText([m.command(1),m.command(4)].join('\n'))} className="underline">Use example</Btn></div>
-  <div id="detected">{!stackText.trim()?null:!found.length?<p>No match among these skills.</p>:<>{found.map(j=><SkillRow key={j} j={j} meta={kit.includes(j)?'Equipped':'Available'}/>)}<div className="pair minor">{added.length?<Btn label="Equip all matches" onClick={()=>added.forEach(toggle)} className="xbtn solid">{'Equip '+added.length}</Btn>:null}<Go to="kit" label="View kit" cl="underline"><Glyph name="out" size={16}/></Go></div></>}</div></Utility>
-}

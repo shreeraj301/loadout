@@ -22,9 +22,7 @@ function Header({onSwitch}:{onSwitch:()=>void}){
  return <header id="header">
   <Btn label="Loadout" onClick={()=>route==='home'?openPane('about'):visit('home')} className="brand"><Logo/></Btn>
   <nav className="nav">
-   {['Library','Rules','Map'].map(n=><button key={n} type="button" title={n} aria-label={n} className="underline" aria-current={cur(n.toLowerCase())} onClick={()=>openPane(n.toLowerCase())}>{n}</button>)}
-   <Btn label="Duel" onClick={()=>visit('duel')} className="underline">Duel</Btn>
-   <Btn label="Stack scan" onClick={()=>visit('scan')} className="underline">Stack scan</Btn>
+   {['Library','Map'].map(n=><button key={n} type="button" title={n} aria-label={n} className="underline" aria-current={cur(n.toLowerCase())} onClick={()=>openPane(n.toLowerCase())}>{n}</button>)}
   </nav>
   <div className="right row">
    <Btn label="Library" onClick={()=>visit('library')} className="smalllib">Library</Btn>
@@ -36,7 +34,7 @@ function Header({onSwitch}:{onSwitch:()=>void}){
 }
 
 function Base(){
- const s=useSite(),{route,current,m,night,still,mode,theme,motion,openPane,visit,returnPage,backTo}=s
+ const s=useSite(),{route,current,m,night,theme,visit,returnPage,backTo}=s
  const back=backTo()
  return <div className="base">
   {route!=='home'&&<div id="xbottom">{route==='skill'
@@ -44,8 +42,6 @@ function Base(){
    :<Btn label={'Back to '+ROUTE_LABEL[back.route]} onClick={returnPage} className="xback"><Glyph name="left" size={16}/>{back.route==='skill'?m.names[back.current]:ROUTE_LABEL[back.route]}</Btn>}</div>}
   <div className="tools" id="tools">
    <Btn label={night?'Light theme':'Dark theme'} onClick={theme}><Glyph name={night?'sun':'moon'} size={18}/></Btn>
-   <Btn label={still?'Play motion':'Still mode'} onClick={motion}><Glyph name={still?'play':'pause'} size={17}/></Btn>
-   {(mode>0||route!=='home')&&<Btn label="Will it fire?" onClick={()=>openPane('test')} className="askshort"><Glyph name="search" size={16}/>Will it fire?</Btn>}
   </div>
   <div id="returnGate"></div>
  </div>

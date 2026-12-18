@@ -51,8 +51,6 @@ function useSiteState(snap:Snapshot){
  const flash=useCallback((text:string,ms=1800)=>{clearTimeout(noticeTimer.current);setNotice(text);noticeTimer.current=window.setTimeout(()=>setNotice(null),ms)},[])
  // library, rules, scan, duel: kept across pages for the session, as before
  const [query,setQuery]=useState(''),[category,setCategory]=useState('All'),[order,setOrder]=useState('Installs')
- const [phrase,setPhrase]=useState(''),[stackText,setStackText]=useState('')
- const [partners,setPartners]=useState<[number,number]>(()=>[0,m.at(snap.skills[0].compare)])
  const [detailTab,setDetailTab]=useState('Label')
  const [idx,setIdx]=useState(Math.max(0,snap.home.length?m.at(snap.home[0]):0))
  const [plant,setPlant]=useState(Math.max(0,m.at(snap.home[0])))
@@ -98,11 +96,11 @@ function useSiteState(snap:Snapshot){
 
  const night=themes[mode]
  return {m,mode,setMode,choosing,enter,night,themes,setThemes,still,setStill,kit,setKit,ready,task,setTask,hover,setHover,pane,setPane,notice,flash,
-  query,setQuery,category,setCategory,order,setOrder,phrase,setPhrase,stackText,setStackText,partners,setPartners,detailTab,setDetailTab,
+  query,setQuery,category,setCategory,order,setOrder,detailTab,setDetailTab,
   idx,setIdx,plant,setPlant,route,current,transit,visit,skill,returnPage,backTo,toggle,
   theme:()=>setThemes(t=>t.map((b,i)=>i===mode?!b:b)),
   motion:()=>setStill(s=>!s),
-  openPane:(k:string,j?:number)=>{if(['library','kit','test','rules','map','duel','scan','home'].includes(k)){visit(k);return}setPane({kind:k as any,j})},
+  openPane:(k:string,j?:number)=>{if(['library','kit','test','map','home'].includes(k)){visit(k);return}setPane({kind:k as any,j})},
   closePane:()=>{setPane(null);setHover(-1)},
   hits:()=>m.hits(task),
  }

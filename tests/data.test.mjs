@@ -91,3 +91,15 @@ test('A skill added as files alone reaches all four worlds',{timeout:120000},()=
   assert.throws(()=>execFileSync(process.execPath,['--experimental-strip-types','--no-warnings','ops/assemble.mjs'],{cwd:dir,stdio:'pipe'}),/seal-test\.webp/)
  }finally{rmSync(dir,{recursive:true,force:true})}
 })
+
+test('The rolling numbers read the same as the catalogue formats them',()=>{
+ const f=new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1})
+ for(const n of [547200,1300000,914300,25100,108100,2500])assert.equal(f.format(n),compact(n))
+ const src=readFileSync(join(root,'src/experience.js'),'utf8')
+ assert.match(src,/v==null\?'Not listed'/,'unknown stays words, never a rolling zero')
+})
+
+test('The assembled reader parses',()=>{
+ execFileSync(process.execPath,['--experimental-strip-types','--no-warnings','ops/assemble.mjs'],{cwd:root,stdio:'pipe'})
+ execFileSync(process.execPath,['--check','public/loadout-reader.js'],{cwd:root,stdio:'pipe'})
+})

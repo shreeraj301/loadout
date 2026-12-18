@@ -1,5 +1,26 @@
 
 
+// Numbers (18 Dec): every figure is a <number-flow> keyed by what it measures. Pages are rebuilt as HTML, so the
+// last value shown under each key is remembered, and a new element rolls from it only when the value really changed.
+// First renders are still: no count-ups from zero. Unknown stays words. Each world rolls at its own pace.
+const FMT={compact:{notation:'compact',maximumFractionDigits:1},k:{minimumFractionDigits:1,maximumFractionDigits:1},int:{},pad:{minimumIntegerDigits:2}}
+const fmt=(v,f)=>new Intl.NumberFormat('en-US',FMT[f]).format(v)
+const num=(v,key,f='int',suffix='')=>v==null?'Not listed':`<number-flow data-k="${key}" data-v="${v}" data-f="${f}"${suffix?` data-s="${suffix}"`:''}>${fmt(v,f)}${suffix}</number-flow>`
+const kNum=(x,key)=>num(Math.round(x*10)/10,key,'k','k')
+const shownNumbers=new Map(),PACE=[[420,'cubic-bezier(.2,.7,.2,1)'],[640,'cubic-bezier(.22,.75,.22,1)'],[720,'cubic-bezier(.16,.76,.25,1)'],[980,'cubic-bezier(.34,1.18,.42,1)']]
+function flowNumbers(){
+ document.querySelectorAll('number-flow[data-k]:not([data-on])').forEach(el=>{
+  el.dataset.on='1'
+  const f=el.dataset.f,v=+el.dataset.v,key=el.dataset.k,prev=shownNumbers.get(key),[ms,ease]=PACE[Math.max(0,mode)]
+  el.format=FMT[f];el.locales='en-US';if(el.dataset.s)el.numberSuffix=el.dataset.s
+  el.animated=!still;el.transformTiming={duration:ms,easing:ease};el.spinTiming={duration:ms,easing:ease};el.opacityTiming={duration:Math.round(ms/2),easing:'ease-out'}
+  if(typeof el.update!=='function'){shownNumbers.set(key,v);return}
+  if(prev!=null&&prev!==v){el.update(prev);requestAnimationFrame(()=>el.update(v))}else el.update(v)
+  shownNumbers.set(key,v)
+ })
+}
+new MutationObserver(()=>flowNumbers()).observe(document.body,{childList:true,subtree:true})
+
 const $=s=>document.getElementById(s),all=s=>document.querySelectorAll(s),min=Math.min,max=Math.max,lim=(v,a=0,b=1)=>min(b,max(a,v)),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const pics=sampleRows.map(r=>r.art.form),studies=['Blind Emboss','Porcelain','Herbarium','Equilibrium'],ids=['emboss','objects','garden','balance']
 const sample='redo my pricing page so it feels premium',qBrand='Loadout',pane=$('pane')
@@ -97,7 +118,7 @@ function btn(label,fn,body,cls=''){return `<button type="button" title="${label}
 function nav(){
  let nav=['Library','Rules','Map'].map((n,i)=>btn(n,"openPane('"+n.toLowerCase()+"')",n,'underline')).join('')
  let brands=[lettering,seal(1,24)+'Loadout', '<span>loadout</span>'+icon(P('M12 0V24M0 12h24M3 3l18 18M21 3L3 21'),15),icon('<path d="M2 7H22M12 2V7M5 7V16M18 7V13" stroke-width="1.5"/><circle cx="5" cy="19" r="3.2" fill="currentColor"/><circle cx="18" cy="16" r="4"/>',28)+'Loadout']
- $('header').innerHTML=btn('Loadout',route==='home'?"openPane('about')":"visit('home')",brands[mode],'brand')+'<nav class="nav">'+nav+'</nav><div class="right row">'+LoadoutHost.button(mode)+btn('Your kit',"openPane('kit')",glyph('kit',16)+' Kit <span>'+kit.length+'/6</span>','kitbtn')+btn('Menu',"openPane('menu')",glyph('menu'),'quick')+'</div>'
+ $('header').innerHTML=btn('Loadout',route==='home'?"openPane('about')":"visit('home')",brands[mode],'brand')+'<nav class="nav">'+nav+'</nav><div class="right row">'+LoadoutHost.button(mode)+btn('Your kit',"openPane('kit')",glyph('kit',16)+' Kit <span>'+num(kit.length,'kit-count')+'/6</span>','kitbtn')+btn('Menu',"openPane('menu')",glyph('menu'),'quick')+'</div>'
  $('tools').innerHTML=btn(night?'Light theme':'Dark theme','theme()',glyph(night?'sun':'moon',18))+btn(still?'Play motion':'Still mode','motion()',glyph(still?'play':'pause',17))+(mode>0||route!=='home'?btn('Will it fire?', "openPane('test')",glyph('search',16)+'Will it fire?','askshort'):'')
  $('returnGate').innerHTML=LoadoutHost.returnButton()
 }
@@ -114,7 +135,7 @@ function syncArt(){
  $('dock').innerHTML=rep(6,i=>{
  let j=kit[i]??-1,n=j===-1?(i===kit.length&&empty>=0?'Add '+skills[empty][0]:'Browse library'):skills[j][0]
  return `<button aria-label="${n}" data-focus="${j}" class="${j<0?'nil':hs.includes(j)?'hit':''}" onclick="${j===-1?(i===kit.length&&empty>=0?'toggle('+empty+')':"openPane('library')"):'skill('+j+')'}">${j<0?glyph('add',20):seal(j,26)}<span>${n}</span></button>`})
- $('example').innerHTML=task.trim()?(clash()?'Clash on “'+CLASH.word+'”':hs.length?hs.length+' match'+(hs.length>1?'es':''):'No match')+glyph('arrow',14):'Will it fire? '+glyph('out',12)
+ $('example').innerHTML=task.trim()?(clash()?'Clash on “'+CLASH.word+'”':hs.length?num(hs.length,'matches')+' match'+(hs.length>1?'es':''):'No match')+glyph('arrow',14):'Will it fire? '+glyph('out',12)
  $('example').onclick=()=>task.trim()?openPane('test'):tryExample()
  all('[data-focus]').forEach(b=>{b.onpointerenter=b.onfocus=()=>light(+b.dataset.focus);b.onpointerleave=b.onblur=()=>light(-1)})
  dirty=true
@@ -143,7 +164,7 @@ function place(){
 function piece(j=idx){
  idx=(j%skills.length+skills.length)%skills.length;place()
  let [name,maker,n]=skills[idx]
- $('piece').innerHTML=`<h1><button onclick="skill(${idx})">${name}</button></h1><p>${maker}${n==='Not listed'?'':'　·　'+n+' installs'}</p><div class="pick">${btn('Previous skill','piece(idx-1)',glyph('left'),'navcircle')}${btn(kit.includes(idx)?'Remove from kit':'Add to kit','toggle(idx)',kit.includes(idx)?glyph('check',16)+'Equipped':glyph('add',16)+'Equip','pill')}${btn('Next skill','piece(idx+1)',glyph('right'),'navcircle')}</div>`
+ $('piece').innerHTML=`<h1><button onclick="skill(${idx})">${name}</button></h1><p>${maker}${n==='Not listed'?'':'　·　'+num(sampleRows[idx].installCount,'carousel-installs','compact')+' installs'}</p><div class="pick">${btn('Previous skill','piece(idx-1)',glyph('left'),'navcircle')}${btn(kit.includes(idx)?'Remove from kit':'Add to kit','toggle(idx)',kit.includes(idx)?glyph('check',16)+'Equipped':glyph('add',16)+'Equip','pill')}${btn('Next skill','piece(idx+1)',glyph('right'),'navcircle')}</div>`
 }
 let stage=$('stage')
 stage.onpointerdown=e=>{startX=e.clientX;downT=performance.now();stage.setPointerCapture(e.pointerId);dragging=true;stage.classList.add('drag')}
@@ -220,7 +241,7 @@ window.addEventListener('pointercancel',()=>{pin=-1;dragDial=false;mobileLabel(-
 function mobileScene(){
  if(!$('kinetic'))mobileBuild();
  let t=cost()
- $('counter').innerHTML='<strong>'+tok(t)+'</strong><small>tokens · est.</small><i>'+rep(6,i=>'<b class="'+(i<kit.length?'on':'')+'"></b>')+'</i>'
+ $('counter').innerHTML='<strong>'+kNum(t,'kit-total')+'</strong><small>tokens · est.</small><i>'+rep(6,i=>'<b class="'+(i<kit.length?'on':'')+'"></b>')+'</i>'
  for(let i=0;i<MOBILE;i++){$('weight'+i).toggleAttribute('data-out',!kit.includes(MOB[i]));$('swing'+i).setAttribute('aria-pressed',kit.includes(MOB[i]))}
 }
 function moveMobile(dt){
@@ -373,7 +394,7 @@ nav=function(){
  h.querySelectorAll('.nav button').forEach((b,i)=>{if(['library','rules','map'][i]===route||i===0&&route==='skill')b.setAttribute('aria-current','page')})
  h.querySelector('.right').insertAdjacentHTML('afterbegin',goTo('library','Library','smalllib'))
  h.querySelector('.nav').insertAdjacentHTML('beforeend',goTo('duel','Duel','underline')+goTo('scan','Stack scan','underline'))
- if(route!=='home')$('returnGate').insertAdjacentHTML('beforebegin','<div id="xbottom">'+(route==='skill'?btn('Previous skill','advanceSkill(-1)',glyph('left',16))+pad(current)+' / '+pad(skills.length-1)+btn('Next skill','advanceSkill(1)',glyph('right',16)):returnLink())+'</div>')
+ if(route!=='home')$('returnGate').insertAdjacentHTML('beforebegin','<div id="xbottom">'+(route==='skill'?btn('Previous skill','advanceSkill(-1)',glyph('left',16))+num(current+1,'pager','pad')+' / '+pad(skills.length-1)+btn('Next skill','advanceSkill(1)',glyph('right',16)):returnLink())+'</div>')
 }
 function detachMobile(){
  if($('hanger').parentNode!==$('balance')){$('balance').append($('hanger'),$('hoverName'));$('hoverName').hidden=true}
@@ -416,14 +437,14 @@ function choices(){
 function setFilter(v){
  category=v;renderPage()
 }
-function queryChange(value){query=value;$('shelf').innerHTML=libraryItems();$('clearLib').hidden=!query;$('numLib').textContent=choices().length}
+function queryChange(value){query=value;$('shelf').innerHTML=libraryItems();$('clearLib').hidden=!query;$('numLib').innerHTML=num(choices().length,'lib-count')}
 function look(){return `<label class="locate">${glyph('search',20)}<input type="search" id="find" spellcheck="false" autocomplete="off" value="${esc(query)}" aria-label="Search skills" placeholder="Search skills or makers" oninput="queryChange(this.value)"><button type="button" title="Clear" id="clearLib" ${query?'':'hidden'} onclick="queryChange('');$('find').value='';$('find').focus()">${glyph('close',16)}</button></label>`}
 // filters are the catalogue's domains present in the listing, most common first
 const FILTERS=['All',...Object.entries(records.reduce((m,r)=>(m[r[1]]=(m[r[1]]||0)+1,m),{})).sort((a,b)=>b[1]-a[1]).map(([k])=>k),'Equipped']
 function facets(){return `<div class="facets"><div class="filters">${FILTERS.map((k,i)=>btn(esc(k),`setFilter(FILTERS[${i}])`,esc(k),category===k?'chosen':'')).join('')}</div><label class="sortby">${icon(P('M5 5v14m-4-4 4 4 4-4M18 19V5m-4 4 4-4 4 4'),16)}<select aria-label="Sort skills" onchange="order=this.value;queryChange(query)">${['Installs','Lightest','Name'].map(k=>`<option ${order===k?'selected':''}>${k}</option>`).join('')}</select></label></div>`}
 function renderLibrary(){
- let title=`<h1>Library<sup id="numLib">${choices().length}</sup></h1>`,panel=`<div id="shelf">${libraryItems()}</div>`
- return `<div class="directory wrap">${mode===2?`<div class="fieldhead">${title}${look()}${facets()}</div>${panel}`:`<div class="libhead">${title}${look()}${mode===3?goTo('kit',tok(cost())+' in kit','toCost',glyph('out',16)):''}</div>${facets()}${panel}`}${dockTools()}</div>`
+ let title=`<h1>Library<sup id="numLib">${num(choices().length,'lib-count')}</sup></h1>`,panel=`<div id="shelf">${libraryItems()}</div>`
+ return `<div class="directory wrap">${mode===2?`<div class="fieldhead">${title}${look()}${facets()}</div>${panel}`:`<div class="libhead">${title}${look()}${mode===3?btn(tok(cost())+' tokens in your kit',`visit('kit')`,kNum(cost(),'kit-total')+' in kit'+glyph('out',16),'toCost'):''}</div>${facets()}${panel}`}${dockTools()}</div>`
 }
 function leafOver(j){if(gardenFocus===j)return;gardenFocus=j
  all('.fieldfigure button').forEach(b=>{b.classList.toggle('held',+b.dataset.id===j);b.tabIndex=+b.dataset.id===j?0:-1})
@@ -434,13 +455,13 @@ function libraryItems(){
  if(!set.length)return `<div class="emptylib">No matching skills${btn('Reset filters',`query='';setFilter('All')`,'Show all '+glyph('arrow',16),'underline')}</div>`
  const each=fn=>set.map(j=>fn(j,...skills[j])).join('')
  const open=(j,content,cl='')=>btn('Open '+names[j],`skill(${j})`,content,'openSkill '+cl)
- if(mode===0)return `<div class="indexline headings"><span>Skill</span><span>Maker</span><span>Installs</span><span>Repo stars</span><span>Tokens est.</span><span>Kit</span></div>`+each((j,n,m,a,r,t)=>`<div class="indexline">${open(j,img(j)+`<span>${n}<small>${m}</small></span>`)}<span>${m}</span><span>${a}</span><span>${r}</span><span>${tok(t)}</span>${equip(j)}</div>`)
+ if(mode===0)return `<div class="indexline headings"><span>Skill</span><span>Maker</span><span>Installs</span><span>Repo stars</span><span>Tokens est.</span><span>Kit</span></div>`+each((j,n,m,a,r,t)=>`<div class="indexline">${open(j,img(j)+`<span>${n}<small>${m}</small></span>`)}<span>${m}</span><span>${num(sampleRows[j].installCount,'inst:'+skills[j][0],'compact')}</span><span>${num(sampleRows[j].starCount,'star:'+skills[j][0],'compact')}</span><span>${kNum(t,'tok:'+skills[j][0])}</span>${equip(j)}</div>`)
  if(mode===1)return `<div class="exhibit" style="--count:${set.length};--per:${perRow(set.length)}">${each((j,n,m,a)=>`<div class="plinth">${open(j,`<span class="sculpt">${img(j)}</span><strong>${n}</strong><small>${m}</small>`)}<div class="pedestal">${equip(j,true)}</div></div>`)}</div>`
  if(mode===2){
  if(!set.includes(gardenFocus))gardenFocus=set[0]
  return `<div class="ledger">${each((j,n,m)=>`<div data-id="${j}" class="${j===gardenFocus?'held':''}" onpointerenter="if(event.pointerType==='mouse')leafOver(${j})" onfocusin="leafOver(${j})">${open(j,`<small>${pad(j)}</small>${img(j,'leaflet')}<span>${n}<small>${m}</small></span>${glyph('out',20)}`)}${equip(j)}</div>`)}</div><div class="fieldfigure">${each((j,n,m)=>`<button data-id="${j}" title="${n}" tabindex="${j===gardenFocus?0:-1}" class="${j===gardenFocus?'held':''}" onclick="skill(${j})">${img(j)}<span>Fig. ${pad(j)} 　${m}</span></button>`)}</div>`
  }
- return `<div class="balanceRack" style="--per:${perRow(set.length)}">${each((j,n,m,a,r,t)=>`<div class="scaleEntry" style="--drop:${Math.round(weightOf(j)*10)*4}px;--idx:${j};--wt:${weightOf(j)};--hook:${(0.5-sampleRows[j].art.hook)*100}%">${open(j,`<span class="weightCase"><span class="suspended">${img(j)}</span></span><span class="reading">${tok(t)} <small>est.</small></span><span class="ruler"><i style="width:${weightOf(j)*25}%"></i></span><strong>${n}</strong><small>${m}</small>`)}${equip(j)}</div>`)}</div>`
+ return `<div class="balanceRack" style="--per:${perRow(set.length)}">${each((j,n,m,a,r,t)=>`<div class="scaleEntry" style="--drop:${Math.round(weightOf(j)*10)*4}px;--idx:${j};--wt:${weightOf(j)};--hook:${(0.5-sampleRows[j].art.hook)*100}%">${open(j,`<span class="weightCase"><span class="suspended">${img(j)}</span></span><span class="reading">${kNum(t,'tok:'+skills[j][0])} <small>est.</small></span><span class="ruler"><i style="width:${weightOf(j)*25}%"></i></span><strong>${n}</strong><small>${m}</small>`)}${equip(j)}</div>`)}</div>`
 }
 // up to five in one row, then two balanced rows
 const perRow=n=>n<=5?Math.max(1,n):Math.ceil(n/2)
@@ -465,7 +486,7 @@ function labelTable(j){
  const [,maker,n,s,t]=skills[j],[date,,,,ship,shell,network,audit]=records[j]
  let summary=auditSummary(j)
  const {always,fires}=sampleRows[j].tokens
- return `<div class="facts">${kv('Installs',n)}${kv('Repo stars',s)}${kv('First seen',link(directory[j],date))}${kv('Always loaded',always==null?'Not measured':always+' tokens est.')}${kv('On trigger',fires==null?'Not measured':'+ '+tok(fires/1000)+' tokens est.')}${kv('Ships',ship)}${kv('Shell',shell)}${kv('Network',network)}${audit.length?`<details class="audit"><summary>Security <span>${summary} ${glyph('right',14)}</span></summary>${sampleRows[j].audits.map(a=>kv(a.provider,a.status)).join('')}${link(directory[j],'View audits')}</details>`:kv('Security','Not listed')}</div>`
+ return `<div class="facts">${kv('Installs',num(sampleRows[j].installCount,'inst:'+skills[j][0],'compact'))}${kv('Repo stars',num(sampleRows[j].starCount,'star:'+skills[j][0],'compact'))}${kv('First seen',link(directory[j],date))}${kv('Always loaded',always==null?'Not measured':num(always,'always:'+skills[j][0])+' tokens est.')}${kv('On trigger',fires==null?'Not measured':'+ '+kNum(fires/1000,'fires:'+skills[j][0])+' tokens est.')}${kv('Ships',ship)}${kv('Shell',shell)}${kv('Network',network)}${audit.length?`<details class="audit"><summary>Security <span>${summary} ${glyph('right',14)}</span></summary>${sampleRows[j].audits.map(a=>kv(a.provider,a.status)).join('')}${link(directory[j],'View audits')}</details>`:kv('Security','Not listed')}</div>`
 }
 function chronology(j){
  return `<div class="timeline"><h3>What changed</h3>${changes[j].map(([date,title,url])=>`<a href="${url}" target="_blank" rel="noopener"><span>${date}</span><span>${title}</span>${glyph('out',14)}</a>`).join('')}</div>`
@@ -481,18 +502,18 @@ function detailTabs(j){return `<div class="dTabs">${['Label','Changes','Try it']
 function renderDetail(){
  let j=current,[n,m,a,r,t]=skills[j]
  const back=`<div class="detailNav">${path.at(-1)?.[0]==='library'?returnLink():goTo('library','Library','xback',glyph('out',14))}${btn('Compare with another skill',`duelOf(${j})`,'Duel '+glyph('out',14),'xback')}</div>`, art=detailImage(j)
- let body=mode===0?`<div class="stampHero">${art}<div>${descHead(j)}</div></div><div class="spreadsheet"><div><h3>Skill label</h3>${labelTable(j)}</div><div>${scenarios(j)}${chronology(j)}${related(j)}</div></div>`:mode===1?`<div class="objectStudy"><div class="artColumn">${art}</div><article>${descHead(j)}${detailTabs(j)}${related(j)}</article></div>`:mode===2?`<div class="folioStudy"><div class="artColumn">${art}<i>Fig. ${pad(j)}</i></div><article>${descHead(j)}${scenarios(j)}<h3>Skill label</h3>${labelTable(j)}${chronology(j)}${related(j)}</article></div>`:`<div class="loadStudy"><article>${descHead(j)}${scenarios(j)}${labelTable(j)}${chronology(j)}${related(j)}</article><div class="artColumn">${art}<div class="weightMeasure"><div>${tok(t)}<small> tokens est.</small></div><div class="ruler"><i style="width:${weightOf(j)*25}%"></i></div><div class="pair"><span>${sampleRows[j].tokens.always??0} always loaded</span><span>+ ${tok((sampleRows[j].tokens.fires??0)/1000)} on trigger</span></div></div></div></div>`
+ let body=mode===0?`<div class="stampHero">${art}<div>${descHead(j)}</div></div><div class="spreadsheet"><div><h3>Skill label</h3>${labelTable(j)}</div><div>${scenarios(j)}${chronology(j)}${related(j)}</div></div>`:mode===1?`<div class="objectStudy"><div class="artColumn">${art}</div><article>${descHead(j)}${detailTabs(j)}${related(j)}</article></div>`:mode===2?`<div class="folioStudy"><div class="artColumn">${art}<i>Fig. ${pad(j)}</i></div><article>${descHead(j)}${scenarios(j)}<h3>Skill label</h3>${labelTable(j)}${chronology(j)}${related(j)}</article></div>`:`<div class="loadStudy"><article>${descHead(j)}${scenarios(j)}${labelTable(j)}${chronology(j)}${related(j)}</article><div class="artColumn">${art}<div class="weightMeasure"><div>${kNum(t,'tok:'+skills[j][0])}<small> tokens est.</small></div><div class="ruler"><i style="width:${weightOf(j)*25}%"></i></div><div class="pair"><span>${num(sampleRows[j].tokens.always??0,'always:'+skills[j][0])} always loaded</span><span>+ ${kNum((sampleRows[j].tokens.fires??0)/1000,'fires:'+skills[j][0])} on trigger</span></div></div></div></div>`
  return `<div class="wrap profile">${back}${body}</div>`
 }
 
 
 const listSkill=(j,meta='',action=true)=>`<div class="xline">${btn('Open '+names[j],`skill(${j})`,img(j)+`<span>${names[j]}<small>${meta||skills[j][1]}</small></span>`)}${action?equip(j):glyph('right',16)}</div>`
-function budget(){const all=cost()||1;return `<div class="pair totals"><div>${tok(cost())}<small> tokens if all fire</small></div><small>${kit.length} / 6 slots</small></div><div class="budget">${kit.map(j=>`<span style="width:${100*skills[j][4]/all}%" title="${names[j]}"></span>`).join('')}</div><small class="loadedNote">${loaded()} tokens always loaded · estimates</small>`}
+function budget(){const all=cost()||1;return `<number-flow-group><div class="pair totals"><div>${kNum(cost(),'kit-total')}<small> tokens if all fire</small></div><small>${num(kit.length,'kit-count')} / 6 slots</small></div><div class="budget">${kit.map(j=>`<span style="width:${100*skills[j][4]/all}%" title="${names[j]}"></span>`).join('')}</div><small class="loadedNote">${num(loaded(),'kit-loaded')} tokens always loaded · estimates</small></number-flow-group>`}
 function renderKit(){
  const next=cat.find(j=>!kit.includes(j))
  const extra=next===undefined?goTo('library','Browse library','vacant',glyph('add',16)):btn('Add '+names[next],`toggle(${next})`,'Add '+names[next]+glyph('add',16),'vacant')
  let kitart=mode===3?`<div id="hangSpot"></div>`:`<div class="arrangement">${Array.from({length:6},(_,i)=>kit[i]==null?btn('Browse skills',`visit('library')`,seal(-1,36),'spare'):btn(names[kit[i]],`skill(${kit[i]})`,img(kit[i]))).join('')}</div>`
- return `<div class="wrap kitpage"><div class="kitVisual"><h1>Your kit</h1>${kitart}${budget()}</div><div class="kitEdit">${kit.map(j=>listSkill(j,tok(skills[j][4])+' tokens est.')).join('')}${extra}<div class="kitBottom">${clashed()?btn('Resolve clash',`visit('map')`,'Clash on “'+CLASH.label+'” '+glyph('out',16),'clashlink'):goTo('test','Will it fire?','underline',glyph('arrow',16))}${cta()}</div>${commandLine()}${dockTools()}</div></div>`
+ return `<div class="wrap kitpage"><div class="kitVisual"><h1>Your kit</h1>${kitart}${budget()}</div><div class="kitEdit">${kit.map(j=>listSkill(j,kNum(skills[j][4],'tok:'+skills[j][0])+' tokens est.')).join('')}${extra}<div class="kitBottom">${clashed()?btn('Resolve clash',`visit('map')`,'Clash on “'+CLASH.label+'” '+glyph('out',16),'clashlink'):goTo('test','Will it fire?','underline',glyph('arrow',16))}${cta()}</div>${commandLine()}${dockTools()}</div></div>`
 }
 function utility(k,body,extra=''){
  return `<div class="wrap utility ${k}"><div class="utilityhead"><h1>${labelRoute[k]}</h1><div class="utilityLinks">${['rules','test','map','duel','scan'].filter(v=>v!==k).map(v=>goTo(v,labelRoute[v],'underline')).join('')}</div>${extra}</div><div class="workbench">${body}</div></div>`
@@ -526,7 +547,7 @@ function setPeer(i,j){
 }
 function renderDuel(){
  let cards=partners.map((j,i)=>`<article><select aria-label="Skill ${i+1}" onchange="setPeer(${i},+this.value)">${names.map((n,k)=>`<option value="${k}" ${k===j?'selected':''}>${n}</option>`).join('')}</select>${btn('Open '+names[j],`skill(${j})`,img(j),'duelArt')}${equip(j,true)}<p>${skills[j][7]}</p></article>`).join('')
- let data=['Maker','Installs','Repo stars','Tokens est.','Security','Ships'].map((v,i)=>`<div class="duelRow"><small>${v}</small>`+partners.map(j=>`<span>${[skills[j][1],skills[j][2],skills[j][3],tok(skills[j][4]),auditSummary(j),records[j][4]][i]}</span>`).join('')+'</div>').join('')
+ let data=['Maker','Installs','Repo stars','Tokens est.','Security','Ships'].map((v,i)=>`<div class="duelRow"><small>${v}</small>`+partners.map(j=>`<span>${[skills[j][1],num(sampleRows[j].installCount,'duel-inst'+partners.indexOf(j),'compact'),num(sampleRows[j].starCount,'duel-star'+partners.indexOf(j),'compact'),kNum(skills[j][4],'duel-tok'+partners.indexOf(j)),auditSummary(j),records[j][4]][i]}</span>`).join('')+'</div>').join('')
  return utility('duel',`<div class="faceoff">${cards}</div>${data}<div class="pair minor">${goTo('library','Library','underline',glyph('out',16))}${goTo('kit','View kit','underline',glyph('out',16))}</div>`)
 }
 function scanHits(){const t=stackText.toLowerCase();return cat.filter(j=>[names[j],...sampleRows[j].aliases].some(n=>t.includes(n.toLowerCase())))}
@@ -549,12 +570,12 @@ renderKit=function(){
  const kitControl=()=>`<div class="kitBottom">${clashed()?btn('See clash',`visit('map')`,'Clash on “'+CLASH.label+'”'+glyph('out',16),'clashlink'):goTo('test','Will it fire?','underline',glyph('out',16))}${cta()}</div>${commandLine()}`
  if(mode===1)return `<div class="wrap kitShelf"><div class="pair"><h1>Your kit</h1><div class="shelfBudget">${budget()}</div></div><div class="collectionKit">${Array.from({length:6},(_,i)=>{
  let j=kit[i]
- return j===undefined?`<div class="unused">${i===kit.length&&next!==undefined?btn('Add '+names[next],`toggle(${next})`,seal(-1,48)+names[next]):goTo('library','Library','',seal(-1,40))}</div>`:`<article>${btn('View '+names[j],`skill(${j})`,`<span class="sculpt">${img(j)}</span><span>${names[j]}</span><small>${tok(skills[j][4])} tokens est.</small>`)}${equip(j)}</article>`}).join('')}</div><div class="shelfActions">${kitControl()}</div></div>`
+ return j===undefined?`<div class="unused">${i===kit.length&&next!==undefined?btn('Add '+names[next],`toggle(${next})`,seal(-1,48)+names[next]):goTo('library','Library','',seal(-1,40))}</div>`:`<article>${btn('View '+names[j],`skill(${j})`,`<span class="sculpt">${img(j)}</span><span>${names[j]}</span><small>${kNum(skills[j][4],'tok:'+skills[j][0])} tokens est.</small>`)}${equip(j)}</article>`}).join('')}</div><div class="shelfActions">${kitControl()}</div></div>`
  let forms=kit.map((j,i)=>{
  const [x,y,size,rot]=points[i]
  return `<button aria-label="${names[j]}" title="${names[j]}" style="left:${x}%;top:${y}%;width:${size}%;rotate:${rot}deg" class="${kit.includes(j)?'picked':''}" onclick="skill(${j})" ${kit.includes(j)?'':'disabled'}>${img(j)}</button>`
  }).join('')
- return `<div class="wrap kitpage bouquet"><div class="kitVisual"><div class="flowersKit">${forms}${!kit.length?goTo('library','Browse skills','underline',glyph('out',16)):''}</div></div><div class="kitEdit"><h1>Your kit</h1>${budget()}${kit.map(j=>listSkill(j,tok(skills[j][4])+' tokens est.')).join('')}${next!==undefined?btn('Add '+names[next],`toggle(${next})`,'Add '+names[next]+glyph('add',16),'vacant'):goTo('library','Browse library','vacant',glyph('add',16))}${kitControl()}</div></div>`
+ return `<div class="wrap kitpage bouquet"><div class="kitVisual"><div class="flowersKit">${forms}${!kit.length?goTo('library','Browse skills','underline',glyph('out',16)):''}</div></div><div class="kitEdit"><h1>Your kit</h1>${budget()}${kit.map(j=>listSkill(j,kNum(skills[j][4],'tok:'+skills[j][0])+' tokens est.')).join('')}${next!==undefined?btn('Add '+names[next],`toggle(${next})`,'Add '+names[next]+glyph('add',16),'vacant'):goTo('library','Browse library','vacant',glyph('add',16))}${kitControl()}</div></div>`
 }
 
 

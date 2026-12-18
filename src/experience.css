@@ -964,3 +964,6 @@ body.sub .review .rnum i{display:none}
  .balanceRack{flex-wrap:wrap;justify-content:center;gap:48px 0;border-top:0}
  .scaleEntry{flex:0 1 calc(100%/var(--per,5));border-top:2px solid var(--ink);padding-inline:16px}
 }
+/* Numbers (NumberFlow, 18 Dec): fixed-width digits so nothing shifts sideways while a figure rolls */
+number-flow{font-variant-numeric:tabular-nums;--number-flow-mask-height:.18em;--number-flow-mask-width:.4em}
+number-flow-group{display:contents}

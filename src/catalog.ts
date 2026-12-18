@@ -24,7 +24,7 @@ export type Mobile = {slots:{id:string,x:number,y:number,cy:number,w:number}[]}
 
 export interface SiteSkill {
  id:string, aliases:string[], maker:string, summary:string, repo:string, source:string, install:string|null,
- installs:string|null, stars:string|null, installCount:number|null, first:string|null,
+ installs:string|null, stars:string|null, installCount:number|null, starCount:number|null, first:string|null,
  category:string, intro:string, example:string, matcher:string,
  ships:string, shell:string, network:string,
  audits:{provider:string,status:'Pass'|'Warning'|'Fail',report:string|null}[],
@@ -89,7 +89,7 @@ export function buildSnapshot(input:{catalog:{skills:CoreRecord[]},stats:Stats,l
   if(!r.usage.onTrigger.tokens&&r.usage.onTrigger.tokens!==0)problems.push(`${id}: the catalogue has no token count`)
   const row:SiteSkill={
    id,aliases:Object.keys(listing.aliases).filter(k=>listing.aliases[k]===id),install:r.install.routes.find(x=>x.agent==='claude-code')?.command??null,maker:r.identity.maker.name,summary:r.discovery.summary,repo:r.identity.repository,source,
-   installs:compact(installs),stars:compact(stars),installCount:installs??null,first:day(first),
+   installs:compact(installs),stars:compact(stars),installCount:installs??null,starCount:stars??null,first:day(first),
    category:r.discovery.domain,intro:e.intro,example:e.example,matcher:e.matcher,
    ships:ships(r.contents),shell:exposure(r.contents.shell),network:exposure(r.contents.network),
    audits,history,revision:latest?latest.slice(8,10)+'.'+latest.slice(5,7):'',rules,

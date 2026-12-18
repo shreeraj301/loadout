@@ -1,3 +1,5 @@
+import 'number-flow'
+import 'number-flow/group'
 import {worlds,gates,isIndex,decodePreference,identify,address, type Reader,type Position,type Preference} from './session'
 declare global {
  interface Window {

@@ -2,18 +2,16 @@
 // Equilibrium: the hanging mobile of the original five weights (art/mobile.json), its physics, the token counter and
 // the weight's name on hover. The same mobile hangs on the kit page; its motion state is shared, so it carries on
 // where it was when you move between them.
-import {useEffect,useRef,useState} from 'react'
+import {useEffect,useRef} from 'react'
 import {useSite} from '../store'
 import {Num} from '../ui'
-import {tok} from '../model'
 
 const physics={ba:[0,0,0],vel:[0,0,0],sw:[0,0,0,0,0],sv:[0,0,0,0,0],clock:0,mx:0}
 
 export function Mobile(){
  const s=useSite(),live=useRef(s);live.current=s
  const {m,kit}=s,svg=useRef<SVGSVGElement>(null)
- const [label,setLabel]=useState(-1),pin=useRef({i:-1,bx:0,by:0,distance:0})
- const show=(i:number)=>{setLabel(i)}
+ const pin=useRef({i:-1,bx:0,by:0,distance:0})
  useEffect(()=>{
   const g=svg.current!,P=physics
   const rot=(name:string,a:number,x:number,y:number)=>g.querySelector('#'+name)?.setAttribute('transform','rotate('+a+' '+x+' '+y+')')
@@ -23,9 +21,9 @@ export function Mobile(){
    if(!s.still&&!s.pane)tx=Math.min(1,Math.max(0,e.clientX/innerWidth))*2-1
    if(p.i>=0){p.distance=Math.abs(e.clientX-p.bx)+Math.abs(e.clientY-p.by)
     if(p.distance>6&&!s.still){const r=g.getBoundingClientRect();P.sw[p.i]=Math.min(22,Math.max(-22,-100*(e.clientX-p.bx)/r.width));P.sv[p.i]=0
-     P.vel[p.i<2?0:p.i===2?1:2]+=Math.min(.45,Math.max(-.45,(e.clientY-p.by)*.008));show(p.i)}}
+     P.vel[p.i<2?0:p.i===2?1:2]+=Math.min(.45,Math.max(-.45,(e.clientY-p.by)*.008))}}
   }
-  const up=()=>{const p=pin.current;if(p.i>=0){const i=p.i;p.i=-1;if(p.distance<=6)live.current.toggle(live.current.m.mobile[i].j);show(-1)}}
+  const up=()=>{const p=pin.current;if(p.i>=0){const i=p.i;p.i=-1;if(p.distance<=6)live.current.toggle(live.current.m.mobile[i].j)}}
   const frame=(dt:number)=>{
    const s=live.current,{m}=s,MOB=m.mobile.map(x=>x.j),w=MOB.map(j=>s.kit.includes(j)?0:m.weightOf(j)),t=P.clock
    const target=[w[0]*1.25+.65*w[1]-1.5*w[2]-.65*w[3]-.9*w[4],w[3]*1.5+w[4]*1.2-1.9*w[2],w[3]*4.8-w[4]*7.2]
@@ -49,7 +47,7 @@ export function Mobile(){
     last=ts;if(!s.still&&!s.pane)P.clock+=dt;P.mx+=(tx-P.mx)*.055;frame(s.still?0:dt)}
    raf=requestAnimationFrame(loop)}
   frame(.015);raf=requestAnimationFrame(loop)
-  addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',()=>{pin.current.i=-1;show(-1)})
+  addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',()=>{pin.current.i=-1})
   return ()=>{stop=true;cancelAnimationFrame(raf);removeEventListener('pointermove',move);removeEventListener('pointerup',up)}
  },[])
  const disk=(x:number,y:number,r=6)=><circle cx={x} cy={y} r={r} fill="url(#steel)"/>
@@ -57,33 +55,29 @@ export function Mobile(){
  const pend=(i:number)=>{
   const {x,y,cy,w,j}=m.mobile[i],r=m.rows[j],fy=cy-w*r.art.hook,on=kit.includes(j)
   return <g id={'swing'+i} className="current" tabIndex={0} role="button" aria-label={m.names[j]} aria-pressed={on}
-   onPointerDown={e=>{if(e.button!==0)return;pin.current={i,bx:e.clientX,by:e.clientY,distance:0};(e.currentTarget as Element).setPointerCapture(e.pointerId);show(i)}}
-   onPointerEnter={e=>{if(e.pointerType==='mouse')show(i)}} onPointerLeave={()=>{if(pin.current.i<0)show(-1)}} onFocus={()=>show(i)} onBlur={()=>show(-1)}
+   onPointerDown={e=>{if(e.button!==0)return;pin.current={i,bx:e.clientX,by:e.clientY,distance:0};(e.currentTarget as Element).setPointerCapture(e.pointerId)}}
    onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();s.toggle(j)}}}>
    <path className="wire" d={`M${x} ${y}V${fy}`}/><circle cx={x} cy={fy} r="4" className="hook"/>{disk(x,fy+1,3)}
    <g className="weight" id={'weight'+i} data-out={on?undefined:''}><image x={x-w/2} y={cy-w/2} width={w} height={w} preserveAspectRatio="xMidYMid meet" href={r.art.weight}/></g>
    <circle className="focusring" fill="transparent" cx={x} cy={cy} r={w*.42}/></g>
  }
- // the hover name sits under the weight, as before
- const [pos,setPos]=useState({left:0,top:0})
- useEffect(()=>{if(label<0)return;const el=svg.current?.querySelector('#weight'+label);if(!el)return;const r=el.getBoundingClientRect();setPos({left:Math.min(innerWidth-112,Math.max(112,r.left+r.width/2)),top:Math.min(innerHeight-112,r.top+r.height*(label===2?.68:.94))})},[label])
  return <><div id="hanger"><svg id="kinetic" ref={svg} viewBox="0 0 1000 900" preserveAspectRatio="xMidYMid meet">
   <defs><linearGradient id="barfill" x2="0%" y2="100%"><stop stopColor="#1a1a1b"/><stop offset=".28" stopColor="#73777c"/><stop offset=".56" stopColor="#333538"/><stop offset="1" stopColor="#101011"/></linearGradient>
    <radialGradient id="steel" cx="34%" cy="24%" r="76%"><stop stopColor="#f4f4f5"/><stop offset=".29" stopColor="#9c9d9e"/><stop offset=".45" stopColor="#292b2b"/><stop offset=".83" stopColor="#101010"/><stop offset="1" stopColor="#5c5c5c"/></radialGradient></defs>
   <path className="wire" d="M538 -520V190"/><g id="roda">{beam(224,160,733,209,538,190)}{pend(0)}{pend(1)}
    <g id="linkb"><path className="wire" d="M733 209V326"/><g id="rodb">{beam(503,375,808,310,733,326)}{pend(2)}
     <g id="linkc"><path className="wire" d="M503 375V538"/><g id="rodc">{beam(363,526,651,550,503,538)}{pend(3)}{pend(4)}</g></g></g></g></g></svg></div>
-  <div id="hoverName" hidden={label<0} style={{left:pos.left+'px',top:pos.top+'px'}}>{label>=0?m.names[m.mobile[label].j]+' · '+tok(m.tokens[m.mobile[label].j])+' est.':''}</div></>
+</>
 }
 
 export function BalanceHome(){
  const {m,kit,openPane,route}=useSite()
  // The home counter weighs only what hangs here: the five weights on the mobile. Skills equipped elsewhere still
- // count on the kit page, which this button opens. One marker per weight.
+ // count on the kit page, which this button opens.
  const hung=m.mobile.map(x=>x.j),onMobile=kit.filter(j=>hung.includes(j))
  return <>
   <div className="wall"></div>{route!=='kit'&&<Mobile/>}
   <h1>Skills worth<br/>equipping.</h1>
-  <button className="counter" onClick={()=>openPane('kit')} id="counter"><strong><Num v={m.cost(onMobile)} k/></strong><small>tokens · est.</small><i>{hung.map((j,i)=><b key={j} className={i<onMobile.length?'on':''}/>)}</i></button>
+  <button className="counter" onClick={()=>openPane('kit')} id="counter"><strong><Num v={m.cost(onMobile)} k/></strong><small>tokens · est.</small></button>
  </>
 }

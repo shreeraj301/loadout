@@ -91,7 +91,6 @@ function useSiteState(snap:Snapshot){
    if(full){flash('Kit is full. Remove a skill to equip '+m.names[j]+'.');return k}
    const on=next.includes(j)
    if(route!=='home')flash(m.names[j]+(on?' equipped':' removed'))
-   else if(mode===3)flash(m.names[j]+(on?' added':' removed'),1200)
    return next
   })
   setHover(-1)

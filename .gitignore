@@ -14,3 +14,4 @@ art/*.png
 
 src/site/snapshot.generated.json
 src/site/forms.generated.js
+public/og/skills/

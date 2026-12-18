@@ -46,7 +46,7 @@ body.obj{font-family:'dm-sans';background:#e7e8e9}.obj.night{background:#101012}
 @media(max-height:800px) and (min-width:761px){.objtitle{bottom:auto;top:14%}#objects{--stage:min(47vh,41vw)}.base{bottom:20px}header{top:20px}.piece{top:71%}.piece h1{font-size:40px}.piece .pick{margin-top:16px}.dock{bottom:24px}}
 @media(max-width:1000px){.nav,header .nav{gap:20px}.obj header .nav{margin-left:4px}.obj header .right{gap:16px}.obj .brand{font-size:28px}.objtitle{top:17%;bottom:auto}#objects{--stage:min(46vh,50vw)}.piece{top:70%}.review{gap:4px}}
 @media(max-width:760px){
-body{--g:20px}header{top:16px;gap:8px}.base,.obj .base{bottom:16px}.quick{display:inline-flex}.mcp,header>.nav{display:none}header .right,.obj header .right{gap:16px}.kitbtn{padding:0 12px;font-size:13px}.brand>svg[aria-label="Loadout"]{width:88px}.obj .brand{font-size:28px}
+body{--g:20px}header{top:16px;gap:8px}.base,.obj .base{bottom:16px}.quick{display:inline-flex}.mcp,header>.nav{display:none}header .right,.obj header .right{gap:16px}.kitbtn{padding:0 12px;font-size:13px}.obj .brand{font-size:28px}
 .askbox{top:38%;width:100%;padding:0 20px}.askbox h1{font-size:clamp(26px,7.9vw,44px);margin:16px 0 24px}.askbox form{width:min(100%,480px)}.askbox .sample{font-size:13px;top:calc(100% + 8px)}.entry{gap:12px;padding:8px 8px 8px 16px;border-radius:16px}.entry input{font-size:16px}.dock{bottom:88px;padding:4px;border-radius:16px;gap:0}.dock button{width:min(14vw,48px);min-height:44px}.dock button svg{width:22px}.dock button:first-child span{left:0}.dock button:last-child span{right:0}.dock button span{font-size:12px}
 #objects{--stage:min(45vh,76vw)}.piece h1{font-size:clamp(32px,9vw,40px)}.piece{top:70%}.piece .pick{margin-top:16px}.objtitle{top:16%;font-size:20px}.obj .tools .askshort{font-size:0;gap:0;width:32px}.obj .tools,.tools{gap:8px}
 
@@ -973,3 +973,5 @@ html.pending #experience{visibility:hidden}
 /* first visit: the entrance covers the site until a world is chosen */
 html.gating #experience{visibility:hidden}
 html:not(.gating) #gates{display:none}
+/* the brand kit's horizontal logo, one size and one ink in every world (kit minimum: 128px wide) */
+.brand>svg.logo,.g-word>svg.logo{display:block;width:128px;height:auto;flex:none}

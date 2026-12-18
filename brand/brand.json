@@ -1,0 +1,167 @@
+{
+  "name": "Loadout",
+  "tagline": "Skills worth equipping.",
+  "minSizes": {
+    "symbol": 16,
+    "wordmark": 88,
+    "horizontal": 128,
+    "stacked": 96,
+    "tagline": 192
+  },
+  "clearSpace": "Reserve 32/109 S on all four sides, where S is the side of the symbol. For the wordmark or tagline alone, use S = 109/480.95 of artwork width. Round up to whole CSS pixels. Dedicated icons use their own canvases.",
+  "files": {
+    "README.md": "Start here for design decisions, placement, embedding and template instructions.",
+    "guide.pdf": "Six-page visual guide with measurements, colour proofs and usage examples.",
+    "brand.json": "Machine-readable name, sizing rules and inventory for this kit.",
+    "svg/symbol.svg": "Compact navigation, browser tabs and avatars. Single-colour vector master.",
+    "svg/wordmark.svg": "Name alone where the symbol already appears nearby. Single-colour vector master.",
+    "svg/horizontal.svg": "Primary header across all four worlds. Single-colour vector master.",
+    "svg/stacked.svg": "Centred branding in square and portrait spaces. Single-colour vector master.",
+    "svg/tagline.svg": "Wordmark with the full tagline for share cards. Single-colour vector master.",
+    "png/symbol-black-512.png": "Compact navigation, browser tabs and avatars. Transparent black artwork for light surfaces, 512 × 512 px.",
+    "png/symbol-white-512.png": "Compact navigation, browser tabs and avatars. Transparent white artwork for dark surfaces, 512 × 512 px.",
+    "png/symbol-black-1024.png": "Compact navigation, browser tabs and avatars. Transparent black artwork for light surfaces, 1024 × 1024 px.",
+    "png/symbol-white-1024.png": "Compact navigation, browser tabs and avatars. Transparent white artwork for dark surfaces, 1024 × 1024 px.",
+    "png/symbol-black-2048.png": "Compact navigation, browser tabs and avatars. Transparent black artwork for light surfaces, 2048 × 2048 px.",
+    "png/symbol-white-2048.png": "Compact navigation, browser tabs and avatars. Transparent white artwork for dark surfaces, 2048 × 2048 px.",
+    "png/wordmark-black-512.png": "Name alone where the symbol already appears nearby. Transparent black artwork for light surfaces, 512 × 108 px.",
+    "png/wordmark-white-512.png": "Name alone where the symbol already appears nearby. Transparent white artwork for dark surfaces, 512 × 108 px.",
+    "png/wordmark-black-1024.png": "Name alone where the symbol already appears nearby. Transparent black artwork for light surfaces, 1024 × 216 px.",
+    "png/wordmark-white-1024.png": "Name alone where the symbol already appears nearby. Transparent white artwork for dark surfaces, 1024 × 216 px.",
+    "png/wordmark-black-2048.png": "Name alone where the symbol already appears nearby. Transparent black artwork for light surfaces, 2048 × 432 px.",
+    "png/wordmark-white-2048.png": "Name alone where the symbol already appears nearby. Transparent white artwork for dark surfaces, 2048 × 432 px.",
+    "png/horizontal-black-512.png": "Primary header across all four worlds. Transparent black artwork for light surfaces, 512 × 90 px.",
+    "png/horizontal-white-512.png": "Primary header across all four worlds. Transparent white artwork for dark surfaces, 512 × 90 px.",
+    "png/horizontal-black-1024.png": "Primary header across all four worlds. Transparent black artwork for light surfaces, 1024 × 179 px.",
+    "png/horizontal-white-1024.png": "Primary header across all four worlds. Transparent white artwork for dark surfaces, 1024 × 179 px.",
+    "png/horizontal-black-2048.png": "Primary header across all four worlds. Transparent black artwork for light surfaces, 2048 × 359 px.",
+    "png/horizontal-white-2048.png": "Primary header across all four worlds. Transparent white artwork for dark surfaces, 2048 × 359 px.",
+    "png/stacked-black-512.png": "Centred branding in square and portrait spaces. Transparent black artwork for light surfaces, 512 × 408 px.",
+    "png/stacked-white-512.png": "Centred branding in square and portrait spaces. Transparent white artwork for dark surfaces, 512 × 408 px.",
+    "png/stacked-black-1024.png": "Centred branding in square and portrait spaces. Transparent black artwork for light surfaces, 1024 × 817 px.",
+    "png/stacked-white-1024.png": "Centred branding in square and portrait spaces. Transparent white artwork for dark surfaces, 1024 × 817 px.",
+    "png/stacked-black-2048.png": "Centred branding in square and portrait spaces. Transparent black artwork for light surfaces, 2048 × 1633 px.",
+    "png/stacked-white-2048.png": "Centred branding in square and portrait spaces. Transparent white artwork for dark surfaces, 2048 × 1633 px.",
+    "png/tagline-black-512.png": "Wordmark with the full tagline for share cards. Transparent black artwork for light surfaces, 512 × 186 px.",
+    "png/tagline-white-512.png": "Wordmark with the full tagline for share cards. Transparent white artwork for dark surfaces, 512 × 186 px.",
+    "png/tagline-black-1024.png": "Wordmark with the full tagline for share cards. Transparent black artwork for light surfaces, 1024 × 372 px.",
+    "png/tagline-white-1024.png": "Wordmark with the full tagline for share cards. Transparent white artwork for dark surfaces, 1024 × 372 px.",
+    "png/tagline-black-2048.png": "Wordmark with the full tagline for share cards. Transparent black artwork for light surfaces, 2048 × 743 px.",
+    "png/tagline-white-2048.png": "Wordmark with the full tagline for share cards. Transparent white artwork for dark surfaces, 2048 × 743 px.",
+    "favicon/favicon.ico": "Legacy browser fallback with separate 16, 32 and 48 px transparent black icons.",
+    "favicon/favicon.svg": "Adaptive browser tab icon. Black by default, white in a dark colour scheme.",
+    "favicon/apple-touch-icon.png": "180 × 180 px opaque home-screen tile for Apple devices.",
+    "favicon/icon-192.png": "192 × 192 px web app icon for general use.",
+    "favicon/icon-512.png": "512 × 512 px web app icon for general use.",
+    "favicon/icon-maskable-512.png": "512 × 512 px maskable web app icon with the symbol inside the central safe circle.",
+    "og/og-default.png": "Ready-to-publish 1200 × 630 px library share image.",
+    "og/og-default.svg": "Vector source for the generic 1200 × 630 px share image, including the outlined tagline.",
+    "og/og-skill.svg": "Editable 1200 × 630 px skill card with a name, maker and square object. Export as PNG for sharing."
+  },
+  "domain": "loadout.shreerajnarwade.com",
+  "creator": "Shreeraj Narwade",
+  "minSizeUnit": "CSS px of artwork width, excluding clear space",
+  "measurements": {
+    "symbol": {
+      "viewBox": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "symbolSideInViewBox": 16,
+      "clearSpaceInViewBox": 4.6972477064,
+      "clearSpaceAtMinimumPx": 5
+    },
+    "wordmark": {
+      "viewBox": [
+        0,
+        0,
+        480.95,
+        101.5
+      ],
+      "symbolSideInViewBox": 109,
+      "clearSpaceInViewBox": 32.0,
+      "clearSpaceAtMinimumPx": 6
+    },
+    "horizontal": {
+      "viewBox": [
+        0,
+        0,
+        621.95,
+        109
+      ],
+      "symbolSideInViewBox": 109,
+      "clearSpaceInViewBox": 32.0,
+      "clearSpaceAtMinimumPx": 7
+    },
+    "stacked": {
+      "viewBox": [
+        0,
+        0,
+        480.95,
+        383.5
+      ],
+      "symbolSideInViewBox": 218,
+      "clearSpaceInViewBox": 64.0,
+      "clearSpaceAtMinimumPx": 13
+    },
+    "tagline": {
+      "viewBox": [
+        0,
+        0,
+        480.95,
+        174.5526630546
+      ],
+      "symbolSideInViewBox": 109,
+      "clearSpaceInViewBox": 32.0,
+      "clearSpaceAtMinimumPx": 13
+    }
+  },
+  "ink": {
+    "lightSurface": "#000000",
+    "darkSurface": "#FFFFFF",
+    "svgFill": "currentColor"
+  },
+  "defaultSurfaces": {
+    "Blind Emboss": "#EFEFEE",
+    "Porcelain": "#0A0A0B",
+    "Herbarium": "#060606",
+    "Equilibrium": "#E3E4E5"
+  },
+  "lettering": "Custom vector lettering for Loadout. All five marks are outlined.",
+  "fonts": [
+    {
+      "name": "DM Sans Regular",
+      "licence": "SIL Open Font License 1.1",
+      "uses": [
+        "tagline outlines",
+        "domain outlines",
+        "maker",
+        "guide"
+      ]
+    },
+    {
+      "name": "DM Sans Bold",
+      "licence": "SIL Open Font License 1.1",
+      "uses": [
+        "skill name",
+        "guide"
+      ]
+    }
+  ],
+  "skillTemplate": {
+    "width": 1200,
+    "height": 630,
+    "skillNameId": "skill-name",
+    "makerId": "maker",
+    "imageId": "object-image",
+    "imageAttribute": "xlink:href",
+    "imageBox": [
+      651,
+      75,
+      480,
+      480
+    ]
+  }
+}

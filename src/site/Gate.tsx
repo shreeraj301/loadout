@@ -5,10 +5,10 @@
 import {useEffect,useRef,useState} from 'react'
 import {useSite} from './store'
 import {WORLDS} from './model'
+import {Logo} from './Logo'
 
 const ART=['pleats','form4','leaf3','porbit']
 const esvg=(body:string,size:number,view=24)=><svg width={size} height={size} viewBox={`0 0 ${view} ${view}`} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" fill="none" aria-hidden="true" dangerouslySetInnerHTML={{__html:body}}/>
-const petal=esvg(WORLDS.map((_,i)=>`<path d="M15 15 C10 15 2 14 2 7.7 C2 .2 13 -1 14.25 9.7 Z" transform="rotate(${90*i} 16 16)" fill="currentColor" stroke-width="1.5"/>`).join(''),27,32)
 const limit=(n:number,l:number,r:number)=>Math.min(r,Math.max(l,n))
 
 export function Gate(){
@@ -70,7 +70,7 @@ export function Gate(){
  return <main id="gates" ref={ref} tabIndex={-1} aria-label="Choose your experience" aria-busy={picked!==null||undefined}
   className={'gate gate1'+(still?' g-still':'')} data-focus={focus??undefined} onPointerMove={move} onPointerLeave={leave}>
   <div className="g-light"></div>
-  <div className="g-top"><div className="g-word">{petal}Loadout</div>
+  <div className="g-top"><div className="g-word"><Logo/></div>
    <div className="g-help">
     <button type="button" title={still?'Play motion':'Pause motion'} aria-label={still?'Play motion':'Pause motion'} onClick={s.motion}>{esvg(still?'<path d="M7 4v16l12-8Z"/>':'<path d="M8 5v14M16 5v14"/>',17)}</button>
     <button type="button" className="g-expand" title="Toggle fullscreen" aria-label="Toggle fullscreen" onClick={fullscreen}>{esvg('<path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>',18)}</button>
@@ -82,7 +82,7 @@ export function Gate(){
     onBlur={()=>{if(picked===null)setFocus(null)}}
     onPointerMove={e=>{if(e.pointerType==='mouse'&&focus!==i)setFocus(i)}}
     onPointerLeave={()=>{if(picked===null)setFocus(null)}}>
-    <span className="shutter"><img draggable={false} alt="" src={`/objects/${ART[i]}.webp`}/></span>
+    <span className="shutter"><img draggable={false} alt="" loading="lazy" src={`/objects/${ART[i]}.webp`}/></span>
     <span className="shootLabel"><span>{w}</span>{esvg('<path d="M5 19 19 5M5 5h14v14"/>',21)}</span>
    </button>)}
   </div></div>

@@ -3,7 +3,7 @@
 // and the world switcher. Same DOM and class names as the old reader, so the existing styles apply unchanged.
 import {useEffect,useRef,useState,type ReactNode} from 'react'
 import {SiteProvider,useSite} from './store'
-import {Btn,Glyph,Icon,Seal,Num} from './ui'
+import {Btn,Glyph,Num} from './ui'
 import {WORLDS,BODY,ROUTE_LABEL} from './model'
 import type {Snapshot} from '../catalog'
 import {EmbossHome} from './worlds/Emboss'
@@ -12,24 +12,15 @@ import {GardenHome} from './worlds/Garden'
 import {BalanceHome} from './worlds/Balance'
 import {Panes} from './Panes'
 import {Gate} from './Gate'
+import {Logo} from './Logo'
 
 const esvg=(inner:string,size=20,view=24)=><svg width={size} height={size} viewBox={`0 0 ${view} ${view}`} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" fill="none" aria-hidden="true" dangerouslySetInnerHTML={{__html:inner}}/>
 const petal=(active:number,size=28)=>esvg(WORLDS.map((_,i)=>`<path d="M15 15 C10 15 2 14 2 7.7 C2 .2 13 -1 14.25 9.7 Z" transform="rotate(${90*i} 16 16)" fill="${(active<0||i===active)?'currentColor':'none'}" stroke-width="1.5"/>`).join(''),size,32)
-const LETTERING=`<path d="M2 3v21h13M47 12c0-6-12-6-12 0m12-1v13m0-11c0 3-13 0-13 7 0 6 12 5 13-2M65 2v22M87 8v10c0 9 11 7 11-1m0-9v16M105 3v16q0 5 5 5M101 9h10"/><ellipse cx="24" cy="16" rx="7" ry="8"/><ellipse cx="58.4" cy="16" rx="6.6" ry="8"/><ellipse cx="76" cy="16" rx="7" ry="8"/>`
-
-function Brand(){
- const {mode}=useSite()
- if(mode===0)return <svg width="100" height="26" viewBox="0 0 110 28" fill="none" stroke="currentColor" strokeWidth="3.65" aria-label="Loadout" dangerouslySetInnerHTML={{__html:LETTERING}}/>
- if(mode===1)return <><Seal j={1} size={24}/>Loadout</>
- if(mode===2)return <><span>loadout</span><Icon inner='<path d="M12 0V24M0 12h24M3 3l18 18M21 3L3 21"/>' size={15}/></>
- return <><Icon inner='<path d="M2 7H22M12 2V7M5 7V16M18 7V13" stroke-width="1.5"/><circle cx="5" cy="19" r="3.2" fill="currentColor"/><circle cx="18" cy="16" r="4"/>' size={28}/>Loadout</>
-}
-
 function Header({onSwitch}:{onSwitch:()=>void}){
  const s=useSite(),{mode,route,kit,openPane,visit}=s
  const cur=(k:string)=>route===k||(k==='library'&&route==='skill')?'page':undefined
  return <header id="header">
-  <Btn label="Loadout" onClick={()=>route==='home'?openPane('about'):visit('home')} className="brand"><Brand/></Btn>
+  <Btn label="Loadout" onClick={()=>route==='home'?openPane('about'):visit('home')} className="brand"><Logo/></Btn>
   <nav className="nav">
    {['Library','Rules','Map'].map(n=><button key={n} type="button" title={n} aria-label={n} className="underline" aria-current={cur(n.toLowerCase())} onClick={()=>openPane(n.toLowerCase())}>{n}</button>)}
    <Btn label="Duel" onClick={()=>visit('duel')} className="underline">Duel</Btn>

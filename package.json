@@ -10,8 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "assemble": "node ops/assemble.mjs",
-    "predev": "node --experimental-strip-types --no-warnings ops/build-data.mjs",
-    "prebuild": "node --experimental-strip-types --no-warnings ops/build-data.mjs",
+    "predev": "node --experimental-strip-types --no-warnings ops/build-data.mjs && node ops/build-og.mjs",
+    "prebuild": "node --experimental-strip-types --no-warnings ops/build-data.mjs && node ops/build-og.mjs",
     "preview": "next start -p 4420",
     "review": "node ops/review/serve.mjs"
   },
@@ -29,5 +29,9 @@
   },
   "engines": {
     "node": ">=24"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "sharp": "^0.35.6"
   }
 }

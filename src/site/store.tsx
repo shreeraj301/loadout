@@ -28,11 +28,17 @@ function useSiteState(snap:Snapshot){
  const [still,setStill]=useState(false)
  const [kit,setKit]=useState<number[]>(()=>snap.startingKit.map(m.at).filter(j=>j>=0))
  const [ready,setReady]=useState(false)
+ // first visit: no saved world yet, so the Aperture entrance is shown (the server renders it; CSS hides it unless the
+ // early script in the layout found no saved world)
+ const [choosing,setChoosing]=useState(true)
  useEffect(()=>{
   let p:any=null;try{p=JSON.parse(localStorage.getItem(KEY)||'null')}catch{}
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+  const known=!!(p&&p.version===1&&Number.isInteger(p.mode)&&p.mode>=0&&p.mode<4)
+  setChoosing(!known)
+  if(!known)document.documentElement.classList.add('gating')
   if(p&&p.version===1){
-   if(Number.isInteger(p.mode)&&p.mode>=0&&p.mode<4)setMode(p.mode)
+   if(known)setMode(p.mode)
    if(Array.isArray(p.themes)&&p.themes.length===4)setThemes(p.themes.map((b:unknown,i:number)=>typeof b==='boolean'?b:OWN_NIGHT[i]))
    setStill(typeof p.still==='boolean'?p.still:reduce)
    if(Array.isArray(p.kit))setKit([...new Set(p.kit as string[])].map(m.at).filter(j=>j>=0).slice(0,SLOTS))
@@ -44,8 +50,9 @@ function useSiteState(snap:Snapshot){
  useEffect(()=>{
   if(!ready)return
   try{const old=JSON.parse(localStorage.getItem(KEY)||'{}');if(Number.isInteger(old.gate))gate.current=old.gate}catch{}
-  try{localStorage.setItem(KEY,JSON.stringify({version:1,mode,gate:gate.current,kit:kit.map(j=>m.names[j]),themes,still}))}catch{}
- },[ready,mode,themes,still,kit,m])
+  try{localStorage.setItem(KEY,JSON.stringify({version:1,mode:choosing?-1:mode,gate:gate.current,kit:kit.map(j=>m.names[j]),themes,still}))}catch{}
+ },[ready,choosing,mode,themes,still,kit,m])
+ const enter=useCallback((n:number)=>{setMode(n);setChoosing(false);document.documentElement.classList.remove('gating')},[])
 
  const [task,setTask]=useState('')
  const [hover,setHover]=useState(-1)
@@ -102,7 +109,7 @@ function useSiteState(snap:Snapshot){
  },[flash,m,route,mode])
 
  const night=themes[mode]
- return {m,mode,setMode,night,themes,setThemes,still,setStill,kit,setKit,ready,task,setTask,hover,setHover,pane,setPane,notice,flash,
+ return {m,mode,setMode,choosing,enter,night,themes,setThemes,still,setStill,kit,setKit,ready,task,setTask,hover,setHover,pane,setPane,notice,flash,
   query,setQuery,category,setCategory,order,setOrder,phrase,setPhrase,stackText,setStackText,partners,setPartners,detailTab,setDetailTab,
   idx,setIdx,plant,setPlant,route,current,transit,visit,skill,returnPage,backTo,toggle,
   theme:()=>setThemes(t=>t.map((b,i)=>i===mode?!b:b)),

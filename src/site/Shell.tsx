@@ -11,6 +11,7 @@ import {ObjectsHome} from './worlds/Objects'
 import {GardenHome} from './worlds/Garden'
 import {BalanceHome} from './worlds/Balance'
 import {Panes} from './Panes'
+import {Gate} from './Gate'
 
 const esvg=(inner:string,size=20,view=24)=><svg width={size} height={size} viewBox={`0 0 ${view} ${view}`} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" fill="none" aria-hidden="true" dangerouslySetInnerHTML={{__html:inner}}/>
 const petal=(active:number,size=28)=>esvg(WORLDS.map((_,i)=>`<path d="M15 15 C10 15 2 14 2 7.7 C2 .2 13 -1 14.25 9.7 Z" transform="rotate(${90*i} 16 16)" fill="${(active<0||i===active)?'currentColor':'none'}" stroke-width="1.5"/>`).join(''),size,32)
@@ -86,7 +87,7 @@ function Chrome({children}:{children:ReactNode}){
   lastKey.current=key
  },[route,current,still])
  useKeys(()=>setSwitching(!switching))
- return <div id="experience">
+ return <><div id="experience" inert={s.choosing||undefined}>
   <main id="scene" tabIndex={-1}>
    <section id="emboss" hidden={mode!==0}>{mode===0&&<EmbossHome/>}</section>
    <section id="objects" hidden={mode!==1}>{mode===1&&<ObjectsHome/>}</section>
@@ -100,8 +101,8 @@ function Chrome({children}:{children:ReactNode}){
   <Panes/>
   <div id="notice" role="status" hidden={!notice}>{notice}</div>
   <WorldMenu open={switching} close={()=>setSwitching(false)}/>
-  <div id="liveTitle" aria-live="polite">{WORLDS[mode]}</div>
- </div>
+  <div id="liveTitle" aria-live="polite">{s.choosing?'':WORLDS[mode]}</div>
+ </div>{s.choosing&&<Gate/>}</>
 }
 function useStateBool(){return useState(false)}
 
@@ -114,6 +115,7 @@ function useKeys(toggleSwitch:()=>void){
  useEffect(()=>{
   const onKey=(e:KeyboardEvent)=>{
    const s=ref.current,t=e.target as HTMLElement
+   if(s.choosing)return
    if(e.ctrlKey||e.metaKey||e.altKey||t.tagName==='SELECT')return
    if((document.getElementById('worlds') as HTMLDialogElement)?.open)return
    if(['INPUT','TEXTAREA'].includes(t.tagName)){if(e.key==='Escape'&&!s.pane)t.blur();return}

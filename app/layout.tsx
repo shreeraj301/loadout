@@ -13,7 +13,8 @@ export const metadata:Metadata={
 }
 // The world is the visitor's own choice, kept in their browser. The page is built in Blind Emboss; this runs before
 // the first paint so another world's colours are set at once, and the page stays hidden until it is that world.
-const early=`try{var p=JSON.parse(localStorage.getItem('loadout:visitor:1')||'null');if(p&&p.version===1&&p.mode>0&&p.mode<4){document.documentElement.classList.add('pending');var n=Array.isArray(p.themes)?p.themes[p.mode]:[false,true,true,false][p.mode];document.documentElement.style.background=n?'#0a0a0b':'#efefee'}}catch(e){}`
+// With no saved world (a first visit) it marks the page for the Aperture entrance instead.
+const early=`try{var p=JSON.parse(localStorage.getItem('loadout:visitor:1')||'null');if(!(p&&p.version===1&&p.mode>=0&&p.mode<4)){document.documentElement.classList.add('gating')}else if(p.mode>0){document.documentElement.classList.add('pending');var n=Array.isArray(p.themes)?p.themes[p.mode]:[false,true,true,false][p.mode];document.documentElement.style.background=n?'#0a0a0b':'#efefee'}}catch(e){}`
 
 export default function Root({children}:{children:ReactNode}){
  const snap=snapshot as unknown as Snapshot

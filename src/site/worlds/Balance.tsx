@@ -78,9 +78,12 @@ export function Mobile(){
 
 export function BalanceHome(){
  const {m,kit,openPane,route}=useSite()
+ // The home counter weighs only what hangs here: the five weights on the mobile. Skills equipped elsewhere still
+ // count on the kit page, which this button opens. One marker per weight.
+ const hung=m.mobile.map(x=>x.j),onMobile=kit.filter(j=>hung.includes(j))
  return <>
   <div className="wall"></div>{route!=='kit'&&<Mobile/>}
   <h1>Skills worth<br/>equipping.</h1>
-  <button className="counter" onClick={()=>openPane('kit')} id="counter"><strong><Num v={m.cost(kit)} k/></strong><small>tokens · est.</small><i>{Array.from({length:6},(_,i)=><b key={i} className={i<kit.length?'on':''}/>)}</i></button>
+  <button className="counter" onClick={()=>openPane('kit')} id="counter"><strong><Num v={m.cost(onMobile)} k/></strong><small>tokens · est.</small><i>{hung.map((j,i)=><b key={j} className={i<onMobile.length?'on':''}/>)}</i></button>
  </>
 }

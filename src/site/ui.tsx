@@ -47,7 +47,9 @@ export function Num({v,f='int',k=false}:{v:number|null|undefined,f?:keyof typeof
  const {mode,still}=useSite()
  if(v==null)return <>Not listed</>
  const [ms,easing]=PACE[Math.max(0,mode)]
- return <NumberFlow value={k?Math.round(v*10)/10:v} format={FMT[k?"k":f] as any} locales="en-US" suffix={k?'k':undefined}
+ // an empty kit reads 0, not 0.0k
+ const zero=k&&Math.round(v*10)===0
+ return <NumberFlow value={k&&!zero?Math.round(v*10)/10:zero?0:v} format={FMT[k&&!zero?"k":f] as any} locales="en-US" suffix={k&&!zero?'k':undefined}
   animated={!still} transformTiming={{duration:ms,easing}} spinTiming={{duration:ms,easing}} opacityTiming={{duration:Math.round(ms/2),easing:'ease-out'}}/>
 }
 

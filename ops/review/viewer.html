@@ -14,11 +14,10 @@
   .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 16px; background: #1d1d1f; }
   .bar b { font-weight: 600; margin-right: 4px; }
   .grp { display: flex; gap: 4px; }
-  button, select, input { font: inherit; min-height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid #4a4a4d; background: none; color: #bdbdbf; cursor: pointer; }
+  button, select { font: inherit; min-height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid #4a4a4d; background: none; color: #bdbdbf; cursor: pointer; }
   button[aria-pressed='true'] { color: #fff; border-color: #fff; }
   select { border-radius: 8px; color: #e8e8e6; background: #2a2a2c; }
-  input { border-radius: 8px; width: 210px; cursor: text; color: #e8e8e6; background: #2a2a2c; }
-  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  button:focus-visible, select:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .size { color: #8e8e90; margin-left: auto; }
   .stage { flex: 1; min-height: 0; overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: 20px; }
   .frame { flex: none; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .12), 0 20px 50px rgb(0 0 0 / .14); transform-origin: top center; }
@@ -38,7 +37,6 @@
     <span class="grp" data-g="theme"><button data-theme="default" aria-pressed="true">world's own</button><button data-theme="day" aria-pressed="false">light</button><button data-theme="night" aria-pressed="false">dark</button></span>
     <span class="grp" data-g="still"><button data-still="0" aria-pressed="true">motion</button><button data-still="1" aria-pressed="false">still</button></span>
     <select id="page" aria-label="page"></select>
-    <input id="path" aria-label="any path" placeholder="or type a path, then enter" />
     <span class="size" id="size"></span>
   </div>
   <div class="stage" id="stage"><div class="frame" id="frame"><iframe id="view" title="the site"></iframe></div></div>
@@ -51,15 +49,15 @@
   const KEY = 'loadout:visitor:1', OWN = [false, true, true, false]; // each world's own theme: night or not
   let s = { dev: 'desktop', world: '0', theme: 'default', still: '0', path: '/' };
   try { s = Object.assign(s, JSON.parse(localStorage.getItem('review') || '{}')); } catch (e) {}
-  // a link can set the view: /?path=/library&dev=all&world=2&theme=night&still=1
+  // a link can set the view: /?path=/library&dev=all&world=2&theme=night&still=1 (the path box was removed 18 Dec, his call)
   { const q = new URLSearchParams(location.search); ['path', 'dev', 'world', 'theme', 'still'].forEach((k) => { if (q.get(k)) s[k] = q.get(k); }); }
   if (!DEV[s.dev] && s.dev !== 'all') s.dev = 'desktop';
   if (!['-1', '0', '1', '2', '3'].includes(s.world)) s.world = '0';
   const frame = document.getElementById('frame'), view = document.getElementById('view'), stage = document.getElementById('stage'), sel = document.getElementById('page');
   const press = (g, v) => document.querySelectorAll(`[data-g=${g}] button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[g] === v)));
   const save = () => { try { localStorage.setItem('review', JSON.stringify(s)); } catch (e) {} };
-  const options = () => { sel.innerHTML = PAGES.map(([v, t]) => `<option value="${v}">${t}</option>`).join('') + '<option value="">other path</option>'; };
-  const pick = () => { sel.value = PAGES.some(([v]) => v === s.path) ? s.path : ''; };
+  const options = () => { sel.innerHTML = PAGES.map(([v, t]) => `<option value="${v}">${t}</option>`).join('') ; };
+  const pick = () => { if (PAGES.some(([v]) => v === s.path)) sel.value = s.path; };
   // The world, its theme and motion are the visitor's saved preference: write it before the frames load.
   const prefer = () => {
     let p = {}; try { p = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
@@ -106,8 +104,7 @@
   document.querySelectorAll('[data-world]').forEach((b) => (b.onclick = () => { s.world = b.dataset.world; load(); }));
   document.querySelectorAll('[data-theme]').forEach((b) => (b.onclick = () => { s.theme = b.dataset.theme; load(); }));
   document.querySelectorAll('[data-still]').forEach((b) => (b.onclick = () => { s.still = b.dataset.still; load(); }));
-  sel.onchange = (e) => { if (e.target.value) { s.path = e.target.value; load(); } else document.getElementById('path').focus(); };
-  document.getElementById('path').onkeydown = (e) => { if (e.key === 'Enter' && e.target.value.trim()) { s.path = e.target.value.trim().replace(/^(?!\/)/, '/'); load(); } };
+  sel.onchange = (e) => { s.path = e.target.value; load(); };
   // Links and world switches inside the frame: keep the bar in step with where the frame went.
   view.addEventListener('load', () => {
     try {

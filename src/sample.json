@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "scope": "review",
+  "skills": [
+    {
+      "id": "frontend-design",
+      "maker": "Anthropic",
+      "summary": "Build a distinctive frontend.",
+      "repo": "anthropics/skills",
+      "installs": "1.3M",
+      "stars": "209.1K",
+      "alias": "frontend-design",
+      "tokens": {
+        "status": "estimate",
+        "total": 3100,
+        "baseline": 100
+      },
+      "first": "Jan 19, 2026",
+      "category": "Design",
+      "intro": "Build a page around one strong visual idea. Choose the type, layout and motion together.",
+      "example": "Build a landing page for a record shop",
+      "ships": "SKILL.md, license",
+      "shell": "None bundled",
+      "network": "None required",
+      "audits": [
+        "Pass",
+        "Pass",
+        "Pass"
+      ],
+      "history": [
+        [
+          "Sep 3, 2026",
+          "Revised guidance on generic design defaults.",
+          "https://github.com/anthropics/skills/commit/41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f"
+        ],
+        [
+          "Jun 9, 2026",
+          "Updated the frontend design brief.",
+          "https://github.com/anthropics/skills/commit/2235be7c60b551f5de82ade908fd3816455afcda"
+        ],
+        [
+          "Nov 12, 2025",
+          "Published the first example skill.",
+          "https://github.com/anthropics/skills/commit/e5c60158df67e67d7609065ba3ad5605a6794e93"
+        ]
+      ],
+      "revision": "03.09",
+      "rules": [
+        "Choose a visual direction before writing code.",
+        "Give typography a distinct voice."
+      ],
+      "source": "https://skills.sh/anthropics/skills/frontend-design",
+      "matcher": "website|landing|ui\\b|frontend|pricing|build|redesign|premium|page|interface|dashboard"
+    },
+    {
+      "id": "taste-skill",
+      "maker": "Leonxlnx",
+      "summary": "Refine layout, type and visual hierarchy.",
+      "repo": "Leonxlnx/taste-skill",
+      "installs": "913.6K",
+      "stars": "130.3K",
+      "alias": "design-taste-frontend",
+      "tokens": {
+        "status": "estimate",
+        "total": 2600,
+        "baseline": 100
+      },
+      "first": "Feb 21, 2026",
+      "category": "Design",
+      "intro": "Rework an existing interface with a clearer hierarchy, deliberate spacing and sharper typography.",
+      "example": "Make this checkout feel premium",
+      "ships": "Skill, scripts, hooks",
+      "shell": "Node, stop hook",
+      "network": "Browser checks",
+      "audits": [
+        "Fail",
+        "Pass",
+        "Warning"
+      ],
+      "history": [
+        [
+          "Nov 5, 2026",
+          "Rebuilt the default website workflow for 2.5.",
+          "https://github.com/Leonxlnx/taste-skill/commit/822e0b9d872e10deb931afad2c6c2bd943cf4c7b"
+        ],
+        [
+          "Oct 19, 2026",
+          "Fixed loading in Claude Code.",
+          "https://github.com/Leonxlnx/taste-skill/commit/b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2"
+        ],
+        [
+          "Oct 11, 2026",
+          "Made v2 the default skill.",
+          "https://github.com/Leonxlnx/taste-skill/commit/ca50fb45124799ffede313598cda99251a09f086"
+        ]
+      ],
+      "revision": "05.11",
+      "rules": [
+        "Set layout density to match the task.",
+        "Use one strong accent with restraint."
+      ],
+      "source": "https://skills.sh/leonxlnx/taste-skill/design-taste-frontend",
+      "matcher": "premium|taste|luxury|aesthetic|beautiful|polish"
+    },
+    {
+      "id": "emil-design-eng",
+      "maker": "Emil Kowalski",
+      "summary": "Tune interface motion and interactions.",
+      "repo": "emilkowalski/skills",
+      "installs": "546.9K",
+      "stars": "66.4K",
+      "alias": "emil-design-eng",
+      "tokens": {
+        "status": "estimate",
+        "total": 1800,
+        "baseline": 100
+      },
+      "first": "Mar 16, 2026",
+      "category": "Motion",
+      "intro": "Fine-tune the way an interface responds, from the first press to the last frame of a transition.",
+      "example": "Tune the easing on this drawer",
+      "ships": "SKILL.md only",
+      "shell": "None bundled",
+      "network": "None required",
+      "audits": [
+        "Pass",
+        "Pass",
+        "Warning"
+      ],
+      "history": [
+        [
+          "Dec 9, 2026",
+          "Fixed a greeting that could replace the answer.",
+          "https://github.com/emilkowalski/skills/commit/5feb47473c2b4f0b160c7d82f5361e0669e6864f"
+        ],
+        [
+          "Mar 16, 2026",
+          "First listed on skills.sh.",
+          "https://skills.sh/emilkowalski/skills/emil-design-eng"
+        ]
+      ],
+      "revision": "09.12",
+      "rules": [
+        "Match easing to the action.",
+        "Respect reduced motion preferences."
+      ],
+      "source": "https://skills.sh/emilkowalski/skills/emil-design-eng",
+      "matcher": "transitions?|animat|motion|eas(ing|e)|interact|timing"
+    },
+    {
+      "id": "gsap-scrolltrigger",
+      "maker": "GreenSock",
+      "summary": "Tie an animation to scroll position.",
+      "repo": "greensock/gsap-skills",
+      "installs": "114.1K",
+      "stars": "20.1K",
+      "alias": "gsap-scrolltrigger",
+      "tokens": {
+        "status": "estimate",
+        "total": 1400,
+        "baseline": 100
+      },
+      "first": "Mar 20, 2026",
+      "category": "Motion",
+      "intro": "Pin a section, scrub a timeline or stagger reveals as the reader moves down a page.",
+      "example": "Pin the hero on scroll",
+      "ships": "Guide and examples",
+      "shell": "None bundled",
+      "network": "Documentation links",
+      "audits": [
+        "Pass",
+        "Pass",
+        "Pass"
+      ],
+      "history": [
+        [
+          "Apr 21, 2026",
+          "Added Google Antigravity support.",
+          "https://github.com/greensock/gsap-skills/commit/aed9cfd3277740755f6bfc1155c7aa645403b760"
+        ],
+        [
+          "Mar 21, 2026",
+          "Corrected the marketplace source path.",
+          "https://github.com/greensock/gsap-skills/commit/09c19e0293244e067358791f39ada53f2ad05954"
+        ],
+        [
+          "Mar 9, 2026",
+          "Refined when to suggest GSAP.",
+          "https://github.com/greensock/gsap-skills/commit/96c4b013173fa9b01c059b036abc4d266a58c476"
+        ]
+      ],
+      "revision": "21.04",
+      "rules": [
+        "Scope scroll triggers to their components.",
+        "Clean up triggers on unmount."
+      ],
+      "source": "https://skills.sh/greensock/gsap-skills/gsap-scrolltrigger",
+      "matcher": "scroll|parallax|gsap|scrub|pinning"
+    },
+    {
+      "id": "squeeze",
+      "maker": "Shreeraj Narwade",
+      "summary": "Find layout breaks across screen widths.",
+      "repo": "shreeraj301/claude-skills",
+      "installs": null,
+      "stars": null,
+      "alias": "squeeze",
+      "tokens": {
+        "status": "estimate",
+        "total": 700,
+        "baseline": 100
+      },
+      "first": null,
+      "category": "Testing",
+      "intro": "Sweep a page across viewport widths to catch clipped text, collisions and horizontal overflow.",
+      "example": "Find overflow on mobile",
+      "ships": "Node and Python scripts",
+      "shell": "Playwright, Python",
+      "network": "Page under test",
+      "audits": [],
+      "history": [
+        [
+          "1.1.1",
+          "Fewer false positives for tightly set display type.",
+          "https://github.com/shreeraj301/claude-skills/commit/bd3c567b3a858686878c79131751547b1cfeddaf"
+        ],
+        [
+          "1.1.0",
+          "Paired runs replay measured widths.",
+          "https://github.com/shreeraj301/claude-skills/blob/main/plugins/squeeze/skills/squeeze/CHANGELOG.md"
+        ],
+        [
+          "1.0.0",
+          "Introduced viewport sweeps in Chromium.",
+          "https://github.com/shreeraj301/claude-skills/blob/main/plugins/squeeze/skills/squeeze/CHANGELOG.md"
+        ]
+      ],
+      "revision": "1.1.1",
+      "rules": [
+        "Test widths between breakpoints.",
+        "Replay the same widths after a fix."
+      ],
+      "source": "https://shreerajnarwade.com/skills/squeeze/",
+      "matcher": "overflow|mobile|resize|clipp|overlap|responsive|breakpoint"
+    }
+  ]
+}

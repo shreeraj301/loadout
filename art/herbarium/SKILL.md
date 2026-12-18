@@ -61,8 +61,8 @@ Rendering runs on CPU or GPU. A full-size flower takes about 30 to 60 seconds on
 In the repository:
 
 1. Copy `leafN.webp` to `public/objects/`.
-2. In `src/experience.js`, add `"flowerN": "/objects/leafN.webp"` to the `artwork` map.
-3. The skill itself also needs a record in `src/sample.json` (later the catalogue), an ID in `src/session.ts`, and art in the other three worlds. Run `npm run assemble`, `npm test` and `npm run typecheck`.
+2. Point the skill's `flower` in `art/registry.json` at `/objects/leafN.webp`.
+3. The skill itself also needs its ID in `data/listing.json`, its copy in `data/editorial/<id>.json`, an entry in `art/registry.json` and art in the other three worlds (see the README, Adding a skill). Run `npm run assemble`, `npm test` and `npm run typecheck`.
 
 ## Presets
 

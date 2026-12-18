@@ -1,0 +1,210 @@
+{
+ "generatedAt": "2026-12-18T10:16:06.940Z",
+ "snapshotRevision": "6e5a21e64a504cdc",
+ "gaps": [
+  {
+   "id": "agent-legible",
+   "kind": "unlisted-on-skills.sh",
+   "detail": "Installs, stars, first-listed date and audits are unknown.",
+   "severity": "low"
+  },
+  {
+   "id": "deploy-to-vercel",
+   "kind": "licence-unknown",
+   "detail": "No licence file or declaration found",
+   "severity": "low"
+  },
+  {
+   "id": "doc-coauthoring",
+   "kind": "licence-unknown",
+   "detail": "No licence file or declaration found",
+   "severity": "low"
+  },
+  {
+   "id": "drift-guard",
+   "kind": "unlisted-on-skills.sh",
+   "detail": "Installs, stars, first-listed date and audits are unknown.",
+   "severity": "low"
+  },
+  {
+   "id": "figma-generate-design",
+   "kind": "licence-unknown",
+   "detail": "No licence file or declaration found",
+   "severity": "low"
+  },
+  {
+   "id": "figma-use",
+   "kind": "licence-unknown",
+   "detail": "No licence file or declaration found",
+   "severity": "low"
+  },
+  {
+   "id": "firecrawl",
+   "kind": "licence-unknown",
+   "detail": "No licence file or declaration found",
+   "severity": "low"
+  },
+  {
+   "id": "handoff-set",
+   "kind": "unlisted-on-skills.sh",
+   "detail": "Installs, stars, first-listed date and audits are unknown.",
+   "severity": "low"
+  },
+  {
+   "id": "next-cache-components-adoption",
+   "kind": "licence-unknown",
+   "detail": "No licence file or declaration found",
+   "severity": "low"
+  },
+  {
+   "id": "next-dev-loop",
+   "kind": "licence-unknown",
+   "detail": "No licence file or declaration found",
+   "severity": "low"
+  },
+  {
+   "id": "real-case-study",
+   "kind": "unlisted-on-skills.sh",
+   "detail": "Installs, stars, first-listed date and audits are unknown.",
+   "severity": "low"
+  },
+  {
+   "id": "receipts",
+   "kind": "unlisted-on-skills.sh",
+   "detail": "Installs, stars, first-listed date and audits are unknown.",
+   "severity": "low"
+  },
+  {
+   "id": "remotion-best-practices",
+   "kind": "licence-unknown",
+   "detail": "No licence file or declaration found",
+   "severity": "low"
+  },
+  {
+   "id": "remotion-captions",
+   "kind": "licence-unknown",
+   "detail": "No licence file or declaration found",
+   "severity": "low"
+  },
+  {
+   "id": "squeeze",
+   "kind": "unlisted-on-skills.sh",
+   "detail": "Installs, stars, first-listed date and audits are unknown.",
+   "severity": "low"
+  },
+  {
+   "id": "state-sheet",
+   "kind": "unlisted-on-skills.sh",
+   "detail": "Installs, stars, first-listed date and audits are unknown.",
+   "severity": "low"
+  },
+  {
+   "id": "taste-lock",
+   "kind": "unlisted-on-skills.sh",
+   "detail": "Installs, stars, first-listed date and audits are unknown.",
+   "severity": "low"
+  },
+  {
+   "id": "wayfind",
+   "kind": "unlisted-on-skills.sh",
+   "detail": "Installs, stars, first-listed date and audits are unknown.",
+   "severity": "low"
+  },
+  {
+   "id": "web-design-guidelines",
+   "kind": "licence-unknown",
+   "detail": "No licence file or declaration found",
+   "severity": "low"
+  },
+  {
+   "id": "webgpu-threejs-tsl",
+   "kind": "licence-unknown",
+   "detail": "No licence file or declaration found",
+   "severity": "low"
+  },
+  {
+   "id": "writing-guidelines",
+   "kind": "licence-unknown",
+   "detail": "No licence file or declaration found",
+   "severity": "low"
+  },
+  {
+   "id": "building-native-ui",
+   "kind": "removed-upstream",
+   "detail": "Approved as Yes but gone at the source (expo/skills/building-native-ui). Possible successor: expo-native-ui.",
+   "severity": "medium"
+  },
+  {
+   "id": "critique",
+   "kind": "removed-upstream",
+   "detail": "Approved as Yes but gone at the source (pbakaus/impeccable/critique). Possible successor: impeccable.",
+   "severity": "medium"
+  },
+  {
+   "id": "edit-article",
+   "kind": "removed-upstream",
+   "detail": "Approved as Yes but gone at the source (mattpocock/skills/edit-article).",
+   "severity": "medium"
+  },
+  {
+   "id": "high-end-visual-design",
+   "kind": "removed-upstream",
+   "detail": "Approved as Yes but gone at the source (leonxlnx/taste-skill/high-end-visual-design).",
+   "severity": "medium"
+  },
+  {
+   "id": "hyperframes-animation",
+   "kind": "removed-upstream",
+   "detail": "Approved as Yes but gone at the source (heygen-com/hyperframes/hyperframes-animation).",
+   "severity": "medium"
+  },
+  {
+   "id": "implement-design",
+   "kind": "removed-upstream",
+   "detail": "Approved as Yes but gone at the source (figma/mcp-server-guide/implement-design).",
+   "severity": "medium"
+  },
+  {
+   "id": "motion-graphics",
+   "kind": "removed-upstream",
+   "detail": "Approved as Yes but gone at the source (heygen-com/hyperframes/motion-graphics).",
+   "severity": "medium"
+  },
+  {
+   "id": "polish",
+   "kind": "removed-upstream",
+   "detail": "Approved as Yes but gone at the source (pbakaus/impeccable/polish). Possible successor: impeccable.",
+   "severity": "medium"
+  },
+  {
+   "id": "product-launch-video",
+   "kind": "removed-upstream",
+   "detail": "Approved as Yes but gone at the source (heygen-com/hyperframes/product-launch-video).",
+   "severity": "medium"
+  },
+  {
+   "id": "redesign-existing-projects",
+   "kind": "removed-upstream",
+   "detail": "Approved as Yes but gone at the source (leonxlnx/taste-skill/redesign-existing-projects).",
+   "severity": "medium"
+  },
+  {
+   "id": "upgrade-stripe",
+   "kind": "removed-upstream",
+   "detail": "Approved as Yes but gone at the source (stripe/ai/upgrade-stripe).",
+   "severity": "medium"
+  },
+  {
+   "id": "upgrading-expo",
+   "kind": "removed-upstream",
+   "detail": "Approved as Yes but gone at the source (expo/skills/upgrading-expo). Possible successor: expo-upgrade.",
+   "severity": "medium"
+  },
+  {
+   "id": "writing-great-skills",
+   "kind": "removed-upstream",
+   "detail": "Approved as Yes but gone at the source (mattpocock/skills/writing-great-skills).",
+   "severity": "medium"
+  }
+ ]
+}

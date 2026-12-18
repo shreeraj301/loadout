@@ -1,8 +1,13 @@
 export const worlds = ['Blind Emboss','Porcelain','Herbarium','Equilibrium'] as const
 export const gates = ['Still Life','Aperture','Atlas','Dial'] as const
-export const ids = ['frontend-design','taste-skill','emil-design-eng','gsap-scrolltrigger','squeeze','algorithmic-art','fixing-accessibility','remotion-best-practices'] as const
-// The review starts with the original five equipped, leaving the sixth slot open.
-export const startingKit:readonly string[] = ids.slice(0,5)
+import listing from '../data/listing.json' with {type:'json'}
+// Which skills are on the site, and in what order, is data (data/listing.json), never code.
+export const ids:readonly string[] = listing.skills
+const aliases:Record<string,string> = listing.aliases
+// The skill a world shows first when no skill is named (the listing's focus, else the first).
+export const focus = Math.max(0, ids.indexOf(listing.focus))
+// A first visit starts with the listing's starting kit equipped, leaving the sixth slot open.
+export const startingKit:readonly string[] = listing.startingKit.filter(id=>ids.includes(id))
 export type Position = {route:string, current:number, y?:number, tab?:string, path?:[string,number,number,string][]}
 export type Preference = {version:1, mode:number, gate:number, kit:string[], themes:boolean[], still:boolean}
 export const pages = ['home','library','skill','kit','test','rules','map','duel','scan'] as const
@@ -20,9 +25,9 @@ export function address(p:Position) {
 }
 export function identify(path:string):Position {
  const [key,slug] = path.replace(/^#?\//,'').split(/[/?#]/)
- let n=ids.findIndex(id=>id===(slug==='design-taste-frontend'?'taste-skill':slug))
+ let n=ids.indexOf(aliases[slug]||slug)
  if(key==='skills'&&n>=0)return {route:'skill',current:n}
- return {route:pages.some(x=>x===key)&&key!=='skill'?key:'home',current:2}
+ return {route:pages.some(x=>x===key)&&key!=='skill'?key:'home',current:focus}
 }
 export type Reader = {
  read:()=>Position

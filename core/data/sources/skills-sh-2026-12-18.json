@@ -1,0 +1,7453 @@
+{
+ "provider": "skills.sh",
+ "method": "Public skill pages and per-provider security report pages, read in a browser. The skills.sh API needs a Vercel OIDC token, which this environment does not have.",
+ "retrievedAt": "2026-12-18T09:54:33Z",
+ "precision": "Displayed counts are rounded by skills.sh (e.g. 547.2K); the integer stored is the displayed value expanded, so its precision is three significant figures.",
+ "skills": {
+  "anthropics/skills/frontend-design": {
+   "installsDisplayed": "1.3M",
+   "installs": 1300000,
+   "repoStarsDisplayed": "209.1K",
+   "repoStars": 209100,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "anthropics/skills/canvas-design": {
+   "installsDisplayed": "156.2K",
+   "installs": 156200,
+   "repoStarsDisplayed": "209.1K",
+   "repoStars": 209100,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "anthropics/skills/theme-factory": {
+   "installsDisplayed": "116.5K",
+   "installs": 116500,
+   "repoStarsDisplayed": "209.1K",
+   "repoStars": 209100,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "anthropics/skills/brand-guidelines": {
+   "installsDisplayed": "131.8K",
+   "installs": 131800,
+   "repoStarsDisplayed": "209.1K",
+   "repoStars": 209100,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "emilkowalski/skills/emil-design-eng": {
+   "installsDisplayed": "547.2K",
+   "installs": 547200,
+   "repoStarsDisplayed": "66.4K",
+   "repoStars": 66400,
+   "firstSeen": "2026-03-16",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-13",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W012"
+     ]
+    }
+   ]
+  },
+  "emilkowalski/skills/apple-design": {
+   "installsDisplayed": "388.1K",
+   "installs": 388100,
+   "repoStarsDisplayed": "66.4K",
+   "repoStars": 66400,
+   "firstSeen": "2026-07-09",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "emilkowalski/skills/pick-ui-library": {
+   "installsDisplayed": "302.8K",
+   "installs": 302800,
+   "repoStarsDisplayed": "66.4K",
+   "repoStars": 66400,
+   "firstSeen": "2026-07-21",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "emilkowalski/skills/break-ui": {
+   "installsDisplayed": "187.3K",
+   "installs": 187300,
+   "repoStarsDisplayed": "66.4K",
+   "repoStars": 66400,
+   "firstSeen": "2026-10-02",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-16",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-16",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-16",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "vercel-labs/agent-skills/web-design-guidelines": {
+   "installsDisplayed": "996.8K",
+   "installs": 996800,
+   "repoStarsDisplayed": "36.1K",
+   "repoStars": 36100,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-20",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-20",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-11-20",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "pbakaus/impeccable/impeccable": {
+   "installsDisplayed": "496.6K",
+   "installs": 496600,
+   "repoStarsDisplayed": "127.7K",
+   "repoStars": 127700,
+   "firstSeen": "2026-04-08",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "warn",
+     "date": "2026-12-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-15",
+     "risk": "CRITICAL",
+     "issueCodes": [
+      "E004",
+      "W011",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max": {
+   "installsDisplayed": "520.8K",
+   "installs": 520800,
+   "repoStarsDisplayed": "165.0K",
+   "repoStars": 165000,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-17",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-17",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-17",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "leonxlnx/taste-skill/design-taste-frontend": {
+   "installsDisplayed": "914.3K",
+   "installs": 914300,
+   "repoStarsDisplayed": "130.3K",
+   "repoStars": 130300,
+   "firstSeen": "2026-02-21",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "fail",
+     "date": "2026-11-02",
+     "risk": "CRITICAL",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-02",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-11-02",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "jakubkrehel/make-interfaces-feel-better/make-interfaces-feel-better": {
+   "installsDisplayed": "81.9K",
+   "installs": 81900,
+   "repoStarsDisplayed": "4.6K",
+   "repoStars": 4600,
+   "firstSeen": "2026-03-13",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-18",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-18",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "anthropics/skills/algorithmic-art": {
+   "installsDisplayed": "108.1K",
+   "installs": 108100,
+   "repoStarsDisplayed": "209.1K",
+   "repoStars": 209100,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "jakubkrehel/skills/better-colors": {
+   "installsDisplayed": "52.8K",
+   "installs": 52800,
+   "repoStarsDisplayed": "14.3K",
+   "repoStars": 14300,
+   "firstSeen": "2026-07-10",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "jakubkrehel/skills/interface-review": {
+   "installsDisplayed": "35.6K",
+   "installs": 35600,
+   "repoStarsDisplayed": "14.3K",
+   "repoStars": 14300,
+   "firstSeen": "2026-08-06",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-13",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "ibelick/ui-skills/fixing-accessibility": {
+   "installsDisplayed": "25.1K",
+   "installs": 25100,
+   "repoStarsDisplayed": "12.4K",
+   "repoStars": 12400,
+   "firstSeen": "2026-01-22",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "dammyjay93/interface-design/interface-design": {
+   "installsDisplayed": "38.6K",
+   "installs": 38600,
+   "repoStarsDisplayed": "6.2K",
+   "repoStars": 6200,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "jakubkrehel/skills/better-typography": {
+   "installsDisplayed": "57.3K",
+   "installs": 57300,
+   "repoStarsDisplayed": "14.3K",
+   "repoStars": 14300,
+   "firstSeen": "2026-07-10",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "jakubkrehel/skills/better-layout": {
+   "installsDisplayed": "50.9K",
+   "installs": 50900,
+   "repoStarsDisplayed": "14.3K",
+   "repoStars": 14300,
+   "firstSeen": "2026-07-24",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "google-labs-code/stitch-skills/design-md": {
+   "installsDisplayed": "74.0K",
+   "installs": 74000,
+   "repoStarsDisplayed": "18.3K",
+   "repoStars": 18300,
+   "firstSeen": "2026-01-22",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-17",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-17",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-17",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "shadcn/improve/improve": {
+   "installsDisplayed": "45.2K",
+   "installs": 45200,
+   "repoStarsDisplayed": "12.3K",
+   "repoStars": 12300,
+   "firstSeen": "2026-06-10",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-06-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-06-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-06-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "ibelick/ui-skills/baseline-ui": {
+   "installsDisplayed": "28.2K",
+   "installs": 28200,
+   "repoStarsDisplayed": "12.4K",
+   "repoStars": 12400,
+   "firstSeen": "2026-01-22",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "ibelick/skills/photographing-software": {
+   "installsDisplayed": "1.8K",
+   "installs": 1800,
+   "repoStarsDisplayed": "3.5K",
+   "repoStars": 3500,
+   "firstSeen": "2026-11-30",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-01",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-01",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-02",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011",
+      "W012"
+     ]
+    }
+   ]
+  },
+  "cathrynlavery/diagram-design/diagram-design": {
+   "installsDisplayed": "48.6K",
+   "installs": 48600,
+   "repoStarsDisplayed": "82.6K",
+   "repoStars": 82600,
+   "firstSeen": "2026-04-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-16",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-16",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-16",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "nutlope/hallmark/hallmark": {
+   "installsDisplayed": "164.4K",
+   "installs": 164400,
+   "repoStarsDisplayed": "71.2K",
+   "repoStars": 71200,
+   "firstSeen": "2026-05-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "warn",
+     "date": "2026-11-10",
+     "risk": "MEDIUM",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-11",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-11-10",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "figma/mcp-server-guide/figma-generate-design": {
+   "installsDisplayed": "7.5K",
+   "installs": 7500,
+   "repoStarsDisplayed": "2.6K",
+   "repoStars": 2600,
+   "firstSeen": "2026-03-24",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-01",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-02",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-01",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "anthropics/knowledge-work-plugins/design-critique": {
+   "installsDisplayed": "7.4K",
+   "installs": 7400,
+   "repoStarsDisplayed": "38.3K",
+   "repoStars": 38300,
+   "firstSeen": "2026-02-24",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "google-labs-code/stitch-skills/taste-design": {
+   "installsDisplayed": "28.1K",
+   "installs": 28100,
+   "repoStarsDisplayed": "18.3K",
+   "repoStars": 18300,
+   "firstSeen": "2026-03-30",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-24",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-25",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-11-24",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "vercel-labs/agent-skills/vercel-react-best-practices": {
+   "installsDisplayed": "1.0M",
+   "installs": 1000000,
+   "repoStarsDisplayed": "36.1K",
+   "repoStars": 36100,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-12",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "vercel-labs/agent-skills/vercel-composition-patterns": {
+   "installsDisplayed": "514.1K",
+   "installs": 514100,
+   "repoStarsDisplayed": "36.1K",
+   "repoStars": 36100,
+   "firstSeen": "2026-01-26",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-12",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "raphaelsalaja/userinterface-wiki/userinterface-wiki": {
+   "installsDisplayed": "5.1K",
+   "installs": 5100,
+   "repoStarsDisplayed": "976",
+   "repoStars": 976,
+   "firstSeen": "2026-03-17",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "vercel-labs/agent-skills/vercel-react-view-transitions": {
+   "installsDisplayed": "230.0K",
+   "installs": 230000,
+   "repoStarsDisplayed": "36.1K",
+   "repoStars": 36100,
+   "firstSeen": "2026-03-31",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "vercel/next.js/next-cache-components-adoption": {
+   "installsDisplayed": "42.4K",
+   "installs": 42400,
+   "repoStarsDisplayed": "144.1K",
+   "repoStars": 144100,
+   "firstSeen": "2026-06-22",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-10",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-10",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "figma/mcp-server-guide/figma-use": {
+   "installsDisplayed": "11.5K",
+   "installs": 11500,
+   "repoStarsDisplayed": "2.6K",
+   "repoStars": 2600,
+   "firstSeen": "2026-03-24",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-16",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-17",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-16",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "vercel/next.js/next-dev-loop": {
+   "installsDisplayed": "31.0K",
+   "installs": 31000,
+   "repoStarsDisplayed": "144.1K",
+   "repoStars": 144100,
+   "firstSeen": "2026-05-22",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-13",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "addyosmani/agent-skills/frontend-ui-engineering": {
+   "installsDisplayed": "100.9K",
+   "installs": 100900,
+   "repoStarsDisplayed": "125.5K",
+   "repoStars": 125500,
+   "firstSeen": "2026-02-16",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-24",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-25",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-11-24",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "vercel/turborepo/turborepo": {
+   "installsDisplayed": "99.3K",
+   "installs": 99300,
+   "repoStarsDisplayed": "31.5K",
+   "repoStars": 31500,
+   "firstSeen": "2026-01-22",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-26",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-11-14",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "vercel/ai/ai-sdk": {
+   "installsDisplayed": "74.0K",
+   "installs": 74000,
+   "repoStarsDisplayed": "28.6K",
+   "repoStars": 28600,
+   "firstSeen": "2026-01-23",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-16",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-17",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-16",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "addyosmani/agent-skills/performance-optimization": {
+   "installsDisplayed": "97.3K",
+   "installs": 97300,
+   "repoStarsDisplayed": "125.5K",
+   "repoStars": 125500,
+   "firstSeen": "2026-02-16",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-03",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-04",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-03",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W013"
+     ]
+    }
+   ]
+  },
+  "cloudflare/skills/web-perf": {
+   "installsDisplayed": "159.7K",
+   "installs": 159700,
+   "repoStarsDisplayed": "3.7K",
+   "repoStars": 3700,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-28",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-28",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-10-28",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "wshobson/agents/typescript-advanced-types": {
+   "installsDisplayed": "109.4K",
+   "installs": 109400,
+   "repoStarsDisplayed": "43.9K",
+   "repoStars": 43900,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "wshobson/agents/tailwind-design-system": {
+   "installsDisplayed": "79.9K",
+   "installs": 79900,
+   "repoStarsDisplayed": "43.9K",
+   "repoStars": 43900,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-29",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-29",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-29",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "vercel/ai-elements/ai-elements": {
+   "installsDisplayed": "21.8K",
+   "installs": 21800,
+   "repoStarsDisplayed": "2.6K",
+   "repoStars": 2600,
+   "firstSeen": "2026-01-26",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "warn",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "wshobson/agents/nextjs-app-router-patterns": {
+   "installsDisplayed": "36.2K",
+   "installs": 36200,
+   "repoStarsDisplayed": "43.9K",
+   "repoStars": 43900,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "googlechrome/modern-web-guidance/modern-web-guidance": {
+   "installsDisplayed": "118.6K",
+   "installs": 118600,
+   "repoStarsDisplayed": "31.0K",
+   "repoStars": 31000,
+   "firstSeen": "2026-05-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-14",
+     "risk": "CRITICAL",
+     "issueCodes": [
+      "E004"
+     ]
+    }
+   ]
+  },
+  "shadcn-ui/ui/shadcn": {
+   "installsDisplayed": "192.3K",
+   "installs": 192300,
+   "repoStarsDisplayed": "130.9K",
+   "repoStars": 130900,
+   "firstSeen": "2026-03-06",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-07",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "fail",
+     "date": "2026-12-07",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-07",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "emilkowalski/skills/review-animations": {
+   "installsDisplayed": "391.2K",
+   "installs": 391200,
+   "repoStarsDisplayed": "66.4K",
+   "repoStars": 66400,
+   "firstSeen": "2026-06-18",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "emilkowalski/skills/animation-vocabulary": {
+   "installsDisplayed": "360.6K",
+   "installs": 360600,
+   "repoStarsDisplayed": "66.4K",
+   "repoStars": 66400,
+   "firstSeen": "2026-06-29",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "ibelick/ui-skills/fixing-metadata": {
+   "installsDisplayed": "20.9K",
+   "installs": 20900,
+   "repoStarsDisplayed": "12.4K",
+   "repoStars": 12400,
+   "firstSeen": "2026-01-22",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "ibelick/ui-skills/fixing-motion-performance": {
+   "installsDisplayed": "30.4K",
+   "installs": 30400,
+   "repoStarsDisplayed": "12.4K",
+   "repoStars": 12400,
+   "firstSeen": "2026-01-22",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "emilkowalski/skills/improve-animations": {
+   "installsDisplayed": "352.1K",
+   "installs": 352100,
+   "repoStarsDisplayed": "66.4K",
+   "repoStars": 66400,
+   "firstSeen": "2026-07-11",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-16",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-17",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-16",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "emilkowalski/skills/animate": {
+   "installsDisplayed": "306.3K",
+   "installs": 306300,
+   "repoStarsDisplayed": "66.4K",
+   "repoStars": 66400,
+   "firstSeen": "2026-08-05",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-13",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "emilkowalski/skills/animation-performance": {
+   "installsDisplayed": "160.4K",
+   "installs": 160400,
+   "repoStarsDisplayed": "66.4K",
+   "repoStars": 66400,
+   "firstSeen": "2026-10-11",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "emilkowalski/skills/find-animation-opportunities": {
+   "installsDisplayed": "331.3K",
+   "installs": 331300,
+   "repoStarsDisplayed": "66.4K",
+   "repoStars": 66400,
+   "firstSeen": "2026-07-15",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "greensock/gsap-skills/gsap-core": {
+   "installsDisplayed": "119.6K",
+   "installs": 119600,
+   "repoStarsDisplayed": "20.1K",
+   "repoStars": 20100,
+   "firstSeen": "2026-03-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "greensock/gsap-skills/gsap-timeline": {
+   "installsDisplayed": "110.8K",
+   "installs": 110800,
+   "repoStarsDisplayed": "20.1K",
+   "repoStars": 20100,
+   "firstSeen": "2026-03-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "nuxt/ui/nuxt-ui": {
+   "installsDisplayed": "21.1K",
+   "installs": 21100,
+   "repoStarsDisplayed": "7.1K",
+   "repoStars": 7100,
+   "firstSeen": "2026-02-09",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-09",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-09",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-09",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "greensock/gsap-skills/gsap-scrolltrigger": {
+   "installsDisplayed": "114.2K",
+   "installs": 114200,
+   "repoStarsDisplayed": "20.1K",
+   "repoStars": 20100,
+   "firstSeen": "2026-03-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "greensock/gsap-skills/gsap-performance": {
+   "installsDisplayed": "109.7K",
+   "installs": 109700,
+   "repoStarsDisplayed": "20.1K",
+   "repoStars": 20100,
+   "firstSeen": "2026-03-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "remotion-dev/skills/remotion-best-practices": {
+   "installsDisplayed": "1.1M",
+   "installs": 1100000,
+   "repoStarsDisplayed": "9.6K",
+   "repoStars": 9600,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-14",
+     "risk": "CRITICAL",
+     "issueCodes": [
+      "E004",
+      "W007",
+      "W011",
+      "W008",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "remotion-dev/skills/remotion-captions": {
+   "installsDisplayed": "610.9K",
+   "installs": 610900,
+   "repoStarsDisplayed": "9.6K",
+   "repoStars": 9600,
+   "firstSeen": "2026-07-11",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-14",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "remotion-dev/skills/remotion-render": {
+   "installsDisplayed": "614.5K",
+   "installs": 614500,
+   "repoStarsDisplayed": "9.6K",
+   "repoStars": 9600,
+   "firstSeen": "2026-07-11",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-14",
+     "risk": "CRITICAL",
+     "issueCodes": [
+      "E004",
+      "W007",
+      "W011"
+     ]
+    }
+   ]
+  },
+  "heygen-com/hyperframes/hyperframes": {
+   "installsDisplayed": "2.0M",
+   "installs": 2000000,
+   "repoStarsDisplayed": "109.6K",
+   "repoStars": 109600,
+   "firstSeen": "2026-04-06",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-17",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-05",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-17",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "elevenlabs/skills/sound-effects": {
+   "installsDisplayed": "24.2K",
+   "installs": 24200,
+   "repoStarsDisplayed": "630",
+   "repoStars": 630,
+   "firstSeen": "2026-01-29",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-04",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-05",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-11-04",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "heygen-com/hyperframes/remotion-to-hyperframes": {
+   "installsDisplayed": "774.6K",
+   "installs": 774600,
+   "repoStarsDisplayed": "109.6K",
+   "repoStars": 109600,
+   "firstSeen": "2026-04-28",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-11",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "elevenlabs/skills/text-to-speech": {
+   "installsDisplayed": "30.9K",
+   "installs": 30900,
+   "repoStarsDisplayed": "630",
+   "repoStars": 630,
+   "firstSeen": "2026-01-27",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-10",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-10",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-11-10",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W012"
+     ]
+    }
+   ]
+  },
+  "vercel-labs/agent-skills/vercel-react-native-skills": {
+   "installsDisplayed": "315.5K",
+   "installs": 315500,
+   "repoStarsDisplayed": "36.1K",
+   "repoStars": 36100,
+   "firstSeen": "2026-01-26",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "callstackincubator/agent-skills/react-native-best-practices": {
+   "installsDisplayed": "36.3K",
+   "installs": 36300,
+   "repoStarsDisplayed": "1.7K",
+   "repoStars": 1700,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "greensock/gsap-skills/gsap-react": {
+   "installsDisplayed": "104.4K",
+   "installs": 104400,
+   "repoStarsDisplayed": "20.1K",
+   "repoStars": 20100,
+   "firstSeen": "2026-03-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "expo/skills/expo-router": {
+   "installsDisplayed": "40.8K",
+   "installs": 40800,
+   "repoStarsDisplayed": "4.4K",
+   "repoStars": 4400,
+   "firstSeen": "2026-07-06",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-25",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-25",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-11-25",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "elevenlabs/skills/music": {
+   "installsDisplayed": "22.0K",
+   "installs": 22000,
+   "repoStarsDisplayed": "630",
+   "repoStars": 630,
+   "firstSeen": "2026-01-29",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-16",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-17",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-16",
+     "risk": "HIGH",
+     "issueCodes": [
+      "W007",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "expo/skills/expo-ui": {
+   "installsDisplayed": "44.9K",
+   "installs": 44900,
+   "repoStarsDisplayed": "4.4K",
+   "repoStars": 4400,
+   "firstSeen": "2026-06-11",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-25",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-26",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-11-25",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "browser-use/video-use/video-use": {
+   "installsDisplayed": "9.3K",
+   "installs": 9300,
+   "repoStarsDisplayed": "32.5K",
+   "repoStars": 32500,
+   "firstSeen": "2026-04-16",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-09",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-09",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-10-09",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "emilkowalski/skills/mobile-native": {
+   "installsDisplayed": "207.0K",
+   "installs": 207000,
+   "repoStarsDisplayed": "66.4K",
+   "repoStars": 66400,
+   "firstSeen": "2026-09-15",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "emilkowalski/skills/write-swift": {
+   "installsDisplayed": "228.1K",
+   "installs": 228100,
+   "repoStarsDisplayed": "66.4K",
+   "repoStars": 66400,
+   "firstSeen": "2026-08-21",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-10",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-10",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-10",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "wshobson/agents/mobile-android-design": {
+   "installsDisplayed": "28.7K",
+   "installs": 28700,
+   "repoStarsDisplayed": "43.9K",
+   "repoStars": 43900,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "supabase/agent-skills/supabase-postgres-best-practices": {
+   "installsDisplayed": "524.6K",
+   "installs": 524600,
+   "repoStarsDisplayed": "3.2K",
+   "repoStars": 3200,
+   "firstSeen": "2026-01-21",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "callstackincubator/agent-skills/upgrading-react-native": {
+   "installsDisplayed": "16.2K",
+   "installs": 16200,
+   "repoStarsDisplayed": "1.7K",
+   "repoStars": 1700,
+   "firstSeen": "2026-02-10",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "emilkowalski/skills/animate-expo": {
+   "installsDisplayed": "250.2K",
+   "installs": 250200,
+   "repoStarsDisplayed": "66.4K",
+   "repoStars": 66400,
+   "firstSeen": "2026-08-18",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "flutter/agent-plugins/flutter-apply-architecture-best-practices": {
+   "installsDisplayed": "50.9K",
+   "installs": 50900,
+   "repoStarsDisplayed": "3.3K",
+   "repoStars": 3300,
+   "firstSeen": "2026-04-24",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-07-13",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-07-13",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-07-13",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "supabase/agent-skills/supabase": {
+   "installsDisplayed": "394.2K",
+   "installs": 394200,
+   "repoStarsDisplayed": "3.2K",
+   "repoStars": 3200,
+   "firstSeen": "2026-04-05",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-02",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-02",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-10-02",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "neondatabase/agent-skills/neon-postgres": {
+   "installsDisplayed": "338.3K",
+   "installs": 338300,
+   "repoStarsDisplayed": "127",
+   "repoStars": 127,
+   "firstSeen": "2026-01-21",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-17",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-16",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-17",
+     "risk": "CRITICAL",
+     "issueCodes": [
+      "E004",
+      "W007",
+      "W011",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "flutter/agent-plugins/flutter-build-responsive-layout": {
+   "installsDisplayed": "50.7K",
+   "installs": 50700,
+   "repoStarsDisplayed": "3.3K",
+   "repoStars": 3300,
+   "firstSeen": "2026-04-24",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-07-13",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-07-13",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-07-13",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "prisma/skills/prisma-database-setup": {
+   "installsDisplayed": "485.2K",
+   "installs": 485200,
+   "repoStarsDisplayed": "87",
+   "repoStars": 87,
+   "firstSeen": "2026-02-04",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-30",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-30",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-30",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "prisma/skills/prisma-cli": {
+   "installsDisplayed": "484.8K",
+   "installs": 484800,
+   "repoStarsDisplayed": "87",
+   "repoStars": 87,
+   "firstSeen": "2026-02-04",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-12",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-11",
+     "risk": "HIGH",
+     "issueCodes": [
+      "W007",
+      "W011",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "firebase/agent-skills/firebase-basics": {
+   "installsDisplayed": "200.8K",
+   "installs": 200800,
+   "repoStarsDisplayed": "550",
+   "repoStars": 550,
+   "firstSeen": "2026-02-11",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-02",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-02",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-02",
+     "risk": "CRITICAL",
+     "issueCodes": [
+      "E004",
+      "W007",
+      "W011",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "firebase/agent-skills/firebase-security-rules-auditor": {
+   "installsDisplayed": "163.9K",
+   "installs": 163900,
+   "repoStarsDisplayed": "550",
+   "repoStars": 550,
+   "firstSeen": "2026-04-27",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-02",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-03",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-02",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "cloudflare/skills/workers-best-practices": {
+   "installsDisplayed": "178.8K",
+   "installs": 178800,
+   "repoStarsDisplayed": "3.7K",
+   "repoStars": 3700,
+   "firstSeen": "2026-02-12",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-14",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W013"
+     ]
+    }
+   ]
+  },
+  "cloudflare/skills/wrangler": {
+   "installsDisplayed": "181.5K",
+   "installs": 181500,
+   "repoStarsDisplayed": "3.7K",
+   "repoStars": 3700,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-14",
+     "risk": "HIGH",
+     "issueCodes": [
+      "W007",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "clerk/skills/clerk-nextjs-patterns": {
+   "installsDisplayed": "58.9K",
+   "installs": 58900,
+   "repoStarsDisplayed": "97",
+   "repoStars": 97,
+   "firstSeen": "2026-01-30",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-05",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-06",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-05",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "prisma/skills/prisma-client-api": {
+   "installsDisplayed": "488.3K",
+   "installs": 488300,
+   "repoStarsDisplayed": "87",
+   "repoStars": 87,
+   "firstSeen": "2026-02-04",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-12",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "clerk/skills/clerk-setup": {
+   "installsDisplayed": "62.8K",
+   "installs": 62800,
+   "repoStarsDisplayed": "97",
+   "repoStars": 97,
+   "firstSeen": "2026-01-30",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-17",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-17",
+     "risk": "HIGH",
+     "issueCodes": [
+      "W007",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "firebase/agent-skills/firebase-auth-basics": {
+   "installsDisplayed": "199.7K",
+   "installs": 199700,
+   "repoStarsDisplayed": "550",
+   "repoStars": 550,
+   "firstSeen": "2026-02-11",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-02",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-03",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-02",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W013"
+     ]
+    }
+   ]
+  },
+  "sanity-io/agent-toolkit/sanity-best-practices": {
+   "installsDisplayed": "38.0K",
+   "installs": 38000,
+   "repoStarsDisplayed": "205",
+   "repoStars": 205,
+   "firstSeen": "2026-01-24",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-16",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-16",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-16",
+     "risk": "HIGH",
+     "issueCodes": [
+      "W007",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "vercel-labs/agent-skills/deploy-to-vercel": {
+   "installsDisplayed": "232.1K",
+   "installs": 232100,
+   "repoStarsDisplayed": "36.1K",
+   "repoStars": 36100,
+   "firstSeen": "2026-03-06",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-28",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-28",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-10-28",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W012"
+     ]
+    }
+   ]
+  },
+  "hashicorp/agent-skills/terraform-style-guide": {
+   "installsDisplayed": "14.8K",
+   "installs": 14800,
+   "repoStarsDisplayed": "956",
+   "repoStars": 956,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "wshobson/agents/api-design-principles": {
+   "installsDisplayed": "33.2K",
+   "installs": 33200,
+   "repoStarsDisplayed": "43.9K",
+   "repoStars": 43900,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-31",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-31",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-10-31",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "cloudflare/skills/durable-objects": {
+   "installsDisplayed": "159.5K",
+   "installs": 159500,
+   "repoStarsDisplayed": "3.7K",
+   "repoStars": 3700,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-30",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-30",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-10-30",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "resend/resend-skills/resend": {
+   "installsDisplayed": "26.3K",
+   "installs": 26300,
+   "repoStarsDisplayed": "224",
+   "repoStars": 224,
+   "firstSeen": "2026-01-28",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-16",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-16",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-16",
+     "risk": "HIGH",
+     "issueCodes": [
+      "W007",
+      "W011",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "wshobson/agents/nodejs-backend-patterns": {
+   "installsDisplayed": "52.8K",
+   "installs": 52800,
+   "repoStarsDisplayed": "43.9K",
+   "repoStars": 43900,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-29",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-29",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-29",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "anthropics/knowledge-work-plugins/data-visualization": {
+   "installsDisplayed": "17.0K",
+   "installs": 17000,
+   "repoStarsDisplayed": "38.3K",
+   "repoStars": 38300,
+   "firstSeen": "2026-01-31",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "resend/resend-skills/react-email": {
+   "installsDisplayed": "14.5K",
+   "installs": 14500,
+   "repoStarsDisplayed": "224",
+   "repoStars": 224,
+   "firstSeen": "2026-03-30",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-07",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-08",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-11-07",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "anthropics/skills/claude-api": {
+   "installsDisplayed": "91.0K",
+   "installs": 91000,
+   "repoStarsDisplayed": "209.1K",
+   "repoStars": 209100,
+   "firstSeen": "2026-03-04",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-05",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-06",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-05",
+     "risk": "HIGH",
+     "issueCodes": [
+      "W007",
+      "W011",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "anthropics/skills/skill-creator": {
+   "installsDisplayed": "466.8K",
+   "installs": 466800,
+   "repoStarsDisplayed": "209.1K",
+   "repoStars": 209100,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "warn",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "vercel-labs/skills/find-skills": {
+   "installsDisplayed": "4.9M",
+   "installs": 4900000,
+   "repoStarsDisplayed": "44.1K",
+   "repoStars": 44100,
+   "firstSeen": "2026-01-26",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-16",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-15",
+     "risk": "CRITICAL",
+     "issueCodes": [
+      "E004",
+      "W011",
+      "W012",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "anthropics/skills/mcp-builder": {
+   "installsDisplayed": "159.7K",
+   "installs": 159700,
+   "repoStarsDisplayed": "209.1K",
+   "repoStars": 209100,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-28",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-28",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-10-28",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "browser-use/browser-use/browser-use": {
+   "installsDisplayed": "101.7K",
+   "installs": 101700,
+   "repoStarsDisplayed": "123.7K",
+   "repoStars": 123700,
+   "firstSeen": "2026-01-22",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-09",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-10",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-09",
+     "risk": "CRITICAL",
+     "issueCodes": [
+      "E004",
+      "W007",
+      "W011",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "vercel-labs/agent-browser/agent-browser": {
+   "installsDisplayed": "2.1M",
+   "installs": 2100000,
+   "repoStarsDisplayed": "56.5K",
+   "repoStars": 56500,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-13",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-15",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "wshobson/agents/postgresql-table-design": {
+   "installsDisplayed": "30.6K",
+   "installs": 30600,
+   "repoStarsDisplayed": "43.9K",
+   "repoStars": 43900,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "mapbox/mapbox-agent-skills/mapbox-web-integration-patterns": {
+   "installsDisplayed": "2.9K",
+   "installs": 2900,
+   "repoStarsDisplayed": "92",
+   "repoStars": 92,
+   "firstSeen": "2026-01-31",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "google-gemini/gemini-skills/gemini-api-dev": {
+   "installsDisplayed": "32.1K",
+   "installs": 32100,
+   "repoStarsDisplayed": "5.8K",
+   "repoStars": 5800,
+   "firstSeen": "2026-02-10",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-17",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-18",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-17",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "openai/skills/openai-docs": {
+   "installsDisplayed": "8.5K",
+   "installs": 8500,
+   "repoStarsDisplayed": "30.4K",
+   "repoStars": 30400,
+   "firstSeen": "2026-02-01",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-09-14",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W013"
+     ]
+    }
+   ]
+  },
+  "openai/skills/imagegen": {
+   "installsDisplayed": "7.5K",
+   "installs": 7500,
+   "repoStarsDisplayed": "30.4K",
+   "repoStars": 30400,
+   "firstSeen": "2026-01-28",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "cloudflare/skills/agents-sdk": {
+   "installsDisplayed": "154.5K",
+   "installs": 154500,
+   "repoStarsDisplayed": "3.7K",
+   "repoStars": 3700,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-17",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-28",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-17",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W013"
+     ]
+    }
+   ]
+  },
+  "mattpocock/skills/writing-for-agents": {
+   "installsDisplayed": "680.3K",
+   "installs": 680300,
+   "repoStarsDisplayed": "350.7K",
+   "repoStars": 350700,
+   "firstSeen": "2026-07-27",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-08-20",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-08-20",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-08-20",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "huggingface/skills/transformers-js": {
+   "installsDisplayed": "2.5K",
+   "installs": 2500,
+   "repoStarsDisplayed": "11.5K",
+   "repoStars": 11500,
+   "firstSeen": "2026-03-11",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "addyosmani/agent-skills/context-engineering": {
+   "installsDisplayed": "91.9K",
+   "installs": 91900,
+   "repoStarsDisplayed": "125.5K",
+   "repoStars": 125500,
+   "firstSeen": "2026-02-16",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-03",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-04",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-03",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "juliusbrussee/caveman/caveman": {
+   "installsDisplayed": "685.7K",
+   "installs": 685700,
+   "repoStarsDisplayed": "127.3K",
+   "repoStars": 127300,
+   "firstSeen": "2026-04-04",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-08",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-08",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-10-08",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "huggingface/skills/hf-cli": {
+   "installsDisplayed": "4.2K",
+   "installs": 4200,
+   "repoStarsDisplayed": "11.5K",
+   "repoStars": 11500,
+   "firstSeen": "2026-03-06",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-18",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-18",
+     "risk": "HIGH",
+     "issueCodes": [
+      "W007",
+      "W011",
+      "W009",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "google/agents-cli/google-agents-cli-adk-code": {
+   "installsDisplayed": "647.5K",
+   "installs": 647500,
+   "repoStarsDisplayed": "6.6K",
+   "repoStars": 6600,
+   "firstSeen": "2026-04-21",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-09",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-09",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-09",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "n8n-io/skills/n8n-agents-official": {
+   "installsDisplayed": "3.1K",
+   "installs": 3100,
+   "repoStarsDisplayed": "673",
+   "repoStars": 673,
+   "firstSeen": "2026-07-08",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-22",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-18",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-10-18",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "obra/superpowers/brainstorming": {
+   "installsDisplayed": "471.7K",
+   "installs": 471700,
+   "repoStarsDisplayed": "339.8K",
+   "repoStars": 339800,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-12",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-12",
+     "risk": "CRITICAL",
+     "issueCodes": [
+      "E004",
+      "W007",
+      "W011",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "obra/superpowers/systematic-debugging": {
+   "installsDisplayed": "381.5K",
+   "installs": 381500,
+   "repoStarsDisplayed": "339.8K",
+   "repoStars": 339800,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-12",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-12",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "n8n-io/skills/n8n-workflow-lifecycle-official": {
+   "installsDisplayed": "3.6K",
+   "installs": 3600,
+   "repoStarsDisplayed": "673",
+   "repoStars": 673,
+   "firstSeen": "2026-07-08",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-18",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-18",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-10-18",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "obra/superpowers/writing-plans": {
+   "installsDisplayed": "342.3K",
+   "installs": 342300,
+   "repoStarsDisplayed": "339.8K",
+   "repoStars": 339800,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-12",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-12",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "obra/superpowers/test-driven-development": {
+   "installsDisplayed": "318.5K",
+   "installs": 318500,
+   "repoStarsDisplayed": "339.8K",
+   "repoStars": 339800,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-19",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-19",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-19",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "obra/superpowers/verification-before-completion": {
+   "installsDisplayed": "320.9K",
+   "installs": 320900,
+   "repoStarsDisplayed": "339.8K",
+   "repoStars": 339800,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-16",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "obra/superpowers/subagent-driven-development": {
+   "installsDisplayed": "290.5K",
+   "installs": 290500,
+   "repoStarsDisplayed": "339.8K",
+   "repoStars": 339800,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-12",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-12",
+     "risk": "CRITICAL",
+     "issueCodes": [
+      "E004"
+     ]
+    }
+   ]
+  },
+  "mattpocock/skills/grill-me": {
+   "installsDisplayed": "1.7M",
+   "installs": 1700000,
+   "repoStarsDisplayed": "350.7K",
+   "repoStars": 350700,
+   "firstSeen": "2026-03-13",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "obra/superpowers/using-git-worktrees": {
+   "installsDisplayed": "268.0K",
+   "installs": 268000,
+   "repoStarsDisplayed": "339.8K",
+   "repoStars": 339800,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-12",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-13",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-12",
+     "risk": "CRITICAL",
+     "issueCodes": [
+      "E004"
+     ]
+    }
+   ]
+  },
+  "mattpocock/skills/improve-codebase-architecture": {
+   "installsDisplayed": "1.4M",
+   "installs": 1400000,
+   "repoStarsDisplayed": "350.7K",
+   "repoStars": 350700,
+   "firstSeen": "2026-03-13",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-14",
+     "risk": "CRITICAL",
+     "issueCodes": [
+      "E004",
+      "W011"
+     ]
+    }
+   ]
+  },
+  "mattpocock/skills/tdd": {
+   "installsDisplayed": "1.4M",
+   "installs": 1400000,
+   "repoStarsDisplayed": "350.7K",
+   "repoStars": 350700,
+   "firstSeen": "2026-02-10",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-12",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "mattpocock/skills/handoff": {
+   "installsDisplayed": "1.3M",
+   "installs": 1300000,
+   "repoStarsDisplayed": "350.7K",
+   "repoStars": 350700,
+   "firstSeen": "2026-05-06",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-05",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-06",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-05",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "mattpocock/skills/to-spec": {
+   "installsDisplayed": "935.2K",
+   "installs": 935200,
+   "repoStarsDisplayed": "350.7K",
+   "repoStars": 350700,
+   "firstSeen": "2026-07-02",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-08-19",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-08-19",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-08-19",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "mattpocock/skills/diagnosing-bugs": {
+   "installsDisplayed": "1.1M",
+   "installs": 1100000,
+   "repoStarsDisplayed": "350.7K",
+   "repoStars": 350700,
+   "firstSeen": "2026-06-04",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-07",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-07",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-10-07",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "mattpocock/skills/domain-modeling": {
+   "installsDisplayed": "1.1M",
+   "installs": 1100000,
+   "repoStarsDisplayed": "350.7K",
+   "repoStars": 350700,
+   "firstSeen": "2026-06-04",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-04",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-05",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-04",
+     "risk": "CRITICAL",
+     "issueCodes": [
+      "E004"
+     ]
+    }
+   ]
+  },
+  "mattpocock/skills/git-guardrails-claude-code": {
+   "installsDisplayed": "635.8K",
+   "installs": 635800,
+   "repoStarsDisplayed": "350.7K",
+   "repoStars": 350700,
+   "firstSeen": "2026-02-10",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "addyosmani/agent-skills/code-review-and-quality": {
+   "installsDisplayed": "109.1K",
+   "installs": 109100,
+   "repoStarsDisplayed": "125.5K",
+   "repoStars": 125500,
+   "firstSeen": "2026-02-16",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-03",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-04",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-03",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "addyosmani/agent-skills/spec-driven-development": {
+   "installsDisplayed": "96.3K",
+   "installs": 96300,
+   "repoStarsDisplayed": "125.5K",
+   "repoStars": 125500,
+   "firstSeen": "2026-02-16",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-18",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-19",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-11-18",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "addyosmani/agent-skills/documentation-and-adrs": {
+   "installsDisplayed": "94.8K",
+   "installs": 94800,
+   "repoStarsDisplayed": "125.5K",
+   "repoStars": 125500,
+   "firstSeen": "2026-02-16",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-03",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-04",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-03",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "anthropics/skills/webapp-testing": {
+   "installsDisplayed": "236.9K",
+   "installs": 236900,
+   "repoStarsDisplayed": "209.1K",
+   "repoStars": 209100,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "warn",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-09-14",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "openai/skills/playwright": {
+   "installsDisplayed": "11.6K",
+   "installs": 11600,
+   "repoStarsDisplayed": "30.4K",
+   "repoStars": 30400,
+   "firstSeen": "2026-02-01",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-09-14",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "getsentry/skills/code-review": {
+   "installsDisplayed": "6.2K",
+   "installs": 6200,
+   "repoStarsDisplayed": "1.3K",
+   "repoStars": 1300,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-09-14",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "addyosmani/agent-skills/code-simplification": {
+   "installsDisplayed": "94.5K",
+   "installs": 94500,
+   "repoStarsDisplayed": "125.5K",
+   "repoStars": 125500,
+   "firstSeen": "2026-03-15",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-29",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-29",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-10-29",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "openai/skills/gh-fix-ci": {
+   "installsDisplayed": "12.8K",
+   "installs": 12800,
+   "repoStarsDisplayed": "30.4K",
+   "repoStars": 30400,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-09-15",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "wshobson/agents/python-testing-patterns": {
+   "installsDisplayed": "44.0K",
+   "installs": 44000,
+   "repoStarsDisplayed": "43.9K",
+   "repoStars": 43900,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-31",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-31",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-10-31",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "wshobson/agents/architecture-decision-records": {
+   "installsDisplayed": "29.4K",
+   "installs": 29400,
+   "repoStarsDisplayed": "43.9K",
+   "repoStars": 43900,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-18",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-18",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-10-18",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "getsentry/skills/find-bugs": {
+   "installsDisplayed": "8.5K",
+   "installs": 8500,
+   "repoStarsDisplayed": "1.3K",
+   "repoStars": 1300,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "getsentry/skills/pr-writer": {
+   "installsDisplayed": "4.9K",
+   "installs": 4900,
+   "repoStarsDisplayed": "1.3K",
+   "repoStars": 1300,
+   "firstSeen": "2026-03-05",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-09-15",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "getsentry/skills/agents-md": {
+   "installsDisplayed": "8.4K",
+   "installs": 8400,
+   "repoStarsDisplayed": "1.3K",
+   "repoStars": 1300,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "trailofbits/skills/differential-review": {
+   "installsDisplayed": "13.9K",
+   "installs": 13900,
+   "repoStarsDisplayed": "9.0K",
+   "repoStars": 9000,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-17",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-17",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-17",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "trailofbits/skills/semgrep": {
+   "installsDisplayed": "12.8K",
+   "installs": 12800,
+   "repoStarsDisplayed": "9.0K",
+   "repoStars": 9000,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-24",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-24",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-10-24",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "getsentry/skills/security-review": {
+   "installsDisplayed": "27.2K",
+   "installs": 27200,
+   "repoStarsDisplayed": "1.3K",
+   "repoStars": 1300,
+   "firstSeen": "2026-01-29",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-24",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "fail",
+     "date": "2026-10-24",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-10-24",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "trailofbits/skills/supply-chain-risk-auditor": {
+   "installsDisplayed": "11.8K",
+   "installs": 11800,
+   "repoStarsDisplayed": "9.0K",
+   "repoStars": 9000,
+   "firstSeen": "2026-02-26",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-17",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-17",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-17",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "openai/skills/security-threat-model": {
+   "installsDisplayed": "11.0K",
+   "installs": 11000,
+   "repoStarsDisplayed": "30.4K",
+   "repoStars": 30400,
+   "firstSeen": "2026-02-02",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "trailofbits/skills/property-based-testing": {
+   "installsDisplayed": "10.2K",
+   "installs": 10200,
+   "repoStarsDisplayed": "9.0K",
+   "repoStars": 9000,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-17",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-17",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-17",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "openai/skills/security-best-practices": {
+   "installsDisplayed": "15.2K",
+   "installs": 15200,
+   "repoStarsDisplayed": "30.4K",
+   "repoStars": 30400,
+   "firstSeen": "2026-02-02",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "trailofbits/skills/sharp-edges": {
+   "installsDisplayed": "10.6K",
+   "installs": 10600,
+   "repoStarsDisplayed": "9.0K",
+   "repoStars": 9000,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-17",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "warn",
+     "date": "2026-09-17",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-17",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "cloudflare/security-audit-skill/security-audit": {
+   "installsDisplayed": "155.3K",
+   "installs": 155300,
+   "repoStarsDisplayed": "88.4K",
+   "repoStars": 88400,
+   "firstSeen": "2026-06-18",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-17",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-17",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-17",
+     "risk": "HIGH",
+     "issueCodes": [
+      "W007",
+      "W011",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "addyosmani/agent-skills/security-and-hardening": {
+   "installsDisplayed": "106.0K",
+   "installs": 106000,
+   "repoStarsDisplayed": "125.5K",
+   "repoStars": 125500,
+   "firstSeen": "2026-02-16",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-24",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-25",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-11-24",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "superagent-ai/skills/skill-security": {
+   "installsDisplayed": "39.0K",
+   "installs": 39000,
+   "repoStarsDisplayed": "81",
+   "repoStars": 81,
+   "firstSeen": "2026-06-01",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-06-12",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-06-12",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-06-12",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "anthropics/skills/pdf": {
+   "installsDisplayed": "253.9K",
+   "installs": 253900,
+   "repoStarsDisplayed": "209.1K",
+   "repoStars": 209100,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-11-14",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "anthropics/skills/docx": {
+   "installsDisplayed": "241.7K",
+   "installs": 241700,
+   "repoStarsDisplayed": "209.1K",
+   "repoStars": 209100,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-16",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-16",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-11-16",
+     "risk": "CRITICAL",
+     "issueCodes": [
+      "E004",
+      "W011"
+     ]
+    }
+   ]
+  },
+  "anthropics/skills/pptx": {
+   "installsDisplayed": "281.5K",
+   "installs": 281500,
+   "repoStarsDisplayed": "209.1K",
+   "repoStars": 209100,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-16",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-16",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-11-16",
+     "risk": "CRITICAL",
+     "issueCodes": [
+      "E004",
+      "W011"
+     ]
+    }
+   ]
+  },
+  "anthropics/skills/xlsx": {
+   "installsDisplayed": "221.0K",
+   "installs": 221000,
+   "repoStarsDisplayed": "209.1K",
+   "repoStars": 209100,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-16",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-17",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-11-16",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "anthropics/skills/doc-coauthoring": {
+   "installsDisplayed": "115.2K",
+   "installs": 115200,
+   "repoStarsDisplayed": "209.1K",
+   "repoStars": 209100,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-09-14",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "getsentry/skills/gha-security-review": {
+   "installsDisplayed": "5.5K",
+   "installs": 5500,
+   "repoStarsDisplayed": "1.3K",
+   "repoStars": 1300,
+   "firstSeen": "2026-03-03",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "fail",
+     "date": "2026-09-30",
+     "risk": "CRITICAL",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "warn",
+     "date": "2026-09-30",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-30",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "anthropics/skills/internal-comms": {
+   "installsDisplayed": "96.5K",
+   "installs": 96500,
+   "repoStarsDisplayed": "209.1K",
+   "repoStars": 209100,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-09-15",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "openai/skills/jupyter-notebook": {
+   "installsDisplayed": "6.6K",
+   "installs": 6600,
+   "repoStarsDisplayed": "30.4K",
+   "repoStars": 30400,
+   "firstSeen": "2026-02-01",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "coreyhaines31/marketingskills/copywriting": {
+   "installsDisplayed": "293.1K",
+   "installs": 293100,
+   "repoStarsDisplayed": "66.9K",
+   "repoStars": 66900,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-09",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-10",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-12-09",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "larksuite/cli/lark-doc": {
+   "installsDisplayed": "524.1K",
+   "installs": 524100,
+   "repoStarsDisplayed": "18.4K",
+   "repoStars": 18400,
+   "firstSeen": "2026-03-28",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-09",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-10",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-09",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "coreyhaines31/marketingskills/seo-audit": {
+   "installsDisplayed": "289.3K",
+   "installs": 289300,
+   "repoStarsDisplayed": "66.9K",
+   "repoStars": 66900,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-12",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-11",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "coreyhaines31/marketingskills/content-strategy": {
+   "installsDisplayed": "205.6K",
+   "installs": 205600,
+   "repoStarsDisplayed": "66.9K",
+   "repoStars": 66900,
+   "firstSeen": "2026-01-26",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-12",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-11",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "coreyhaines31/marketingskills/marketing-psychology": {
+   "installsDisplayed": "204.4K",
+   "installs": 204400,
+   "repoStarsDisplayed": "66.9K",
+   "repoStars": 66900,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-10",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-11",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-11-10",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "coreyhaines31/marketingskills/ai-seo": {
+   "installsDisplayed": "193.5K",
+   "installs": 193500,
+   "repoStarsDisplayed": "66.9K",
+   "repoStars": 66900,
+   "firstSeen": "2026-02-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-14",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "makenotion/skills/notion-cli": {
+   "installsDisplayed": "10.7K",
+   "installs": 10700,
+   "repoStarsDisplayed": "193",
+   "repoStars": 193,
+   "firstSeen": "2026-03-17",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "fail",
+     "date": "2026-09-14",
+     "risk": "HIGH",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-09-14",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011",
+      "W012"
+     ]
+    }
+   ]
+  },
+  "coreyhaines31/marketingskills/programmatic-seo": {
+   "installsDisplayed": "183.9K",
+   "installs": 183900,
+   "repoStarsDisplayed": "66.9K",
+   "repoStars": 66900,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-11",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-11",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-11-10",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W012"
+     ]
+    }
+   ]
+  },
+  "openai/skills/linear": {
+   "installsDisplayed": "11.3K",
+   "installs": 11300,
+   "repoStarsDisplayed": "30.4K",
+   "repoStars": 30400,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-09-14",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "coreyhaines31/marketingskills/ad-creative": {
+   "installsDisplayed": "172.0K",
+   "installs": 172000,
+   "repoStarsDisplayed": "66.9K",
+   "repoStars": 66900,
+   "firstSeen": "2026-02-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-11",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011",
+      "W012",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "vercel-labs/agent-skills/writing-guidelines": {
+   "installsDisplayed": "162.7K",
+   "installs": 162700,
+   "repoStarsDisplayed": "36.1K",
+   "repoStars": 36100,
+   "firstSeen": "2026-06-01",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-06-12",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-06-12",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-06-12",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011",
+      "W012"
+     ]
+    }
+   ]
+  },
+  "coreyhaines31/marketingskills/copy-editing": {
+   "installsDisplayed": "187.3K",
+   "installs": 187300,
+   "repoStarsDisplayed": "66.9K",
+   "repoStars": 66900,
+   "firstSeen": "2026-01-19",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-14",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "mvanhorn/last30days-skill/last30days": {
+   "installsDisplayed": "82.2K",
+   "installs": 82200,
+   "repoStarsDisplayed": "85.5K",
+   "repoStars": 85500,
+   "firstSeen": "2026-02-07",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "warn",
+     "date": "2026-12-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-15",
+     "risk": "CRITICAL",
+     "issueCodes": [
+      "E004",
+      "W007",
+      "W011",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "imbad0202/academic-research-skills/academic-paper": {
+   "installsDisplayed": "12.9K",
+   "installs": 12900,
+   "repoStarsDisplayed": "61.0K",
+   "repoStars": 61000,
+   "firstSeen": "2026-03-10",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-16",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-15",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "iannuttall/seo-skills/site-audit": {
+   "installsDisplayed": "8.8K",
+   "installs": 8800,
+   "repoStarsDisplayed": "2",
+   "repoStars": 2,
+   "firstSeen": null,
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-09",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-09",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-09",
+     "risk": "CRITICAL",
+     "issueCodes": [
+      "E004",
+      "W011",
+      "W012",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "k-dense-ai/scientific-agent-skills/literature-review": {
+   "installsDisplayed": "3.0K",
+   "installs": 3000,
+   "repoStarsDisplayed": "60.8K",
+   "repoStars": 60800,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-24",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-21",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-10-21",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011",
+      "W012"
+     ]
+    }
+   ]
+  },
+  "sanity-io/agent-toolkit/seo-aeo-best-practices": {
+   "installsDisplayed": "8.4K",
+   "installs": 8400,
+   "repoStarsDisplayed": "205",
+   "repoStars": 205,
+   "firstSeen": "2026-01-24",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "coreyhaines31/marketingskills/cold-email": {
+   "installsDisplayed": "161.3K",
+   "installs": 161300,
+   "repoStarsDisplayed": "66.9K",
+   "repoStars": 66900,
+   "firstSeen": "2026-02-18",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-12",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-11",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011",
+      "W012",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "k-dense-ai/scientific-agent-skills/statistical-analysis": {
+   "installsDisplayed": "2.9K",
+   "installs": 2900,
+   "repoStarsDisplayed": "60.8K",
+   "repoStars": 60800,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-24",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-24",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-10-24",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "huggingface/skills/huggingface-papers": {
+   "installsDisplayed": "2.7K",
+   "installs": 2700,
+   "repoStarsDisplayed": "11.5K",
+   "repoStars": 11500,
+   "firstSeen": "2026-03-23",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-09-15",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "firecrawl/cli/firecrawl-search": {
+   "installsDisplayed": "86.4K",
+   "installs": 86400,
+   "repoStarsDisplayed": "709",
+   "repoStars": 709,
+   "firstSeen": "2026-03-10",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-22",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-22",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-10-22",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "firecrawl/cli/firecrawl": {
+   "installsDisplayed": "106.2K",
+   "installs": 106200,
+   "repoStarsDisplayed": "709",
+   "repoStars": 709,
+   "firstSeen": "2026-01-21",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-12",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-13",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-11-12",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "mattpocock/skills/research": {
+   "installsDisplayed": "923.8K",
+   "installs": 923800,
+   "repoStarsDisplayed": "350.7K",
+   "repoStars": 350700,
+   "firstSeen": "2026-07-02",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-29",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-29",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-10-29",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "cloudai-x/threejs-skills/threejs-fundamentals": {
+   "installsDisplayed": "45.0K",
+   "installs": 45000,
+   "repoStarsDisplayed": "5.4K",
+   "repoStars": 5400,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-20",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-19",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-10-19",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "cloudai-x/threejs-skills/threejs-animation": {
+   "installsDisplayed": "48.4K",
+   "installs": 48400,
+   "repoStarsDisplayed": "5.4K",
+   "repoStars": 5400,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-22",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-19",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-10-19",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "k-dense-ai/scientific-agent-skills/scientific-writing": {
+   "installsDisplayed": "3.1K",
+   "installs": 3100,
+   "repoStarsDisplayed": "60.8K",
+   "repoStars": 60800,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-29",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-29",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-10-29",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "imbad0202/academic-research-skills/deep-research": {
+   "installsDisplayed": "8.9K",
+   "installs": 8900,
+   "repoStarsDisplayed": "61.0K",
+   "repoStars": 61000,
+   "firstSeen": "2026-03-10",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-15",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "google-gemini/demolab/deep-research": {
+   "installsDisplayed": "6.7K",
+   "installs": 6700,
+   "repoStarsDisplayed": "8.0K",
+   "repoStars": 8000,
+   "firstSeen": "2026-11-27",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-27",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-27",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-11-27",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "cloudai-x/threejs-skills/threejs-shaders": {
+   "installsDisplayed": "42.3K",
+   "installs": 42300,
+   "repoStarsDisplayed": "5.4K",
+   "repoStars": 5400,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-22",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-19",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-10-19",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "cloudai-x/threejs-skills/threejs-postprocessing": {
+   "installsDisplayed": "39.3K",
+   "installs": 39300,
+   "repoStarsDisplayed": "5.4K",
+   "repoStars": 5400,
+   "firstSeen": "2026-01-20",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-10-22",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-10-19",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-10-19",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "majidmanzarpour/threejs-game-skills/threejs-game-director": {
+   "installsDisplayed": "5.9K",
+   "installs": 5900,
+   "repoStarsDisplayed": "3.8K",
+   "repoStars": 3800,
+   "firstSeen": "2026-06-14",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-27",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-27",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-11-27",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "majidmanzarpour/threejs-game-skills/threejs-gameplay-systems": {
+   "installsDisplayed": "6.4K",
+   "installs": 6400,
+   "repoStarsDisplayed": "3.8K",
+   "repoStars": 3800,
+   "firstSeen": "2026-06-14",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-27",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-28",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-11-27",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "majidmanzarpour/threejs-game-skills/threejs-game-ui-designer": {
+   "installsDisplayed": "6.6K",
+   "installs": 6600,
+   "repoStarsDisplayed": "3.8K",
+   "repoStars": 3800,
+   "firstSeen": "2026-06-14",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-27",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-28",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-11-27",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "dgreenheck/webgpu-claude-skill/webgpu-threejs-tsl": {
+   "installsDisplayed": "2.0K",
+   "installs": 2000,
+   "repoStarsDisplayed": "1.3K",
+   "repoStars": 1300,
+   "firstSeen": "2026-01-24",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "donchitos/claude-code-game-studios/art-bible": {
+   "installsDisplayed": "1.1K",
+   "installs": 1100,
+   "repoStarsDisplayed": "43.5K",
+   "repoStars": 43500,
+   "firstSeen": "2026-04-08",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-10",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-11",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-11-10",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "donchitos/claude-code-game-studios/playtest-report": {
+   "installsDisplayed": "1.2K",
+   "installs": 1200,
+   "repoStarsDisplayed": "43.5K",
+   "repoStars": 43500,
+   "firstSeen": "2026-03-01",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-10",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-10",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-11-10",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "stripe/ai/stripe-best-practices": {
+   "installsDisplayed": "108.9K",
+   "installs": 108900,
+   "repoStarsDisplayed": "2.1K",
+   "repoStars": 2100,
+   "firstSeen": "2026-01-21",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-17",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-16",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-17",
+     "risk": "HIGH",
+     "issueCodes": [
+      "W007",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "anthropics/financial-services/earnings-analysis": {
+   "installsDisplayed": "4.0K",
+   "installs": 4000,
+   "repoStarsDisplayed": "41.9K",
+   "repoStars": 41900,
+   "firstSeen": "2026-02-25",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-09-15",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "donchitos/claude-code-game-studios/balance-check": {
+   "installsDisplayed": "1.4K",
+   "installs": 1400,
+   "repoStarsDisplayed": "43.5K",
+   "repoStars": 43500,
+   "firstSeen": "2026-03-01",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-10",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-11",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-11-10",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "anthropics/financial-services/dcf-model": {
+   "installsDisplayed": "3.0K",
+   "installs": 3000,
+   "repoStarsDisplayed": "41.9K",
+   "repoStars": 41900,
+   "firstSeen": "2026-02-25",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "anthropics/financial-services/equity-research": {
+   "installsDisplayed": "3.7K",
+   "installs": 3700,
+   "repoStarsDisplayed": "41.9K",
+   "repoStars": 41900,
+   "firstSeen": "2026-02-25",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "0x0funky/agent-sprite-forge/generate2dsprite": {
+   "installsDisplayed": "614",
+   "installs": 614,
+   "repoStarsDisplayed": "6.9K",
+   "repoStars": 6900,
+   "firstSeen": "2026-04-24",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-08",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-05",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-12-08",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011",
+      "W012"
+     ]
+    }
+   ]
+  },
+  "htdt/godogen/asset-gen": {
+   "installsDisplayed": "611",
+   "installs": 611,
+   "repoStarsDisplayed": "7.7K",
+   "repoStars": 7700,
+   "firstSeen": "2026-07-04",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-11-22",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-11-23",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-11-22",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W012",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "stripe/ai/stripe-projects": {
+   "installsDisplayed": "75.4K",
+   "installs": 75400,
+   "repoStarsDisplayed": "2.1K",
+   "repoStars": 2100,
+   "firstSeen": "2026-03-26",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-12-17",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-12-11",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "fail",
+     "date": "2026-12-11",
+     "risk": "HIGH",
+     "issueCodes": [
+      "W007",
+      "W011",
+      "W009",
+      "W013"
+     ]
+    }
+   ]
+  },
+  "anthropics/financial-services/3-statement-model": {
+   "installsDisplayed": "2.5K",
+   "installs": 2500,
+   "repoStarsDisplayed": "41.9K",
+   "repoStars": 41900,
+   "firstSeen": "2026-03-09",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "warn",
+     "date": "2026-09-15",
+     "risk": "MEDIUM",
+     "issueCodes": [
+      "W011"
+     ]
+    }
+   ]
+  },
+  "anthropics/claude-cookbooks/analyzing-financial-statements": {
+   "installsDisplayed": "422",
+   "installs": 422,
+   "repoStarsDisplayed": "56.4K",
+   "repoStars": 56400,
+   "firstSeen": "2026-01-24",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-14",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "anthropics/claude-cookbooks/creating-financial-models": {
+   "installsDisplayed": "524",
+   "installs": 524,
+   "repoStarsDisplayed": "56.4K",
+   "repoStars": 56400,
+   "firstSeen": "2026-01-26",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-16",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-16",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-16",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  },
+  "anthropics/financial-services/comps-analysis": {
+   "installsDisplayed": "2.7K",
+   "installs": 2700,
+   "repoStarsDisplayed": "41.9K",
+   "repoStars": 41900,
+   "firstSeen": "2026-03-09",
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "slug": "agent-trust-hub",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "SAFE",
+     "issueCodes": []
+    },
+    {
+     "provider": "Socket",
+     "slug": "socket",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": null,
+     "issueCodes": []
+    },
+    {
+     "provider": "Snyk",
+     "slug": "snyk",
+     "status": "pass",
+     "date": "2026-09-15",
+     "risk": "LOW",
+     "issueCodes": []
+    }
+   ]
+  }
+ }
+}

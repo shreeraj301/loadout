@@ -1,0 +1,5 @@
+{ "note": "fixture", "reviewedOn": "2026-12-18",
+  "skills": { "alpha": { "related": [{ "id": "beta", "reason": "Same maker." }], "triggers": ["hover state", "press feedback"], "exclusions": [],
+    "rules": [{ "id": "a-hover", "summary": "Hover transitions stay under 200ms.", "file": "SKILL.md", "line": 8, "expect": "under 200ms" }],
+    "examples": [{ "task": "make the hover state feel snappier", "expect": "fire", "why": "Hover states are its job." }] } },
+  "conflicts": [], "alternatives": { "removed-upstream": {} } }

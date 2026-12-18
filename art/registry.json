@@ -1,0 +1,173 @@
+{
+ "version": 1,
+ "skills": {
+  "frontend-design": {
+   "seal": "/objects/seal0.webp",
+   "mark": "marks/frontend-design.svg",
+   "form": "/objects/form0.webp",
+   "porcelain": {
+    "module": "porcelain/frontend-design.js",
+    "U": 672,
+    "V": 108,
+    "open": true,
+    "turn": [
+     0.02,
+     -0.32,
+     0.1
+    ]
+   },
+   "flower": "/objects/leaf0.webp",
+   "weight": {
+    "file": "/objects/ring.webp",
+    "hook": 0.419
+   }
+  },
+  "taste-skill": {
+   "seal": "/objects/seal1.webp",
+   "mark": "marks/taste-skill.svg",
+   "form": "/objects/form1.webp",
+   "porcelain": {
+    "module": "porcelain/taste-skill.js",
+    "U": 368,
+    "V": 104,
+    "open": false,
+    "turn": [
+     1.54,
+     0.44,
+     0.05
+    ]
+   },
+   "flower": "/objects/leaf1.webp",
+   "weight": {
+    "file": "/objects/shell.webp",
+    "hook": 0.415
+   }
+  },
+  "emil-design-eng": {
+   "seal": "/objects/seal2.webp",
+   "mark": "marks/emil-design-eng.svg",
+   "form": "/objects/form2.webp",
+   "porcelain": {
+    "module": "porcelain/emil-design-eng.js",
+    "U": 240,
+    "V": 96,
+    "open": false,
+    "turn": [
+     1.06,
+     -0.62,
+     0.05
+    ]
+   },
+   "flower": "/objects/leaf2.webp",
+   "weight": {
+    "file": "/objects/stone2.webp",
+    "hook": 0.139
+   }
+  },
+  "gsap-scrolltrigger": {
+   "seal": "/objects/seal3.webp",
+   "mark": "marks/gsap-scrolltrigger.svg",
+   "form": "/objects/form3.webp",
+   "porcelain": {
+    "module": "porcelain/gsap-scrolltrigger.js",
+    "U": 720,
+    "V": 132,
+    "open": true,
+    "turn": [
+     0.05,
+     0,
+     0.03
+    ]
+   },
+   "flower": "/objects/leaf3.webp",
+   "weight": {
+    "file": "/objects/lacquer.webp",
+    "hook": 0.43
+   }
+  },
+  "squeeze": {
+   "seal": "/objects/seal4.webp",
+   "mark": "marks/squeeze.svg",
+   "form": "/objects/form4.webp",
+   "porcelain": {
+    "module": "porcelain/squeeze.js",
+    "U": 696,
+    "V": 92,
+    "open": false,
+    "turn": [
+     1.43,
+     0.84,
+     -0.36
+    ]
+   },
+   "flower": "/objects/leaf4.webp",
+   "weight": {
+    "file": "/objects/silver.webp",
+    "hook": 0.418
+   }
+  },
+  "algorithmic-art": {
+   "seal": "/objects/seal5.webp",
+   "mark": "marks/algorithmic-art.svg",
+   "form": "/objects/form5.webp",
+   "porcelain": {
+    "module": "porcelain/algorithmic-art.js",
+    "U": 560,
+    "V": 280,
+    "open": true,
+    "turn": [
+     0.5,
+     0.35,
+     0.25
+    ]
+   },
+   "flower": "/objects/leaf5.webp",
+   "weight": {
+    "file": "/objects/die.webp",
+    "hook": 0.397
+   }
+  },
+  "fixing-accessibility": {
+   "seal": "/objects/seal6.webp",
+   "mark": "marks/fixing-accessibility.svg",
+   "form": "/objects/form6.webp",
+   "porcelain": {
+    "module": "porcelain/fixing-accessibility.js",
+    "U": 560,
+    "V": 220,
+    "open": false,
+    "turn": [
+     1.05,
+     0.25,
+     0.45
+    ]
+   },
+   "flower": "/objects/leaf6.webp",
+   "weight": {
+    "file": "/objects/puck.webp",
+    "hook": 0.312
+   }
+  },
+  "remotion-best-practices": {
+   "seal": "/objects/seal7.webp",
+   "mark": "marks/remotion-best-practices.svg",
+   "form": "/objects/form7.webp",
+   "porcelain": {
+    "module": "porcelain/remotion-best-practices.js",
+    "U": 360,
+    "V": 700,
+    "open": true,
+    "turn": [
+     0.12,
+     -0.15,
+     0.3
+    ]
+   },
+   "flower": "/objects/leaf7.webp",
+   "weight": {
+    "file": "/objects/top.webp",
+    "hook": 0.444
+   }
+  }
+ }
+}

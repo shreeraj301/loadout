@@ -1,0 +1,10 @@
+{
+ "intro": "Rework an existing interface with a clearer hierarchy, deliberate spacing and sharper typography.",
+ "example": "Make this checkout feel premium",
+ "matcher": "premium|taste|luxury|aesthetic|beautiful|polish",
+ "demo": {
+  "kind": "summary",
+  "title": "Visual hierarchy"
+ },
+ "compare": "frontend-design"
+}

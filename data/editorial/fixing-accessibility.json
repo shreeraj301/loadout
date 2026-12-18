@@ -1,0 +1,14 @@
+{
+ "intro": "Find what keeps people out of an interface, then fix labels, keyboard paths, focus and contrast in place.",
+ "example": "Make this dialog work with a keyboard",
+ "matcher": "accessib|a11y|aria|keyboard|focus|screen ?reader|wcag|contrast",
+ "demo": {
+  "kind": "dialog",
+  "title": "Dialog focus"
+ },
+ "compare": "squeeze",
+ "rules": [
+  "Every control gets a name a screen reader can say.",
+  "Focus never disappears and never gets trapped."
+ ]
+}

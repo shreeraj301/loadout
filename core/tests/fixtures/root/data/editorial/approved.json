@@ -1,0 +1,8 @@
+{ "approvedOn": "2026-12-18", "approvedBy": "Fixture", "note": "Test data only.",
+  "entries": [
+   { "listed": "acme/skills/alpha", "name": "alpha", "pick": "Yes", "domain": "Design", "maker": "Acme", "makerKind": "company", "summary": "Tunes hover and press states.", "note": null, "id": "alpha" },
+   { "listed": "acme/skills/beta-tool", "name": "beta-tool", "pick": "Yes", "domain": "Design", "maker": "Acme", "makerKind": "company", "summary": "Checks palette contrast.", "note": null, "id": "beta", "aliases": ["beta-tool"] },
+   { "listed": "solo/tools/gamma", "name": "gamma", "pick": "Yes", "domain": "Media", "maker": "Solo", "makerKind": "individual", "summary": "Lists image sizes with a script.", "note": null, "id": "gamma" },
+   { "listed": "acme/skills/gone", "name": "gone", "pick": "Yes", "domain": "Design", "maker": "Acme", "makerKind": "company", "summary": "Removed upstream.", "note": null, "id": "gone" },
+   { "listed": "acme/skills/cutme", "name": "cutme", "pick": "Cut", "domain": "Design", "maker": "Acme", "makerKind": "company", "summary": "Cut.", "note": null, "id": "cutme" }
+  ] }

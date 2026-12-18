@@ -1,0 +1,4 @@
+{ "note": "fixture", "checkedOn": "2026-12-18", "locations": {
+  "alpha": { "repo": "acme/skills", "path": "skills/alpha/SKILL.md" },
+  "beta": { "repo": "acme/skills", "path": "skills/beta/SKILL.md" },
+  "gamma": { "repo": "solo/tools", "path": "tools/gamma/SKILL.md" } } }

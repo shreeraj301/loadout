@@ -30,11 +30,17 @@ The production build uses `npm run build` followed by `npm start`. The prebuild 
 | `app/`, `next.config.mjs` | Application shell and direct page routes |
 | `src/session.ts` | Preference schema, ID aliases and route mapping |
 | `src/entrance.ts`, `src/entrance.css` | Gate views, motion, chooser, focus and navigation |
-| `src/bridge.js` | Maps durable identifiers to sample positions. Preserves reading sections, tabs and open details |
+| `src/bridge.js` | Maps the reader's positions to durable IDs. Preserves reading sections, tabs and open details |
 | `src/experience.*` | Interactive reader, four homepages, library, skill details, kit and utilities |
-| `src/catalog.ts` | Review data contract, fixture validation and proposed service interface |
-| `src/sample.json`, `src/fixture.js` | Local preview content and presentation adapter |
-| `ops/assemble.mjs` | Generates the normal browser assets and the portable single HTML |
+| `src/catalog.ts` | Builds and validates the site snapshot from core, data and art; Herbarium's home order; service interface |
+| `src/fixture.js` | Presentation adapter: turns the snapshot into the reader's tables |
+| `core/` | loadout-core: the catalogue (191 records), evidence, refresh pipeline, functions and read-only MCP. Its own `npm ci` and tests |
+| `data/listing.json` | Which skills are on the site and in what order, aliases, focus skill, starting kit, this week's trending three |
+| `data/stats.json` | Installs, stars, first listed and audits per skill, with dates. The only file the daily stats job replaces |
+| `data/editorial/<id>.json` | The site's own copy per skill: intro, example task, matcher, Lab demo, comparison partner |
+| `art/registry.json`, `art/marks/`, `art/porcelain/`, `art/mobile.json` | Art keyed by skill ID: images, seal mark, inspector formula, weight hook; the five weights on the home mobile |
+| `ops/assemble.mjs` | Joins and checks the snapshot, then generates the browser assets and the portable single HTML |
+| `ops/review/` | The review viewer (four sizes, worlds, themes): `npm run preview`, then `npm run review` |
 | `public/objects/` | Embedded typefaces and original imagery for all four directions |
 | `art/` | Blender and C++ source for the new relief, balancing sculpture, moving parts and machined dial |
 | `tests/` | Reproducible route, preference and identity checks |
@@ -47,7 +53,16 @@ The browser stores the chosen experience, last reviewed gate, theme per directio
 
 The normal site loads the reader after choosing an experience and requests art when needed. The portable file embeds the same resources once and creates object URLs on demand. WebGL is optional. The 3D inspector falls back to image inspection where graphics support is unavailable.
 
-## Integrating the core package
+## Adding a skill
+
+A skill is files, never code. With its art made by the loadout-art pipeline:
+
+1. Add its ID to `data/listing.json`. It must exist in `core/data/catalog.json`.
+2. Write `data/editorial/<id>.json`.
+3. Put its four images in `public/objects/`, its mark in `art/marks/<id>.svg`, its inspector formula in `art/porcelain/<id>.js`, and an entry in `art/registry.json`.
+4. `npm run assemble`. Anything missing stops the build and is named. Then `npm test`.
+
+## Integrating the core package (Phase 0 notes)
 
 1. Verify the incoming manifest, schema version, evidence, declared gaps and tests in isolation. Reconcile IDs and aliases with `src/session.ts`. Preserve saved kit identities when the catalogue order changes.
 2. Implement the service adapter at the boundary described in `src/catalog.ts`. Keep the full provider, sync and MCP code on the server. Validate external text and URLs before rendering. The existing fixture renderer expects trusted bundled content.

@@ -1,0 +1,5 @@
+{ "provider": "skills.sh", "retrievedAt": "2026-12-18T09:00:00.000Z",
+  "skills": {
+   "acme/skills/alpha": { "installsDisplayed": "1.2K", "installs": 1200, "repoStarsDisplayed": "40", "repoStars": 40, "firstSeen": "2026-11-01",
+     "audits": [{ "provider": "Snyk", "slug": "snyk", "status": "warn", "date": "2026-12-01", "risk": "MEDIUM", "issueCodes": ["W012"] }] },
+   "acme/skills/beta-tool": { "installsDisplayed": "300", "installs": 300, "repoStarsDisplayed": "40", "repoStars": 40, "firstSeen": "2026-11-05", "audits": [] } } }

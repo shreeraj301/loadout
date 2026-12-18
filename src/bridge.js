@@ -1,5 +1,5 @@
 
-// This bridge owns the only mapping from the five sample indices to durable IDs.
+// This bridge maps the reader's positions to durable IDs; the order comes from data/listing.json.
 // Drafts and search terms stay in memory and are excluded from navigation URLs.
 const inPlaceVisit=visit,localBack=returnPage
 let reading=null
@@ -30,7 +30,7 @@ const reader={
   if(prefs){themes=prefs.themes.slice();still=prefs.still;kit=prefs.kit.map(id=>names.indexOf(id)).filter(j=>j!==-1)}
   if(pos){
    route=Object.hasOwn(labelRoute,pos.route)?pos.route:'home'
-   current=cat.includes(pos.current)?pos.current:2
+   current=cat.includes(pos.current)?pos.current:FOCUS
    if(route==='skill')plant=idx=current
    detailTab=['Label','Changes','Try it'].includes(pos.tab)?pos.tab:'Label'
    path=Array.isArray(pos.path)?pos.path.filter(p=>Array.isArray(p)&&Object.hasOwn(labelRoute,p[0])&&cat.includes(p[1])):[]

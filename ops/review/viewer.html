@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>review: loadout</title>
+<style>
+  /* The review viewer, ported from the portfolio's (5 Dec rule: every review happens here; 9 Dec: every layout from the start).
+     Loadout additions (18 Dec): a world picker and motion on or still. The world and its theme are the visitor's saved
+     preference, so the viewer writes that preference before it loads the frames (same address, same storage).
+     Local only: it lives in ops/, not in the site. */
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column; background: #e6e6e4; font: 13px/1.3 system-ui, sans-serif; color: #e8e8e6; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 16px; background: #1d1d1f; }
+  .bar b { font-weight: 600; margin-right: 4px; }
+  .grp { display: flex; gap: 4px; }
+  button, select, input { font: inherit; min-height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid #4a4a4d; background: none; color: #bdbdbf; cursor: pointer; }
+  button[aria-pressed='true'] { color: #fff; border-color: #fff; }
+  select { border-radius: 8px; color: #e8e8e6; background: #2a2a2c; }
+  input { border-radius: 8px; width: 210px; cursor: text; color: #e8e8e6; background: #2a2a2c; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .size { color: #8e8e90; margin-left: auto; }
+  .stage { flex: 1; min-height: 0; overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: 20px; }
+  .frame { flex: none; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .12), 0 20px 50px rgb(0 0 0 / .14); transform-origin: top center; }
+  .frame.phone { border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 10px #1d1d1f, 0 24px 60px rgb(0 0 0 / .25); margin-top: 10px; }
+  iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .stage.all { display: grid; grid-template-columns: auto auto; justify-content: center; align-content: start; gap: 28px 20px; }
+  .cell { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .cell span { color: #6b6b6b; font-size: 12px; }
+  .cell .box { overflow: hidden; }
+</style>
+</head>
+<body>
+  <div class="bar" role="toolbar" aria-label="preview options">
+    <b>review</b>
+    <span class="grp" data-g="dev"><button data-dev="desktop" aria-pressed="true">desktop 1440</button><button data-dev="laptop" aria-pressed="false">laptop 1280</button><button data-dev="tablet" aria-pressed="false">tablet 834</button><button data-dev="phone" aria-pressed="false">phone 390</button><button data-dev="all" aria-pressed="false">all four</button></span>
+    <span class="grp" data-g="world"><button data-world="-1" aria-pressed="false">entrance</button><button data-world="0" aria-pressed="true">blind emboss</button><button data-world="1" aria-pressed="false">porcelain</button><button data-world="2" aria-pressed="false">herbarium</button><button data-world="3" aria-pressed="false">equilibrium</button></span>
+    <span class="grp" data-g="theme"><button data-theme="default" aria-pressed="true">world's own</button><button data-theme="day" aria-pressed="false">light</button><button data-theme="night" aria-pressed="false">dark</button></span>
+    <span class="grp" data-g="still"><button data-still="0" aria-pressed="true">motion</button><button data-still="1" aria-pressed="false">still</button></span>
+    <select id="page" aria-label="page"></select>
+    <input id="path" aria-label="any path" placeholder="or type a path, then enter" />
+    <span class="size" id="size"></span>
+  </div>
+  <div class="stage" id="stage"><div class="frame" id="frame"><iframe id="view" title="the site"></iframe></div></div>
+<script>
+  const BASE = location.origin; // serve.mjs passes every other path to the site on :4420
+  const SKILLS = __SKILLS__;
+  const PAGES = [['/', 'home'], ['/library', 'library'], ...SKILLS.map((id) => ['/skills/' + id, 'skill: ' + id]),
+    ['/kit', 'kit'], ['/test', 'task tester'], ['/rules', 'rules'], ['/map', 'map'], ['/duel', 'duel'], ['/scan', 'stack scan'], ['/nope', '404']];
+  const DEV = { desktop: [1440, 900], laptop: [1280, 800], tablet: [834, 1112], phone: [390, 844] };
+  const KEY = 'loadout:visitor:1', OWN = [false, true, true, false]; // each world's own theme: night or not
+  let s = { dev: 'desktop', world: '0', theme: 'default', still: '0', path: '/' };
+  try { s = Object.assign(s, JSON.parse(localStorage.getItem('review') || '{}')); } catch (e) {}
+  // a link can set the view: /?path=/library&dev=all&world=2&theme=night&still=1
+  { const q = new URLSearchParams(location.search); ['path', 'dev', 'world', 'theme', 'still'].forEach((k) => { if (q.get(k)) s[k] = q.get(k); }); }
+  if (!DEV[s.dev] && s.dev !== 'all') s.dev = 'desktop';
+  if (!['-1', '0', '1', '2', '3'].includes(s.world)) s.world = '0';
+  const frame = document.getElementById('frame'), view = document.getElementById('view'), stage = document.getElementById('stage'), sel = document.getElementById('page');
+  const press = (g, v) => document.querySelectorAll(`[data-g=${g}] button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[g] === v)));
+  const save = () => { try { localStorage.setItem('review', JSON.stringify(s)); } catch (e) {} };
+  const options = () => { sel.innerHTML = PAGES.map(([v, t]) => `<option value="${v}">${t}</option>`).join('') + '<option value="">other path</option>'; };
+  const pick = () => { sel.value = PAGES.some(([v]) => v === s.path) ? s.path : ''; };
+  // The world, its theme and motion are the visitor's saved preference: write it before the frames load.
+  const prefer = () => {
+    let p = {}; try { p = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+    const w = Number(s.world);
+    const themes = Array.isArray(p.themes) && p.themes.length === 4 ? p.themes.slice() : OWN.slice();
+    if (w >= 0) themes[w] = s.theme === 'default' ? OWN[w] : s.theme === 'night';
+    const next = { version: 1, mode: w, gate: typeof p.gate === 'number' ? p.gate : 1, kit: Array.isArray(p.kit) ? p.kit : undefined, themes, still: s.still === '1' };
+    if (!next.kit) delete next.kit;
+    try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (e) {}
+  };
+  const fit = () => {
+    const [w, h] = DEV[s.dev];
+    const k = Math.min(1, (stage.clientWidth - 40) / w, s.dev === 'phone' ? (stage.clientHeight - 60) / h : 1);
+    const height = s.dev === 'phone' ? h : Math.max(h, (stage.clientHeight - 40) / k);
+    frame.style.width = w + 'px'; frame.style.height = height + 'px';
+    frame.style.transform = k < 1 ? `scale(${k})` : '';
+    frame.style.marginBottom = k < 1 ? `${-(1 - k) * height}px` : '';
+    document.getElementById('size').textContent = `${w} × ${Math.round(height)}${k < 1 ? `, shown at ${Math.round(k * 100)}%` : ''}`;
+  };
+  const ORDER = ['desktop', 'laptop', 'tablet', 'phone'];
+  const four = () => {
+    stage.classList.add('all'); stage.innerHTML = '';
+    const k = Math.min(1, (stage.clientWidth - 60) / (DEV.desktop[0] + DEV.laptop[0]));
+    const u = new URL(s.path, BASE);
+    ORDER.forEach((d) => {
+      const [w, h] = DEV[d], c = document.createElement('div'); c.className = 'cell';
+      c.innerHTML = `<span>${d} ${w}</span>`;
+      const box = document.createElement('div'); box.className = 'box'; box.style.width = w * k + 'px'; box.style.height = h * k + 'px';
+      const f = document.createElement('div'); f.className = 'frame' + (d === 'phone' ? ' phone' : ''); f.style.width = w + 'px'; f.style.height = h + 'px'; f.style.transform = `scale(${k})`; f.style.transformOrigin = 'top left'; f.style.margin = 0;
+      const i = document.createElement('iframe'); i.title = `the site at ${d} width`; i.src = u.href; f.appendChild(i); box.appendChild(f); c.appendChild(box); stage.appendChild(c);
+    });
+    document.getElementById('size').textContent = `four layouts, shown at ${Math.round(k * 100)}%`;
+  };
+  const sync = () => { press('dev', s.dev); press('world', s.world); press('theme', s.theme); press('still', s.still); options(); pick(); };
+  const load = () => {
+    save(); prefer(); sync();
+    if (s.dev === 'all') { four(); return; }
+    if (stage.classList.contains('all')) { stage.classList.remove('all'); stage.innerHTML = ''; stage.appendChild(frame); }
+    frame.classList.toggle('phone', s.dev === 'phone');
+    fit();
+    view.src = new URL(s.path, BASE).href;
+  };
+  document.querySelectorAll('[data-dev]').forEach((b) => (b.onclick = () => { s.dev = b.dataset.dev; load(); }));
+  document.querySelectorAll('[data-world]').forEach((b) => (b.onclick = () => { s.world = b.dataset.world; load(); }));
+  document.querySelectorAll('[data-theme]').forEach((b) => (b.onclick = () => { s.theme = b.dataset.theme; load(); }));
+  document.querySelectorAll('[data-still]').forEach((b) => (b.onclick = () => { s.still = b.dataset.still; load(); }));
+  sel.onchange = (e) => { if (e.target.value) { s.path = e.target.value; load(); } else document.getElementById('path').focus(); };
+  document.getElementById('path').onkeydown = (e) => { if (e.key === 'Enter' && e.target.value.trim()) { s.path = e.target.value.trim().replace(/^(?!\/)/, '/'); load(); } };
+  // Links and world switches inside the frame: keep the bar in step with where the frame went.
+  view.addEventListener('load', () => {
+    try {
+      const w = view.contentWindow;
+      const track = () => {
+        s.path = w.location.pathname;
+        try { const p = JSON.parse(localStorage.getItem(KEY) || '{}'); if (typeof p.mode === 'number') s.world = String(p.mode); } catch (e) {}
+        save(); press('world', s.world); pick();
+      };
+      track();
+      w.addEventListener('popstate', track);
+      const push = w.history.pushState, replace = w.history.replaceState;
+      w.history.pushState = function () { const r = push.apply(this, arguments); setTimeout(track); return r; };
+      w.history.replaceState = function () { const r = replace.apply(this, arguments); setTimeout(track); return r; };
+    } catch (e) {}
+  });
+  addEventListener('resize', () => (s.dev === 'all' ? four() : fit()));
+  load();
+</script>
+</body>
+</html>

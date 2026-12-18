@@ -1,10 +1,10 @@
 
 
 const $=s=>document.getElementById(s),all=s=>document.querySelectorAll(s),min=Math.min,max=Math.max,lim=(v,a=0,b=1)=>min(b,max(a,v)),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
-const pics=['/objects/form0.webp','/objects/form1.webp','/objects/form2.webp','/objects/form3.webp','/objects/form4.webp','/objects/form5.webp','/objects/form6.webp','/objects/form7.webp'],studies=['Blind Emboss','Porcelain','Herbarium','Equilibrium'],ids=['emboss','objects','garden','balance']
+const pics=sampleRows.map(r=>r.art.form),studies=['Blind Emboss','Porcelain','Herbarium','Equilibrium'],ids=['emboss','objects','garden','balance']
 const sample='redo my pricing page so it feels premium',qBrand='Loadout',pane=$('pane')
-let mode=-1,themes=[false,true,true,false],night=false,still=matchMedia('(prefers-reduced-motion: reduce)').matches,kit=[0,1,2,3,4],task='',hover=-1,active='',clock=0,last=0,raf=0,dirty=true,mx=0,my=0,tx=0,ty=0
-const hits=()=>skills.map((s,j)=>s[6].test(task)?j:-1).filter(j=>j>=0),clash=()=>kit.includes(0)&&kit.includes(1)&&/premium/i.test(task),tok=v=>v.toFixed(1)+'k',cost=()=>kit.reduce((v,j)=>v+skills[j][4],0)
+let mode=-1,themes=[false,true,true,false],night=false,still=matchMedia('(prefers-reduced-motion: reduce)').matches,kit=snapshot.startingKit.map(at).filter(j=>j>=0),task='',hover=-1,active='',clock=0,last=0,raf=0,dirty=true,mx=0,my=0,tx=0,ty=0
+const hits=()=>skills.map((s,j)=>s[6].test(task)?j:-1).filter(j=>j>=0),CLASH=(j=>j<0?null:{pair:[j,at(sampleRows[j].clash.with)],word:sampleRows[j].clash.word,label:sampleRows[j].clash.label})(sampleRows.findIndex(r=>r.clash&&at(r.clash.with)>=0)),clashed=()=>!!CLASH&&CLASH.pair.every(j=>kit.includes(j)),clash=()=>clashed()&&new RegExp(CLASH.word,'i').test(task),tok=v=>v.toFixed(1)+'k',cost=()=>kit.reduce((v,j)=>v+skills[j][4],0),loaded=()=>kit.reduce((v,j)=>v+(sampleRows[j].tokens.always??0),0),heft=()=>kit.reduce((v,j)=>v+weightOf(j),0)
 function prog(el,vert,frag,points){
  const gl=el.getContext('webgl',{alpha:false,antialias:true,depth:false,preserveDrawingBuffer:true,powerPreference:'low-power'})
  if(!gl)return null
@@ -58,7 +58,7 @@ function dunes(){
  let h=hover>=0?hover:hits()[0],c=$('relief'),f=h!=null?(h+.5)/skills.length:-.5
  beam+=((still||f<0||beam<0)?1:.1)*(f-beam)
  if(earth){
- fit(c,1.65);let {gl,u}=earth;gl.viewport(0,0,c.width,c.height);gl.uniform1f(u('dark'),+night);gl.uniform1f(u('t'),clock);gl.uniform1f(u('amount'),cost()/9.6);gl.uniform1f(u('focus'),beam);gl.uniform1fv(u('tones[0]'),skills.map((_,i)=>hits().includes(i)?1:0));gl.uniform2f(u('mouse'),mx,my);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)
+ fit(c,1.65);let {gl,u}=earth;gl.viewport(0,0,c.width,c.height);gl.uniform1f(u('dark'),+night);gl.uniform1f(u('t'),clock);gl.uniform1f(u('amount'),heft()/9.6);gl.uniform1f(u('focus'),beam);gl.uniform1fv(u('tones[0]'),skills.map((_,i)=>hits().includes(i)?1:0));gl.uniform2f(u('mouse'),mx,my);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)
  }else{
  if(!dirty)return
  let a=c.getContext('2d');c.width=min(1728,innerWidth*1.5);c.height=Math.round(c.width*.63)
@@ -88,13 +88,8 @@ window.addEventListener('resize',()=>{dirty=true;place()})
 const icon=(s,size=20,b=24,style='')=>`<svg width="${size}" height="${size}" viewBox="0 0 ${b} ${b}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${style}>${s}</svg>`,P=d=>'<path d="'+d+'"/>',circle=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`,rep=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const glyph=(name,size)=>icon(({sun:circle(12,12,4)+rep(8,i=>'<g transform="rotate('+i*45+' 12 12)">'+P('M12 2v2')+'</g>'),moon:P('M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z'),left:P('M15 6l-6 6 6 6'),right:P('M9 6l6 6-6 6'),arrow:P('M4 12h16m-7-7 7 7-7 7'),up:P('M12 20V4m-7 7 7-7 7 7'),search:circle(10.5,10.5,7)+P('m16 16 5 5'),play:P('M6 4l13 8-13 8Z'),pause:P('M8 5v14M16 5v14'),add:P('M5 12h14M12 5v14'),minus:P('M5 12h14'),check:P('M4 12l5 5L20 6'),close:P('M5 5l14 14M19 5 5 19'),menu:P('M2 9h20M2 15h20'),out:P('M5 19 19 5M5 5h14v14'),copy:'<rect x="8" y="8" width="13" height="13" rx="3"/>'+P('M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1'),kit:P('M3 8l9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 17l9 5 9-5')})[name],size)
 function seal(j,size=24){
- const n=[8,6,12,5,7,0,0,0][j]
- if(j===6)return icon(rep(10,i=>{const a=i*Math.PI/5;return [[0,0],[1,1]].map(([c,r])=>'<circle cx="'+(16+11*Math.cos(a)+(c-.5)*2.6*Math.sin(a)-(1-r)*2.6*Math.cos(a)).toFixed(2)+'" cy="'+(16+11*Math.sin(a)-(c-.5)*2.6*Math.cos(a)-(1-r)*2.6*Math.sin(a)).toFixed(2)+'" r="1.25" fill="currentColor" stroke="none"/>').join('')})+circle(16,16,2.4),size,32)
- if(j===7)return icon(rep(7,i=>'<g transform="rotate('+(150-i*17)+' 16 16)" opacity="'+(.3+i*.1).toFixed(2)+'"><ellipse cx="16" cy="7.6" rx="2.3" ry="6.4" fill="currentColor" stroke="none"/></g>'),size,32)
- if(j===5)return icon(rep(34,i=>{const r=2.05*Math.sqrt(i+1),a=i*2.39996;return '<circle cx="'+(16+r*Math.cos(a)).toFixed(2)+'" cy="'+(16+r*Math.sin(a)).toFixed(2)+'" r="'+(.55+i*.028).toFixed(2)+'" fill="currentColor" stroke="none"/>'}),size,32)
- if(j===-1)return icon(circle(16,16,13)+P('M11 16h10M16 11v10'),size,32,'stroke-dasharray="2.4 2.4"')
- let form=['<path d="M16 14L12 4L18 1L19 13Z" fill="currentColor" stroke="none"/>','<ellipse cx="16" cy="9" rx="4.6" ry="7.6" stroke-width="1.9"/>','<path d="M16 10V2" stroke-width="3"/>','<path d="M15 17C5 5 20 -7 18 14L18 15Z" stroke-width="1.8"/>','<path d="M16 13Q28 -1 13 4L16 13" fill="currentColor" stroke="none"/>'][j]
- return icon(rep(n,i=>'<g transform="rotate('+360*i/n+' 16 16)">'+form+'</g>'),size,32)
+ if(j<0)return icon(circle(16,16,13)+P('M11 16h10M16 11v10'),size,32,'stroke-dasharray="2.4 2.4"')
+ return sampleRows[j].art.mark.replace('<svg','<svg width="'+size+'" height="'+size+'"')
 }
 function crest(size){return `<svg width="${size}" height="${size*.8}" viewBox="0 0 64 52" aria-hidden="true">${rep(6,i=>`<path fill="currentColor" d="M${2+i*8.4} 46 l${5+i*2} -${13+i*5.8} q.5 -1.7 2.3 -1.7h5.6l-${5.5+i*2} ${14+i*5.8}q-.5 1.4 -2 1.4h-5.6Z"/>`)}</svg>`}
 const lettering=`<svg width="100" height="26" viewBox="0 0 110 28" fill="none" stroke="currentColor" stroke-width="3.65" aria-label="Loadout"><path d="M2 3v21h13M47 12c0-6-12-6-12 0m12-1v13m0-11c0 3-13 0-13 7 0 6 12 5 13-2M65 2v22M87 8v10c0 9 11 7 11-1m0-9v16M105 3v16q0 5 5 5M101 9h10"/><ellipse cx="24" cy="16" rx="7" ry="8"/><ellipse cx="58.4" cy="16" rx="6.6" ry="8"/><ellipse cx="76" cy="16" rx="7" ry="8"/></svg>`
@@ -114,19 +109,19 @@ $('task').innerHTML=entry('ask','')
 $('task').onsubmit=e=>{e.preventDefault();if(!task.trim())updateTask(sample);openPane('test')}
 function syncArt(){
  let hs=hits()
- calc=skills.map((s,j)=>(kit.includes(j)?(.28+s[4]*.24):-.64)+(hs.includes(j)?.84:0)+(j===hover?.62:0))
+ calc=skills.map((s,j)=>(kit.includes(j)?(.28+weightOf(j)*.24):-.64)+(hs.includes(j)?.84:0)+(j===hover?.62:0))
  let empty=skills.findIndex((s,j)=>!kit.includes(j))
  $('dock').innerHTML=rep(6,i=>{
  let j=kit[i]??-1,n=j===-1?(i===kit.length&&empty>=0?'Add '+skills[empty][0]:'Browse library'):skills[j][0]
  return `<button aria-label="${n}" data-focus="${j}" class="${j<0?'nil':hs.includes(j)?'hit':''}" onclick="${j===-1?(i===kit.length&&empty>=0?'toggle('+empty+')':"openPane('library')"):'skill('+j+')'}">${j<0?glyph('add',20):seal(j,26)}<span>${n}</span></button>`})
- $('example').innerHTML=task.trim()?(clash()?'Clash on “premium”':hs.length?hs.length+' match'+(hs.length>1?'es':''):'No match')+glyph('arrow',14):'Will it fire? '+glyph('out',12)
+ $('example').innerHTML=task.trim()?(clash()?'Clash on “'+CLASH.word+'”':hs.length?hs.length+' match'+(hs.length>1?'es':''):'No match')+glyph('arrow',14):'Will it fire? '+glyph('out',12)
  $('example').onclick=()=>task.trim()?openPane('test'):tryExample()
  all('[data-focus]').forEach(b=>{b.onpointerenter=b.onfocus=()=>light(+b.dataset.focus);b.onpointerleave=b.onblur=()=>light(-1)})
  dirty=true
 }
 function light(j){
  hover=j;let hs=hits()
- calc=skills.map((s,i)=>(kit.includes(i)?.28+s[4]*.24:-.64)+(hs.includes(i)?.84:0)+(i===j?.62:0))
+ calc=skills.map((s,i)=>(kit.includes(i)?.28+weightOf(i)*.24:-.64)+(hs.includes(i)?.84:0)+(i===j?.62:0))
  dirty=true
 }
 let idx=0,pan=0,startX=null,dragging=false,downT
@@ -160,14 +155,13 @@ stage.onpointerup=e=>{
  else place()
 }
 stage.onpointercancel=()=>{dragging=false;pan=0;place()}
-const artwork={"flower0": "/objects/leaf0.webp", "flower1": "/objects/leaf1.webp", "flower2": "/objects/leaf2.webp", "flower3": "/objects/leaf3.webp", "flower4": "/objects/leaf4.webp", "lacquer": "/objects/lacquer.webp", "ring": "/objects/ring.webp", "shell": "/objects/shell.webp", "silver": "/objects/silver.webp", "stone2": "/objects/stone2.webp", "flower5": "/objects/leaf5.webp", "die": "/objects/die.webp", "flower6": "/objects/leaf6.webp", "flower7": "/objects/leaf7.webp", "puck": "/objects/puck.webp", "top": "/objects/top.webp"};
-const flowers=skills.map((_,j)=>artwork['flower'+j]),pad=i=>String(i+1).padStart(2,'0')
-let plant=0,spin=0,track=0,playing=false,dragDial=false
+const flowers=sampleRows.map(r=>r.art.flower),pad=i=>String(i+1).padStart(2,'0')
+let plant=Math.max(0,at(snapshot.home[0])),spin=0,track=0,playing=false,dragDial=false
 // Herbarium's home index holds at most ten skills, each with its flower. The rest live in the Library.
-const HOME_MAX=10,homeSet=()=>skills.map((_,j)=>j).slice(0,HOME_MAX),homeStep=v=>{const h=homeSet(),k=h.indexOf(plant);return h[((k<0?0:k)+v+h.length)%h.length]}
+const HOME_MAX=10,HOME=snapshot.home.map(at),homeSet=()=>HOME.slice(0,HOME_MAX),homeStep=v=>{const h=homeSet(),k=h.indexOf(plant);return h[((k<0?0:k)+v+h.length)%h.length]}
 function newFrames(){
  if(mode===2)$('bloom').innerHTML=homeSet().map(j=>'<img src="'+flowers[j]+'" data-j="'+j+'" alt="" draggable="false" class="'+(j===plant?'visible':'')+'">').join('')
- $('book').style.setProperty('--rows',homeSet().length);$('book').innerHTML=homeSet().map(j=>[skills[j][0],j]).map(([name,j])=>`<button data-j="${j}" aria-label="View ${name}" onpointerenter="if(event.pointerType==='mouse')grow(${j})" onfocus="grow(${j})" onclick="if(innerWidth>760)skill(${j});else grow(${j})"><strong>${pad(j)}</strong><span>${name}</span>${glyph('out',20)}</button>`).join('')
+ $('book').style.setProperty('--rows',homeSet().length);$('book').innerHTML=homeSet().map((j,k)=>[skills[j][0],j,k]).map(([name,j,k])=>`<button data-j="${j}" aria-label="View ${name}" onpointerenter="if(event.pointerType==='mouse')grow(${j})" onfocus="grow(${j})" onclick="if(innerWidth>760)skill(${j});else grow(${j})"><strong>${pad(k)}</strong><span>${name}</span>${glyph('out',20)}</button>`).join('')
  $('bloom').onclick=()=>grow(homeStep(1))
 
  if(mode===3)mobileBuild();
@@ -182,16 +176,15 @@ function grow(j){
 let ba=[0,0,0],vel=[0,0,0],sw=skills.map(()=>0),sv=skills.map(()=>0),pin=-1,bx,by,distance,pressed,rotating=false
 // The mobile holds the original five weights and never grows. Entries after the fifth only give
 // the image and hook point for that skill's weight on its library and skill pages.
-const MOBILE=5
-const pendula=[[224,160,345,226,'ring',.419],[398,177,308,138,'shell',.415],[808,310,452,212,'stone2',.139],[363,526,667,176,'lacquer',.43],[651,550,691,192,'silver',.418],[0,0,0,184,'die',.397],[0,0,0,150,'puck',.312],[0,0,0,200,'top',.444]]
+const SLOTS_MOBILE=snapshot.mobile,MOB=SLOTS_MOBILE.map(s=>at(s.id)),MOBILE=MOB.length
 function mobileBuild(){
  function disk(x,y,r=6){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#steel)"/>'}
  function beam(x1,y1,x2,y2,x3,y3){return '<path class="rod" d="M'+x1+' '+y1+'L'+x2+' '+y2+'"/>'+disk(x3,y3,8)+disk(x1,y1)+disk(x2,y2)}
- function pend(j){
- let [x,y,cy,w,img,gap]=pendula[j],fy=cy-w*gap
- return `<g id="swing${j}" class="current" tabindex="0" role="button" aria-label="${skills[j][0]}" onpointerdown="grab(event,${j})" onpointerenter="if(event.pointerType==='mouse')mobileLabel(${j})" onpointerleave="if(pin<0)mobileLabel(-1)" onfocus="mobileLabel(${j})" onblur="mobileLabel(-1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggle(${j})}">
+ function pend(i){
+ let {x,y,cy,w}=SLOTS_MOBILE[i],j=MOB[i],img=sampleRows[j].art.weight,gap=sampleRows[j].art.hook,fy=cy-w*gap
+ return `<g id="swing${i}" class="current" tabindex="0" role="button" aria-label="${skills[j][0]}" onpointerdown="grab(event,${i})" onpointerenter="if(event.pointerType==='mouse')mobileLabel(${i})" onpointerleave="if(pin<0)mobileLabel(-1)" onfocus="mobileLabel(${i})" onblur="mobileLabel(-1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggle(${j})}">
  <path class="wire" d="M${x} ${y}V${fy}"/><circle cx="${x}" cy="${fy}" r="4" class="hook"/>${disk(x,fy+1,3)}
- <g class="weight" id="weight${j}"><image x="${x-w/2}" y="${cy-w/2}" width="${w}" height="${w}" preserveAspectRatio="xMidYMid meet" href="${artwork[img]}"/></g>
+ <g class="weight" id="weight${i}"><image x="${x-w/2}" y="${cy-w/2}" width="${w}" height="${w}" preserveAspectRatio="xMidYMid meet" href="${img}"/></g>
  <circle class="focusring" fill="transparent" cx="${x}" cy="${cy}" r="${w*.42}"/></g>`
  }
  $('hanger').innerHTML=`<svg id="kinetic" viewBox="0 0 1000 900" preserveAspectRatio="xMidYMid meet">
@@ -203,11 +196,12 @@ function mobileBuild(){
  <g id="linkb"><path class="wire" d="M733 209V326"/><g id="rodb">${beam(503,375,808,310,733,326)}${pend(2)}
  <g id="linkc"><path class="wire" d="M503 375V538"/><g id="rodc">${beam(363,526,651,550,503,538)}${pend(3)}${pend(4)}</g></g></g></g></g></svg>`
 }
-function mobileLabel(j){
- let label=$('hoverName');label.hidden=j<0;if(j<0)return
+function mobileLabel(i){
+ let label=$('hoverName');label.hidden=i<0;if(i<0)return
+ const j=MOB[i]
  label.textContent=skills[j][0]+ ' · '+tok(skills[j][4])+' est.'
- let r=$('weight'+j).getBoundingClientRect()
- label.style.left=lim(r.left+r.width/2,112,innerWidth-112)+'px';label.style.top=min(innerHeight-112,r.top+r.height*(j===2?.68:.94))+'px'
+ let r=$('weight'+i).getBoundingClientRect()
+ label.style.left=lim(r.left+r.width/2,112,innerWidth-112)+'px';label.style.top=min(innerHeight-112,r.top+r.height*(i===2?.68:.94))+'px'
 }
 function grab(e,j){
  if(e.button!==0)return
@@ -221,16 +215,16 @@ document.addEventListener('pointermove',e=>{
  vel[pin<2?0:pin===2?1:2]+=lim((e.clientY-by)*.008,-.45,.45)
  mobileLabel(pin)}
  }})
-window.addEventListener('pointerup',e=>{if(pin>=0){let j=pin;pin=-1;if(distance<=6)toggle(j);mobileLabel(-1)}dragDial=false})
+window.addEventListener('pointerup',e=>{if(pin>=0){let i=pin;pin=-1;if(distance<=6)toggle(MOB[i]);mobileLabel(-1)}dragDial=false})
 window.addEventListener('pointercancel',()=>{pin=-1;dragDial=false;mobileLabel(-1)})
 function mobileScene(){
  if(!$('kinetic'))mobileBuild();
- let a=kit.map(i=>skills[i][4]);let t=cost()
+ let t=cost()
  $('counter').innerHTML='<strong>'+tok(t)+'</strong><small>tokens · est.</small><i>'+rep(6,i=>'<b class="'+(i<kit.length?'on':'')+'"></b>')+'</i>'
- for(let i=0;i<MOBILE;i++){$('weight'+i).toggleAttribute('data-out',!kit.includes(i));$('swing'+i).setAttribute('aria-pressed',kit.includes(i))}
+ for(let i=0;i<MOBILE;i++){$('weight'+i).toggleAttribute('data-out',!kit.includes(MOB[i]));$('swing'+i).setAttribute('aria-pressed',kit.includes(MOB[i]))}
 }
 function moveMobile(dt){
- let m=skills.map((s,i)=>kit.includes(i)?0:s[4]),t=clock
+ let m=MOB.map(j=>kit.includes(j)?0:weightOf(j)),t=clock
  let target=[m[0]*1.25+.65*m[1]-1.5*m[2]-.65*m[3]-.9*m[4],m[3]*1.5+m[4]*1.2-1.9*m[2],m[3]*4.8-m[4]*7.2]
  for(let i=0;i<3;i++){
  if(still){ba[i]=target[i];vel[i]=0;continue}
@@ -240,8 +234,8 @@ function moveMobile(dt){
  let rot=(name,a,x,y)=>$(name).setAttribute('transform','rotate('+a+' '+x+' '+y+')')
  let [a,b,c]=ba
  rot('roda',a,538,190);rot('linkb',-a,733,209);rot('rodb',b,733,326);rot('linkc',-b,503,375);rot('rodc',c,503,538)
- for(let j=0;j<5;j++){
- let [x,y]=pendula[j]
+ for(let j=0;j<MOBILE;j++){
+ let {x,y}=SLOTS_MOBILE[j]
  if(still)sw[j]=sv[j]=0
  else if(pin!==j){let equilibrium=1.25*Math.sin(t*(.71+.075*j)+j*1.37)+mx*1.3+vel[j<2?0:j===2?1:2]*.14
  sv[j]+=(equilibrium-sw[j])*(21+2*j)*dt;sv[j]*=Math.exp(-dt*1.74);sw[j]+=sv[j]*dt}
@@ -283,7 +277,7 @@ function motion(){still=!still;tx=ty=mx=my=0;document.body.classList.toggle('fro
 window.addEventListener('resize',()=>{if(mode===2)grow(plant);})
 newFrames()
 
-const command=j=>j===4?'npx skills add https://github.com/shreeraj301/claude-skills/tree/main/plugins/squeeze/skills/squeeze':'npx skills add '+skills[j][5]+' --skill '+(j===1?'design-taste-frontend':skills[j][0]),whole=()=>kit.map(command).join(' && ')
+const command=j=>sampleRows[j].install||'npx skills add '+skills[j][5]+' --skill '+skills[j][0],whole=()=>kit.map(command).join(' && ')
 const kv=(n,v)=>'<div class="kv"><span>'+n+'</span><span>'+v+'</span></div>'
 function show(title,body,wide=''){
  const opened=pane.open;pane.className=wide;pane.innerHTML='<div class="heading spread"><h2 id="paneTitle">'+title+'</h2>'+btn('Close','closePane()',glyph('close',18))+'</div>'+body
@@ -339,12 +333,12 @@ document.addEventListener('keydown',e=>{
 const spinEnabled='WebGL2RenderingContext' in window
 const cat=skills.map((_,j)=>j), pages=$('pages'), names=skills.map(s=>s[0])
 const prevDesign=design,prevOpen=openPane,prevNav=nav,prevToggle=toggle,prevUpdate=updateTask
-let route='home',current=2,query='',category='All',order='Installs',partners=[0,1],phrase='',stackText='',gardenFocus=0
+let route='home',current=FOCUS,query='',category='All',order='Installs',partners=[0,at(sampleRows[0].compare)],phrase='',stackText='',gardenFocus=0
 let path=[],detailTab='Label',lastRoute='',focusGroup='',inspectOff=()=>{}
 const labelRoute={home:'Home',library:'Library',skill:'Skill',test:'Will it fire?',map:'Clash map',rules:'Rules',duel:'Duel',scan:'Stack scan',kit:'Kit'}
 const goTo=(key,label=labelRoute[key],cl='',extra='')=>btn(label,`visit('${key}')`,label+extra,cl)
 const link=(u,label)=>`<a class="outside" href="${u}" target="_blank" rel="noopener noreferrer">${label}${glyph('out',14)}</a>`
-const pic=(j,m=mode)=>[medals[j],pics[j],flowers[j],artwork[pendula[j][4]]][m]
+const pic=(j,m=mode)=>[medals[j],pics[j],flowers[j],sampleRows[j].art.weight][m]
 const img=(j,cl='',m=mode)=>`<img alt="" draggable="false" class="pic ${cl}" src="${pic(j,m)}">`
 const mark=(j,size=24)=>`<span class="imprint" style="rotate:${[...stamps[j]].reduce((v,c)=>v+c.charCodeAt(0),0)%32}deg">${seal(j,size)}</span>`
 const equip=(j,large=false)=>{const on=kit.includes(j);return btn((on?'Remove ':'Equip ')+names[j]+(on?' from kit':''),`toggle(${j})`,glyph(on?large?'check':'minus':'add',16)+(large?(on?'Equipped':'Equip') :''),large?'xbtn '+(on?'':'solid'):'disc '+(on?'on':'off'))}
@@ -417,14 +411,16 @@ window.addEventListener('scroll',()=>{document.querySelectorAll('.transit').forE
 
 function choices(){
  let terms=query.trim().toLowerCase().split(/\s+/)
- return cat.filter(j=>(category==='All'||category===records[j][1]||category==='Equipped'&&kit.includes(j))&&terms.every(q=>[...skills[j].slice(0,4),skills[j][5],j===1?'design-taste-frontend':'',...records[j].slice(1,4)].join(' ').toLowerCase().includes(q))).sort((a,b)=>order==='Lightest'?skills[a][4]-skills[b][4]:order==='Name'?names[a].localeCompare(names[b]):a-b)
+ return cat.filter(j=>(category==='All'||category===records[j][1]||category==='Equipped'&&kit.includes(j))&&terms.every(q=>[...skills[j].slice(0,4),skills[j][5],...sampleRows[j].aliases,...records[j].slice(1,4)].join(' ').toLowerCase().includes(q))).sort((a,b)=>order==='Lightest'?skills[a][4]-skills[b][4]:order==='Name'?names[a].localeCompare(names[b]):a-b)
 }
 function setFilter(v){
  category=v;renderPage()
 }
 function queryChange(value){query=value;$('shelf').innerHTML=libraryItems();$('clearLib').hidden=!query;$('numLib').textContent=choices().length}
 function look(){return `<label class="locate">${glyph('search',20)}<input type="search" id="find" spellcheck="false" autocomplete="off" value="${esc(query)}" aria-label="Search skills" placeholder="Search skills or makers" oninput="queryChange(this.value)"><button type="button" title="Clear" id="clearLib" ${query?'':'hidden'} onclick="queryChange('');$('find').value='';$('find').focus()">${glyph('close',16)}</button></label>`}
-function facets(){return `<div class="facets"><div class="filters">${['All','Design','Motion','Testing','Equipped'].map(k=>btn(k,`setFilter('${k}')`,k,category===k?'chosen':'')).join('')}</div><label class="sortby">${icon(P('M5 5v14m-4-4 4 4 4-4M18 19V5m-4 4 4-4 4 4'),16)}<select aria-label="Sort skills" onchange="order=this.value;queryChange(query)">${['Installs','Lightest','Name'].map(k=>`<option ${order===k?'selected':''}>${k}</option>`).join('')}</select></label></div>`}
+// filters are the catalogue's domains present in the listing, most common first
+const FILTERS=['All',...Object.entries(records.reduce((m,r)=>(m[r[1]]=(m[r[1]]||0)+1,m),{})).sort((a,b)=>b[1]-a[1]).map(([k])=>k),'Equipped']
+function facets(){return `<div class="facets"><div class="filters">${FILTERS.map((k,i)=>btn(esc(k),`setFilter(FILTERS[${i}])`,esc(k),category===k?'chosen':'')).join('')}</div><label class="sortby">${icon(P('M5 5v14m-4-4 4 4 4-4M18 19V5m-4 4 4-4 4 4'),16)}<select aria-label="Sort skills" onchange="order=this.value;queryChange(query)">${['Installs','Lightest','Name'].map(k=>`<option ${order===k?'selected':''}>${k}</option>`).join('')}</select></label></div>`}
 function renderLibrary(){
  let title=`<h1>Library<sup id="numLib">${choices().length}</sup></h1>`,panel=`<div id="shelf">${libraryItems()}</div>`
  return `<div class="directory wrap">${mode===2?`<div class="fieldhead">${title}${look()}${facets()}</div>${panel}`:`<div class="libhead">${title}${look()}${mode===3?goTo('kit',tok(cost())+' in kit','toCost',glyph('out',16)):''}</div>${facets()}${panel}`}${dockTools()}</div>`
@@ -444,7 +440,7 @@ function libraryItems(){
  if(!set.includes(gardenFocus))gardenFocus=set[0]
  return `<div class="ledger">${each((j,n,m)=>`<div data-id="${j}" class="${j===gardenFocus?'held':''}" onpointerenter="if(event.pointerType==='mouse')leafOver(${j})" onfocusin="leafOver(${j})">${open(j,`<small>${pad(j)}</small>${img(j,'leaflet')}<span>${n}<small>${m}</small></span>${glyph('out',20)}`)}${equip(j)}</div>`)}</div><div class="fieldfigure">${each((j,n,m)=>`<button data-id="${j}" title="${n}" tabindex="${j===gardenFocus?0:-1}" class="${j===gardenFocus?'held':''}" onclick="skill(${j})">${img(j)}<span>Fig. ${pad(j)} 　${m}</span></button>`)}</div>`
  }
- return `<div class="balanceRack" style="--per:${perRow(set.length)}">${each((j,n,m,a,r,t)=>`<div class="scaleEntry" style="--drop:${Math.round(t*10)*4}px;--idx:${j};--wt:${t};--hook:${(0.5-pendula[j][5])*100}%">${open(j,`<span class="weightCase"><span class="suspended">${img(j)}</span></span><span class="reading">${tok(t)} <small>est.</small></span><span class="ruler"><i style="width:${t*25}%"></i></span><strong>${n}</strong><small>${m}</small>`)}${equip(j)}</div>`)}</div>`
+ return `<div class="balanceRack" style="--per:${perRow(set.length)}">${each((j,n,m,a,r,t)=>`<div class="scaleEntry" style="--drop:${Math.round(weightOf(j)*10)*4}px;--idx:${j};--wt:${weightOf(j)};--hook:${(0.5-sampleRows[j].art.hook)*100}%">${open(j,`<span class="weightCase"><span class="suspended">${img(j)}</span></span><span class="reading">${tok(t)} <small>est.</small></span><span class="ruler"><i style="width:${weightOf(j)*25}%"></i></span><strong>${n}</strong><small>${m}</small>`)}${equip(j)}</div>`)}</div>`
 }
 // up to five in one row, then two balanced rows
 const perRow=n=>n<=5?Math.max(1,n):Math.ceil(n/2)
@@ -455,44 +451,48 @@ function cta(j=-1){
 function commandLine(j=-1){
  return j===-1&&!kit.length?'':`<details id="code"><summary>Install command</summary><code>${esc(j<0?whole():command(j))}</code></details>`
 }
-function duelOf(j){partners=[j,[1,0,3,2,0,0,4,3][j]];visit('duel')}
+function duelOf(j){partners=[j,at(sampleRows[j].compare)];visit('duel')}
 function testPhrase(j){updateTask(j<0?sample:records[j][3]);visit('test')}
 function descHead(j){
  let [name,maker,a,r]=skills[j]
  return `<div class="authorship">${mark(j,20)}${link('https://github.com/'+skills[j][5],maker)}</div><h1>${name}</h1><p class="intro">${records[j][2]}</p><div class="actset">${cta(j)}${equip(j,true)}</div>${commandLine(j)}`
 }
+function auditSummary(j){
+ const a=sampleRows[j].audits.map(x=>x.status),count=(v,w)=>{const k=a.filter(x=>x===v).length;return k?k+' '+w+(k>1&&w!=='pass'?'s':''):''}
+ return a.length?[count('Pass','pass'),count('Fail','fail'),count('Warning','warning')].filter(Boolean).join(', '):'Not listed'
+}
 function labelTable(j){
  const [,maker,n,s,t]=skills[j],[date,,,,ship,shell,network,audit]=records[j]
- let summary=!audit.length?'Not listed':audit.filter(v=>v==='Pass').length+' pass'+(audit.includes('Fail')?', 1 fail':'')+(audit.includes('Warning')?', 1 warning':'')
- const always=sampleRows[j].tokens.baseline
- return `<div class="facts">${kv('Installs',n)}${kv('Repo stars',s)}${kv('First seen',link(directory[j],date))}${kv('Always loaded',always+' tokens est.')}${kv('On trigger','+ '+tok(t-always/1000)+' tokens est.')}${kv('Ships',ship)}${kv('Shell',shell)}${kv('Network',network)}${audit.length?`<details class="audit"><summary>Security <span>${summary} ${glyph('right',14)}</span></summary>${audit.map((s,i)=>kv(['Gen Agent Trust Hub','Socket','Snyk'][i],s)).join('')}${link(directory[j],'View audits')}</details>`:kv('Security','Not listed')}</div>`
+ let summary=auditSummary(j)
+ const {always,fires}=sampleRows[j].tokens
+ return `<div class="facts">${kv('Installs',n)}${kv('Repo stars',s)}${kv('First seen',link(directory[j],date))}${kv('Always loaded',always==null?'Not measured':always+' tokens est.')}${kv('On trigger',fires==null?'Not measured':'+ '+tok(fires/1000)+' tokens est.')}${kv('Ships',ship)}${kv('Shell',shell)}${kv('Network',network)}${audit.length?`<details class="audit"><summary>Security <span>${summary} ${glyph('right',14)}</span></summary>${sampleRows[j].audits.map(a=>kv(a.provider,a.status)).join('')}${link(directory[j],'View audits')}</details>`:kv('Security','Not listed')}</div>`
 }
 function chronology(j){
- return `<div class="timeline"><h3>${j===3?'Repository changes':'What changed'}</h3>${changes[j].map(([date,title,url])=>`<a href="${url}" target="_blank" rel="noopener"><span>${date}</span><span>${title}</span>${glyph('out',14)}</a>`).join('')}</div>`
+ return `<div class="timeline"><h3>What changed</h3>${changes[j].map(([date,title,url])=>`<a href="${url}" target="_blank" rel="noopener"><span>${date}</span><span>${title}</span>${glyph('out',14)}</a>`).join('')}</div>`
 }
 function scenarios(j){
  return `<div class="trythis"><h3>Try a task</h3>${btn('Test this task',`testPhrase(${j})`,records[j][3]+glyph('arrow',16))}${btn('Before and after','lab('+j+')','Before &amp; after '+glyph('out',14),'sampleAction underline')}</div>`
 }
-function related(j){let k=[1,0,3,2,0,0,4,3][j];return `<div class="relations">${btn('Compare these skills',`duelOf(${j})`,'Duel with '+names[k]+glyph('arrow',16),'underline')}${goTo('kit','View kit','underline',glyph('kit',16))}</div>`}
+function related(j){let k=at(sampleRows[j].compare);return `<div class="relations">${btn('Compare these skills',`duelOf(${j})`,'Duel with '+names[k]+glyph('arrow',16),'underline')}${goTo('kit','View kit','underline',glyph('kit',16))}</div>`}
 function detailImage(j){
- return `<button class="viewer" aria-label="Inspect ${names[j]}" onclick="inspect(${j})"><span class="specArt" style="--hook:${(0.5-pendula[j][5])*100}%">${img(j)}</span><span class="inspectIcon">${icon(circle(10.5,10.5,7)+P('m16 5 5 5M8 10.5h5M10.5 8v5'),16)}${mode===1&&spinEnabled?'Inspect in 3D':'Inspect'}</span></button>`
+ return `<button class="viewer" aria-label="Inspect ${names[j]}" onclick="inspect(${j})"><span class="specArt" style="--hook:${(0.5-sampleRows[j].art.hook)*100}%">${img(j)}</span><span class="inspectIcon">${icon(circle(10.5,10.5,7)+P('m16 5 5 5M8 10.5h5M10.5 8v5'),16)}${mode===1&&spinEnabled?'Inspect in 3D':'Inspect'}</span></button>`
 }
 function detailTabs(j){return `<div class="dTabs">${['Label','Changes','Try it'].map(v=>btn(v,`detailTab='${v}';renderPage()`,v,detailTab===v?'chosen':'')).join('')}</div>`+(detailTab==='Changes'?chronology(j):detailTab==='Try it'?scenarios(j):labelTable(j))}
 function renderDetail(){
  let j=current,[n,m,a,r,t]=skills[j]
  const back=`<div class="detailNav">${path.at(-1)?.[0]==='library'?returnLink():goTo('library','Library','xback',glyph('out',14))}${btn('Compare with another skill',`duelOf(${j})`,'Duel '+glyph('out',14),'xback')}</div>`, art=detailImage(j)
- let body=mode===0?`<div class="stampHero">${art}<div>${descHead(j)}</div></div><div class="spreadsheet"><div><h3>Skill label</h3>${labelTable(j)}</div><div>${scenarios(j)}${chronology(j)}${related(j)}</div></div>`:mode===1?`<div class="objectStudy"><div class="artColumn">${art}</div><article>${descHead(j)}${detailTabs(j)}${related(j)}</article></div>`:mode===2?`<div class="folioStudy"><div class="artColumn">${art}<i>Fig. ${pad(j)}</i></div><article>${descHead(j)}${scenarios(j)}<h3>Skill label</h3>${labelTable(j)}${chronology(j)}${related(j)}</article></div>`:`<div class="loadStudy"><article>${descHead(j)}${scenarios(j)}${labelTable(j)}${chronology(j)}${related(j)}</article><div class="artColumn">${art}<div class="weightMeasure"><div>${tok(t)}<small> tokens est.</small></div><div class="ruler"><i style="width:${t*100/12}%"></i></div><div class="pair"><span>${Math.round(t*100/12)}% of budget</span><span>12k</span></div></div></div></div>`
+ let body=mode===0?`<div class="stampHero">${art}<div>${descHead(j)}</div></div><div class="spreadsheet"><div><h3>Skill label</h3>${labelTable(j)}</div><div>${scenarios(j)}${chronology(j)}${related(j)}</div></div>`:mode===1?`<div class="objectStudy"><div class="artColumn">${art}</div><article>${descHead(j)}${detailTabs(j)}${related(j)}</article></div>`:mode===2?`<div class="folioStudy"><div class="artColumn">${art}<i>Fig. ${pad(j)}</i></div><article>${descHead(j)}${scenarios(j)}<h3>Skill label</h3>${labelTable(j)}${chronology(j)}${related(j)}</article></div>`:`<div class="loadStudy"><article>${descHead(j)}${scenarios(j)}${labelTable(j)}${chronology(j)}${related(j)}</article><div class="artColumn">${art}<div class="weightMeasure"><div>${tok(t)}<small> tokens est.</small></div><div class="ruler"><i style="width:${weightOf(j)*25}%"></i></div><div class="pair"><span>${sampleRows[j].tokens.always??0} always loaded</span><span>+ ${tok((sampleRows[j].tokens.fires??0)/1000)} on trigger</span></div></div></div></div>`
  return `<div class="wrap profile">${back}${body}</div>`
 }
 
 
 const listSkill=(j,meta='',action=true)=>`<div class="xline">${btn('Open '+names[j],`skill(${j})`,img(j)+`<span>${names[j]}<small>${meta||skills[j][1]}</small></span>`)}${action?equip(j):glyph('right',16)}</div>`
-function budget(){return `<div class="pair totals"><div>${tok(cost())}<small> / 12k tokens est.</small></div><small>${kit.length} / 6 slots</small></div><div class="budget">${kit.map(j=>`<span style="width:${100*skills[j][4]/12}%" title="${names[j]}"></span>`).join('')}</div>`}
+function budget(){const all=cost()||1;return `<div class="pair totals"><div>${tok(cost())}<small> tokens if all fire</small></div><small>${kit.length} / 6 slots</small></div><div class="budget">${kit.map(j=>`<span style="width:${100*skills[j][4]/all}%" title="${names[j]}"></span>`).join('')}</div><small class="loadedNote">${loaded()} tokens always loaded · estimates</small>`}
 function renderKit(){
  const next=cat.find(j=>!kit.includes(j))
  const extra=next===undefined?goTo('library','Browse library','vacant',glyph('add',16)):btn('Add '+names[next],`toggle(${next})`,'Add '+names[next]+glyph('add',16),'vacant')
  let kitart=mode===3?`<div id="hangSpot"></div>`:`<div class="arrangement">${Array.from({length:6},(_,i)=>kit[i]==null?btn('Browse skills',`visit('library')`,seal(-1,36),'spare'):btn(names[kit[i]],`skill(${kit[i]})`,img(kit[i]))).join('')}</div>`
- return `<div class="wrap kitpage"><div class="kitVisual"><h1>Your kit</h1>${kitart}${budget()}</div><div class="kitEdit">${kit.map(j=>listSkill(j,tok(skills[j][4])+' tokens est.')).join('')}${extra}<div class="kitBottom">${kit.includes(0)&&kit.includes(1)?btn('Resolve clash',`visit('map')`,'Clash on “feels premium” '+glyph('out',16),'clashlink'):goTo('test','Will it fire?','underline',glyph('arrow',16))}${cta()}</div>${commandLine()}${dockTools()}</div></div>`
+ return `<div class="wrap kitpage"><div class="kitVisual"><h1>Your kit</h1>${kitart}${budget()}</div><div class="kitEdit">${kit.map(j=>listSkill(j,tok(skills[j][4])+' tokens est.')).join('')}${extra}<div class="kitBottom">${clashed()?btn('Resolve clash',`visit('map')`,'Clash on “'+CLASH.label+'” '+glyph('out',16),'clashlink'):goTo('test','Will it fire?','underline',glyph('arrow',16))}${cta()}</div>${commandLine()}${dockTools()}</div></div>`
 }
 function utility(k,body,extra=''){
  return `<div class="wrap utility ${k}"><div class="utilityhead"><h1>${labelRoute[k]}</h1><div class="utilityLinks">${['rules','test','map','duel','scan'].filter(v=>v!==k).map(v=>goTo(v,labelRoute[v],'underline')).join('')}</div>${extra}</div><div class="workbench">${body}</div></div>`
@@ -500,13 +500,13 @@ function utility(k,body,extra=''){
 function renderTest(){
  return utility('test',`<form class="entry" onsubmit="event.preventDefault();$('question').blur()">${entry('question',task)}</form><div id="xresult" aria-live="polite">${trial()}</div><div class="pair minor"><small>Local keyword preview</small>${goTo('kit','View kit','underline',glyph('out',16))}</div>`)
 }
-function useTask(j){updateTask(j<0?sample:j<skills.length?records[j][3]:'');$('question').value=task}
+function useTask(j){updateTask(j===-1?sample:j>=0&&j<skills.length?records[j][3]:'');$('question').value=task}
 function trial(){
  let h=hits(),inKit=h.filter(j=>kit.includes(j)),other=h.filter(j=>!kit.includes(j))
- if(!task.trim())return [-1,2,3,4].map(j=>btn('Test example',`useTask(${j})`,(j===-1?sample:records[j][3])+glyph('arrow',16),'trigger')).join('')
- let msg=clash()?btn('View clash',`visit('map')`,'Clash on “feels premium”'+glyph('arrow',16),'clashlink'):inKit.length?inKit.length+(inKit.length===1?' skill':' skills')+' would fire':'No match in your kit'
+ if(!task.trim())return [-1,...kit.slice(0,3)].map(j=>btn('Test example',`useTask(${j})`,(j===-1?sample:records[j][3])+glyph('arrow',16),'trigger')).join('')
+ let msg=clash()?btn('View clash',`visit('map')`,'Clash on “'+CLASH.label+'”'+glyph('arrow',16),'clashlink'):inKit.length?inKit.length+(inKit.length===1?' skill':' skills')+' would fire':'No match in your kit'
  const list=ids=>ids.map(j=>listSkill(j,'“'+esc(task.match(skills[j][6])?.[0]||'')+'”')).join('')
- return `<div class="pair resulthead">${msg}${btn('Clear task','useTask(99)','Clear','underline')}</div>${list(inKit)}${other.length?'<h3>Available in Library</h3>'+list(other):''}`
+ return `<div class="pair resulthead">${msg}${btn('Clear task','useTask(-2)','Clear','underline')}</div>${list(inKit)}${other.length?'<h3>Available in Library</h3>'+list(other):''}`
 }
 function ruleList(){
  let q=phrase.toLowerCase().trim()
@@ -516,8 +516,9 @@ function renderRules(){
  return utility('rules',`<label class="locate">${glyph('search',16)}<input type="search" aria-label="Search rules" placeholder="Search rules" value="${esc(phrase)}" oninput="phrase=this.value;$('ruledata').innerHTML=ruleList()"></label><div id="ruledata">${ruleList()}</div>`)
 }
 function renderMap(){
- let shared=[0,1].filter(j=>kit.includes(j))
- return utility('map',`<div class="conflict"><div>${[0,1].map(j=>`<article class="${kit.includes(j)?'included':'absent'}">${btn('Open '+names[j],`skill(${j})`,img(j)+names[j])}${equip(j,true)}</article>`).join('')}</div><div class="join"></div>${btn('Test the phrase','testPhrase(-1)','“feels premium” '+glyph('arrow',16))}<p>${shared.length===2?'Both skills would fire.':shared.length===1?'Only '+names[shared[0]]+' would fire.':'Neither skill is equipped.'}</p></div><div class="pair">${btn('Compare','duelOf(0)','Compare '+glyph('out',16),'underline')}${goTo('kit','View kit','xbtn solid')}</div>`)
+ if(!CLASH)return utility('map','<p>No clashes between listed skills.</p>')
+ let shared=CLASH.pair.filter(j=>kit.includes(j))
+ return utility('map',`<div class="conflict"><div>${CLASH.pair.map(j=>`<article class="${kit.includes(j)?'included':'absent'}">${btn('Open '+names[j],`skill(${j})`,img(j)+names[j])}${equip(j,true)}</article>`).join('')}</div><div class="join"></div>${btn('Test the phrase','testPhrase(-1)','“'+CLASH.label+'” '+glyph('arrow',16))}<p>${shared.length===2?'Both skills would fire.':shared.length===1?'Only '+names[shared[0]]+' would fire.':'Neither skill is equipped.'}</p></div><div class="pair">${btn('Compare',`duelOf(${CLASH.pair[0]})`,'Compare '+glyph('out',16),'underline')}${goTo('kit','View kit','xbtn solid')}</div>`)
 }
 function setPeer(i,j){
  if(partners[1-i]===j)partners.reverse();else partners[i]=j
@@ -525,10 +526,10 @@ function setPeer(i,j){
 }
 function renderDuel(){
  let cards=partners.map((j,i)=>`<article><select aria-label="Skill ${i+1}" onchange="setPeer(${i},+this.value)">${names.map((n,k)=>`<option value="${k}" ${k===j?'selected':''}>${n}</option>`).join('')}</select>${btn('Open '+names[j],`skill(${j})`,img(j),'duelArt')}${equip(j,true)}<p>${skills[j][7]}</p></article>`).join('')
- let data=['Maker','Installs','Repo stars','Tokens est.','Security','Ships'].map((v,i)=>`<div class="duelRow"><small>${v}</small>`+partners.map(j=>`<span>${[skills[j][1],skills[j][2],skills[j][3],tok(skills[j][4]),records[j][7].includes('Fail')?'1 fail, 1 warning':records[j][7].includes('Warning')?'1 warning':j===4?'Not listed':'3 pass',records[j][4]][i]}</span>`).join('')+'</div>').join('')
+ let data=['Maker','Installs','Repo stars','Tokens est.','Security','Ships'].map((v,i)=>`<div class="duelRow"><small>${v}</small>`+partners.map(j=>`<span>${[skills[j][1],skills[j][2],skills[j][3],tok(skills[j][4]),auditSummary(j),records[j][4]][i]}</span>`).join('')+'</div>').join('')
  return utility('duel',`<div class="faceoff">${cards}</div>${data}<div class="pair minor">${goTo('library','Library','underline',glyph('out',16))}${goTo('kit','View kit','underline',glyph('out',16))}</div>`)
 }
-function scanHits(){return cat.filter(j=>stackText.toLowerCase().includes(names[j])||j===1&&/design-taste-frontend/i.test(stackText))}
+function scanHits(){const t=stackText.toLowerCase();return cat.filter(j=>[names[j],...sampleRows[j].aliases].some(n=>t.includes(n.toLowerCase())))}
 function stackResult(){
  let found=scanHits()
  if(!stackText.trim())return ''
@@ -544,13 +545,13 @@ const simpleKit=renderKit
 renderKit=function(){
  if(mode===0||mode===3)return simpleKit()
  let next=cat.find(j=>!kit.includes(j))
- const points=[[12,48,42,-36],[27,28,44,-12],[51,14,52,1],[73,36,50,22],[46,52,46,6]]
- const kitControl=()=>`<div class="kitBottom">${kit.includes(0)&&kit.includes(1)?btn('See clash',`visit('map')`,'Clash on “feels premium”'+glyph('out',16),'clashlink'):goTo('test','Will it fire?','underline',glyph('out',16))}${cta()}</div>${commandLine()}`
+ const points=[[12,48,42,-36],[27,28,44,-12],[51,14,52,1],[73,36,50,22],[46,52,46,6],[62,4,40,16]]
+ const kitControl=()=>`<div class="kitBottom">${clashed()?btn('See clash',`visit('map')`,'Clash on “'+CLASH.label+'”'+glyph('out',16),'clashlink'):goTo('test','Will it fire?','underline',glyph('out',16))}${cta()}</div>${commandLine()}`
  if(mode===1)return `<div class="wrap kitShelf"><div class="pair"><h1>Your kit</h1><div class="shelfBudget">${budget()}</div></div><div class="collectionKit">${Array.from({length:6},(_,i)=>{
  let j=kit[i]
  return j===undefined?`<div class="unused">${i===kit.length&&next!==undefined?btn('Add '+names[next],`toggle(${next})`,seal(-1,48)+names[next]):goTo('library','Library','',seal(-1,40))}</div>`:`<article>${btn('View '+names[j],`skill(${j})`,`<span class="sculpt">${img(j)}</span><span>${names[j]}</span><small>${tok(skills[j][4])} tokens est.</small>`)}${equip(j)}</article>`}).join('')}</div><div class="shelfActions">${kitControl()}</div></div>`
- let forms=cat.map(j=>{
- const [x,y,size,rot]=points[j]
+ let forms=kit.map((j,i)=>{
+ const [x,y,size,rot]=points[i]
  return `<button aria-label="${names[j]}" title="${names[j]}" style="left:${x}%;top:${y}%;width:${size}%;rotate:${rot}deg" class="${kit.includes(j)?'picked':''}" onclick="skill(${j})" ${kit.includes(j)?'':'disabled'}>${img(j)}</button>`
  }).join('')
  return `<div class="wrap kitpage bouquet"><div class="kitVisual"><div class="flowersKit">${forms}${!kit.length?goTo('library','Browse skills','underline',glyph('out',16)):''}</div></div><div class="kitEdit"><h1>Your kit</h1>${budget()}${kit.map(j=>listSkill(j,tok(skills[j][4])+' tokens est.')).join('')}${next!==undefined?btn('Add '+names[next],`toggle(${next})`,'Add '+names[next]+glyph('add',16),'vacant'):goTo('library','Browse library','vacant',glyph('add',16))}${kitControl()}</div></div>`
@@ -560,17 +561,17 @@ renderKit=function(){
 let testStage='after',testWidth=42,drawerOpen=false
 function sampleDemo(j) {
  const after=testStage==='after',large=testWidth>64
- let example=[
- `<div class="mock-cover">${img(1,'',2)}<strong>Flowers<br> at night</strong><span>Field notes</span></div>`,
- `<div class="mock-summary">${img(0,'',1)}<div><strong>Porcelain</strong><span>Unglazed stoneware</span></div><span class="mAction">Reserve ${glyph('arrow',14)}</span></div>`,
- `<button type="button" class="drawerControl" aria-expanded="${drawerOpen}" onclick="drawerOpen=!drawerOpen;this.setAttribute('aria-expanded',drawerOpen);this.parentNode.classList.toggle('pushed',drawerOpen)">${glyph('menu',20)} Menu</button><div class="mock-drawer"><span>Collection</span><span>Journal</span><span>About</span></div>`,
- `<div class="mock-slider" style="--position:${after?testWidth/100:Math.round(testWidth/50)/2}">${[0,1,3].map(k=>img(k,'',1)).join('')}</div>`,
- `<div class="mock-window" style="width:${52+testWidth*.48}%"><div class="mock-strip ${large?'':'narrow'}"><strong>Collection</strong><span>Exhibits　 Journal　 About</span>${glyph('menu',20)}</div>${img(2,'',1)}</div>`,
- `<div class="mock-seed"><svg class="loose" viewBox="0 0 100 100" aria-label="Unseeded dots">${rep(89,()=>'<circle cx="'+(8+Math.random()*84).toFixed(1)+'" cy="'+(8+Math.random()*84).toFixed(1)+'" r="1.6"/>')}</svg><svg class="seeded" viewBox="0 0 100 100" aria-label="Seeded dots">${rep(89,i=>{const r=4.6*Math.sqrt(i+.5),a=i*2.39996;return '<circle cx="'+(50+r*Math.cos(a)).toFixed(1)+'" cy="'+(50+r*Math.sin(a)).toFixed(1)+'" r="'+(.8+i*.016).toFixed(2)+'"/>'})}</svg><span>Seed 1597</span></div>`,
- `<div class="mock-dialog"><div class="dlg"><div class="dlgHead"><strong>Delete draft?</strong><span class="xclose">${glyph('close',16)}<em>Close dialog</em></span></div><p>This removes it from every device.</p><div class="dlgActs"><span class="dBtn first">Cancel</span><span class="dBtn">Delete</span></div></div><span class="dNote">Tab</span></div>`,
- `<div class="mock-frames">${rep(13,i=>{const t=i/12,jit=[0,.02,-.05,.07,0,-.08,.05,0,.09,-.04,.03,-.06,0][i],e=t<.5?2*t*t:1-2*(1-t)*(1-t),x=8+84*t,y=74-56*Math.sin(Math.PI*e);return '<i style="--x:'+x.toFixed(1)+'%;--y:'+y.toFixed(1)+'%;--jx:'+(8+84*(t+jit)).toFixed(1)+'%;--o:'+(.25+.75*t).toFixed(2)+'"></i>'})}<span>Frame ${pad(11)} of 13</span></div>`
- ][j]
- return `<div class="labFrame ${after?'polished':''} ${drawerOpen?'pushed':''} demo${j}">${example}</div>`
+ let example={
+ cover:`<div class="mock-cover">${img(1,'',2)}<strong>Flowers<br> at night</strong><span>Field notes</span></div>`,
+ summary:`<div class="mock-summary">${img(0,'',1)}<div><strong>Porcelain</strong><span>Unglazed stoneware</span></div><span class="mAction">Reserve ${glyph('arrow',14)}</span></div>`,
+ drawer:`<button type="button" class="drawerControl" aria-expanded="${drawerOpen}" onclick="drawerOpen=!drawerOpen;this.setAttribute('aria-expanded',drawerOpen);this.parentNode.classList.toggle('pushed',drawerOpen)">${glyph('menu',20)} Menu</button><div class="mock-drawer"><span>Collection</span><span>Journal</span><span>About</span></div>`,
+ slider:`<div class="mock-slider" style="--position:${after?testWidth/100:Math.round(testWidth/50)/2}">${[0,1,3].map(k=>img(k,'',1)).join('')}</div>`,
+ window:`<div class="mock-window" style="width:${52+testWidth*.48}%"><div class="mock-strip ${large?'':'narrow'}"><strong>Collection</strong><span>Exhibits　 Journal　 About</span>${glyph('menu',20)}</div>${img(2,'',1)}</div>`,
+ seed:`<div class="mock-seed"><svg class="loose" viewBox="0 0 100 100" aria-label="Unseeded dots">${rep(89,()=>'<circle cx="'+(8+Math.random()*84).toFixed(1)+'" cy="'+(8+Math.random()*84).toFixed(1)+'" r="1.6"/>')}</svg><svg class="seeded" viewBox="0 0 100 100" aria-label="Seeded dots">${rep(89,i=>{const r=4.6*Math.sqrt(i+.5),a=i*2.39996;return '<circle cx="'+(50+r*Math.cos(a)).toFixed(1)+'" cy="'+(50+r*Math.sin(a)).toFixed(1)+'" r="'+(.8+i*.016).toFixed(2)+'"/>'})}</svg><span>Seed 1597</span></div>`,
+ dialog:`<div class="mock-dialog"><div class="dlg"><div class="dlgHead"><strong>Delete draft?</strong><span class="xclose">${glyph('close',16)}<em>Close dialog</em></span></div><p>This removes it from every device.</p><div class="dlgActs"><span class="dBtn first">Cancel</span><span class="dBtn">Delete</span></div></div><span class="dNote">Tab</span></div>`,
+ frames:`<div class="mock-frames">${rep(13,i=>{const t=i/12,jit=[0,.02,-.05,.07,0,-.08,.05,0,.09,-.04,.03,-.06,0][i],e=t<.5?2*t*t:1-2*(1-t)*(1-t),x=8+84*t,y=74-56*Math.sin(Math.PI*e);return '<i style="--x:'+x.toFixed(1)+'%;--y:'+y.toFixed(1)+'%;--jx:'+(8+84*(t+jit)).toFixed(1)+'%;--o:'+(.25+.75*t).toFixed(2)+'"></i>'})}<span>Frame ${pad(11)} of 13</span></div>`
+ }[sampleRows[j].demo.kind]
+ return `<div class="labFrame ${after?'polished':''} ${drawerOpen?'pushed':''} demo-${sampleRows[j].demo.kind}">${example}</div>`
 }
 function replay(j,v){
  testStage=v
@@ -578,17 +579,19 @@ function replay(j,v){
  el.classList.toggle('improved',v==='after')
  el.querySelectorAll('button[data-stage]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.stage===v))
  el.querySelector('.labFrame').classList.toggle('polished',v==='after')
- if(j===2){drawerOpen=false;let m=el.querySelector('.labFrame');m.classList.remove('pushed');m.querySelector('.drawerControl').setAttribute('aria-expanded','false')}
- if(j===3)updateDemo(j,testWidth)
+ const kind=sampleRows[j].demo.kind
+ if(kind==='drawer'){drawerOpen=false;let m=el.querySelector('.labFrame');m.classList.remove('pushed');m.querySelector('.drawerControl').setAttribute('aria-expanded','false')}
+ if(kind==='slider')updateDemo(j,testWidth)
 }
 function updateDemo(j,v){
  testWidth=+v
- if(j===3){document.querySelector('.mock-slider').style.setProperty('--position',testStage==='after'?v/100:Math.round(v/50)/2)}
- if(j===4){document.querySelector('.mock-window').style.width=(52+v*.48)+'%';document.querySelector('.mock-strip').classList.toggle('narrow',v<=64)}
+ const kind=sampleRows[j].demo.kind
+ if(kind==='slider'){document.querySelector('.mock-slider').style.setProperty('--position',testStage==='after'?v/100:Math.round(v/50)/2)}
+ if(kind==='window'){document.querySelector('.mock-window').style.width=(52+v*.48)+'%';document.querySelector('.mock-strip').classList.toggle('narrow',v<=64)}
 }
 function lab(j){
  testStage='after';drawerOpen=false;testWidth=42;active='lab'
- show(['Landing page','Visual hierarchy','Menu easing','Scroll scrubbing','Responsive header','Seeded pattern','Dialog focus','Frame-driven motion'][j],`<div id="lab"><div class="labControls"><span>Example</span><div class="switcher">${['before','after'].map((v,i)=>`<button data-stage="${v}" aria-pressed="${i===1}" onclick="replay(${j},'${v}')">${i?'After':'Before'}</button>`).join('')}</div></div>${sampleDemo(j)}${j>=3&&j<5?`<label class="labBar">${j===3?'Scroll':'Width'}<input type="range" min="0" max="100" value="${testWidth}" oninput="updateDemo(${j},this.value)"></label>`:''}</div>`,'labDialog')
+ show(sampleRows[j].demo.title,`<div id="lab"><div class="labControls"><span>Example</span><div class="switcher">${['before','after'].map((v,i)=>`<button data-stage="${v}" aria-pressed="${i===1}" onclick="replay(${j},'${v}')">${i?'After':'Before'}</button>`).join('')}</div></div>${sampleDemo(j)}${['slider','window'].includes(sampleRows[j].demo.kind)?`<label class="labBar">${sampleRows[j].demo.kind==='slider'?'Scroll':'Width'}<input type="range" min="0" max="100" value="${testWidth}" oninput="updateDemo(${j},this.value)"></label>`:''}</div>`,'labDialog')
 }
 
 
@@ -683,7 +686,6 @@ function inspect(j){
 const dialogClose=closePane
 closePane=function(){inspectOff();dialogClose()}
 // The 26 seeded sites of the algorithmic-art sculpture (seed 1789), shared with its Blender source.
-const SITES=[[0.255949,0.06326,0.964618],[-0.167309,0.436465,0.884028],[0.278809,-0.503269,0.817915],[0.264141,0.582958,0.768368],[-0.760882,-0.237171,0.603993],[0.701069,-0.322487,0.636007],[0.065592,0.828493,0.556145],[0.005859,-0.867728,0.497004],[0.886133,0.373641,0.274156],[-0.927107,0.186957,0.324839],[0.664888,-0.692872,0.279021],[0.242478,0.962232,0.12375],[-0.981504,-0.177919,0.070673],[0.917629,-0.3974,-0.00557],[-0.585777,0.783839,-0.206062],[-0.229534,-0.959336,-0.164283],[0.556008,0.771095,-0.310269],[-0.936025,-0.014998,-0.351614],[0.773041,-0.430132,-0.466256],[-0.086346,0.850357,-0.519074],[-0.526209,-0.600924,-0.601659],[0.744198,0.002254,-0.667955],[-0.660281,0.283517,-0.695448],[0.037704,-0.601918,-0.797667],[0.341174,0.348702,-0.87293],[-0.248629,-0.077106,-0.965525]]
 function spinArt(canvas,j){
  let gl=canvas.getContext('webgl2',{antialias:true,alpha:true,preserveDrawingBuffer:true})
  if(!gl)return null
@@ -723,28 +725,14 @@ function spinArt(canvas,j){
  const {sin,cos,PI,hypot}=Math,tau=PI*2
  const minus=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{let w=hypot(...a)||1;return a.map(z=>z/w)}
  const knot=z=>[(1.32+.45*cos(3*z))*cos(2*z),(1.32+.45*cos(3*z))*sin(2*z),.57*sin(3*z)]
- let U=[672,368,240,720,696,560,560,360][j],V=[108,104,96,132,92,280,220,700][j],open=j===0||j===3||j===5||j===7
+ // each sculpture's surface comes from art/porcelain/<id>.js, its grid and turn from art/registry.json
+ const form=FORMS[sampleRows[j].id],{U,V,open,turn}=sampleRows[j].porcelain,helpers={knot,norm,cross,minus}
  let data=new Float32Array(U*V*6),elements=new Uint32Array(U*(V-Number(open))*6),q=0
  for(let i=0;i<U;i++){
- let u=i*tau/U,cu=cos(u),su=sin(u),d,g,h,p
- if(j===1){p=knot(u);d=norm(minus(knot(u+.001),knot(u-.001)));g=norm(cross(d,[0,0,1]));h=cross(d,g)}
+ let u=i*tau/U
  for(let k=0;k<V;k++){
- let t=k/(open?V-1:V),v=open?PI*(lim(t,.00001,.99999)-.5):t*tau,r,w,a,co
- if(j===0){a=(.5+.5*cos(48*(u+v*.69)))**.4;w=cos(v)*(1.72+.15*a+.19*cos(5*u+v*3.6));co=[w*cu,w*su,(1.84+.1*a*cos(v))*sin(v)]}
- if(j===1){r=.463+.018*sin(14*v+u*12);co=p.map((z,l)=>z+r*(g[l]*cos(v)+h[l]*sin(v)))}
- if(j===2){r=.61+.19*cos(3*u)+.055*cos(2*v+u*2);w=1.28+.08*sin(3*u)+r*cos(v);co=[w*cu,w*su,r*sin(v)+.66*sin(3*u)]}
- if(j===3){w=cos(v)**.45*(1.2+.28*cos(4*u+2.6*v)+.055*cos(60*(u+v*.65)))*(1-.26*cos(3.4*v));co=[w*cu,w*su,sin(v)*1.92]}
- if(j===4){r=.49+.16*(.5+.5*cos(58*u))**.32+.15*cos(2*u);w=1.17+r*cos(v+u*.6);co=[w*cu,w*su,r*sin(v+u*.6)+.23*cos(2*u)]}
- if(j===5){let p=[cos(v)*cu,cos(v)*su,sin(v)],d=9,d2=9,n=0;SITES.forEach((q,m)=>{let e=hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);if(e<d){d2=d;d=e;n=m}else if(e<d2)d2=e})
- let c=SITES[n],g=[cos(n*2.39996),sin(n*2.39996),cos(n*1.3)],ax=norm(cross(g,c)),st=norm([c[0]+ax[0]*.36,c[1]+ax[1]*.36,c[2]+ax[2]*.36]),ds=hypot(p[0]-st[0],p[1]-st[1],p[2]-st[2])
- let fade=min(1,(d2-d)/.05)**.8*(1-min(1,max(0,(ds-.5)/.4)))
- r=.88+.12*min(1,d/.5)**1.6+.0019*sin(ds*74+n)*fade;let x=p[0]*r,y=p[1]*r,z=p[2]*r
- co=[x*1.78*(1+.1*z),y*1.12*(1-.06*x),z+.06*x*x]}
- if(j===6){let cw=cos(v),sw=sin(v),h=1.02*sw,rad=1.3+.5*cw*(1-.18*sw*sw);if(cw<0)rad+=.36*cw*(1-sw*sw)**1.4;rad+=.012*(.5+.5*cos(70*u))**3*max(0,cw)**2;co=[rad*cu,rad*su,h*(1+.08*cw)]}
- if(j===7){let tt=k/(V-1),n=7,z=1.95-3.9*tt,kk=tt>0?Math.trunc(tt*n-1e-9):0,ph=tt*n-kk,lens=Math.abs(sin(PI*ph))**.42,end=(kk===0&&ph<.5)||(kk===n-1&&ph>=.5)
- r=((end?0:.22)+(end?1.2:.98)*lens)*(1+.04*sin(3*u+kk));r+=.008*(.5+.5*cos(90*ph))*lens
- co=[.42*sin(tt*2.6-1.1)+r*cu,.18*cos(tt*3.1)+r*su*.82,z+.06*r*cu*(kk%2?1:-1)]}
- data.set(co,(i*V+k)*6)
+ let t=k/(open?V-1:V),v=open?PI*(lim(t,.00001,.99999)-.5):t*tau
+ data.set(form(u,t,v,helpers),(i*V+k)*6)
  }}
  const pt=(i,k)=>{let b=((i+U)%U*V+(open?lim(k,0,V-1):(k+V)%V))*6;return data.subarray(b,b+3)}
  for(let i=0;i<U;i++)for(let k=0;k<V;k++){
@@ -757,7 +745,7 @@ function spinArt(canvas,j){
  gl.bindBuffer(type,gl.createBuffer());gl.bufferData(type,arr,gl.STATIC_DRAW)}
  for(let i=0;i<2;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,i*12)}
  const uni=k=>gl.getUniformLocation(prog,k)
- gl.uniform3fv(uni('turn'),[[.02,-.32,.1],[1.54,.44,.05],[1.06,-.62,.05],[.05,0,.03],[1.43,.84,-.36],[.5,.35,.25],[1.05,.25,.45],[.12,-.15,.3]][j])
+ gl.uniform3fv(uni('turn'),turn)
  const scale=uni('size'),rot=uni('drag')
  return {paint(x,y,z){
  let k=min(2,window.devicePixelRatio,1500/max(canvas.clientWidth,canvas.clientHeight)),w=Math.round(k*canvas.clientWidth),h=Math.round(k*canvas.clientHeight)

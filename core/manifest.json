@@ -1,0 +1,287 @@
+{
+ "name": "loadout-core",
+ "version": "1.0.0",
+ "schemaVersion": 1,
+ "snapshot": {
+  "revision": "6e5a21e64a504cdc",
+  "generatedAt": "2026-12-18T10:16:06.940Z",
+  "records": 191,
+  "candidates": 55,
+  "evidence": 802
+ },
+ "editorial": {
+  "approvedBy": "Shreeraj Narwade",
+  "approvedOn": "2026-12-18",
+  "source": "Loadout seed list, revision 3"
+ },
+ "sources": [
+  {
+   "provider": "GitHub",
+   "method": "git clone/fetch of each source repository",
+   "retrievedAt": "2026-12-18T10:16:06.940Z"
+  },
+  {
+   "provider": "skills.sh",
+   "method": "skill pages read in a browser",
+   "retrievedAt": "2026-12-18T09:54:33Z"
+  }
+ ],
+ "commands": {
+  "install": "npm ci",
+  "validate": "npm run validate",
+  "typecheck": "npm run typecheck",
+  "test": "npm test",
+  "example": "npm run example",
+  "mcpSmoke": "npm run mcp:smoke",
+  "mcp": "npm run mcp",
+  "sync": "npm run sync",
+  "syncOffline": "npm run sync:offline",
+  "restore": "npm run sync:restore",
+  "exportSchema": "npm run schema:export"
+ },
+ "environmentVariables": [
+  "LOADOUT_CACHE_DIR",
+  "LOADOUT_DATA_DIR",
+  "LOADOUT_BUDGET_TOKENS",
+  "LOADOUT_SKILLS_SH_MAX_AGE_DAYS"
+ ],
+ "excluded": [
+  "node_modules",
+  "git cache (.cache)",
+  "data/previous",
+  "secrets",
+  "private chat transcripts"
+ ],
+ "files": [
+  {
+   "path": ".env.example",
+   "bytes": 481,
+   "sha256": "4ebd05aab63ac82586b729e1b56bf1597d3c4a1eddd64cbf46eb3b7361ebb8c0"
+  },
+  {
+   "path": ".gitignore",
+   "bytes": 42,
+   "sha256": "f42a7ca29653a08c1ae1ebffea75d83ac69cbc12854efd1575ea412841a863f1"
+  },
+  {
+   "path": "HANDOFF.md",
+   "bytes": 7277,
+   "sha256": "49853517bf67fa65b446aff54d38717f86b28e558bc941eaf2f90a5819a0e0b6"
+  },
+  {
+   "path": "contracts/catalog.schema.json",
+   "bytes": 37523,
+   "sha256": "dd36109249d5c13c6905554ca53ea075e8b4a5850a11e84bb3abaa6a4c05095c"
+  },
+  {
+   "path": "contracts/index.ts",
+   "bytes": 11083,
+   "sha256": "892aaead6bd362c16066ee459e0fabc80608f5de9f03a2935bd8402c3e809f77"
+  },
+  {
+   "path": "data/candidates.json",
+   "bytes": 30305,
+   "sha256": "9054763cb059fae609bfa271a48c75755139211cd23c6daa6ff2ba1198843a86"
+  },
+  {
+   "path": "data/catalog.json",
+   "bytes": 3287387,
+   "sha256": "92a3177373a09aa7d5ba02a45d64e00d1a2d9c4a8b977027bc3a84f189919461"
+  },
+  {
+   "path": "data/editorial/approved.json",
+   "bytes": 81473,
+   "sha256": "de2ed0de6c9537c7f3e6f321f58237a68e9ab84bfaee590ab76fd355620cabfb"
+  },
+  {
+   "path": "data/editorial/deep.json",
+   "bytes": 14090,
+   "sha256": "73a79698b18f5bf88f911b5111ca7f6046a4a776107fa35edbfcc5e9a86eddb5"
+  },
+  {
+   "path": "data/editorial/install-tests.json",
+   "bytes": 5068,
+   "sha256": "e0f0b95d95cd48c8703afcca11fa57051ffd3f2433368ac1fee570ae939cb5bb"
+  },
+  {
+   "path": "data/editorial/locations.json",
+   "bytes": 26372,
+   "sha256": "e0ba1fa17825e95bdb680ff22a4a84db82153fe911ae2e03fc246e2cb765f14d"
+  },
+  {
+   "path": "data/evidence.json",
+   "bytes": 240417,
+   "sha256": "cc2b79058327465dd7a331fd6f8d295f3ec79ad46b41d3ba3239ba3dc9d8e2aa"
+  },
+  {
+   "path": "data/sources/skills-sh-2026-12-18.json",
+   "bytes": 154790,
+   "sha256": "b36aa16b395bdd53f15f55bcd7fc2e5f93341c66379380c62349d284423cf5ba"
+  },
+  {
+   "path": "examples/integration.ts",
+   "bytes": 1945,
+   "sha256": "2c599fcb336bfeb864020de7eb56935be29854baa6580b7f06f20ea8d0b4926d"
+  },
+  {
+   "path": "examples/requests.json",
+   "bytes": 3191,
+   "sha256": "f83d4679f989d6987d43110978a5f77afa5dc426f2b88ee796b16a724afbd5e0"
+  },
+  {
+   "path": "examples/responses.json",
+   "bytes": 1232822,
+   "sha256": "0de321d1c7d798298921741774dcc8195653eb2ed01b4240f5151031bd0a1ebe"
+  },
+  {
+   "path": "package-lock.json",
+   "bytes": 73640,
+   "sha256": "258409248e685911108d35d037894471fe60aa92aada699d2ac0b920f3b23d75"
+  },
+  {
+   "path": "package.json",
+   "bytes": 1044,
+   "sha256": "433d520c4a00d40dbd37bc1f3039fac5a8058eeef5483c0046033b5740233796"
+  },
+  {
+   "path": "reports/gaps.json",
+   "bytes": 5871,
+   "sha256": "d94462687e08d75e81410cc3c85fee2e7543bc8561d8752a590652ec20aa7497"
+  },
+  {
+   "path": "reports/test-results.json",
+   "bytes": 4022,
+   "sha256": "dd235f5144fac7cbe1b77fd0d8f7e23fc979fe671130f57300a81ea24eabffbd"
+  },
+  {
+   "path": "reports/verification.md",
+   "bytes": 6615,
+   "sha256": "f81f9a5c086ddccbddcecf9dd16b2c562faeba15516bfe25b800fa37e1808de0"
+  },
+  {
+   "path": "scripts/export-schema.ts",
+   "bytes": 840,
+   "sha256": "58366d43926427b49873f4fc1292d8320e2721fd72f72480158b742ebeb01b50"
+  },
+  {
+   "path": "scripts/mcp-smoke.ts",
+   "bytes": 2019,
+   "sha256": "d79c2db449f7aeb0f25c2bf6cae9460b2cd6f2843902be617e1e986a171cecfc"
+  },
+  {
+   "path": "scripts/validate.ts",
+   "bytes": 2271,
+   "sha256": "666d3f4ce7fa9de4c5e043060447c2dd15413d1718ae71eaeae5343d49605158"
+  },
+  {
+   "path": "src/index.ts",
+   "bytes": 32876,
+   "sha256": "50670c0dcccaaa1b5a240ce341ebefe385424c2799d58faaeb31ef8ac5b6994a"
+  },
+  {
+   "path": "src/mcp/server.ts",
+   "bytes": 5136,
+   "sha256": "959f3d83c83b0f842cf62c0968f9694d179b143176495f1ad19aca36899fb600"
+  },
+  {
+   "path": "src/server.ts",
+   "bytes": 1939,
+   "sha256": "f0dbc7737b429cfca023eca0171a2ce0af60e54717a7f813a8797f91b4f5e8d3"
+  },
+  {
+   "path": "src/sync/analyze.ts",
+   "bytes": 11023,
+   "sha256": "38de8e364e4ba804f9f2a01b0f4029134be50b6d0b181865db66d6e3a4386df0"
+  },
+  {
+   "path": "src/sync/build.ts",
+   "bytes": 29405,
+   "sha256": "7ffdfa6b769d8dcbe10d34f58f91ee417e4a39721891c20d649aa943484f19cd"
+  },
+  {
+   "path": "src/sync/cli.ts",
+   "bytes": 2741,
+   "sha256": "3db63bfddd8fa5745f58b45694485fcf6d52f17a7de13863075ed8879c83b3b1"
+  },
+  {
+   "path": "src/sync/git.ts",
+   "bytes": 3754,
+   "sha256": "a308386b135288c7fe5bc5d21c6accb7632ea8ed5ab0b190e7dd159e274c0bc0"
+  },
+  {
+   "path": "src/validate.ts",
+   "bytes": 3005,
+   "sha256": "41ee583c9c2c99601c7390ec450e19d598ec598b7218c5973db886a2b0d7ae8f"
+  },
+  {
+   "path": "tests/acceptance.test.ts",
+   "bytes": 12587,
+   "sha256": "e57c546b9b56a66ca761c183131a175b2627510e2b0c329f45998c9607e889a5"
+  },
+  {
+   "path": "tests/fixtures/repos/acme_skills/LICENSE",
+   "bytes": 238,
+   "sha256": "3b4152cf80fcd0a1988c9db93dc3948f6d72c70edfafb5df9312d31bf020586b"
+  },
+  {
+   "path": "tests/fixtures/repos/acme_skills/skills/alpha/SKILL.md",
+   "bytes": 201,
+   "sha256": "356e5e162c6ad15ee6a656419c469ba3f31e13a8d33660e2dd9fd6b75bff47a5"
+  },
+  {
+   "path": "tests/fixtures/repos/acme_skills/skills/beta/SKILL.md",
+   "bytes": 178,
+   "sha256": "48e92406f3386562a1b9d676a584fae63bd5708dae74fce486d967531696c018"
+  },
+  {
+   "path": "tests/fixtures/repos/acme_skills/skills/beta/references/ratios.md",
+   "bytes": 55,
+   "sha256": "98dca02cfcc33b8647f6c2ed8262007d87d08b8ac0ad8c7f2bca1af3a1004780"
+  },
+  {
+   "path": "tests/fixtures/repos/solo_tools/tools/gamma/SKILL.md",
+   "bytes": 194,
+   "sha256": "8a537589a2f8d116ad89a3ceea09811cab230257476b8246a146409a1ececd44"
+  },
+  {
+   "path": "tests/fixtures/repos/solo_tools/tools/gamma/scripts/run.sh",
+   "bytes": 17,
+   "sha256": "873f079ca216a83efb2e54ac4deda26e290bd3040f7ea9032f086650cb5fa56b"
+  },
+  {
+   "path": "tests/fixtures/root/data/editorial/approved.json",
+   "bytes": 1114,
+   "sha256": "72985e77edf2805513787c4e55f4062d798d0097be4de4ef1ea1cbb443e45ba7"
+  },
+  {
+   "path": "tests/fixtures/root/data/editorial/deep.json",
+   "bytes": 527,
+   "sha256": "0777c69fa121b9a9cebf8975369da39b648120a0d3bab117830248d81c76f35d"
+  },
+  {
+   "path": "tests/fixtures/root/data/editorial/locations.json",
+   "bytes": 275,
+   "sha256": "58fce4e9bdffa45dc850cc5964b5f41a60e8fc6d9df3f1f2ac268d85625668e7"
+  },
+  {
+   "path": "tests/fixtures/root/data/sources/skills-sh-2026-12-18.json",
+   "bytes": 536,
+   "sha256": "69cd9ebaabd773ace077d38a7e368a9a635dc1e7d1162f9929f305ba66b22b94"
+  },
+  {
+   "path": "tests/helpers.ts",
+   "bytes": 1633,
+   "sha256": "583c95963638730f2d2ea07baec8fa1087fa884e9a6331fd786403a538376e12"
+  },
+  {
+   "path": "tests/sync.test.ts",
+   "bytes": 6730,
+   "sha256": "3807ce8105deaa7c194966cd392e44d3acf456b17a3a0875f3d737bd55222431"
+  },
+  {
+   "path": "tsconfig.json",
+   "bytes": 303,
+   "sha256": "7fa039069288fdc06c3038f1ff3e62abeeca8e38e2fda632a7ab93ab632f105d"
+  }
+ ]
+}

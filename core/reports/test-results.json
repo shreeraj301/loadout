@@ -1,0 +1,156 @@
+{
+ "ranAt": "2026-12-18T10:21:42Z",
+ "environment": {
+  "node": "v22.23.5",
+  "npm": "10.9.9",
+  "os": "Linux, 2 CPUs",
+  "from": "a fresh copy of this folder with no node_modules"
+ },
+ "commands": [
+  {
+   "command": "npm ci",
+   "exitCode": 0,
+   "seconds": 1.8,
+   "summary": [
+    "added 105 packages, and audited 106 packages in 2s",
+    "found 0 vulnerabilities"
+   ]
+  },
+  {
+   "command": "npm run validate",
+   "exitCode": 0,
+   "seconds": 0.4,
+   "summary": [
+    "Valid. 191 records (170 verified, 21 partial), 55 candidates, 802 evidence items. Snapshot 6e5a21e64a504cdc."
+   ]
+  },
+  {
+   "command": "npm run typecheck",
+   "exitCode": 0,
+   "seconds": 0.3,
+   "summary": [
+    "> loadout-core@1.0.0 typecheck",
+    "> tsc -p tsconfig.json"
+   ]
+  },
+  {
+   "command": "npm test",
+   "exitCode": 0,
+   "seconds": 3.2,
+   "summary": [
+    "# tests 15",
+    "# pass 15",
+    "# fail 0"
+   ]
+  },
+  {
+   "command": "npm run example",
+   "exitCode": 0,
+   "seconds": 0.5,
+   "summary": [
+    "All 25 responses match examples/responses.json"
+   ]
+  },
+  {
+   "command": "npm run mcp:smoke",
+   "exitCode": 0,
+   "seconds": 1.1,
+   "summary": [
+    "all 25 requests match the app interface"
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "name": "case 1: both Taste names resolve to one ID",
+   "result": "pass"
+  },
+  {
+   "name": "case 2: frontend-design + taste-skill on a premium pricing redo, then one removed",
+   "result": "pass"
+  },
+  {
+   "name": "case 3: the right skill for each task, nothing for an unrelated one, and an honest no-match",
+   "result": "pass"
+  },
+  {
+   "name": "case 4: squeeze with unavailable metrics shows no zeros and no passing audits",
+   "result": "pass"
+  },
+  {
+   "name": "case 5: empty kit, duplicates, six slots, a seventh, mixed installers, missing token count",
+   "result": "pass"
+  },
+  {
+   "name": "install plans quote names for each shell and group skills from one repository",
+   "result": "pass"
+  },
+  {
+   "name": "scanStack reads a package.json locally and suggests matching skills",
+   "result": "pass"
+  },
+  {
+   "name": "searchRules links each hit to the exact line at the pinned commit",
+   "result": "pass"
+  },
+  {
+   "name": "getExamples labels examples as demonstrations and reports where the matcher disagrees",
+   "result": "pass"
+  },
+  {
+   "name": "case 5b: a record with no token measurement keeps totals honest",
+   "result": "pass"
+  },
+  {
+   "name": "case 7: the app interface and the MCP give the same IDs, costs, warnings and evidence",
+   "result": "pass"
+  },
+  {
+   "name": "build: fixture catalogue is valid, honest about unknowns, and excludes removed and cut skills",
+   "result": "pass"
+  },
+  {
+   "name": "case 6: two refreshes, then one provider fails; good updates survive, stale fields are marked, IDs stay",
+   "result": "pass"
+  },
+  {
+   "name": "build: a rule whose line moved is re-anchored; one whose text vanished becomes a gap",
+   "result": "pass"
+  },
+  {
+   "name": "build: an old skills.sh snapshot is marked stale instead of passing as current",
+   "result": "pass"
+  }
+ ],
+ "separately": [
+  {
+   "command": "npm run sync",
+   "result": "pass",
+   "note": "Run from an empty cache against live GitHub on 2026-12-18: 191 records, 2 min 19 s. A second offline run gave the same snapshot revision 6e5a21e64a504cdc."
+  },
+  {
+   "command": "npm run sync:restore",
+   "result": "pass",
+   "note": "Restored the previous snapshot after a sync, in a scratch copy."
+  },
+  {
+   "command": "npx skills add (15 installs)",
+   "result": "pass",
+   "note": "See data/editorial/install-tests.json."
+  }
+ ],
+ "untested": [
+  {
+   "what": "Claude Code plugin route (/plugin marketplace add, /plugin install)",
+   "why": "Needs Claude Code itself."
+  },
+  {
+   "what": "npm run mcp with a real MCP client app",
+   "why": "Tested with the MCP SDK client over stdio and in memory only."
+  },
+  {
+   "what": "Windows PowerShell execution of generated commands",
+   "why": "Quoting is unit-tested; the commands were not run in PowerShell."
+  }
+ ]
+}

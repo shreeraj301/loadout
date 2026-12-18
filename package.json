@@ -11,7 +11,9 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "assemble": "node ops/assemble.mjs",
     "predev": "npm run assemble",
-    "prebuild": "npm run assemble"
+    "prebuild": "npm run assemble",
+    "preview": "next start -p 4420",
+    "review": "node ops/review/serve.mjs"
   },
   "dependencies": {
     "@types/node": "^22.20.8",

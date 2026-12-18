@@ -516,6 +516,7 @@ body .smalllib{display:none}
 .totals{font-size:36px;letter-spacing:-.056em;font-weight:520;line-height:40px;align-items:baseline}
 .budget{display:flex;background:var(--rule);gap:4px;margin-top:12px}
 .budget span{height:8px;background:var(--ink)}
+.loadedNote{display:block;margin-top:8px;font-size:13px;color:var(--soft)}
 .xline{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:76px;border-bottom:1px solid var(--rule);padding:8px 0}
 .xline>button:first-child,.readrule{text-align:left;justify-content:flex-start;font-size:19px;letter-spacing:-.032em;gap:20px;flex:1;white-space:normal}
 .xline>button:first-child small{display:block;margin-top:4px;font-size:13px}

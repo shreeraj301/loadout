@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "skills": [
+  "frontend-design",
+  "taste-skill",
+  "emil-design-eng",
+  "gsap-scrolltrigger",
+  "squeeze",
+  "algorithmic-art",
+  "fixing-accessibility",
+  "remotion-best-practices"
+ ],
+ "aliases": {
+  "design-taste-frontend": "taste-skill",
+  "taste": "taste-skill"
+ },
+ "focus": "emil-design-eng",
+ "startingKit": [
+  "frontend-design",
+  "taste-skill",
+  "emil-design-eng",
+  "gsap-scrolltrigger",
+  "squeeze"
+ ],
+ "trending": {
+  "week": null,
+  "ids": []
+ }
+}

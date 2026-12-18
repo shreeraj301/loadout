@@ -1,0 +1,10 @@
+{
+ "intro": "Sweep a page across viewport widths to catch clipped text, collisions and horizontal overflow.",
+ "example": "Find overflow on mobile",
+ "matcher": "overflow|mobile|resize|clipp|overlap|responsive|breakpoint",
+ "demo": {
+  "kind": "window",
+  "title": "Responsive header"
+ },
+ "compare": "frontend-design"
+}

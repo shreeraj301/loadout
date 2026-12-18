@@ -1,0 +1,41 @@
+{
+ "version": 1,
+ "note": "The home mobile in Equilibrium. Fixed to the original five weights by id; it never grows.",
+ "slots": [
+  {
+   "id": "frontend-design",
+   "x": 224,
+   "y": 160,
+   "cy": 345,
+   "w": 226
+  },
+  {
+   "id": "taste-skill",
+   "x": 398,
+   "y": 177,
+   "cy": 308,
+   "w": 138
+  },
+  {
+   "id": "emil-design-eng",
+   "x": 808,
+   "y": 310,
+   "cy": 452,
+   "w": 212
+  },
+  {
+   "id": "gsap-scrolltrigger",
+   "x": 363,
+   "y": 526,
+   "cy": 667,
+   "w": 176
+  },
+  {
+   "id": "squeeze",
+   "x": 651,
+   "y": 550,
+   "cy": 691,
+   "w": 192
+  }
+ ]
+}

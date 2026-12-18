@@ -1,0 +1,140 @@
+{
+ "note": "Real installs run by Claude on 2026-12-18 in an isolated temporary folder (fresh HOME and project). Commands in install plans leave out -y so the person confirms. The Claude Code plugin route was not run: it needs Claude Code itself.",
+ "tests": [
+  {
+   "id": "frontend-design",
+   "agent": "claude-code",
+   "method": "skills-cli",
+   "result": "pass",
+   "ranAt": "2026-12-18",
+   "cliVersion": "skills 1.11.0",
+   "note": "skills 1.11.0 with -y into an empty project and empty HOME; 2 file(s) landed in .claude/skills/ and SKILL.md matched the catalogued commit."
+  },
+  {
+   "id": "taste-skill",
+   "agent": "claude-code",
+   "method": "skills-cli",
+   "result": "pass",
+   "ranAt": "2026-12-18",
+   "cliVersion": "skills 1.11.0",
+   "note": "skills 1.11.0 with -y into an empty project and empty HOME; 3531 file(s) landed in .claude/skills/ and SKILL.md matched the catalogued commit."
+  },
+  {
+   "id": "emil-design-eng",
+   "agent": "claude-code",
+   "method": "skills-cli",
+   "result": "pass",
+   "ranAt": "2026-12-18",
+   "cliVersion": "skills 1.11.0",
+   "note": "skills 1.11.0 with -y into an empty project and empty HOME; 1 file(s) landed in .claude/skills/ and SKILL.md matched the catalogued commit."
+  },
+  {
+   "id": "gsap-scrolltrigger",
+   "agent": "claude-code",
+   "method": "skills-cli",
+   "result": "pass",
+   "ranAt": "2026-12-18",
+   "cliVersion": "skills 1.11.0",
+   "note": "skills 1.11.0 with -y into an empty project and empty HOME; 1 file(s) landed in .claude/skills/ and SKILL.md matched the catalogued commit."
+  },
+  {
+   "id": "squeeze",
+   "agent": "claude-code",
+   "method": "skills-cli",
+   "result": "pass",
+   "ranAt": "2026-12-18",
+   "cliVersion": "skills 1.11.0",
+   "note": "skills 1.11.0 with -y into an empty project and empty HOME; 15 file(s) landed in .claude/skills/ and SKILL.md matched the catalogued commit."
+  },
+  {
+   "id": "frontend-design",
+   "agent": "codex",
+   "method": "skills-cli",
+   "result": "pass",
+   "ranAt": "2026-12-18",
+   "cliVersion": "skills 1.11.0",
+   "note": "skills 1.11.0 with -y into an empty project and empty HOME; 2 file(s) landed in .agents/skills/ and SKILL.md matched the catalogued commit."
+  },
+  {
+   "id": "taste-skill",
+   "agent": "codex",
+   "method": "skills-cli",
+   "result": "pass",
+   "ranAt": "2026-12-18",
+   "cliVersion": "skills 1.11.0",
+   "note": "skills 1.11.0 with -y into an empty project and empty HOME; 3531 file(s) landed in .agents/skills/ and SKILL.md matched the catalogued commit."
+  },
+  {
+   "id": "emil-design-eng",
+   "agent": "codex",
+   "method": "skills-cli",
+   "result": "pass",
+   "ranAt": "2026-12-18",
+   "cliVersion": "skills 1.11.0",
+   "note": "skills 1.11.0 with -y into an empty project and empty HOME; 1 file(s) landed in .agents/skills/ and SKILL.md matched the catalogued commit."
+  },
+  {
+   "id": "gsap-scrolltrigger",
+   "agent": "codex",
+   "method": "skills-cli",
+   "result": "pass",
+   "ranAt": "2026-12-18",
+   "cliVersion": "skills 1.11.0",
+   "note": "skills 1.11.0 with -y into an empty project and empty HOME; 1 file(s) landed in .agents/skills/ and SKILL.md matched the catalogued commit."
+  },
+  {
+   "id": "squeeze",
+   "agent": "codex",
+   "method": "skills-cli",
+   "result": "pass",
+   "ranAt": "2026-12-18",
+   "cliVersion": "skills 1.11.0",
+   "note": "skills 1.11.0 with -y into an empty project and empty HOME; 15 file(s) landed in .agents/skills/ and SKILL.md matched the catalogued commit."
+  },
+  {
+   "id": "frontend-design",
+   "agent": "cursor",
+   "method": "skills-cli",
+   "result": "pass",
+   "ranAt": "2026-12-18",
+   "cliVersion": "skills 1.11.0",
+   "note": "skills 1.11.0 with -y into an empty project and empty HOME; 2 file(s) landed in .agents/skills/ and SKILL.md matched the catalogued commit."
+  },
+  {
+   "id": "taste-skill",
+   "agent": "cursor",
+   "method": "skills-cli",
+   "result": "pass",
+   "ranAt": "2026-12-18",
+   "cliVersion": "skills 1.11.0",
+   "note": "skills 1.11.0 with -y into an empty project and empty HOME; 3531 file(s) landed in .agents/skills/ and SKILL.md matched the catalogued commit."
+  },
+  {
+   "id": "emil-design-eng",
+   "agent": "cursor",
+   "method": "skills-cli",
+   "result": "pass",
+   "ranAt": "2026-12-18",
+   "cliVersion": "skills 1.11.0",
+   "note": "skills 1.11.0 with -y into an empty project and empty HOME; 1 file(s) landed in .agents/skills/ and SKILL.md matched the catalogued commit."
+  },
+  {
+   "id": "gsap-scrolltrigger",
+   "agent": "cursor",
+   "method": "skills-cli",
+   "result": "pass",
+   "ranAt": "2026-12-18",
+   "cliVersion": "skills 1.11.0",
+   "note": "skills 1.11.0 with -y into an empty project and empty HOME; 1 file(s) landed in .agents/skills/ and SKILL.md matched the catalogued commit."
+  },
+  {
+   "id": "squeeze",
+   "agent": "cursor",
+   "method": "skills-cli",
+   "result": "pass",
+   "ranAt": "2026-12-18",
+   "cliVersion": "skills 1.11.0",
+   "note": "skills 1.11.0 with -y into an empty project and empty HOME; 15 file(s) landed in .agents/skills/ and SKILL.md matched the catalogued commit."
+  }
+ ]
+}

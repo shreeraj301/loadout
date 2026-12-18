@@ -1,0 +1,10 @@
+{
+ "intro": "Pin a section, scrub a timeline or stagger reveals as the reader moves down a page.",
+ "example": "Pin the hero on scroll",
+ "matcher": "scroll|parallax|gsap|scrub|pinning",
+ "demo": {
+  "kind": "slider",
+  "title": "Scroll scrubbing"
+ },
+ "compare": "emil-design-eng"
+}

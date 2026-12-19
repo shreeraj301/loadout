@@ -217,8 +217,8 @@
    "form": "/objects/find-skills-form.webp",
    "porcelain": {
     "module": "porcelain/find-skills.js",
-    "U": 800,
-    "V": 400,
+    "U": 544,
+    "V": 336,
     "open": true,
     "turn": [
      -0.16,
@@ -238,8 +238,8 @@
    "form": "/objects/grill-me-form.webp",
    "porcelain": {
     "module": "porcelain/grill-me.js",
-    "U": 752,
-    "V": 480,
+    "U": 464,
+    "V": 472,
     "open": true,
     "turn": [
      0.29,
@@ -293,6 +293,69 @@
    "weight": {
     "file": "/objects/hyperframes-weight.webp",
     "hook": 0.41
+   }
+  },
+  "improve-codebase-architecture": {
+   "seal": "/objects/improve-codebase-architecture-seal.webp",
+   "mark": "marks/improve-codebase-architecture.svg",
+   "form": "/objects/improve-codebase-architecture-form.webp",
+   "porcelain": {
+    "module": "porcelain/improve-codebase-architecture.js",
+    "U": 640,
+    "V": 360,
+    "open": true,
+    "turn": [
+     1.02,
+     -0.18,
+     0.42
+    ]
+   },
+   "flower": "/objects/improve-codebase-architecture-leaf.webp",
+   "weight": {
+    "file": "/objects/improve-codebase-architecture-weight.webp",
+    "hook": 0.369
+   }
+  },
+  "handoff": {
+   "seal": "/objects/handoff-seal.webp",
+   "mark": "marks/handoff.svg",
+   "form": "/objects/handoff-form.webp",
+   "porcelain": {
+    "module": "porcelain/handoff.js",
+    "U": 480,
+    "V": 300,
+    "open": false,
+    "turn": [
+     1.54,
+     0.32,
+     0.31
+    ]
+   },
+   "flower": "/objects/handoff-leaf.webp",
+   "weight": {
+    "file": "/objects/handoff-weight.webp",
+    "hook": 0.406
+   }
+  },
+  "web-design-guidelines": {
+   "seal": "/objects/web-design-guidelines-seal.webp",
+   "mark": "marks/web-design-guidelines.svg",
+   "form": "/objects/web-design-guidelines-form.webp",
+   "porcelain": {
+    "module": "porcelain/web-design-guidelines.js",
+    "U": 640,
+    "V": 300,
+    "open": true,
+    "turn": [
+     0.46,
+     -0.24,
+     0.2
+    ]
+   },
+   "flower": "/objects/web-design-guidelines-leaf.webp",
+   "weight": {
+    "file": "/objects/web-design-guidelines-weight.webp",
+    "hook": 0.435
    }
   }
  }

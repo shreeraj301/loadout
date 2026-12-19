@@ -1,0 +1,14 @@
+{
+ "intro": "Find the places where code is hard to change, then deepen modules so each one hides more behind a smaller surface.",
+ "example": "Find what makes this codebase hard to change",
+ "matcher": "architect|refactor|codebase|module|coupling|hard to change|structure (the|my) code|deepen",
+ "demo": {
+  "kind": "summary",
+  "title": "Deeper module"
+ },
+ "compare": "tdd",
+ "rules": [
+  "Propose changes, then wait before rewriting anything.",
+  "Prefer fewer, deeper modules over many shallow ones."
+ ]
+}

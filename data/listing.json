@@ -14,7 +14,10 @@
   "find-skills",
   "grill-me",
   "agent-browser",
-  "hyperframes"
+  "hyperframes",
+  "improve-codebase-architecture",
+  "handoff",
+  "web-design-guidelines"
  ],
  "aliases": {
   "design-taste-frontend": "taste-skill",

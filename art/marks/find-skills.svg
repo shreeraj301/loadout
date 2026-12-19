@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor">
+  <path transform="rotate(0 16 16)" d="M8 10C9 1 23 1 24 10Q16 5 8 10Z"/>
+  <path transform="rotate(120 16 16)" d="M8 10C9 1 23 1 24 10Q16 5 8 10Z"/>
+  <path transform="rotate(240 16 16)" d="M8 10C9 1 23 1 24 10Q16 5 8 10Z"/>
+  <circle cx="16" cy="16" r="3.1" fill="currentColor" stroke="none"/>
+</svg>

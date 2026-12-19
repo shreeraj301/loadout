@@ -1,0 +1,14 @@
+{
+ "intro": "Let an agent open a real browser, read the page and fill forms by reference instead of guessing.",
+ "example": "Fill in this signup form in the browser",
+ "matcher": "browser|navigate|click|fill (in )?(a |the )?form|scrape|web ?page|screenshot|playwright",
+ "demo": {
+  "kind": "drawer",
+  "title": "Form by reference"
+ },
+ "compare": "fixing-accessibility",
+ "rules": [
+  "Act on page references, never on guessed positions.",
+  "Check the page after each action."
+ ]
+}

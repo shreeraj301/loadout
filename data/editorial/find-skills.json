@@ -1,0 +1,14 @@
+{
+ "intro": "Describe a task and get the skill that fits it, with its author, checks and install command.",
+ "example": "Find a skill for keyboard access",
+ "matcher": "find (a |the )?skills?|which skill|search skills|skill for|recommend a skill",
+ "demo": {
+  "kind": "window",
+  "title": "Narrowed search"
+ },
+ "compare": "fixing-accessibility",
+ "rules": [
+  "Show who made a skill before suggesting it.",
+  "Prefer one good fit over a long list."
+ ]
+}

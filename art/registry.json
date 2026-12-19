@@ -168,6 +168,132 @@
     "file": "/objects/top.webp",
     "hook": 0.444
    }
+  },
+  "research": {
+   "seal": "/objects/research-seal.webp",
+   "mark": "marks/research.svg",
+   "form": "/objects/research-form.webp",
+   "porcelain": {
+    "module": "porcelain/research.js",
+    "U": 164,
+    "V": 1121,
+    "open": true,
+    "turn": [
+     0.38,
+     -0.48,
+     1.05
+    ]
+   },
+   "flower": "/objects/research-leaf.webp",
+   "weight": {
+    "file": "/objects/research-weight.webp",
+    "hook": 0.412
+   }
+  },
+  "tdd": {
+   "seal": "/objects/tdd-seal.webp",
+   "mark": "marks/tdd.svg",
+   "form": "/objects/tdd-form.webp",
+   "porcelain": {
+    "module": "porcelain/tdd.js",
+    "U": 164,
+    "V": 1121,
+    "open": true,
+    "turn": [
+     -0.15,
+     -0.3,
+     1.1
+    ]
+   },
+   "flower": "/objects/tdd-leaf.webp",
+   "weight": {
+    "file": "/objects/tdd-weight.webp",
+    "hook": 0.402
+   }
+  },
+  "find-skills": {
+   "seal": "/objects/find-skills-seal.webp",
+   "mark": "marks/find-skills.svg",
+   "form": "/objects/find-skills-form.webp",
+   "porcelain": {
+    "module": "porcelain/find-skills.js",
+    "U": 800,
+    "V": 400,
+    "open": true,
+    "turn": [
+     -0.16,
+     0.16,
+     -0.34
+    ]
+   },
+   "flower": "/objects/find-skills-leaf.webp",
+   "weight": {
+    "file": "/objects/find-skills-weight.webp",
+    "hook": 0.34
+   }
+  },
+  "grill-me": {
+   "seal": "/objects/grill-me-seal.webp",
+   "mark": "marks/grill-me.svg",
+   "form": "/objects/grill-me-form.webp",
+   "porcelain": {
+    "module": "porcelain/grill-me.js",
+    "U": 752,
+    "V": 480,
+    "open": true,
+    "turn": [
+     0.29,
+     0.17,
+     0.68
+    ]
+   },
+   "flower": "/objects/grill-me-leaf.webp",
+   "weight": {
+    "file": "/objects/grill-me-weight.webp",
+    "hook": 0.424
+   }
+  },
+  "agent-browser": {
+   "seal": "/objects/agent-browser-seal.webp",
+   "mark": "marks/agent-browser.svg",
+   "form": "/objects/agent-browser-form.webp",
+   "porcelain": {
+    "module": "porcelain/agent-browser.js",
+    "U": 864,
+    "V": 240,
+    "open": true,
+    "turn": [
+     1.0,
+     -0.2,
+     2.4
+    ]
+   },
+   "flower": "/objects/agent-browser-leaf.webp",
+   "weight": {
+    "file": "/objects/agent-browser-weight.webp",
+    "hook": 0.41
+   }
+  },
+  "hyperframes": {
+   "seal": "/objects/hyperframes-seal.webp",
+   "mark": "marks/hyperframes.svg",
+   "form": "/objects/hyperframes-form.webp",
+   "porcelain": {
+    "module": "porcelain/hyperframes.js",
+    "U": 864,
+    "V": 240,
+    "open": true,
+    "turn": [
+     0.777,
+     0.32,
+     -0.18
+    ]
+   },
+   "flower": "/objects/hyperframes-leaf.webp",
+   "weight": {
+    "file": "/objects/hyperframes-weight.webp",
+    "hook": 0.41
+   }
   }
  }
 }

@@ -1,0 +1,14 @@
+{
+ "intro": "Trace each claim back to where it came from, then keep a short note with its sources.",
+ "example": "Find out where this retry rule came from",
+ "matcher": "research|source|cite|citation|look ?up|where .* came from|evidence|fact.?check",
+ "demo": {
+  "kind": "summary",
+  "title": "Cited note"
+ },
+ "compare": "grill-me",
+ "rules": [
+  "Every claim in the note links to its source.",
+  "Say plainly when a source could not be found."
+ ]
+}

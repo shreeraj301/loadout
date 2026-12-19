@@ -55,7 +55,8 @@ test("Herbarium's home: this week's three trending first, then by installs, ten 
  const snap=buildSnapshot(inputs())
  const byInstalls=[...snap.skills].sort((a,b)=>(b.installCount??-1)-(a.installCount??-1)).map(s=>s.id)
  assert.deepEqual(homeOrder(snap),byInstalls.slice(0,10))
- assert.equal(homeOrder(snap).at(-1),'squeeze','unknown installs sort last')
+ const home=homeOrder(snap)
+ assert(!home.includes('squeeze')||home.at(-1)==='squeeze','unknown installs sort last')
  const trending=['squeeze','fixing-accessibility','taste-skill']
  const order=homeOrder({...snap,trending})
  assert.deepEqual(order.slice(0,3),trending);assert.equal(new Set(order).size,order.length)
@@ -81,7 +82,7 @@ test('A skill added as files alone reaches all four worlds',{timeout:120000},()=
  try{
   for(const p of ['src','ops','data','art','public','core/data'])cpSync(join(root,p),join(dir,p),{recursive:true})
   symlinkSync(join(root,'node_modules'),join(dir,'node_modules'),'junction')
-  const id='find-skills',copy=(from,to)=>cpSync(join(dir,from),join(dir,to))
+  const id='3-statement-model',copy=(from,to)=>cpSync(join(dir,from),join(dir,to))
   const l=JSON.parse(readFileSync(join(dir,'data/listing.json'),'utf8'));l.skills.push(id)
   writeFileSync(join(dir,'data/listing.json'),JSON.stringify(l))
   writeFileSync(join(dir,`data/editorial/${id}.json`),JSON.stringify({intro:'Finds the right skill for a task.',example:'Find a skill for writing release notes',matcher:'find (a )?skill',demo:{kind:'cover',title:'Finding a skill'},compare:'squeeze',rules:['Search before installing.']}))
@@ -95,7 +96,7 @@ test('A skill added as files alone reaches all four worlds',{timeout:120000},()=
   const added=snap.skills.find(s=>s.id===id)
   assert.ok(added,'it is in the snapshot every world reads')
   assert.match(JSON.stringify(added),/seal-test\.webp/)
-  assert.match(readFileSync(join(dir,'src/site/forms.generated.js'),'utf8'),/"find-skills":/,'its Porcelain form is in the inspector')
+  assert.match(readFileSync(join(dir,'src/site/forms.generated.js'),'utf8'),new RegExp(`"${id}":`),'its Porcelain form is in the inspector')
   // and a missing image stops the build
   rmSync(join(dir,'public/objects/seal-test.webp'))
   assert.throws(build,/seal-test\.webp/)

@@ -1,0 +1,2 @@
+// A rounded sheet with closed ends whose long direction coils into one open scroll: separate citations gathered into a single document.
+(u,t,v,h)=>{const {sin,cos,PI,max}=Math;const cu=cos(u),su=sin(u);const q=.5+.5*sin(v),cap=max(0,1-sin(v)**32)**.33,b=cap/(cu**12+su**12)**(1/12),z=su*b;const y=cu*b*(.176+.012*cos(120*PI*q)),a=-.5+7.8*q,r=.28+1.14*q+.88*q**9;return [(r+y)*cos(a),(r+y)*sin(a),1.54*z+.44*q]}

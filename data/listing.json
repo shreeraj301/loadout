@@ -8,7 +8,13 @@
   "squeeze",
   "algorithmic-art",
   "fixing-accessibility",
-  "remotion-best-practices"
+  "remotion-best-practices",
+  "research",
+  "tdd",
+  "find-skills",
+  "grill-me",
+  "agent-browser",
+  "hyperframes"
  ],
  "aliases": {
   "design-taste-frontend": "taste-skill",

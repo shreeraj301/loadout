@@ -1,0 +1,15 @@
+{
+ "intro": "Build flexible React components from smaller parts that share state.",
+ "example": "Refactor this message composer so each variant can choose its own controls.",
+ "matcher": "compound component|boolean props?|component (api|composition)|refactor.*(composer|component)|shared context",
+ "rules": [
+  "Give distinct variants their own components.",
+  "Move shared state into a provider that sibling components can reach.",
+  "Keep state management details inside the provider."
+ ],
+ "demo": {
+  "kind": "drawer",
+  "title": "Composing a message editor"
+ },
+ "compare": "improve-codebase-architecture"
+}

@@ -1,0 +1,15 @@
+{
+ "intro": "Review motion code for sluggish timing, misplaced origins and animations that get in the way.",
+ "example": "Review the animations in this dropdown before I ship it.",
+ "matcher": "(review|check|audit).*(motion|animation|transition|easing)|sluggish animation|transform origin",
+ "rules": [
+  "Remove motion that serves no purpose.",
+  "Check that popovers expand from their trigger.",
+  "Respect reduced motion preferences."
+ ],
+ "demo": {
+  "kind": "frames",
+  "title": "Where the motion goes wrong"
+ },
+ "compare": "emil-design-eng"
+}

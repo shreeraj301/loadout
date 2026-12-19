@@ -1,0 +1,15 @@
+{
+ "intro": "Turn a specification into small implementation tasks with named files, clear interfaces and tests.",
+ "example": "Write an implementation plan for adding saved searches.",
+ "matcher": "implementation plan|plan (an? |the )?(feature|implementation)|break .*into tasks|plan from .*spec",
+ "rules": [
+  "Map the files before defining tasks.",
+  "Give every task an independently testable result.",
+  "Include the command and expected outcome for each check."
+ ],
+ "demo": {
+  "kind": "summary",
+  "title": "From specification to tasks"
+ },
+ "compare": "tdd"
+}

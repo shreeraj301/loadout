@@ -357,6 +357,216 @@
     "file": "/objects/web-design-guidelines-weight.webp",
     "hook": 0.435
    }
+  },
+  "impeccable": {
+   "seal": "/objects/impeccable-seal.webp",
+   "mark": "marks/impeccable.svg",
+   "form": "/objects/impeccable-form.webp",
+   "porcelain": {
+    "module": "porcelain/impeccable.js",
+    "U": 512,
+    "V": 480,
+    "open": true,
+    "turn": [
+     0.24,
+     -0.24,
+     0.72
+    ]
+   },
+   "flower": "/objects/impeccable-leaf.webp",
+   "weight": {
+    "file": "/objects/impeccable-weight.webp",
+    "hook": 0.41
+   }
+  },
+  "skill-creator": {
+   "seal": "/objects/skill-creator-seal.webp",
+   "mark": "marks/skill-creator.svg",
+   "form": "/objects/skill-creator-form.webp",
+   "porcelain": {
+    "module": "porcelain/skill-creator.js",
+    "U": 512,
+    "V": 480,
+    "open": true,
+    "turn": [
+     0.21,
+     -1.12,
+     0.15
+    ]
+   },
+   "flower": "/objects/skill-creator-leaf.webp",
+   "weight": {
+    "file": "/objects/skill-creator-weight.webp",
+    "hook": 0.4
+   }
+  },
+  "systematic-debugging": {
+   "seal": "/objects/systematic-debugging-seal.webp",
+   "mark": "marks/systematic-debugging.svg",
+   "form": "/objects/systematic-debugging-form.webp",
+   "porcelain": {
+    "module": "porcelain/systematic-debugging.js",
+    "U": 512,
+    "V": 480,
+    "open": true,
+    "turn": [
+     0.96,
+     0.77,
+     0.25
+    ]
+   },
+   "flower": "/objects/systematic-debugging-leaf.webp",
+   "weight": {
+    "file": "/objects/systematic-debugging-weight.webp",
+    "hook": 0.428
+   }
+  },
+  "apple-design": {
+   "seal": "/objects/apple-design-seal.webp",
+   "mark": "marks/apple-design.svg",
+   "form": "/objects/apple-design-form.webp",
+   "porcelain": {
+    "module": "porcelain/apple-design.js",
+    "U": 320,
+    "V": 660,
+    "open": true,
+    "turn": [
+     0.28,
+     -0.29,
+     0.3
+    ]
+   },
+   "flower": "/objects/apple-design-leaf.webp",
+   "weight": {
+    "file": "/objects/apple-design-weight.webp",
+    "hook": 0.428
+   }
+  },
+  "review-animations": {
+   "seal": "/objects/review-animations-seal.webp",
+   "mark": "marks/review-animations.svg",
+   "form": "/objects/review-animations-form.webp",
+   "porcelain": {
+    "module": "porcelain/review-animations.js",
+    "U": 320,
+    "V": 660,
+    "open": true,
+    "turn": [
+     0.14,
+     0.12,
+     -0.38
+    ]
+   },
+   "flower": "/objects/review-animations-leaf.webp",
+   "weight": {
+    "file": "/objects/review-animations-weight.webp",
+    "hook": 0.382
+   }
+  },
+  "writing-plans": {
+   "seal": "/objects/writing-plans-seal.webp",
+   "mark": "marks/writing-plans.svg",
+   "form": "/objects/writing-plans-form.webp",
+   "porcelain": {
+    "module": "porcelain/writing-plans.js",
+    "U": 320,
+    "V": 660,
+    "open": true,
+    "turn": [
+     0.24,
+     -0.04,
+     0.55
+    ]
+   },
+   "flower": "/objects/writing-plans-leaf.webp",
+   "weight": {
+    "file": "/objects/writing-plans-weight.webp",
+    "hook": 0.358
+   }
+  },
+  "copywriting": {
+   "seal": "/objects/copywriting-seal.webp",
+   "mark": "marks/copywriting.svg",
+   "form": "/objects/copywriting-form.webp",
+   "porcelain": {
+    "module": "porcelain/copywriting.js",
+    "U": 320,
+    "V": 660,
+    "open": true,
+    "turn": [
+     -0.14,
+     -0.24,
+     -0.16
+    ]
+   },
+   "flower": "/objects/copywriting-leaf.webp",
+   "weight": {
+    "file": "/objects/copywriting-weight.webp",
+    "hook": 0.381
+   }
+  },
+  "ui-ux-pro-max": {
+   "seal": "/objects/ui-ux-pro-max-seal.webp",
+   "mark": "marks/ui-ux-pro-max.svg",
+   "form": "/objects/ui-ux-pro-max-form.webp",
+   "porcelain": {
+    "module": "porcelain/ui-ux-pro-max.js",
+    "U": 640,
+    "V": 320,
+    "open": true,
+    "turn": [
+     0.6,
+     -0.45,
+     0.7
+    ]
+   },
+   "flower": "/objects/ui-ux-pro-max-leaf.webp",
+   "weight": {
+    "file": "/objects/ui-ux-pro-max-weight.webp",
+    "hook": 0.344
+   }
+  },
+  "vercel-composition-patterns": {
+   "seal": "/objects/vercel-composition-patterns-seal.webp",
+   "mark": "marks/vercel-composition-patterns.svg",
+   "form": "/objects/vercel-composition-patterns-form.webp",
+   "porcelain": {
+    "module": "porcelain/vercel-composition-patterns.js",
+    "U": 700,
+    "V": 240,
+    "open": true,
+    "turn": [
+     1.91,
+     0.28,
+     -0.33
+    ]
+   },
+   "flower": "/objects/vercel-composition-patterns-leaf.webp",
+   "weight": {
+    "file": "/objects/vercel-composition-patterns-weight.webp",
+    "hook": 0.386
+   }
+  },
+  "brainstorming": {
+   "seal": "/objects/brainstorming-seal.webp",
+   "mark": "marks/brainstorming.svg",
+   "form": "/objects/brainstorming-form.webp",
+   "porcelain": {
+    "module": "porcelain/brainstorming.js",
+    "U": 960,
+    "V": 220,
+    "open": true,
+    "turn": [
+     1.57,
+     -0.1,
+     0.27
+    ]
+   },
+   "flower": "/objects/brainstorming-leaf.webp",
+   "weight": {
+    "file": "/objects/brainstorming-weight.webp",
+    "hook": 0.36
+   }
   }
  }
 }

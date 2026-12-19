@@ -1,0 +1,15 @@
+{
+ "intro": "Trace a failure to its root cause before proposing a fix.",
+ "example": "Find out why checkout fails after a successful payment.",
+ "matcher": "systematic.debugging|\\b(debug|troubleshoot|root cause)\\b|\\b(why|trace|investigate|diagnose)\\b.*\\b(fail\\w*|error|broken|bug|crash\\w*)\\b",
+ "rules": [
+  "Reproduce the failure and read the complete error.",
+  "Compare the broken behavior with a working example.",
+  "Test a single hypothesis and verify the fix."
+ ],
+ "demo": {
+  "kind": "frames",
+  "title": "Tracing a failure"
+ },
+ "compare": "tdd"
+}

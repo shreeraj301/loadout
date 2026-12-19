@@ -1,0 +1,15 @@
+{
+ "intro": "Explore what you want to build and agree on the design before writing code.",
+ "example": "Help me think through how saved searches should work.",
+ "matcher": "brainstorm|think through|explore (ideas|options)|talk through|design alternatives",
+ "rules": [
+  "Look at the existing project before asking questions.",
+  "Explore different approaches and explain their tradeoffs.",
+  "Get approval on the written design before planning implementation."
+ ],
+ "demo": {
+  "kind": "dialog",
+  "title": "Exploring a saved search"
+ },
+ "compare": "grill-me"
+}

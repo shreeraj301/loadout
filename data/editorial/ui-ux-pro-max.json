@@ -1,0 +1,15 @@
+{
+ "intro": "Choose a palette, type pairing and layout that suit the product you are building.",
+ "example": "Build a design system for a healthcare dashboard.",
+ "matcher": "design system|palette|font pair|type pairing|dashboard design|spacing scale",
+ "rules": [
+  "Start with the product, its audience and the context of use.",
+  "Search for a complete design system when starting a new page.",
+  "Check the project\u2019s stack before giving implementation advice."
+ ],
+ "demo": {
+  "kind": "slider",
+  "title": "Finding the right density"
+ },
+ "compare": "taste-skill"
+}

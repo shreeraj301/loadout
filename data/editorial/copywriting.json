@@ -1,0 +1,15 @@
+{
+ "intro": "Write page copy that keeps your voice, makes a clear promise and supports it with evidence.",
+ "example": "Rewrite this landing page headline using our customer reviews.",
+ "matcher": "landing page headline|copywriting|(write|improve|edit|draft).*(headline|page copy|marketing copy|call to action)",
+ "rules": [
+  "Identify the primary action before drafting.",
+  "Preserve language that already works.",
+  "Explain what evidence a stronger claim would need."
+ ],
+ "demo": {
+  "kind": "cover",
+  "title": "Finding the lead"
+ },
+ "compare": "frontend-design"
+}

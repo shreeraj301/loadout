@@ -1,0 +1,15 @@
+{
+ "intro": "Turn a repeatable task into a skill, then test how well it works.",
+ "example": "Create a skill for writing release notes and test it against past releases.",
+ "matcher": "\\b(create|write|build|evaluate|test|improve|author)\\b.*\\bskills?\\b|skill-creator",
+ "rules": [
+  "Define when the skill should run and what it should produce.",
+  "Compare its output with a baseline using the same task.",
+  "Use feedback to improve the general instructions."
+ ],
+ "demo": {
+  "kind": "summary",
+  "title": "Comparing skill outputs"
+ },
+ "compare": "find-skills"
+}

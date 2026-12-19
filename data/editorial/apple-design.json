@@ -1,0 +1,15 @@
+{
+ "intro": "Build interfaces that follow your touch, carry momentum and respond when you change direction.",
+ "example": "Make this bottom sheet follow my finger and settle naturally.",
+ "matcher": "bottom sheet|follow my finger|gesture|spring physics|apple design|preserve velocity",
+ "rules": [
+  "Give feedback as soon as the press begins.",
+  "Preserve velocity when a drag ends.",
+  "Let people interrupt a transition at any point."
+ ],
+ "demo": {
+  "kind": "drawer",
+  "title": "A sheet you can catch"
+ },
+ "compare": "emil-design-eng"
+}

@@ -1,0 +1,15 @@
+{
+ "intro": "Refine an interface while keeping the parts that already work.",
+ "example": "Polish the checkout page without changing its visual identity.",
+ "matcher": "\\b(polish|critique|refine|audit)\\b.*\\b(ui|design|interface|page|layout|screen|typography)\\b|impeccable",
+ "rules": [
+  "Respect the visual direction in the brief.",
+  "Preserve existing behavior and copy during refinement.",
+  "Check the finished interface at the sizes people actually use."
+ ],
+ "demo": {
+  "kind": "slider",
+  "title": "Before and after polish"
+ },
+ "compare": "taste-skill"
+}

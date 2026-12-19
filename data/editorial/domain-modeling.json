@@ -1,0 +1,15 @@
+{
+ "intro": "Test the words your team uses against tricky cases and record what each term means.",
+ "example": "Check whether a refund and a cancellation belong under the same glossary term.",
+ "matcher": "glossary|domain model|bounded context|architecture decision record",
+ "rules": [
+  "Flag terms that conflict with the glossary.",
+  "Try an edge case that separates similar concepts.",
+  "Record agreed terms in the glossary for the relevant context."
+ ],
+ "demo": {
+  "kind": "dialog",
+  "title": "When a cancellation is not a refund"
+ },
+ "compare": "to-spec"
+}

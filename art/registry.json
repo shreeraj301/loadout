@@ -567,6 +567,69 @@
     "file": "/objects/brainstorming-weight.webp",
     "hook": 0.36
    }
+  },
+  "vercel-react-best-practices": {
+   "seal": "/objects/vercel-react-best-practices-seal.webp",
+   "mark": "marks/vercel-react-best-practices.svg",
+   "form": "/objects/vercel-react-best-practices-form.webp",
+   "porcelain": {
+    "module": "porcelain/vercel-react-best-practices.js",
+    "U": 720,
+    "V": 336,
+    "open": true,
+    "turn": [
+     1.28,
+     -0.29,
+     -0.22
+    ]
+   },
+   "flower": "/objects/vercel-react-best-practices-leaf.webp",
+   "weight": {
+    "file": "/objects/vercel-react-best-practices-weight.webp",
+    "hook": 0.381
+   }
+  },
+  "domain-modeling": {
+   "seal": "/objects/domain-modeling-seal.webp",
+   "mark": "marks/domain-modeling.svg",
+   "form": "/objects/domain-modeling-form.webp",
+   "porcelain": {
+    "module": "porcelain/domain-modeling.js",
+    "U": 720,
+    "V": 336,
+    "open": true,
+    "turn": [
+     0.32,
+     -0.36,
+     0.28
+    ]
+   },
+   "flower": "/objects/domain-modeling-leaf.webp",
+   "weight": {
+    "file": "/objects/domain-modeling-weight.webp",
+    "hook": 0.254
+   }
+  },
+  "to-spec": {
+   "seal": "/objects/to-spec-seal.webp",
+   "mark": "marks/to-spec.svg",
+   "form": "/objects/to-spec-form.webp",
+   "porcelain": {
+    "module": "porcelain/to-spec.js",
+    "U": 720,
+    "V": 336,
+    "open": true,
+    "turn": [
+     -0.08,
+     -0.32,
+     -0.29
+    ]
+   },
+   "flower": "/objects/to-spec-leaf.webp",
+   "weight": {
+    "file": "/objects/to-spec-weight.webp",
+    "hook": 0.35
+   }
   }
  }
 }

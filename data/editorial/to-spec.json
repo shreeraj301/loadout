@@ -1,0 +1,15 @@
+{
+ "intro": "Turn a conversation and the code it concerns into a spec for the project tracker.",
+ "example": "Turn our discussion about saved searches into a spec for the issue tracker.",
+ "matcher": "(into|write|draft|publish|create) (a |the )?spec\\b|spec for (the )?(issue|project) tracker",
+ "rules": [
+  "Use the project glossary and respect earlier decisions.",
+  "Confirm where to test the feature, favouring existing entry points.",
+  "Publish the issue with the ready-for-agent label."
+ ],
+ "demo": {
+  "kind": "summary",
+  "title": "From saved searches to a tracker issue"
+ },
+ "compare": "domain-modeling"
+}

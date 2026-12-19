@@ -1,0 +1,15 @@
+{
+ "intro": "Find what makes a React page wait and tackle the changes with the biggest effect first.",
+ "example": "Speed up this React dashboard that loads each panel in turn.",
+ "matcher": "react (dashboard|performance|page|component)|next\\.?js|request waterfall|bundle size",
+ "rules": [
+  "Start independent requests in parallel.",
+  "Import components directly to keep unused code out of the bundle.",
+  "Load heavy components when they are needed."
+ ],
+ "demo": {
+  "kind": "frames",
+  "title": "Loading dashboard panels in parallel"
+ },
+ "compare": "frontend-design"
+}

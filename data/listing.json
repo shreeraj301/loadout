@@ -27,7 +27,10 @@
   "copywriting",
   "ui-ux-pro-max",
   "vercel-composition-patterns",
-  "brainstorming"
+  "brainstorming",
+  "vercel-react-best-practices",
+  "domain-modeling",
+  "to-spec"
  ],
  "aliases": {
   "design-taste-frontend": "taste-skill",

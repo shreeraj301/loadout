@@ -1,0 +1,15 @@
+{
+ "intro": "It brings Postgres rules to schema, queries and access, before small choices turn slow or leaky.",
+ "example": "Review this schema and query for slow spots and unsafe access",
+ "matcher": "postgres|supabase|database schema|slow quer|row level security|\\brls\\b|database index",
+ "rules": [
+  "Load it before changing anything in the database.",
+  "Put query speed and connection handling first.",
+  "Treat access rules as part of the design, not an afterthought."
+ ],
+ "demo": {
+  "kind": "summary",
+  "title": "Reading a query plan"
+ },
+ "compare": "prisma-client-api"
+}

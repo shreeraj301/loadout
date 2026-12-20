@@ -30,7 +30,15 @@
   "brainstorming",
   "vercel-react-best-practices",
   "domain-modeling",
-  "to-spec"
+  "to-spec",
+  "webapp-testing",
+  "supabase-postgres-best-practices",
+  "prisma-client-api",
+  "deploy-to-vercel",
+  "seo-audit",
+  "verification-before-completion",
+  "subagent-driven-development",
+  "google-agents-cli-adk-code"
  ],
  "aliases": {
   "design-taste-frontend": "taste-skill",

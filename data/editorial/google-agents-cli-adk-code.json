@@ -1,0 +1,15 @@
+{
+ "compare": "agent-browser",
+ "demo": {
+  "kind": "drawer",
+  "title": "Wiring an agent"
+ },
+ "example": "Add a tool to my ADK agent and wire up its state",
+ "intro": "It writes and fixes ADK agent code, from tools and callbacks to sub-agents and graph workflows.",
+ "matcher": "adk|agents-cli|add a tool to my agent|graph workflow|agent callbacks?",
+ "rules": [
+  "Check the installed version before trusting a signature.",
+  "Tools return errors as results the model can explain.",
+  "Smoke test each change, then evaluate."
+ ]
+}

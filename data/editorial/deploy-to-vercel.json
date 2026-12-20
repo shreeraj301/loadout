@@ -1,0 +1,15 @@
+{
+ "intro": "It puts your project on Vercel and hands back a link, preview first unless you ask for production.",
+ "example": "Deploy this and give me the preview link",
+ "matcher": "deploy.*vercel|vercel.*deploy|preview (deployment|link|url)|push this live|deploy my app",
+ "rules": [
+  "Preview by default, production only when asked.",
+  "Check the project state before choosing how to deploy.",
+  "Move toward a linked project with git push deploys."
+ ],
+ "demo": {
+  "kind": "cover",
+  "title": "Preview before production"
+ },
+ "compare": "vercel-react-best-practices"
+}

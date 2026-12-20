@@ -1,0 +1,15 @@
+{
+ "intro": "It writes database queries that ask for exactly the fields and relations a screen needs.",
+ "example": "Fetch users with their posts, newest first, only the fields the page shows",
+ "matcher": "prisma|findMany|findUnique|\\$transaction|database quer|relations? in (a )?query",
+ "rules": [
+  "Shape the query with select and include instead of fetching everything.",
+  "Use transactions when writes must land together.",
+  "Treat raw SQL as a sharp tool, not a shortcut."
+ ],
+ "demo": {
+  "kind": "drawer",
+  "title": "Shaping a query"
+ },
+ "compare": "supabase-postgres-best-practices"
+}

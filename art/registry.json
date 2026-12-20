@@ -630,6 +630,174 @@
     "file": "/objects/to-spec-weight.webp",
     "hook": 0.35
    }
+  },
+  "webapp-testing": {
+   "seal": "/objects/webapp-testing-seal.webp",
+   "mark": "marks/webapp-testing.svg",
+   "form": "/objects/webapp-testing-form.webp",
+   "porcelain": {
+    "module": "porcelain/webapp-testing.js",
+    "U": 448,
+    "V": 260,
+    "open": true,
+    "turn": [
+     0.34,
+     -0.2,
+     0.55
+    ]
+   },
+   "flower": "/objects/webapp-testing-leaf.webp",
+   "weight": {
+    "file": "/objects/webapp-testing-weight.webp",
+    "hook": 0.39
+   }
+  },
+  "supabase-postgres-best-practices": {
+   "seal": "/objects/supabase-postgres-best-practices-seal.webp",
+   "mark": "marks/supabase-postgres-best-practices.svg",
+   "form": "/objects/supabase-postgres-best-practices-form.webp",
+   "porcelain": {
+    "module": "porcelain/supabase-postgres-best-practices.js",
+    "U": 576,
+    "V": 400,
+    "open": true,
+    "turn": [
+     0.48,
+     -0.88,
+     0.72
+    ]
+   },
+   "flower": "/objects/supabase-postgres-best-practices-leaf.webp",
+   "weight": {
+    "file": "/objects/supabase-postgres-best-practices-weight.webp",
+    "hook": 0.34
+   }
+  },
+  "prisma-client-api": {
+   "seal": "/objects/prisma-client-api-seal.webp",
+   "mark": "marks/prisma-client-api.svg",
+   "form": "/objects/prisma-client-api-form.webp",
+   "porcelain": {
+    "module": "porcelain/prisma-client-api.js",
+    "U": 576,
+    "V": 160,
+    "open": false,
+    "turn": [
+     0.22,
+     -0.55,
+     0.18
+    ]
+   },
+   "flower": "/objects/prisma-client-api-leaf.webp",
+   "weight": {
+    "file": "/objects/prisma-client-api-weight.webp",
+    "hook": 0.4
+   }
+  },
+  "deploy-to-vercel": {
+   "seal": "/objects/deploy-to-vercel-seal.webp",
+   "mark": "marks/deploy-to-vercel.svg",
+   "form": "/objects/deploy-to-vercel-form.webp",
+   "porcelain": {
+    "module": "porcelain/deploy-to-vercel.js",
+    "U": 640,
+    "V": 320,
+    "open": true,
+    "turn": [
+     0.5,
+     -0.2,
+     0.3
+    ]
+   },
+   "flower": "/objects/deploy-to-vercel-leaf.webp",
+   "weight": {
+    "file": "/objects/deploy-to-vercel-weight.webp",
+    "hook": 0.39
+   }
+  },
+  "seo-audit": {
+   "seal": "/objects/seo-audit-seal.webp",
+   "mark": "marks/seo-audit.svg",
+   "form": "/objects/seo-audit-form.webp",
+   "porcelain": {
+    "module": "porcelain/seo-audit.js",
+    "U": 448,
+    "V": 280,
+    "open": true,
+    "turn": [
+     0.24,
+     -0.2,
+     0.12
+    ]
+   },
+   "flower": "/objects/seo-audit-leaf.webp",
+   "weight": {
+    "file": "/objects/seo-audit-weight.webp",
+    "hook": 0.37
+   }
+  },
+  "verification-before-completion": {
+   "seal": "/objects/verification-before-completion-seal.webp",
+   "mark": "marks/verification-before-completion.svg",
+   "form": "/objects/verification-before-completion-form.webp",
+   "porcelain": {
+    "module": "porcelain/verification-before-completion.js",
+    "U": 448,
+    "V": 280,
+    "open": true,
+    "turn": [
+     0.34,
+     -0.18,
+     0.1
+    ]
+   },
+   "flower": "/objects/verification-before-completion-leaf.webp",
+   "weight": {
+    "file": "/objects/verification-before-completion-weight.webp",
+    "hook": 0.079
+   }
+  },
+  "subagent-driven-development": {
+   "seal": "/objects/subagent-driven-development-seal.webp",
+   "mark": "marks/subagent-driven-development.svg",
+   "form": "/objects/subagent-driven-development-form.webp",
+   "porcelain": {
+    "module": "porcelain/subagent-driven-development.js",
+    "U": 512,
+    "V": 320,
+    "open": true,
+    "turn": [
+     0.3,
+     -0.22,
+     0.16
+    ]
+   },
+   "flower": "/objects/subagent-driven-development-leaf.webp",
+   "weight": {
+    "file": "/objects/subagent-driven-development-weight.webp",
+    "hook": 0.38
+   }
+  },
+  "google-agents-cli-adk-code": {
+   "seal": "/objects/google-agents-cli-adk-code-seal.webp",
+   "mark": "marks/google-agents-cli-adk-code.svg",
+   "form": "/objects/google-agents-cli-adk-code-form.webp",
+   "porcelain": {
+    "module": "porcelain/google-agents-cli-adk-code.js",
+    "U": 640,
+    "V": 320,
+    "open": true,
+    "turn": [
+     0.4,
+     0.5,
+     -0.3
+    ]
+   },
+   "flower": "/objects/google-agents-cli-adk-code-leaf.webp",
+   "weight": {
+    "file": "/objects/google-agents-cli-adk-code-weight.webp",
+    "hook": 0.45
+   }
   }
  }
 }

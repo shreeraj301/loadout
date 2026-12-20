@@ -1,0 +1,15 @@
+{
+ "intro": "It opens your local site in a real browser, looks at what rendered, then tests it.",
+ "example": "Test the checkout flow on my local site and screenshot each step",
+ "matcher": "test (my |the )?(local )?(web ?app|site|page)|playwright|screenshot.*(site|page|app)|browser logs?",
+ "rules": [
+  "Wait for the page to settle before inspecting it.",
+  "Look at the rendered page first, then act on what you found.",
+  "Run helper scripts as black boxes and ask them how they work."
+ ],
+ "demo": {
+  "kind": "window",
+  "title": "Testing a page"
+ },
+ "compare": "agent-browser"
+}

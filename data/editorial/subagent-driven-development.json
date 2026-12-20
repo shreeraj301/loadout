@@ -1,0 +1,15 @@
+{
+ "compare": "handoff",
+ "demo": {
+  "kind": "frames",
+  "title": "One task at a time"
+ },
+ "example": "Build this plan task by task with a fresh subagent for each",
+ "intro": "It executes a plan by dispatching a fresh subagent per task, with review after each one.",
+ "matcher": "subagent per task|fresh subagent|execute (this|the) plan|task by task|dispatch.*subagent",
+ "rules": [
+  "Each subagent gets exactly the context its task needs, never the whole session.",
+  "Review spec compliance first, then code quality.",
+  "Keep progress in a ledger file, not in memory."
+ ]
+}

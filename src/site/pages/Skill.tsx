@@ -23,7 +23,7 @@ export function Command({j=-1,line=false}:{j?:number,line?:boolean}){
 }
 function DescHead({j}:{j:number}){
  const {m}=useSite(),r=m.rows[j]
- return <><div className="authorship"><Mark j={j} size={20}/><Outside href={'https://github.com/'+r.repo}>{r.maker}</Outside></div><h1 style={{['--ems' as string]:nameWidth(r.id).toFixed(3)}}>{r.id}</h1><p className="intro">{r.intro}</p><Command j={j}/><div className="actset"><Equip j={j} large/></div></>
+ return <><div className="authorship"><Mark j={j} size={20}/><Outside href={'https://github.com/'+r.repo}>{r.maker}</Outside></div><h1 style={{['--ems' as string]:nameWidth(r.id).toFixed(3)}}>{r.id}</h1><p className="intro">{r.intro}</p><div className="take"><Command j={j}/><div className="actset"><Equip j={j} large/></div></div></>
 }
 export function LabelTable({j}:{j:number}){
  const {m}=useSite(),r=m.rows[j],{always,fires}=r.tokens

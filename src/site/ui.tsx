@@ -50,9 +50,9 @@ export function Num({v,f='int',k=false}:{v:number|null|undefined,f?:keyof typeof
  const {mode,still}=useSite()
  if(v==null)return <>Not listed</>
  const [ms,easing]=PACE[Math.max(0,mode)]
- // an empty kit reads 0, not 0.0k
- const zero=k&&Math.round(v*10)===0
- return <NumberFlow value={k&&!zero?Math.round(v*10)/10:zero?0:v} format={FMT[k&&!zero?"k":f] as any} locales="en-US" suffix={k&&!zero?'k':undefined}
+ // under 100 the thousands round away to 0, so show the count itself (an empty kit reads 0)
+ const small=k&&v<.1
+ return <NumberFlow value={small?Math.round(v*1000):k?Math.round(v*10)/10:v} format={FMT[k&&!small?'k':f] as any} locales="en-US" suffix={k&&!small?'k':undefined}
   animated={!still} transformTiming={{duration:ms,easing}} spinTiming={{duration:ms,easing}} opacityTiming={{duration:Math.round(ms/2),easing:'ease-out'}}/>
 }
 

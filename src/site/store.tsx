@@ -87,11 +87,10 @@ function useSiteState(snap:Snapshot){
   setKit(k=>{
    const {kit:next,full}=nextKit(k,j)
    if(full){flash('Kit is full. Remove a skill to equip '+m.names[j]+'.');return k}
-   if(route!=='home'&&next.includes(j))flash(m.names[j]+' equipped') // removing says nothing: the row is gone
    return next
   })
   setHover(-1)
- },[flash,m,route,mode])
+ },[flash,m])
 
  const night=themes[mode]
  return {m,mode,setMode,choosing,enter,night,themes,setThemes,still,setStill,kit,setKit,ready,task,setTask,hover,setHover,pane,setPane,notice,flash,

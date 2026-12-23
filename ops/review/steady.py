@@ -1,4 +1,4 @@
-# Does anything move when you flip through the skills? Opens every skill page in Blind Emboss at each screen size and
+# Does anything move when you flip through the skills? Opens every skill page in Blind Emboss and Equilibrium at each screen size and
 # holds the arrows, name, description, command, Equip and tables to one position.
 # Needs Python Playwright. Start the site first, then: python ops/review/steady.py [http://127.0.0.1:4420]
 import json, os, sys
@@ -8,22 +8,25 @@ root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 ids = json.load(open(os.path.join(root, 'data/listing.json'), encoding='utf-8'))['skills']
 site = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:4420'
 SIZES = [('desktop', 1440, 900), ('wide', 1920, 1080), ('laptop', 1280, 800), ('short', 1280, 720), ('tablet', 834, 1112), ('small tablet', 768, 1024), ('phone', 390, 844)]
-LOOK = """()=>{const q=s=>document.querySelector(s),y=s=>Math.round(q(s).getBoundingClientRect().y),h=q('.stampHero h1'),c=q('.cmd code'),i=q('.stampHero .intro'),b=q('.cmd').getBoundingClientRect(),k=c.getBoundingClientRect();
-return {place:{arrow:y('.step.next'),maker:y('.authorship'),name:y('.stampHero h1'),intro:y('.stampHero .intro'),command:y('.cmd code'),equip:y('.actset'),tables:y('.spreadsheet')},
- name:h.scrollWidth<=h.clientWidth+1, size:parseFloat(getComputedStyle(h).fontSize), intro:Math.round(i.scrollHeight/parseFloat(getComputedStyle(i).lineHeight)), command:innerWidth<=760?k.height<=49:c.scrollWidth<=c.clientWidth+1&&k.height<=b.height+1}}"""
+WORLDS = [('Blind Emboss', 0, '.stampHero', '.step.next', '.spreadsheet'), ('Equilibrium', 3, '.hangStudy', '.hangSide', '.facts')]
+LOOK = """([hero,arrow,tables])=>{const q=s=>document.querySelector(s),y=s=>Math.round(q(s).getBoundingClientRect().y),h=q(hero+' h1'),c=q('.cmd code'),i=q(hero+' .intro'),b=q('.cmd').getBoundingClientRect(),k=c.getBoundingClientRect();
+return {place:{arrow:y(arrow),maker:y('.authorship'),name:y(hero+' h1'),intro:y(hero+' .intro'),command:y('.cmdCopy'),equip:y('.actset'),tables:y(tables)},
+ name:h.scrollWidth<=h.clientWidth+1, size:parseFloat(getComputedStyle(h).fontSize), intro:i.scrollHeight<=parseFloat(getComputedStyle(i).minHeight)+1, command:innerWidth<=760?k.height<=49:c.scrollWidth<=c.clientWidth+1&&k.height<=b.height+1}}"""
 bad = 0
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
-    for label, w, h in SIZES:
+    for world, mode, *parts in WORLDS:
+     print(world)
+     for label, w, h in SIZES:
         page = browser.new_context(viewport={'width': w, 'height': h}, reduced_motion='reduce').new_page()
         page.goto(site); page.wait_for_timeout(600)
-        page.evaluate("()=>{const K='loadout:visitor:1',o=JSON.parse(localStorage.getItem(K));o.version=1;o.mode=0;localStorage.setItem(K,JSON.stringify(o))}")
+        page.evaluate("()=>{const K='loadout:visitor:1',o=JSON.parse(localStorage.getItem(K));o.version=1;o.mode=MODE;localStorage.setItem(K,JSON.stringify(o))}".replace('MODE', str(mode)))
         seen, sizes = {}, []
         for s in ids:
-            page.goto(f'{site}/skills/{s}'); page.wait_for_selector('.sealNav'); page.evaluate('document.fonts.ready'); page.wait_for_timeout(100)
-            r = page.evaluate(LOOK); sizes.append((r['size'], s))
+            page.goto(f'{site}/skills/{s}'); page.wait_for_selector(parts[1]); page.evaluate('document.fonts.ready'); page.wait_for_timeout(100)
+            r = page.evaluate(LOOK, parts); sizes.append((r['size'], s))
             for part, y in r['place'].items(): seen.setdefault(part, {}).setdefault(y, []).append(s)
-            for ok, what in ((r['name'], 'name is cut off'), (r['intro'] <= 2, 'description runs past two lines'), (r['command'], 'command does not fit its box')):
+            for ok, what in ((r['name'], 'name is cut off'), (r['intro'], 'description runs past its lines'), (r['command'], 'command does not fit its box')):
                 if not ok: bad += 1; print(f'  {label}: {s}: {what}')
         for part, ys in seen.items():
             if len(ys) > 1: bad += 1; print(f'  {label}: {part} moves:', {y: (v if len(v) < 4 else len(v)) for y, v in ys.items()})

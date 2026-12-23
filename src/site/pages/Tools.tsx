@@ -5,7 +5,7 @@ import {useSite} from '../store'
 import {Btn,Glyph,Icon,Pic,Num,Equip,Seal} from '../ui'
 import {Command} from './Skill'
 import {ROUTE_LABEL} from '../model'
-import {Mobile} from '../worlds/Balance'
+import {KitMobile} from '../worlds/Balance'
 
 function Go({to,label=ROUTE_LABEL[to],cl='',children}:{to:string,label?:string,cl?:string,children?:ReactNode}){
  const {visit}=useSite()
@@ -41,7 +41,8 @@ export function Kit(){
     {!kit.length&&<Go to="library" label="Browse library" cl="underline"><Glyph name="out" size={16}/></Go>}</div></div>
    <div className="kitEdit"><h1>Your kit</h1><Budget/>{kit.map(j=><SkillRow key={j} j={j} meta={<TokMeta j={j}/>}/>)}{extra}{kitControl}</div></div>
  }
- const kitart=mode===3?<div id="hangSpot"><Mobile/></div>:<div className="arrangement">{Array.from({length:6},(_,i)=>kit[i]==null?<Btn key={i} label="Browse library" onClick={()=>visit('library')} className="spare"><Seal j={-1} size={36}/></Btn>:<Btn key={i} label={m.names[kit[i]]} onClick={()=>skill(kit[i])}><Pic j={kit[i]}/></Btn>)}</div>
+ if(mode===3)return <div className="wrap kitHang"><KitMobile/><div className="kitFoot"><h1>Your kit</h1><div className="weighs"><strong><Num v={m.cost(kit)} k/></strong><small>tokens if all fire · est.</small></div>{install}</div></div>
+ const kitart=<div className="arrangement">{Array.from({length:6},(_,i)=>kit[i]==null?<Btn key={i} label="Browse library" onClick={()=>visit('library')} className="spare"><Seal j={-1} size={36}/></Btn>:<Btn key={i} label={m.names[kit[i]]} onClick={()=>skill(kit[i])}><Pic j={kit[i]}/></Btn>)}</div>
  return <div className="wrap kitpage"><div className="kitVisual"><h1>Your kit</h1>{kitart}<Budget/></div>
   <div className="kitEdit"><div className="kitRows">{kit.map(j=><SkillRow key={j} j={j} meta={<TokMeta j={j}/>}/>)}{extra}</div>
    <div className="kitBottom">{install}</div></div></div>

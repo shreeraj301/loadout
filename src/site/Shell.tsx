@@ -11,7 +11,7 @@ import type {Snapshot} from '../catalog'
 import {EmbossHome,KitDock} from './worlds/Emboss'
 import {ObjectsHome} from './worlds/Objects'
 import {GardenHome} from './worlds/Garden'
-import {BalanceHome} from './worlds/Balance'
+import {BalanceHome,Beam,useTilt} from './worlds/Balance'
 import {Panes} from './Panes'
 import {Gate} from './Gate'
 import {Logo} from './Logo'
@@ -20,6 +20,7 @@ import {Swatches} from './Swatches'
 const esvg=(inner:string,size=20,view=24)=><svg width={size} height={size} viewBox={`0 0 ${view} ${view}`} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" fill="none" aria-hidden="true" dangerouslySetInnerHTML={{__html:inner}}/>
 function Header({switching,setSwitching}:{switching:boolean,setSwitching:(b:boolean)=>void}){
  const s=useSite(),{mode,route,kit,openPane,visit,night,theme}=s
+ const own=mode===0||mode===3 // worlds whose own header is built
  const cur=(k:string)=>route===k||(k==='library'&&route==='skill')?'page':undefined
  return <header id="header">
   <Btn label="Loadout" onClick={()=>route==='home'?openPane('about'):visit('home')} className="brand"><Logo/></Btn>
@@ -27,9 +28,9 @@ function Header({switching,setSwitching}:{switching:boolean,setSwitching:(b:bool
    <button type="button" aria-label="Library" className="underline" aria-current={cur('library')} onClick={()=>openPane('library')}>Library</button>
   </nav>
   <div className="right row">
-   <Btn label="Library" onClick={()=>visit('library')} aria-current={cur('library')} className="smalllib">{mode===0?<Glyph name="library" size={22}/>:'Library'}</Btn>
+   <Btn label="Library" onClick={()=>visit('library')} aria-current={cur('library')} className="smalllib">{own?<Glyph name="library" size={22}/>:'Library'}</Btn>
    <WorldMenu open={switching} setOpen={setSwitching}/>
-   {mode===0?<Switch.Root className="themeSwitch" checked={night} onCheckedChange={theme} aria-label="Dark theme"><Glyph name="sun" size={16}/><Glyph name="moon" size={16}/><Switch.Thumb className="themeThumb"/></Switch.Root>
+   {own?<Switch.Root className="themeSwitch" checked={night} onCheckedChange={theme} aria-label="Dark theme">{mode===3&&<i className="cord"/>}<Glyph name="sun" size={16}/><Glyph name="moon" size={16}/><Switch.Thumb className="themeThumb"/></Switch.Root>
    :<Btn label="Your kit" onClick={()=>openPane('kit')} className="kitbtn"><Glyph name="kit" size={16}/> Kit <span><Num v={kit.length}/>/6</span></Btn>}
    <Btn label="Menu" onClick={()=>openPane('menu')} className="quick"><Glyph name="menu"/></Btn>
   </div>
@@ -39,8 +40,8 @@ function Header({switching,setSwitching}:{switching:boolean,setSwitching:(b:bool
 function Base(){
  const s=useSite(),{route,mode,night,theme}=s
  return <div className="base">
-  {route==='skill'&&mode!==0&&<div id="xbottom"><Pager/></div>}
-  {mode!==0&&<div className="tools" id="tools">
+  {route==='skill'&&mode!==0&&mode!==3&&<div id="xbottom"><Pager/></div>}
+  {mode!==0&&mode!==3&&<div className="tools" id="tools">
    <Btn label={night?'Light theme':'Dark theme'} tip onClick={theme}><Glyph name={night?'sun':'moon'} size={18}/></Btn>
   </div>}
   <div id="returnGate"></div>
@@ -68,7 +69,7 @@ function WorldMenu({open,setOpen}:{open:boolean,setOpen:(b:boolean)=>void}){
 
 function Chrome({children}:{children:ReactNode}){
  const s=useSite(),{mode,night,still,route,current,m,pane,notice}=s
- const [switching,setSwitching]=useStateBool()
+ const [switching,setSwitching]=useStateBool(),tilt=useTilt()
  // body classes drive the world's whole look, as before
  useEffect(()=>{document.body.className=BODY[mode]+(night?' night':'')+(still?' frozen':'')+(route!=='home'?' sub':'')},[mode,night,still,route])
  useEffect(()=>{document.title=(route==='home'?'Loadout':route==='skill'?m.names[current]:ROUTE_LABEL[route]||'Not found')+' / '+WORLDS[mode]},[route,current,mode,m])
@@ -81,7 +82,7 @@ function Chrome({children}:{children:ReactNode}){
  },[route,current,still])
  useKeys(()=>setSwitching(!switching))
  return <><div id="experience" inert={s.choosing||undefined}>
-  <main id="scene" tabIndex={-1}>
+  <main id="scene" tabIndex={-1} style={mode===3?{['--tilt' as string]:tilt+'deg'}:undefined}>
    <section id="emboss" hidden={mode!==0}>{mode===0&&<EmbossHome/>}</section>
    <section id="objects" hidden={mode!==1}>{mode===1&&<ObjectsHome/>}</section>
    <section id="garden" hidden={mode!==2}>{mode===2&&<GardenHome/>}</section>
@@ -91,6 +92,7 @@ function Chrome({children}:{children:ReactNode}){
    <Header switching={switching} setSwitching={setSwitching}/>
    <Base/>
    {mode===0&&<KitDock/>}
+   {mode===3&&route!=='home'&&route!=='kit'&&<Beam/>}
   </main>
   <Panes/>
   <div id="notice" role="status" hidden={!notice}>{notice}</div>
@@ -127,7 +129,7 @@ function useKeys(toggleSwitch:()=>void){
    if(k==='escape'&&s.route!=='home'){s.returnPage();return}
    if(k==='arrowleft'||k==='arrowright'){
     const v=k==='arrowleft'?-1:1,n=s.m.rows.length
-    if(s.route!=='home'){if(s.route==='skill'){e.preventDefault();s.visit('skill',(s.current+n+v)%n,true)}return}
+    if(s.route!=='home'){if(s.route==='skill'){e.preventDefault();const to=s.mode===3?s.m.beside(s.current,v):(s.current+n+v)%n;if(to>=0)s.visit('skill',to,true)}return}
     e.preventDefault()
     if(s.mode===1)s.setIdx(i=>(i+v+n)%n)
     else if(s.mode===2){const h=s.m.home.slice(0,10),k2=h.indexOf(s.plant);s.setPlant(h[((k2<0?0:k2)+v+h.length)%h.length])}

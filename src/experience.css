@@ -392,23 +392,10 @@ body .smalllib{display:none}
 .bal.night.sub{background:radial-gradient(ellipse 57% 74% at 47% 48%,#353536,#121213);--soft:#c1c2c5}
 .bal .directory{padding-top:24px}
 .bal .libhead .locate{margin-left:auto;margin-right:48px}
-.toCost{font-size:18px;letter-spacing:-.04em}
-.balanceRack{display:flex;justify-content:space-evenly;gap:32px;border-top:2px solid var(--ink)}
-.scaleEntry{position:relative;flex:0 1 20%;min-width:0}
-.scaleEntry .openSkill{display:flex;flex-direction:column;align-items:flex-start;width:100%;gap:4px}
-.weightCase{width:100%;display:flex;justify-content:center;align-items:flex-start;position:relative;height:clamp(224px,round(nearest,32vh,8px),440px)}
-.suspended{position:relative;width:min(72%,17vh);aspect-ratio:1;display:block;top:calc(50% - 8vh + (var(--drop) - 80px)*.75);transform-origin:50% calc(-16vh - (var(--drop) - 80px)*.75 + 8vh);animation:suspended 6s ease-in-out infinite alternate;animation-delay:calc(var(--idx)*-1.6s)}
-.suspended:before,.bal .specArt:before{content:'';position:absolute;bottom:calc(100% - var(--hook) - 1px);left:50%;width:1px;height:600px;background:currentColor}
-.weightCase{overflow:hidden}
-.suspended:after{content:'';position:absolute;top:var(--hook);width:4px;height:4px;background:var(--ink);border-radius:50%;left:calc(50% - 1.5px)}
-.scaleEntry .openSkill:hover .suspended{animation-play-state:paused}
 @keyframes suspended{from{rotate:-2deg}to{rotate:2deg}}
-.scaleEntry .reading{font-size:clamp(32px,3.5vw,56px);line-height:1;letter-spacing:-.07em}
-.scaleEntry strong{font-size:clamp(16px,1.44vw,24px);letter-spacing:-.045em;font-weight:520;line-height:24px}
-.scaleEntry>.disc{position:absolute;right:0;bottom:8px}
 .ruler{width:100%;position:relative;height:8px;background:repeating-linear-gradient(to right,var(--soft) 0 1px,transparent 1px 2.5%);opacity:.95;margin:12px 0 16px}
 .ruler i{display:block;height:100%;background:var(--ink);transition:background .32s}
-.scaleEntry .openSkill:hover i,.bal .budget span,.weightMeasure .ruler i{background:var(--accent)}
+.bal .budget span{background:var(--accent)}
 .bal .common{margin-top:48px}
 .frozen *,.frozen *:after,.frozen *:before{animation:none!important;transition:none!important}
 
@@ -456,7 +443,7 @@ body .smalllib{display:none}
 
 .stampHero .intro{max-width:520px}
 .spreadsheet{display:grid;grid-template-columns:1fr 1fr;gap:88px}
-.objectStudy,.folioStudy,.loadStudy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.96fr);gap:clamp(48px,round(nearest,8vw,8px),144px)}
+.objectStudy,.folioStudy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.96fr);gap:clamp(48px,round(nearest,8vw,8px),144px)}
 .artColumn{position:sticky;top:0;height:calc(var(--stageH) - 72px);align-self:start;display:flex;align-items:center;justify-content:center}
 .objectStudy .artColumn{align-items:center}
 .objectStudy article{padding-top:32px}
@@ -478,18 +465,7 @@ body .smalllib{display:none}
 .botany .profile .intro{font:390 26px/32px italic;letter-spacing:-.024em;color:var(--ink);margin-bottom:32px}
 .botany .profile .timeline{margin-top:44px}
 
-.loadStudy{grid-template-columns:1.04fr 1fr;gap:96px;border-top:1px solid var(--ink)}
-.loadStudy article{padding-top:48px}
-.loadStudy .artColumn{flex-direction:column;gap:24px;padding-bottom:8px;overflow:hidden}
-.loadStudy .viewer{flex:1;min-height:0}
-.bal .specArt{width:min(68%,38vh);margin-top:40px;animation:suspended 5.6s ease-in-out infinite alternate;transform-origin:50% -48%}
-.bal .specArt:before{height:80vh}
-.bal .specArt:after{position:absolute;inset:96% 15% -4%;content:'';background:radial-gradient(ellipse,#10101032,transparent 65%);filter:blur(6px)}
-.bal .viewer .pic{transform:none}
 
-.weightMeasure{width:100%;font-size:clamp(64px,6.4vw,112px);font-weight:480;line-height:1;letter-spacing:-.085em}
-.weightMeasure .pair{font-size:14px;letter-spacing:-.02em}
-.loadStudy .timeline{margin-top:40px}
 .kitpage{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:clamp(48px,round(nearest,8vw,8px),160px);min-height:var(--stageH);max-width:1200px}
 .kitVisual{min-width:0}
 .arrangement{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:32px auto 40px}
@@ -517,13 +493,6 @@ body .smalllib{display:none}
 .vacant{justify-content:space-between;padding:12px 8px 12px 0;width:100%;min-height:64px;color:var(--soft);border-bottom:1px dashed var(--rule)}
 .clashlink{color:var(--accent);font-size:15px;white-space:normal;text-align:left}
 .kitEdit{min-width:0}
-.bal .kitpage{max-width:1312px;gap:56px;grid-template-columns:1.4fr 1fr}
-.bal .kitVisual{position:relative}
-.bal .kitVisual h1{position:absolute;top:8px;left:0;font-size:clamp(36px,4vw,72px)}
-#hangSpot{height:min(60vh,44vw);position:relative;overflow:hidden}
-#hangSpot #hanger{inset:0;height:100%}
-#hangSpot #hanger svg{height:100%;width:100%;overflow:visible}
-#hangSpot #hoverName{position:fixed}
 .utility{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:64px;max-width:1160px;padding-top:64px}
 .utilityhead{align-self:start;position:sticky;top:16px}
 .utilityhead .utilityLinks{margin-top:32px;gap:16px 28px;flex-wrap:wrap;font-size:14px}
@@ -590,19 +559,15 @@ body .smalllib{display:none}
 .flowersKit button.picked:hover .pic{transform:scale(1.08)}
 .flowersKit:before{content:'';position:absolute;inset:26% 24% 0;background:repeating-conic-gradient(from -20deg at 50% 94%,transparent 0deg 10deg);opacity:.3}
 .flowersKit button.picked:before{position:absolute;content:'';left:50%;top:43%;width:1px;height:110%;background:linear-gradient(var(--ink),transparent);opacity:.38;z-index:-1}
-.weightMeasure small{margin-left:12px}
 @media(max-width:1160px){
 header>.nav{gap:20px!important}
 .obj header>.nav,.botany header>.nav{margin-left:8px}
 .bal header>.nav{margin-right:8px}
-.scaleEntry>.disc{position:static;margin-top:12px}
-.balanceRack{gap:20px}
 .indexline{gap:16px}
 .fieldhead,.ledger{width:52%}
 .fieldfigure{left:55%;right:0}
 .ledger .openSkill{gap:16px}
 .fieldhead .filters{gap:16px}
-.loadStudy{gap:48px}
 .folioStudy{gap:32px;grid-template-columns:1fr 1fr}
 .folioStudy article{padding:32px 0}
 .profile .intro{font-size:17px;line-height:24px}
@@ -622,17 +587,11 @@ body{--g:32px}
 .indexline .openSkill{font-size:17px;gap:12px}
 .plinth strong{font-size:1.94vw}
 .fieldhead .facets{flex-wrap:wrap;gap:12px}
-.scaleEntry strong{font-size:1.7vw}
-.weightCase{height:240px}
-.suspended{top:calc(40% + (var(--drop) - 80px)*.9)}
 .folioStudy article,.objectStudy article{padding-top:8px}
 .stampHero{gap:32px}
 .artColumn{height:min(68vh,56vw)}
-.bal .artColumn{height:min(74vh,72vw)}
-.bal .specArt{width:min(68%,33vh)}
 .spreadsheet{gap:40px}
-.kitpage,.bal .kitpage,.botany .bouquet{gap:32px;grid-template-columns:1fr 1.16fr}
-.bal .kitVisual h1{position:relative}
+.kitpage,.botany .bouquet{gap:32px;grid-template-columns:1fr 1.16fr}
 .collectionKit{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:32px 0}
 .collectionKit .sculpt{width:72%;margin-bottom:8px}
 .collectionKit article button:first-child{font-size:24px}
@@ -653,13 +612,10 @@ body.sub .base{bottom:16px}
 .sculpt{margin-bottom:12px}
 .ledger .openSkill{min-height:64px}
 .collectionKit{margin:32px 0}
-.weightCase{height:clamp(168px,29vh,232px)}
-.scaleEntry .reading{font-size:32px}
-.scaleEntry .ruler{margin:4px 0 8px}
 .xline,.vacant{min-height:56px}
 .xline .pic{height:40px;width:40px}
 .kitBottom{margin-top:16px}
-.objectStudy article,.loadStudy article,.folioStudy article{padding-top:16px}
+.objectStudy article,.folioStudy article{padding-top:16px}
 .stampHero{margin:16px 0 32px}
 }
 
@@ -687,7 +643,6 @@ body.sub .review .rnum{width:auto}
 .libhead,.plain .libhead{flex-wrap:wrap;gap:16px}
 .locate,.plain .locate,.bal .libhead .locate{height:44px;width:100%;margin:0;max-width:100%}
 .bal .libhead .locate{order:3}
-.toCost{font-size:14px}
 .facets,.fieldhead .facets{display:flex;gap:12px;flex-wrap:nowrap;margin:16px 0}
 .filters,.fieldhead .filters{font-size:13px;gap:16px;flex-wrap:wrap}
 
@@ -712,36 +667,23 @@ body.sub .review .rnum{width:auto}
 .ledger .openSkill .leaflet{display:block;width:64px;height:64px}
 .ledger .openSkill>small,.ledger .openSkill>svg{display:none}
 .ledger>div{gap:8px}
-.balanceRack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;border:0}
-.scaleEntry{border-top:1px solid var(--ink)}
-.weightCase{height:172px}
-.suspended{width:100px;top:calc(34px + (var(--drop) - 80px)*.36)}
-.scaleEntry .reading{font-size:32px}
-.scaleEntry .ruler{margin:8px 0}
-.scaleEntry strong{font-size:16px}
-.scaleEntry>.disc{position:absolute;top:160px;right:0}
-.scaleEntry small{font-size:13px}
 #pages .profile{padding-top:0}
-.stampHero,.objectStudy,.folioStudy,.loadStudy,.spreadsheet,#pages .kitpage{display:flex;flex-direction:column;gap:24px;align-items:stretch}
+.stampHero,.objectStudy,.folioStudy,.spreadsheet,#pages .kitpage{display:flex;flex-direction:column;gap:24px;align-items:stretch}
 .stampHero{margin:8px 0 32px}
 .stampHero .specArt{width:min(44vw,24vh)}
-.artColumn,.folioStudy .artColumn,.bal .artColumn{position:static;height:auto;width:100%;order:-1}
+.artColumn,.folioStudy .artColumn{position:static;height:auto;width:100%;order:-1}
 .viewer,.obj .viewer,.stampHero .viewer{gap:12px}
 .obj .specArt,.folioStudy .specArt{width:min(76vw,34vh);height:min(76vw,34vh)}
 .folioStudy .specArt{mask-image:linear-gradient(black 84%,transparent)}
 .folioStudy .artColumn{position:relative}
 .folioStudy .artColumn>i{left:0;bottom:0;font-size:18px}
 
-.objectStudy article,.folioStudy article,.loadStudy article{padding:0}
+.objectStudy article,.folioStudy article{padding:0}
 .authorship{margin-bottom:12px}
 .authorship .outside{font-size:14px}
 .profile h1,.botany .profile h1,.obj .profile h1,.bal .profile h1{font-size:clamp(36px,10.4vw,54px)}
 .botany .profile .intro{font-size:22px;line-height:28px;margin-bottom:24px}
 .profile .intro{margin:12px 0 20px;font-size:16px}
-.bal .artColumn{gap:12px}
-.bal .specArt{width:min(24vh,52vw);margin-top:28px}
-.weightMeasure{font-size:44px}
-.weightMeasure .ruler{margin:8px 0}
 
 .facts .kv,.facts summary{font-size:14px}
 .timeline a{grid-template-columns:80px 1fr 16px;gap:12px}
@@ -754,8 +696,6 @@ body.sub .review .rnum{width:auto}
 .shelfBudget{width:100%;margin-top:16px}
 .bouquet .kitVisual{width:min(88vw,340px);margin:auto}
 .bouquet .kitEdit h1{margin-bottom:12px}
-#hangSpot{height:min(44vh,84vw)}
-.bal .kitVisual h1{top:0}
 .totals{font-size:32px}
 .kitBottom{gap:8px}
 .wrap .totals small,.clashlink{font-size:13px}
@@ -796,8 +736,6 @@ body.sub .review .rnum{font-size:11px}
 .indexline .openSkill{font-size:15px}
 .ledger .openSkill{font-size:19px}
 .ledger .openSkill .leaflet{width:40px;height:40px}
-.scaleEntry strong{font-size:14px}
-.scaleEntry .reading{font-size:26px}
 .plinth strong,.collectionKit article button:first-child{font-size:16px}
 .actset .xbtn,.kitBottom .xbtn,.faceoff .xbtn{padding:0 12px}
 .xbtn{font-size:13px}
@@ -807,7 +745,7 @@ body{--top:52px;--foot:48px}
 body.sub header,body.sub .base{height:32px}
 body.sub header{top:8px}
 body.sub .base{bottom:8px}
-.artColumn,.folioStudy .artColumn,.bal .artColumn{position:relative;height:auto;align-self:start}
+.artColumn,.folioStudy .artColumn{position:relative;height:auto;align-self:start}
 .obj .specArt{width:80%}
 }
 
@@ -833,7 +771,6 @@ body.sub .review .rnum i{display:none}
 @media(max-width:680px){#pane.rv.reviewpage{padding:16px}}
 @media(max-width:420px){#pane.rv .action{padding:0 8px}#pane.rv .arrange{gap:8px}}
 @media(min-width:761px) and (max-width:1140px){
-#pages .bal .suspended{width:min(68%,17vh)}
 #pages .profile h1{font-size:4.36vw}
 #pages .ledger .openSkill{font-size:clamp(22px,2.5vw,30px)}
 #pages .folioStudy .specArt{width:100%}
@@ -842,9 +779,9 @@ body.sub .review .rnum i{display:none}
 #pages .totals{font-size:28px}
 }
 
-.artColumn,.folioStudy .viewer,.objectStudy .viewer,.loadStudy .viewer,.folioStudy article,.loadStudy article,.objectStudy article{min-width:0}
+.artColumn,.folioStudy .viewer,.objectStudy .viewer,.folioStudy article,.objectStudy article{min-width:0}
 @media(min-width:761px) and (max-width:1000px){
-.folioStudy,.loadStudy,.objectStudy{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.folioStudy,.objectStudy{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .folioStudy .artColumn{height:min(52vw,68vh)}
 
 .folioStudy .artColumn>i{bottom:0;left:0}
@@ -876,8 +813,6 @@ body.sub .review .rnum i{display:none}
 @media(min-width:761px){
  .exhibit{flex-wrap:wrap;row-gap:48px}
  .plinth{flex:0 1 min(20%,calc((100% - (var(--per,5) - 1)*16px)/var(--per,5)))}
- .balanceRack{flex-wrap:wrap;justify-content:center;gap:48px 0;border-top:0}
- .scaleEntry{flex:0 1 calc(100%/var(--per,5));border-top:2px solid var(--ink);padding-inline:16px}
 }
 /* Numbers (NumberFlow, 18 Dec): fixed-width digits so nothing shifts sideways while a figure rolls */
 number-flow,number-flow-react{font-variant-numeric:tabular-nums;--number-flow-mask-height:.18em;--number-flow-mask-width:.4em}

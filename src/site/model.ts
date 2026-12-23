@@ -31,9 +31,12 @@ export function model(snap:Snapshot){
   return a.length?[count('Pass','pass'),count('Fail','fail'),count('Warning','warning')].filter(Boolean).join(', '):'Not listed'
  }
  const pad = (i:number)=>String(i+1).padStart(2,'0')
+ // lightest to heaviest: how Equilibrium steps from one skill to the next
+ const scaleOrder = rows.map((_,j)=>j).sort((a,b)=>tokens[a]-tokens[b]||a-b)
+ const beside = (j:number,by:1|-1)=>scaleOrder[scaleOrder.indexOf(j)+by]??-1
  const home = snap.home.map(at).filter(j=>j>=0)
  const mobile = snap.mobile.map(s=>({...s,j:at(s.id)}))
- return {snap,rows,at,names,tokens,matchers,weightOf,pic,command,CLASH,FILTERS,auditSummary,pad,home,mobile,
+ return {snap,rows,at,names,tokens,matchers,weightOf,pic,command,CLASH,FILTERS,auditSummary,pad,home,mobile,beside,
   // Finds skills for what someone typed, best first: name, then maker, category or alias, then a skill made for that task.
   find:(text:string)=>{
    const q=text.trim().toLowerCase(),words=q.split(/\s+/)
@@ -56,4 +59,3 @@ const ADVANCE = [55,62,55,62,57,36,62,61,25,25,55,25,94,61,59,62,62,39,49,40,60,
 export const nameWidth = (id:string)=>[...id.toLowerCase()].reduce((v,c)=>v+(ADVANCE['abcdefghijklmnopqrstuvwxyz0123456789-'.indexOf(c)]??70)/100-.065,0)
 export type Model = ReturnType<typeof model>
 export const perRow = (n:number)=>n<=5?Math.max(1,n):Math.ceil(n/2)
-export const tok = (v:number)=>v.toFixed(1)+'k'

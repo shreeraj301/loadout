@@ -5,6 +5,7 @@ import {nameWidth} from '../model'
 import {Collapsible} from '@base-ui/react/collapsible'
 import {useSite} from '../store'
 import {Btn,Step,PageNo,Glyph,Icon,Pic,Num,Equip,MakerLogo,Kv,Outside} from '../ui'
+import {Trio} from '../worlds/Balance'
 
 // The install command, always in view, with its copy button. `line` keeps a long one (the whole kit) on one row that scrolls.
 export function Command({j=-1,line=false}:{j?:number,line?:boolean}){
@@ -53,7 +54,7 @@ function DetailTabs({j}:{j:number}){
 }
 
 export function Skill(){
- const s=useSite(),{current:j,mode,m}=s,r=m.rows[j]
+ const s=useSite(),{current:j,mode,m}=s
  const ref=useRef<HTMLDivElement>(null)
  // the picture flies in from where it was clicked in the Library, as before
  useLayoutEffect(()=>{
@@ -74,6 +75,6 @@ export function Skill(){
  if(mode===0)body=<><div className="stampHero">{art}<div><DescHead j={j}/></div></div><div className="spreadsheet"><div><h3>Label</h3><LabelTable j={j}/></div><div><Chronology j={j}/></div></div></>
  else if(mode===1)body=<div className="objectStudy"><div className="artColumn">{art}</div><article><DescHead j={j}/><DetailTabs j={j}/></article></div>
  else if(mode===2)body=<div className="folioStudy"><div className="artColumn">{art}<i>Fig. {m.pad(j)}</i></div><article><DescHead j={j}/><h3>Label</h3><LabelTable j={j}/><Chronology j={j}/></article></div>
- else body=<div className="loadStudy"><article><DescHead j={j}/><LabelTable j={j}/><Chronology j={j}/></article><div className="artColumn">{art}<div className="weightMeasure"><div><Num v={m.tokens[j]} k/><small> tokens est.</small></div><div className="ruler"><i style={{width:m.weightOf(j)*25+'%'}}/></div><div className="pair"><span><Num v={r.tokens.always??0}/> always loaded</span><span>+ <Num v={(r.tokens.fires??0)/1000} k/> on trigger</span></div></div></div></div>
+ else body=<div className="hangStudy"><div className="hangSide"><Trio j={j}/><div className="weighs"><strong><Num v={m.tokens[j]} k/></strong><small>tokens est.</small></div></div><article><DescHead j={j}/><LabelTable j={j}/><Chronology j={j}/></article></div>
  return <div className="wrap profile" ref={ref}>{body}</div>
 }

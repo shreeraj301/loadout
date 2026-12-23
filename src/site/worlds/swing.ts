@@ -55,7 +55,7 @@ export function useSwing(on:boolean){
     // the pointer drags the weight towards its own speed; the longer it stays in touch, the more it passes on
     const share=Math.min(.5,len/90)
     if(el instanceof HTMLElement){const b=bobOf(el),want=-speed/b.reach*DEG*.5;push(el,(want-b.v)*share)}
-    else{const i=+el.id.slice(5);physics.sv[i]+=(-speed*.09-physics.sv[i])*share}
+    else{const i=+el.id.slice(5);physics.sv[i]+=(Math.max(-90,Math.min(90,-speed*.25))-physics.sv[i])*share}
    }
   }
   const focus=(e:FocusEvent)=>{const b=e.target as HTMLElement;if(b.matches(':focus-visible'))push(b.querySelector<HTMLElement>('.hung'),40)}

@@ -14,7 +14,7 @@ import {GardenHome} from './worlds/Garden'
 import {BalanceHome} from './worlds/Balance'
 import {Panes} from './Panes'
 import {Gate} from './Gate'
-import {Logo} from './Logo'
+import {Logo,LogoMark} from './Logo'
 
 const esvg=(inner:string,size=20,view=24)=><svg width={size} height={size} viewBox={`0 0 ${view} ${view}`} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" fill="none" aria-hidden="true" dangerouslySetInnerHTML={{__html:inner}}/>
 const petal=(active:number,size=28)=>esvg(WORLDS.map((_,i)=>`<path d="M15 15 C10 15 2 14 2 7.7 C2 .2 13 -1 14.25 9.7 Z" transform="rotate(${90*i} 16 16)" fill="${(active<0||i===active)?'currentColor':'none'}" stroke-width="1.5"/>`).join(''),size,32)
@@ -22,7 +22,7 @@ function Header({switching,setSwitching}:{switching:boolean,setSwitching:(b:bool
  const s=useSite(),{mode,route,kit,openPane,visit,night,theme}=s
  const cur=(k:string)=>route===k||(k==='library'&&route==='skill')?'page':undefined
  return <header id="header">
-  <Btn label="Loadout" onClick={()=>route==='home'?openPane('about'):visit('home')} className="brand"><Logo/></Btn>
+  <Btn label="Loadout" onClick={()=>route==='home'?openPane('about'):visit('home')} className="brand"><Logo/>{mode===0&&<LogoMark/>}</Btn>
   <nav className="nav">
    <button type="button" aria-label="Library" className="underline" aria-current={cur('library')} onClick={()=>openPane('library')}>Library</button>
   </nav>

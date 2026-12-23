@@ -62,8 +62,8 @@ export function Equip({j,large=false}:{j:number,large?:boolean}){
 
 // Steps through the skills in listing order.
 export function Step({by}:{by:1|-1}){
- const {m,current,visit}=useSite(),n=m.rows.length
- return <Btn label={by<0?'Previous':'Next'} className={'step '+(by<0?'prev':'next')} onClick={()=>visit('skill',(current+by+n)%n,true)}><Glyph name={by<0?'left':'right'} size={16}/></Btn>
+ const {m,current,visit,mode}=useSite(),n=m.rows.length
+ return <Btn label={by<0?'Previous':'Next'} className={'step '+(by<0?'prev':'next')} onClick={()=>visit('skill',(current+by+n)%n,true)}><Glyph name={by<0?'left':'right'} size={mode===0?24:16}/></Btn>
 }
 export function PageNo(){
  const {m,current}=useSite()

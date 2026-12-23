@@ -311,8 +311,9 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 
 /* previous and next, either side of the seal */
 .sealNav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;justify-items:center;gap:20px 12px;width:100%;max-width:440px}
-.sealNav .step{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--sheet)}
-.sealNav .step:hover{opacity:1;background:var(--ink);color:var(--sheet)}
+.sealNav .step{width:44px;height:44px;color:var(--soft)}
+.sealNav .step svg{transition:translate .28s cubic-bezier(.2,.68,.24,1)}
+.sealNav .step:hover{opacity:1;color:var(--ink)}.sealNav .prev:hover svg{translate:-4px 0}.sealNav .next:hover svg{translate:4px 0}
 .sealNav .pageNo{grid-column:1/-1;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
 .plain .stampHero{margin-top:24px}
 @media(max-width:760px){.sealNav{max-width:none;row-gap:12px}.plain .stampHero{margin-top:0}}
@@ -337,4 +338,14 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .plain .stampHero{--fs:clamp(36px,10.4vw,54px);gap:24px;align-items:stretch}.plain .sealNav{padding-top:0}
 .plain .stampHero .cmd{height:94px}
 .plain .stampHero .intro{font-size:15px;text-wrap:wrap}
+}
+.logoMark{display:none}
+@media(max-width:1000px){.plain #pages{scrollbar-width:none}.plain #pages::-webkit-scrollbar{display:none}}
+/* phone header in Blind Emboss: mark left, Library centred, worlds then light and dark at the right */
+@media(max-width:760px){
+.plain #header .logo,.plain #header>.right .quick{display:none}
+.plain #header .logoMark{display:block;width:32px;height:32px}
+.plain #header .brand{min-width:44px;justify-content:flex-start}
+.plain #header .smalllib{display:inline-flex;position:absolute;left:50%;transform:translateX(-50%);min-height:44px;padding:0 12px;font-size:15px}
+.plain #header>.right{gap:12px}.plain #header .switchWorld{min-width:44px}
 }

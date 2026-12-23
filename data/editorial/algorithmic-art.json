@@ -2,10 +2,6 @@
  "intro": "Write a short philosophy for a piece, then grow it from a seed you can share and replay.",
  "example": "Make a seeded flow-field poster",
  "matcher": "generative|algorithmic|p5|flow.?field|particle|seeded|noise field",
- "demo": {
-  "kind": "seed",
-  "title": "Seeded pattern"
- },
  "compare": "frontend-design",
  "rules": [
   "Begin from a written philosophy, not a template.",

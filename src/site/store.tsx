@@ -8,7 +8,7 @@ import type {Snapshot} from '../catalog'
 import {model} from './model'
 import {KEY,SLOTS,OWN_NIGHT,decode,encode,nextKit,routeOf as route0,pathOf as path0} from './prefs'
 
-export type Pane={kind:'menu'|'about'|'lab'|'inspect',j?:number}|null
+export type Pane={kind:'menu'|'about',j?:number}|null
 const routeOf=(path:string,m:ReturnType<typeof model>)=>route0(path,m.at,m.snap.aliases,m.snap.focus)
 const pathOf=(key:string,j:number,m:ReturnType<typeof model>)=>path0(key,j,m.names)
 

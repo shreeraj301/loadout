@@ -7,9 +7,5 @@
   "Look at the rendered page first, then act on what you found.",
   "Run helper scripts as black boxes and ask them how they work."
  ],
- "demo": {
-  "kind": "window",
-  "title": "Testing a page"
- },
  "compare": "agent-browser"
 }

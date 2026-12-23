@@ -3,7 +3,7 @@
 import type {ReactNode} from 'react'
 import {useSite} from '../store'
 import {Btn,Glyph,Icon,Pic,Num,Equip,Seal} from '../ui'
-import {Cta,CommandLine} from './Skill'
+import {Command} from './Skill'
 import {ROUTE_LABEL} from '../model'
 import {Mobile} from '../worlds/Balance'
 
@@ -25,9 +25,10 @@ const TokMeta=({j}:{j:number})=>{const {m}=useSite();return <><Num v={m.tokens[j
 export function Kit(){
  const {mode,m,kit,toggle,visit,skill}=useSite()
  const next=m.rows.findIndex((_,j)=>!kit.includes(j))
+ const install=kit.length?<Command line/>:<Btn label="Browse library" onClick={()=>visit('library')} className="xbtn solid">Browse library<Glyph name="arrow" size={16}/></Btn>
  // nothing to add once the six slots are taken
  const extra=kit.length>=6?null:next<0?<Go to="library" label="Browse library" cl="vacant"><Glyph name="add" size={16}/></Go>:<Btn label={'Add '+m.names[next]} onClick={()=>toggle(next)} className="vacant">{'Add '+m.names[next]}<Glyph name="add" size={16}/></Btn>
- const kitControl=<><div className="kitBottom"><CommandLine/><Cta/></div></>
+ const kitControl=<><div className="kitBottom">{install}</div></>
  if(mode===1)return <div className="wrap kitShelf"><div className="pair"><h1>Your kit</h1><div className="shelfBudget"><Budget/></div></div>
   <div className="collectionKit">{Array.from({length:6},(_,i)=>{const j=kit[i]
    return j===undefined?<div className="unused" key={i}>{i===kit.length&&next>=0?<Btn label={'Add '+m.names[next]} onClick={()=>toggle(next)}><Seal j={-1} size={48}/>{m.names[next]}</Btn>:<Btn label="Library" onClick={()=>visit('library')}><Seal j={-1} size={40}/></Btn>}</div>
@@ -43,5 +44,5 @@ export function Kit(){
  const kitart=mode===3?<div id="hangSpot"><Mobile/></div>:<div className="arrangement">{Array.from({length:6},(_,i)=>kit[i]==null?<Btn key={i} label="Browse library" onClick={()=>visit('library')} className="spare"><Seal j={-1} size={36}/></Btn>:<Btn key={i} label={m.names[kit[i]]} onClick={()=>skill(kit[i])}><Pic j={kit[i]}/></Btn>)}</div>
  return <div className="wrap kitpage"><div className="kitVisual"><h1>Your kit</h1>{kitart}<Budget/></div>
   <div className="kitEdit">{kit.map(j=><SkillRow key={j} j={j} meta={<TokMeta j={j}/>}/>)}{extra}
-   <div className="kitBottom"><CommandLine/><Cta/></div></div></div>
+   <div className="kitBottom">{install}</div></div></div>
 }

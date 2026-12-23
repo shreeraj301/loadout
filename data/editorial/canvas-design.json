@@ -3,10 +3,6 @@
  "example": "Create an exhibition poster about the silence between musical notes.",
  "matcher": "canvas.design|poster|art print|static composition",
  "compare": "algorithmic-art",
- "demo": {
-  "kind": "cover",
-  "title": "The silence between notes"
- },
  "rules": [
   "Write the design philosophy first.",
   "Treat typography as part of the composition.",

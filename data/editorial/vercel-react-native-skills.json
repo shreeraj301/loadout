@@ -7,9 +7,5 @@
   "Animate transforms and opacity.",
   "Prefer native stacks and tabs for navigation."
  ],
- "demo": {
-  "kind": "drawer",
-  "title": "A smoother mobile feed"
- },
  "compare": "vercel-react-best-practices"
 }

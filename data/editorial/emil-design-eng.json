@@ -2,9 +2,5 @@
  "intro": "Fine-tune the way an interface responds, from the first press to the last frame of a transition.",
  "example": "Tune the easing on this drawer",
  "matcher": "transitions?|animat|motion|eas(ing|e)|interact|timing",
- "demo": {
-  "kind": "drawer",
-  "title": "Menu easing"
- },
  "compare": "gsap-scrolltrigger"
 }

@@ -1,9 +1,5 @@
 {
  "compare": "tdd",
- "demo": {
-  "kind": "dialog",
-  "title": "The gate before done"
- },
  "example": "Verify this fix properly before you call it done",
  "intro": "It stops a success claim until the command that proves it has actually run.",
  "matcher": "verify (this|it|the fix)|before (you )?(call|say) it done|is it (really )?(done|fixed|passing)|prove it",

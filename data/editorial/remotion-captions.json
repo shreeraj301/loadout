@@ -7,9 +7,5 @@
   "Preserve the spaces before words when displaying captions.",
   "Use Basic Captions unless the design calls for a different treatment."
  ],
- "demo": {
-  "kind": "frames",
-  "title": "Words in time"
- },
  "compare": "remotion-best-practices"
 }

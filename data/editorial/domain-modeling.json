@@ -7,9 +7,5 @@
   "Try an edge case that separates similar concepts.",
   "Record agreed terms in the glossary for the relevant context."
  ],
- "demo": {
-  "kind": "dialog",
-  "title": "When a cancellation is not a refund"
- },
  "compare": "to-spec"
 }

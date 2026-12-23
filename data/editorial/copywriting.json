@@ -7,9 +7,5 @@
   "Preserve language that already works.",
   "Explain what evidence a stronger claim would need."
  ],
- "demo": {
-  "kind": "cover",
-  "title": "Finding the lead"
- },
  "compare": "frontend-design"
 }

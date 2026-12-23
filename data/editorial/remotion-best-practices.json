@@ -2,10 +2,6 @@
  "intro": "Build video the way you build a page: components, props and a timeline, rendered frame by frame.",
  "example": "Turn this changelog into a 20 second video",
  "matcher": "remotion|video|render (a |the )?(clip|video)|frames?\\b|timeline|mp4",
- "demo": {
-  "kind": "frames",
-  "title": "Frame-driven motion"
- },
  "compare": "gsap-scrolltrigger",
  "rules": [
   "Drive every animation from the current frame, never from timers.",

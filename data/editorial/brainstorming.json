@@ -7,9 +7,5 @@
   "Explore different approaches and explain their tradeoffs.",
   "Get approval on the written design before planning implementation."
  ],
- "demo": {
-  "kind": "dialog",
-  "title": "Exploring a saved search"
- },
  "compare": "grill-me"
 }

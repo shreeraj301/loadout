@@ -7,9 +7,5 @@
   "Give every task an independently testable result.",
   "Include the command and expected outcome for each check."
  ],
- "demo": {
-  "kind": "summary",
-  "title": "From specification to tasks"
- },
  "compare": "tdd"
 }

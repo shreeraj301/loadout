@@ -7,9 +7,5 @@
   "Use transactions when writes must land together.",
   "Treat raw SQL as a sharp tool, not a shortcut."
  ],
- "demo": {
-  "kind": "drawer",
-  "title": "Shaping a query"
- },
  "compare": "supabase-postgres-best-practices"
 }

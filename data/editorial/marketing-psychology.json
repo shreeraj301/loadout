@@ -7,9 +7,5 @@
   "Identify the behaviour you want to change and what prevents it.",
   "Explain the psychology behind each recommendation and how to apply it ethically."
  ],
- "demo": {
-  "kind": "slider",
-  "title": "How context changes value"
- },
  "compare": "copywriting"
 }

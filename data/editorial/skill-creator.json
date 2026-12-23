@@ -7,9 +7,5 @@
   "Compare its output with a baseline using the same task.",
   "Use feedback to improve the general instructions."
  ],
- "demo": {
-  "kind": "summary",
-  "title": "Comparing skill outputs"
- },
  "compare": "find-skills"
 }

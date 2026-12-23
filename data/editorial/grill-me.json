@@ -2,10 +2,6 @@
  "intro": "Get asked the hard questions about a plan, one at a time, before you build it.",
  "example": "Grill me on my newsletter plan",
  "matcher": "grill|interview me|question (me|my)|poke holes|stress.?test (my|the) (plan|idea)|challenge",
- "demo": {
-  "kind": "dialog",
-  "title": "Next question"
- },
  "compare": "squeeze",
  "rules": [
   "One question at a time.",

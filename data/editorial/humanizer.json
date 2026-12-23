@@ -3,10 +3,6 @@
  "example": "Make this product announcement sound like something I would actually say.",
  "matcher": "humanize|sound like|rewrite.*(prose|announcement|draft)|less robotic",
  "compare": "copywriting",
- "demo": {
-  "kind": "summary",
-  "title": "Editing a product announcement"
- },
  "rules": [
   "Preserve supported claims.",
   "Remove inflated language.",

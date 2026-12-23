@@ -2,10 +2,6 @@
  "intro": "Build a page around one strong visual idea. Choose the type, layout and motion together.",
  "example": "Build a landing page for a record shop",
  "matcher": "website|landing|ui\\b|frontend|pricing|build|redesign|premium|page|interface|dashboard",
- "demo": {
-  "kind": "cover",
-  "title": "Landing page"
- },
  "compare": "taste-skill",
  "clash": {
   "with": "taste-skill",

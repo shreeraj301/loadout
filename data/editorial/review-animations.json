@@ -7,9 +7,5 @@
   "Check that popovers expand from their trigger.",
   "Respect reduced motion preferences."
  ],
- "demo": {
-  "kind": "frames",
-  "title": "Where the motion goes wrong"
- },
  "compare": "emil-design-eng"
 }

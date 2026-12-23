@@ -7,9 +7,5 @@
   "Import components directly to keep unused code out of the bundle.",
   "Load heavy components when they are needed."
  ],
- "demo": {
-  "kind": "frames",
-  "title": "Loading dashboard panels in parallel"
- },
  "compare": "frontend-design"
 }

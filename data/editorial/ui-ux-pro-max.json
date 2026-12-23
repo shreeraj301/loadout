@@ -7,9 +7,5 @@
   "Search for a complete design system when starting a new page.",
   "Check the project\u2019s stack before giving implementation advice."
  ],
- "demo": {
-  "kind": "slider",
-  "title": "Finding the right density"
- },
  "compare": "taste-skill"
 }

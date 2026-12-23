@@ -7,9 +7,5 @@
   "Confirm where to test the feature, favouring existing entry points.",
   "Publish the issue with the ready-for-agent label."
  ],
- "demo": {
-  "kind": "summary",
-  "title": "From saved searches to a tracker issue"
- },
  "compare": "domain-modeling"
 }

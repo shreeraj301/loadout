@@ -3,10 +3,6 @@
  "example": "Fix the checkout validation bug without changing the rest of the form.",
  "matcher": "small diff|surgical change|without changing|simplify.*code|avoid overengineering",
  "compare": "tdd",
- "demo": {
-  "kind": "slider",
-  "title": "A smaller diff"
- },
  "rules": [
   "Surface unclear assumptions before coding.",
   "Leave unrelated code alone.",

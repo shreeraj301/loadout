@@ -7,9 +7,5 @@
   "Put query speed and connection handling first.",
   "Treat access rules as part of the design, not an afterthought."
  ],
- "demo": {
-  "kind": "summary",
-  "title": "Reading a query plan"
- },
  "compare": "prisma-client-api"
 }

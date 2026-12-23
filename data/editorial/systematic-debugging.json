@@ -7,9 +7,5 @@
   "Compare the broken behavior with a working example.",
   "Test a single hypothesis and verify the fix."
  ],
- "demo": {
-  "kind": "frames",
-  "title": "Tracing a failure"
- },
  "compare": "tdd"
 }

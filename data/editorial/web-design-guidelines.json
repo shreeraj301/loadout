@@ -2,10 +2,6 @@
  "intro": "Check an interface against a list of web design rules and get every miss with the line that breaks it.",
  "example": "Review this page against web design rules",
  "matcher": "guidelines?|review (my|this|the) (ui|page|site)|ux review|web design|best practices|audit (the )?(ui|interface)",
- "demo": {
-  "kind": "window",
-  "title": "Rule check"
- },
  "compare": "fixing-accessibility",
  "rules": [
   "Point to the exact line for every issue.",

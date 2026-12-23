@@ -3,10 +3,6 @@
  "example": "Add a playful text reveal to my homepage and respect reduced motion.",
  "matcher": "react bits|text reveal|animated react|react animation|animated background",
  "compare": "emil-design-eng",
- "demo": {
-  "kind": "frames",
-  "title": "A headline in motion"
- },
  "rules": [
   "Choose a main effect.",
   "Avoid stacking WebGL backgrounds.",

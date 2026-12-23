@@ -3,10 +3,6 @@
  "example": "Design a landing page for an independent architecture practice using its actual projects.",
  "matcher": "hallmark|landing page|page hierarchy|hero section",
  "compare": "taste-skill",
- "demo": {
-  "kind": "slider",
-  "title": "The first impression"
- },
  "rules": [
   "Decide the composition before choosing a theme.",
   "Use genuine material.",

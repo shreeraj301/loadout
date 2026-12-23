@@ -2,10 +2,6 @@
  "intro": "Write down where the work stands so the next agent, or person, can pick it up without asking.",
  "example": "Write a handoff for this session",
  "matcher": "hand ?off|handover|wrap up|pick (it|this) up|next agent|session summary|continue later",
- "demo": {
-  "kind": "drawer",
-  "title": "Handoff note"
- },
  "compare": "grill-me",
  "rules": [
   "Say what is done, what is not, and what to check next.",

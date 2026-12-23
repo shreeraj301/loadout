@@ -1,9 +1,5 @@
 {
  "compare": "handoff",
- "demo": {
-  "kind": "frames",
-  "title": "One task at a time"
- },
  "example": "Build this plan task by task with a fresh subagent for each",
  "intro": "It executes a plan by dispatching a fresh subagent per task, with review after each one.",
  "matcher": "subagent per task|fresh subagent|execute (this|the) plan|task by task|dispatch.*subagent",

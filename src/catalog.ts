@@ -18,7 +18,7 @@ type CoreRecord = {
 }
 export type Stats = {retrievedAt?:string|null, skills:Record<string,{installs:number|null,stars:number|null,firstListed:string|null,retrievedAt:string|null,audits:{provider:string,status:string,report?:string|null}[]}>}
 export type Listing = {version:1, skills:string[], aliases:Record<string,string>, focus:string, trending:{week:string|null,ids:string[]}, startingKit:string[]}
-export type Editorial = {intro:string, example:string, matcher:string, demo:{kind:string,title:string}, compare:string, rules?:string[], clash?:{with:string,word:string,label:string}}
+export type Editorial = {intro:string, example:string, matcher:string, compare:string, rules?:string[], clash?:{with:string,word:string,label:string}}
 export type ArtEntry = {seal:string, mark:string, form:string, porcelain:{module:string,U:number,V:number,open:boolean,turn:[number,number,number]}, flower:string, weight:{file:string,hook:number}}
 export type Mobile = {slots:{id:string,x:number,y:number,cy:number,w:number}[]}
 
@@ -31,7 +31,7 @@ export interface SiteSkill {
  history:[string,string,string][], revision:string,
  rules:{text:string,url:string|null}[],
  tokens:{always:number|null,fires:number|null,tokenizer:string|null},
- demo:{kind:string,title:string}, compare:string, clash:{with:string,word:string,label:string}|null,
+ compare:string, clash:{with:string,word:string,label:string}|null,
  art:{seal:string,mark:string,form:string,flower:string,weight:string,hook:number},
  porcelain:{U:number,V:number,open:boolean,turn:[number,number,number]},
 }
@@ -71,7 +71,6 @@ export function buildSnapshot(input:{catalog:{skills:CoreRecord[]},stats:Stats,l
   if(!a)problems.push(`${id}: no entry in art/registry.json`)
   if(!r||!e||!a)return null
   for(const k of ['intro','example','matcher'] as const)if(!e[k])problems.push(`${id}: editorial "${k}" is empty`)
-  if(!e.demo?.kind||!e.demo?.title)problems.push(`${id}: editorial "demo" needs a kind and a title`)
   if(!listing.skills.includes(e.compare)||e.compare===id)problems.push(`${id}: editorial "compare" must name another listed skill`)
   if(e.clash&&!listing.skills.includes(e.clash.with))problems.push(`${id}: editorial "clash" names a skill that is not listed`)
   try{new RegExp(e.matcher,'i')}catch{problems.push(`${id}: editorial "matcher" is not a valid pattern`)}
@@ -94,7 +93,7 @@ export function buildSnapshot(input:{catalog:{skills:CoreRecord[]},stats:Stats,l
    ships:ships(r.contents),shell:exposure(r.contents.shell),network:exposure(r.contents.network),
    audits,history,revision:latest?latest.slice(8,10)+'.'+latest.slice(5,7):'',rules,
    tokens:{always:r.usage.alwaysLoaded.tokens,fires:r.usage.onTrigger.tokens,tokenizer:r.usage.tokenizer??null},
-   demo:e.demo,compare:e.compare,clash:e.clash??null,
+   compare:e.compare,clash:e.clash??null,
    art:{seal:a.seal,mark:a.mark,form:a.form,flower:a.flower,weight:a.weight.file,hook:a.weight.hook},
    porcelain:{U:a.porcelain.U,V:a.porcelain.V,open:a.porcelain.open,turn:a.porcelain.turn},
   }

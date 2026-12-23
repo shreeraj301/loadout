@@ -7,9 +7,5 @@
   "Preserve velocity when a drag ends.",
   "Let people interrupt a transition at any point."
  ],
- "demo": {
-  "kind": "drawer",
-  "title": "A sheet you can catch"
- },
  "compare": "emil-design-eng"
 }

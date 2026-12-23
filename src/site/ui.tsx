@@ -63,5 +63,5 @@ export function Equip({j,large=false}:{j:number,large?:boolean}){
 // Steps through the skills in listing order: bottom bar in most worlds, top row in Blind Emboss.
 export function Pager(){
  const {m,current,visit}=useSite(),n=m.rows.length
- return <><Btn label="Previous" tip onClick={()=>visit('skill',(current+n-1)%n,true)}><Glyph name="left" size={16}/></Btn><Num v={current+1} f="pad"/> / {m.pad(n-1)}<Btn label="Next" tip onClick={()=>visit('skill',(current+1)%n,true)}><Glyph name="right" size={16}/></Btn></>
+ return <><Btn label="Previous" onClick={()=>visit('skill',(current+n-1)%n,true)}><Glyph name="left" size={16}/></Btn><span className="pageNo"><Num v={current+1} f="pad"/><i>/</i>{m.pad(n-1)}</span><Btn label="Next" onClick={()=>visit('skill',(current+1)%n,true)}><Glyph name="right" size={16}/></Btn></>
 }

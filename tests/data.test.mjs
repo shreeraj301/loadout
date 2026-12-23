@@ -85,7 +85,7 @@ test('A skill added as files alone reaches all four worlds',{timeout:120000},()=
   const id='3-statement-model',copy=(from,to)=>cpSync(join(dir,from),join(dir,to))
   const l=JSON.parse(readFileSync(join(dir,'data/listing.json'),'utf8'));l.skills.push(id)
   writeFileSync(join(dir,'data/listing.json'),JSON.stringify(l))
-  writeFileSync(join(dir,`data/editorial/${id}.json`),JSON.stringify({intro:'Finds the right skill for a task.',example:'Find a skill for writing release notes',matcher:'find (a )?skill',demo:{kind:'cover',title:'Finding a skill'},compare:'squeeze',rules:['Search before installing.']}))
+  writeFileSync(join(dir,`data/editorial/${id}.json`),JSON.stringify({intro:'Finds the right skill for a task.',example:'Find a skill for writing release notes',matcher:'find (a )?skill',compare:'squeeze',rules:['Search before installing.']}))
   copy('public/objects/seal0.webp','public/objects/seal-test.webp');copy('art/marks/squeeze.svg',`art/marks/${id}.svg`);copy('art/porcelain/squeeze.js',`art/porcelain/${id}.js`)
   const r=JSON.parse(readFileSync(join(dir,'art/registry.json'),'utf8'))
   r.skills[id]={...r.skills.squeeze,seal:'/objects/seal-test.webp',mark:`marks/${id}.svg`,porcelain:{...r.skills.squeeze.porcelain,module:`porcelain/${id}.js`}}

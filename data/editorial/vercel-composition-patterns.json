@@ -7,9 +7,5 @@
   "Move shared state into a provider that sibling components can reach.",
   "Keep state management details inside the provider."
  ],
- "demo": {
-  "kind": "drawer",
-  "title": "Composing a message editor"
- },
  "compare": "improve-codebase-architecture"
 }

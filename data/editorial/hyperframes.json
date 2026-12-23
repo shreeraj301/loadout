@@ -2,10 +2,6 @@
  "intro": "Build videos from HTML: layered clips on a timeline you can scrub and render.",
  "example": "Make a 15 second product clip from HTML",
  "matcher": "hyperframes|html video|video from html|clips?\\b|timeline|scrub|render (a |the )?video",
- "demo": {
-  "kind": "frames",
-  "title": "Stacked clips"
- },
  "compare": "remotion-best-practices",
  "rules": [
   "Every layer has a start, an end and an order.",

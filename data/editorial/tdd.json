@@ -2,10 +2,6 @@
  "intro": "Write the failing test first, make it pass with the smallest change, then tidy up.",
  "example": "Add a test for an expired discount code",
  "matcher": "\\btdd\\b|test.?driven|failing test|unit test|write (a )?tests?|red.?green|regression",
- "demo": {
-  "kind": "seed",
-  "title": "Red, then green"
- },
  "compare": "fixing-accessibility",
  "rules": [
   "No new code without a test that fails first.",

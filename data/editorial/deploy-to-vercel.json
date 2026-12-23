@@ -7,9 +7,5 @@
   "Check the project state before choosing how to deploy.",
   "Move toward a linked project with git push deploys."
  ],
- "demo": {
-  "kind": "cover",
-  "title": "Preview before production"
- },
  "compare": "vercel-react-best-practices"
 }

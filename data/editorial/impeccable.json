@@ -7,9 +7,5 @@
   "Preserve existing behavior and copy during refinement.",
   "Check the finished interface at the sizes people actually use."
  ],
- "demo": {
-  "kind": "slider",
-  "title": "Before and after polish"
- },
  "compare": "taste-skill"
 }

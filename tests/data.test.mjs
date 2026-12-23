@@ -108,3 +108,10 @@ test('The rolling numbers read the same as the catalogue formats them',()=>{
  for(const n of [547200,1300000,914300,25100,108100,2500])assert.equal(f.format(n),compact(n))
  assert.match(readFileSync(join(root,'src/site/ui.tsx'),'utf8'),/v==null\)return <>Not listed<\/>/,'unknown stays words, never a rolling zero')
 })
+
+test('Skill pages stay still: every description and command fits its fixed space',()=>{
+ for(const r of buildSnapshot(inputs()).skills){
+  assert(r.intro.length<=100,`${r.id}: the description is ${r.intro.length} characters; two lines on a phone hold 100`)
+  assert((r.install??'').length<=95,`${r.id}: the install command is ${r.install.length} characters; the box holds 95`)
+ }
+})

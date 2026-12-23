@@ -1,5 +1,5 @@
 {
- "intro": "Find what keeps people out of an interface, then fix labels, keyboard paths, focus and contrast in place.",
+ "intro": "Find what keeps people out of an interface, then fix labels, keyboard paths, focus and contrast.",
  "example": "Make this dialog work with a keyboard",
  "matcher": "accessib|a11y|aria|keyboard|focus|screen ?reader|wcag|contrast",
  "compare": "squeeze",

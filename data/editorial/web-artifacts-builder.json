@@ -1,5 +1,5 @@
 {
- "intro": "Build an interactive React artifact and package its components, styles and behaviour in a standalone HTML file.",
+ "intro": "Build an interactive React artifact and package it all into one standalone HTML file.",
  "example": "Create an interactive quotation builder with editable line items and a live total.",
  "matcher": "web.artifact|interactive (quote|quotation|artifact)|bundle.*html|standalone html",
  "compare": "frontend-design",

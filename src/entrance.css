@@ -316,3 +316,25 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .sealNav .pageNo{grid-column:1/-1;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
 .plain .stampHero{margin-top:24px}
 @media(max-width:760px){.sealNav{max-width:none;row-gap:12px}.plain .stampHero{margin-top:0}}
+
+/* Nothing on a Blind Emboss skill page moves from one skill to the next (24 Dec): the top is the fixed line, the name
+   is always one line, the description two, and the command box one height per screen size. */
+.plain .stampHero{--fs:clamp(40px,4.45vw,84px);--lh:28px;align-items:start;grid-template-columns:1fr minmax(0,1.75fr);gap:56px}
+.plain .stampHero>div:last-child{container-type:inline-size}
+.plain .stampHero h1{font-size:min(var(--fs),calc(98cqw / var(--ems)));line-height:calc(var(--fs)*1.06);white-space:nowrap;overflow-wrap:normal}
+.plain .stampHero .intro{min-height:calc(var(--lh)*2);line-height:var(--lh);max-width:560px}
+.plain .stampHero .cmd{max-width:none;height:54px}
+.plain .stampHero .cmd code{white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.plain .sealNav{padding-top:8px}
+@media(min-width:1001px) and (max-width:1360px){.plain .stampHero{gap:44px;grid-template-columns:1fr minmax(0,1.85fr)}.plain .stampHero .cmd code{font-size:13px}}
+@media(max-width:1160px){.plain .stampHero{--lh:24px}}
+@media(max-width:1000px){
+.plain .stampHero{--fs:4.36vw;gap:32px;grid-template-columns:1fr minmax(0,1.65fr)}
+.plain #pages .stampHero h1{font-size:min(var(--fs),calc(98cqw / var(--ems)))}
+.plain .stampHero .cmd{height:72px}.plain .stampHero .cmd code{white-space:normal;overflow:visible}
+}
+@media(max-width:760px){
+.plain .stampHero{--fs:clamp(36px,10.4vw,54px);gap:24px;align-items:stretch}.plain .sealNav{padding-top:0}
+.plain .stampHero .cmd{height:94px}
+.plain .stampHero .intro{font-size:15px;text-wrap:wrap}
+}

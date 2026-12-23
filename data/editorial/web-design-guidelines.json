@@ -1,5 +1,5 @@
 {
- "intro": "Check an interface against a list of web design rules and get every miss with the line that breaks it.",
+ "intro": "Check an interface against web design rules and get every miss with the line that breaks it.",
  "example": "Review this page against web design rules",
  "matcher": "guidelines?|review (my|this|the) (ui|page|site)|ux review|web design|best practices|audit (the )?(ui|interface)",
  "compare": "fixing-accessibility",

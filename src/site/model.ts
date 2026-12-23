@@ -51,6 +51,10 @@ export function model(snap:Snapshot){
   whole:(kit:number[])=>kit.map(command).join(' && '),
  }
 }
+// How wide a skill's name sets in the Blind Emboss heading, in ems (Instrument Sans 540, tracked -.065em). The page uses
+// it to keep every name on one line. Widths are hundredths of an em for a-z, 0-9 and the hyphen, read from the font.
+const ADVANCE = [55,62,55,62,57,36,62,61,25,25,55,25,94,61,59,62,62,39,49,40,60,53,79,58,53,51,67,39,55,58,61,58,61,55,59,62,50]
+export const nameWidth = (id:string)=>[...id.toLowerCase()].reduce((v,c)=>v+(ADVANCE['abcdefghijklmnopqrstuvwxyz0123456789-'.indexOf(c)]??70)/100-.065,0)
 export type Model = ReturnType<typeof model>
 export const perRow = (n:number)=>n<=5?Math.max(1,n):Math.ceil(n/2)
 export const tok = (v:number)=>v.toFixed(1)+'k'

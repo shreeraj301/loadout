@@ -1,5 +1,5 @@
 {
- "intro": "Find the places where code is hard to change, then deepen modules so each one hides more behind a smaller surface.",
+ "intro": "Find where code is hard to change, then make each module hide more behind a smaller surface.",
  "example": "Find what makes this codebase hard to change",
  "matcher": "architect|refactor|codebase|module|coupling|hard to change|structure (the|my) code|deepen",
  "compare": "tdd",

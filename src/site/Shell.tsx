@@ -54,7 +54,7 @@ function WorldMenu({open,setOpen}:{open:boolean,setOpen:(b:boolean)=>void}){
  const {mode,setMode,still}=useSite(),first=useRef(mode),moved=first.current!==mode||undefined
  const pick=(i:number)=>{if(i!==mode){setMode(i);if(!still)document.getElementById('scene')?.animate([{opacity:.12},{opacity:1}],{duration:460,easing:'ease-out'})}}
  return <Menu.Root open={open} onOpenChange={setOpen} modal={false}>
-  <Menu.Trigger className="switchWorld" aria-label={'World: '+WORLDS[mode]} openOnHover delay={80} closeDelay={180}><Swatches open={open} world={mode} still={still}/><span key={mode} className={moved?'swapped':undefined}>{WORLDS[mode]}</span>{esvg('<path d="M6 9l6 6 6-6"/>',14)}</Menu.Trigger>
+  <Menu.Trigger className="switchWorld" aria-label={'World: '+WORLDS[mode]} openOnHover delay={80} closeDelay={180}><Swatches open={open} world={mode} still={still}/><span key={mode} className={moved?'swapped':undefined}>{WORLDS[mode]}</span></Menu.Trigger>
   <Menu.Portal><Menu.Positioner className="worldPos" side="bottom" align="end" sideOffset={8} collisionPadding={16}>
    <Menu.Popup className="drop worldDrop" onKeyDown={e=>{if(e.key.toLowerCase()==='v'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();e.stopPropagation();setOpen(false)}}}><Menu.RadioGroup value={mode} onValueChange={pick} aria-label="World">
     {WORLDS.map((w,i)=><Menu.RadioItem key={w} value={i} closeOnClick className="worldItem">

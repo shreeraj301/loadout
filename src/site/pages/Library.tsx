@@ -4,7 +4,7 @@
 import {useState} from 'react'
 import {Menu} from '@base-ui/react/menu'
 import {useSite} from '../store'
-import {Btn,Glyph,Icon,Pic,Num,Equip} from '../ui'
+import {Btn,Glyph,Icon,Pic,Num,Equip,MakerLogo} from '../ui'
 import {perRow,tok} from '../model'
 
 export function useChoices(){
@@ -12,7 +12,7 @@ export function useChoices(){
  const found=query.trim()?new Set(m.find(query).map(x=>x.j)):null
  return m.rows.map((_,j)=>j).filter(j=>{const r=m.rows[j]
   return (category==='All'||category===r.category||category==='Equipped'&&kit.includes(j))&&(!found||found.has(j))
- }).sort((a,b)=>order==='Lightest'?m.tokens[a]-m.tokens[b]:order==='Name'?m.names[a].localeCompare(m.names[b]):a-b)
+ }).sort((a,b)=>order==='Lightest'?m.tokens[a]-m.tokens[b]:order==='Name'?m.names[a].localeCompare(m.names[b]):(m.rows[b].installCount??-1)-(m.rows[a].installCount??-1)||a-b)
 }
 
 function Look(){
@@ -60,7 +60,7 @@ function Items({set}:{set:number[]}){
  const Open=({j,children,cl=''}:{j:number,children:React.ReactNode,cl?:string})=><Btn label={'Open '+m.names[j]} onClick={e=>go(j,e.currentTarget)} className={'openSkill '+cl}>{children}</Btn>
  const r=(j:number)=>m.rows[j]
  if(mode===0)return <><div className="indexline headings"><span>Name</span><span>Maker</span><span>Installs</span><span>Repo stars</span><span>Tokens est.</span><span>Kit</span></div>
-  {set.map(j=><div className="indexline" key={j}><Open j={j}><Pic j={j}/><span>{m.names[j]}<small>{r(j).maker}</small></span></Open><span>{r(j).maker}</span><span><Num v={r(j).installCount} f="compact"/></span><span><Num v={r(j).starCount} f="compact"/></span><span><Num v={m.tokens[j]} k/></span><Equip j={j}/></div>)}</>
+  {set.map(j=><div className="indexline" key={j}><Open j={j}><Pic j={j}/><span>{m.names[j]}<small>{r(j).maker}</small></span></Open><span><MakerLogo repo={r(j).repo}/>{r(j).maker}</span><span><Num v={r(j).installCount} f="compact"/></span><span><Num v={r(j).starCount} f="compact"/></span><span><Num v={m.tokens[j]} k/></span><Equip j={j}/></div>)}</>
  if(mode===1)return <div className="exhibit" style={{['--count' as string]:set.length,['--per' as string]:perRow(set.length)}}>{set.map(j=><div className="plinth" key={j}><Open j={j}><span className="sculpt"><Pic j={j}/></span><strong>{m.names[j]}</strong><small>{r(j).maker}</small></Open><div className="pedestal"><Equip j={j} large/></div></div>)}</div>
  if(mode===2){
   const focus=set.includes(held)?held:set[0]

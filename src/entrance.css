@@ -111,7 +111,6 @@ header .switchWorld>svg:first-child{width:24px;height:24px}
 .gate1 .shootLabel svg{width:14px;height:14px;translate:0 -4px}
 .gate1[data-focus] .g-film:not(:hover):not(:focus-visible) .shootLabel{margin-inline:16px}
 body #header .switchWorld{min-width:32px;margin:0;gap:0}
-body #header .switchWorld>svg:last-child{display:none}
 body #header>.right,body.obj #header>.right,body.botany #header>.right,body.bal #header>.right{gap:8px}
 #returnGate{gap:8px}
 }
@@ -171,15 +170,13 @@ body #header>.right .switchWorld{gap:4px}
 .worldThumb img{width:84%;height:84%;object-fit:contain}
 .night .worldThumb{background:color-mix(in srgb,var(--ink) 34%,var(--sheet))}
 .worldTick{display:flex}
-.switchWorld>svg:last-child{transition:rotate .2s var(--ease)}
-.switchWorld[data-popup-open]>svg:last-child{rotate:180deg}
 .plain .drop{--r:20px}
 .obj .drop{--r:24px}
 .bal .drop{--r:4px}
 .bal .worldItem,.bal .worldThumb,.bal .dropItem{border-radius:0}
 .bal .worldTick{color:var(--accent)}
-.frozen .drop,.frozen .switchWorld>svg{transition:none}
-@media(prefers-reduced-motion:reduce){.drop,.switchWorld>svg{transition:none!important}}
+.frozen .drop{transition:none}
+@media(prefers-reduced-motion:reduce){.drop{transition:none!important}}
 
 .dropItem{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 12px;border-radius:calc(var(--r,20px) - 8px);cursor:pointer;user-select:none;outline:0}
 .dropItem small{margin-left:auto;font:460 13px/20px var(--ui);color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -371,3 +368,10 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .plain #header .smalllib{display:inline-flex;position:absolute;left:50%;transform:translateX(-50%);min-height:44px;padding:0 12px;font-size:15px}
 .plain #header>.right{gap:12px}.plain #header .switchWorld{min-width:44px}
 }
+/* Library, maker column: logos sit centred in their own slot, so every name and the heading start on one line */
+.indexline>span:nth-child(2){--slot:28px;position:relative;padding-left:calc(var(--slot) + 12px)}
+.indexline .makerLogo{position:absolute;left:0;top:50%;width:var(--slot);max-height:20px;translate:0 -50%;color:var(--ink)}
+@media(min-width:1001px){.indexline{grid-template-columns:minmax(252px,2fr) minmax(232px,1fr) .72fr .7fr .72fr 32px}}
+@media(min-width:761px) and (max-width:1000px){.indexline{grid-template-columns:minmax(0,1fr) 230px 68px 68px 32px}}
+@media(min-width:761px) and (max-width:830px){.indexline{grid-template-columns:minmax(0,1fr) 204px 60px 64px 32px;gap:10px}.indexline .openSkill{font-size:16px}.indexline>span:nth-child(2){--slot:24px;padding-left:32px;font-size:14px}}
+@media(min-width:1001px) and (max-width:1260px){.indexline{grid-template-columns:minmax(0,1fr) 234px 72px 76px 84px 32px;gap:14px}.indexline .openSkill{font-size:17px;gap:14px}}

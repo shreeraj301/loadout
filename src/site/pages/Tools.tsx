@@ -1,11 +1,10 @@
 'use client'
-// Kit and Will it fire? Same markup as before in every world.
+// Your kit, in each world's layout.
 import type {ReactNode} from 'react'
 import {useSite} from '../store'
 import {Btn,Glyph,Icon,Pic,Num,Equip,Seal} from '../ui'
 import {Cta,CommandLine} from './Skill'
-import {ROUTE_LABEL,SAMPLE_TASK} from '../model'
-import {TaskEntry} from '../worlds/Emboss'
+import {ROUTE_LABEL} from '../model'
 import {Mobile} from '../worlds/Balance'
 
 function Go({to,label=ROUTE_LABEL[to],cl='',children}:{to:string,label?:string,cl?:string,children?:ReactNode}){
@@ -19,15 +18,16 @@ export function SkillRow({j,meta}:{j:number,meta?:ReactNode}){
 function Budget(){
  const {m,kit}=useSite(),all=m.cost(kit)||1
  return <><div className="pair totals"><div><Num v={m.cost(kit)} k/><small> tokens if all fire</small></div><small><Num v={kit.length}/> / 6 slots</small></div>
-  <div className="budget">{kit.map(j=><span key={j} style={{width:100*m.tokens[j]/all+'%'}} title={m.names[j]}/>)}</div>
+  <div className="budget">{kit.map(j=><span key={j} style={{width:100*m.tokens[j]/all+'%'}} />)}</div>
   <small className="loadedNote"><Num v={m.loaded(kit)}/> tokens always loaded · estimates</small></>
 }
 const TokMeta=({j}:{j:number})=>{const {m}=useSite();return <><Num v={m.tokens[j]} k/> tokens est.</>}
 export function Kit(){
  const {mode,m,kit,toggle,visit,skill}=useSite()
  const next=m.rows.findIndex((_,j)=>!kit.includes(j))
- const extra=next<0?<Go to="library" label="Browse library" cl="vacant"><Glyph name="add" size={16}/></Go>:<Btn label={'Add '+m.names[next]} onClick={()=>toggle(next)} className="vacant">{'Add '+m.names[next]}<Glyph name="add" size={16}/></Btn>
- const kitControl=<><div className="kitBottom"><Go to="test" label="Will it fire?" cl="underline"><Glyph name="out" size={16}/></Go><Cta/></div><CommandLine/></>
+ // nothing to add once the six slots are taken
+ const extra=kit.length>=6?null:next<0?<Go to="library" label="Browse library" cl="vacant"><Glyph name="add" size={16}/></Go>:<Btn label={'Add '+m.names[next]} onClick={()=>toggle(next)} className="vacant">{'Add '+m.names[next]}<Glyph name="add" size={16}/></Btn>
+ const kitControl=<><div className="kitBottom"><CommandLine/><Cta/></div></>
  if(mode===1)return <div className="wrap kitShelf"><div className="pair"><h1>Your kit</h1><div className="shelfBudget"><Budget/></div></div>
   <div className="collectionKit">{Array.from({length:6},(_,i)=>{const j=kit[i]
    return j===undefined?<div className="unused" key={i}>{i===kit.length&&next>=0?<Btn label={'Add '+m.names[next]} onClick={()=>toggle(next)}><Seal j={-1} size={48}/>{m.names[next]}</Btn>:<Btn label="Library" onClick={()=>visit('library')}><Seal j={-1} size={40}/></Btn>}</div>
@@ -36,29 +36,12 @@ export function Kit(){
  if(mode===2){
   const points=[[12,48,42,-36],[27,28,44,-12],[51,14,52,1],[73,36,50,22],[46,52,46,6],[62,4,40,16]]
   return <div className="wrap kitpage bouquet"><div className="kitVisual"><div className="flowersKit">{kit.map((j,i)=>{const [x,y,size,rot]=points[i]
-    return <button key={j} type="button" aria-label={m.names[j]} title={m.names[j]} style={{left:x+'%',top:y+'%',width:size+'%',rotate:rot+'deg'}} className="picked" onClick={()=>skill(j)}><Pic j={j}/></button>})}
+    return <button key={j} type="button" aria-label={m.names[j]} style={{left:x+'%',top:y+'%',width:size+'%',rotate:rot+'deg'}} className="picked" onClick={()=>skill(j)}><Pic j={j}/></button>})}
     {!kit.length&&<Go to="library" label="Browse skills" cl="underline"><Glyph name="out" size={16}/></Go>}</div></div>
    <div className="kitEdit"><h1>Your kit</h1><Budget/>{kit.map(j=><SkillRow key={j} j={j} meta={<TokMeta j={j}/>}/>)}{extra}{kitControl}</div></div>
  }
  const kitart=mode===3?<div id="hangSpot"><Mobile/></div>:<div className="arrangement">{Array.from({length:6},(_,i)=>kit[i]==null?<Btn key={i} label="Browse skills" onClick={()=>visit('library')} className="spare"><Seal j={-1} size={36}/></Btn>:<Btn key={i} label={m.names[kit[i]]} onClick={()=>skill(kit[i])}><Pic j={kit[i]}/></Btn>)}</div>
  return <div className="wrap kitpage"><div className="kitVisual"><h1>Your kit</h1>{kitart}<Budget/></div>
   <div className="kitEdit">{kit.map(j=><SkillRow key={j} j={j} meta={<TokMeta j={j}/>}/>)}{extra}
-   <div className="kitBottom"><Go to="test" label="Will it fire?" cl="underline"><Glyph name="arrow" size={16}/></Go><Cta/></div><CommandLine/></div></div>
+   <div className="kitBottom"><CommandLine/><Cta/></div></div></div>
 }
-
-function Utility({k,children}:{k:string,children:ReactNode}){
- return <div className={'wrap utility '+k}><div className="utilityhead"><h1>{ROUTE_LABEL[k]}</h1><div className="utilityLinks"></div></div><div className="workbench">{children}</div></div>
-}
-
-export function Test(){
- const {m,kit,task,setTask}=useSite()
- const h=m.hits(task),inKit=h.filter(j=>kit.includes(j)),other=h.filter(j=>!kit.includes(j))
- const clash=!!m.CLASH&&m.CLASH.pair.every(j=>kit.includes(j))&&new RegExp(m.CLASH.word,'i').test(task)
- const list=(ids:number[])=>ids.map(j=><SkillRow key={j} j={j} meta={'“'+(task.match(m.matchers[j])?.[0]||'')+'”'}/>)
- const result=!task.trim()
-  ?[-1,...kit.slice(0,3)].map(j=><Btn key={j} label="Test example" onClick={()=>setTask(j===-1?SAMPLE_TASK:m.rows[j].example)} className="trigger">{j===-1?SAMPLE_TASK:m.rows[j].example}<Glyph name="arrow" size={16}/></Btn>)
-  :<><div className="pair resulthead">{clash?<span className="clashlink">{'Clash on “'+m.CLASH!.label+'”'}</span>:inKit.length?inKit.length+(inKit.length===1?' skill':' skills')+' would fire':'No match in your kit'}<Btn label="Clear task" onClick={()=>setTask('')} className="underline">Clear</Btn></div>{list(inKit)}{other.length?<><h3>Available in Library</h3>{list(other)}</>:null}</>
- return <Utility k="test"><form className="entry" onSubmit={e=>{e.preventDefault();(document.getElementById('question') as HTMLInputElement)?.blur()}}><TaskEntry id="question"/></form>
-  <div id="xresult" aria-live="polite">{result}</div><div className="pair minor"><small>Local keyword preview</small><Go to="kit" label="View kit" cl="underline"><Glyph name="out" size={16}/></Go></div></Utility>
-}
-

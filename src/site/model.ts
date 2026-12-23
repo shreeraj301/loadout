@@ -9,8 +9,7 @@ export const WORLDS = ['Blind Emboss','Porcelain','Herbarium','Equilibrium'] as 
 export const BODY = ['plain','obj','botany','bal'] as const
 export const SECTION = ['emboss','objects','garden','balance'] as const
 export {OWN_NIGHT,SLOTS} from './prefs'
-export const SAMPLE_TASK = 'redo my pricing page so it feels premium'
-export const ROUTE_LABEL: Record<string,string> = {home:'Home',library:'Library',skill:'Skill',test:'Will it fire?',map:'Clash map',rules:'Rules',duel:'Duel',scan:'Stack scan',kit:'Kit'}
+export const ROUTE_LABEL: Record<string,string> = {home:'Home',library:'Library',skill:'Skill',map:'Clash map',rules:'Rules',duel:'Duel',scan:'Stack scan',kit:'Kit'}
 
 export function model(snap:Snapshot){
  const rows = snap.skills
@@ -36,6 +35,15 @@ export function model(snap:Snapshot){
  const home = snap.home.map(at).filter(j=>j>=0)
  const mobile = snap.mobile.map(s=>({...s,j:at(s.id)}))
  return {snap,rows,at,names,tokens,matchers,weightOf,pic,command,CLASH,FILTERS,auditSummary,stampTurn,pad,home,mobile,
+  // Finds skills for what someone typed, best first: name, then maker, category or alias, then a skill made for that task.
+  find:(text:string)=>{
+   const q=text.trim().toLowerCase(),words=q.split(/\s+/)
+   if(!q)return []
+   const has=(s:string)=>words.every(w=>s.toLowerCase().includes(w))
+   const rank=(j:number)=>{const r=rows[j]
+    return r.id.startsWith(q)?0:r.id.includes(q)?1:has([r.id,r.maker,r.repo,r.category,...r.aliases].join(' '))?2:q.length>2&&matchers[j].test(q)?3:q.length>2&&has(r.example+' '+r.intro)?4:9}
+   return rows.map((_,j)=>({j,k:rank(j)})).filter(x=>x.k<9).sort((a,b)=>a.k-b.k||(rows[b.j].installCount??0)-(rows[a.j].installCount??0))
+  },
   hits:(task:string)=>rows.map((_,j)=>matchers[j].test(task)?j:-1).filter(j=>j>=0),
   cost:(kit:number[])=>kit.reduce((v,j)=>v+tokens[j],0),
   loaded:(kit:number[])=>kit.reduce((v,j)=>v+(rows[j].tokens.always??0),0),

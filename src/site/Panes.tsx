@@ -2,6 +2,7 @@
 // The one dialog (#pane): menu, about, the Lab's before-and-after demos, and the inspector.
 import {useEffect,useRef,useState,type ReactNode} from 'react'
 import {useSite} from './store'
+import {Slider} from '@base-ui/react/slider'
 import {Btn,Glyph,Icon,Pic,rep} from './ui'
 import {spinArt} from './spinArt'
 
@@ -22,7 +23,7 @@ function NavLink({to,label}:{to:string,label:string}){
 export function Panes(){
  const {pane}=useSite()
  if(!pane)return <dialog id="pane"/>
- if(pane.kind==='menu')return <Frame title="Loadout">{[['home','Home'],['library','Library'],['test','Will it fire?'],['about','About']].map(([k,l])=><NavLink key={k} to={k} label={l}/>)}</Frame>
+ if(pane.kind==='menu')return <Frame title="Loadout">{[['home','Home'],['library','Library'],['about','About']].map(([k,l])=><NavLink key={k} to={k} label={l}/>)}</Frame>
  if(pane.kind==='about')return <Frame title="Loadout"><p>Hand-picked skills by <a href="https://shreerajnarwade.com" target="_blank" rel="noopener">Shreeraj Narwade</a>.</p><NavLink to="library" label="Library"/><p><small>Token costs are estimates.</small></p></Frame>
  if(pane.kind==='lab')return <Lab j={pane.j!}/>
  if(pane.kind==='inspect')return <Inspect j={pane.j!}/>
@@ -50,7 +51,7 @@ function Lab({j}:{j:number}){
   <div id="lab" className={after?'improved':''}>
    <div className="labControls"><span>Example</span><div className="switcher">{(['before','after'] as const).map((v,i)=><button key={v} type="button" data-stage={v} aria-pressed={stage===v} onClick={()=>{setStage(v);if(kind==='drawer')setDrawer(false)}}>{i?'After':'Before'}</button>)}</div></div>
    <div className={`labFrame ${after?'polished':''} ${drawer?'pushed':''} demo-${kind}`}>{demo[kind]}</div>
-   {(kind==='slider'||kind==='window')&&<label className="labBar">{kind==='slider'?'Scroll':'Width'}<input type="range" min="0" max="100" value={width} onChange={e=>setWidth(+e.target.value)}/></label>}
+   {(kind==='slider'||kind==='window')&&<div className="labBar">{kind==='slider'?'Scroll':'Width'}<Slider.Root className="slide" value={width} onValueChange={v=>setWidth(v as number)} aria-label={kind==='slider'?'Scroll':'Width'}><Slider.Control className="slideHit"><Slider.Track className="slideTrack"><Slider.Indicator className="slideFill"/><Slider.Thumb className="slideThumb"/></Slider.Track></Slider.Control></Slider.Root></div>}
   </div>
  </Frame>
 }

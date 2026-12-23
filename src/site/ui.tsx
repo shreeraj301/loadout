@@ -27,8 +27,9 @@ export function Mark({j,size=24}:{j:number,size?:number}){
  return <span className="imprint" style={{rotate:m.stampTurn(j)+'deg'}}><Seal j={j} size={size}/></span>
 }
 
-export function Btn({label,onClick,children,className='',...rest}:{label:string,onClick?:(e:MouseEvent<HTMLButtonElement>)=>void,children?:ReactNode,className?:string,style?:CSSProperties,disabled?:boolean,'aria-pressed'?:boolean,'data-id'?:number,tabIndex?:number,onPointerEnter?:(e:any)=>void,onFocus?:()=>void}){
- return <button type="button" title={label} aria-label={label} className={className} onClick={onClick} {...rest}>{children}</button>
+// `tip` shows the label in the site's own tooltip, for buttons that are only an icon.
+export function Btn({label,onClick,children,className='',tip=false,tipText,...rest}:{label:string,tip?:boolean,tipText?:string,onClick?:(e:MouseEvent<HTMLButtonElement>)=>void,children?:ReactNode,className?:string,style?:CSSProperties,disabled?:boolean,'aria-pressed'?:boolean,'data-id'?:number,tabIndex?:number,onPointerEnter?:(e:any)=>void,onFocus?:()=>void}){
+ return <button type="button" aria-label={label} data-tip={tip?tipText??label:undefined} className={className} onClick={onClick} {...rest}>{children}</button>
 }
 
 // One skill picture in the current world (or a given one).
@@ -55,6 +56,6 @@ export function Num({v,f='int',k=false}:{v:number|null|undefined,f?:keyof typeof
 
 export function Equip({j,large=false}:{j:number,large?:boolean}){
  const {kit,toggle,m}=useSite(),on=kit.includes(j)
- return <Btn label={(on?'Remove ':'Equip ')+m.names[j]+(on?' from kit':'')} onClick={()=>toggle(j)} className={large?'xbtn '+(on?'':'solid'):'disc '+(on?'on':'off')}>
+ return <Btn label={(on?'Remove ':'Equip ')+m.names[j]+(on?' from kit':'')} tipText={on?'Remove':'Equip'} tip={!large} onClick={()=>toggle(j)} className={large?'xbtn '+(on?'':'solid'):'disc '+(on?'on':'off')}>
   <Glyph name={on?large?'check':'minus':'add'} size={16}/>{large?(on?'Equipped':'Equip'):null}</Btn>
 }

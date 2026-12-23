@@ -23,7 +23,7 @@ function Header({switching,setSwitching}:{switching:boolean,setSwitching:(b:bool
  return <header id="header">
   <Btn label="Loadout" onClick={()=>route==='home'?openPane('about'):visit('home')} className="brand"><Logo/></Btn>
   <nav className="nav">
-   <button type="button" title="Library" aria-label="Library" className="underline" aria-current={cur('library')} onClick={()=>openPane('library')}>Library</button>
+   <button type="button" aria-label="Library" className="underline" aria-current={cur('library')} onClick={()=>openPane('library')}>Library</button>
   </nav>
   <div className="right row">
    <Btn label="Library" onClick={()=>visit('library')} className="smalllib">Library</Btn>
@@ -35,14 +35,11 @@ function Header({switching,setSwitching}:{switching:boolean,setSwitching:(b:bool
 }
 
 function Base(){
- const s=useSite(),{route,current,m,night,theme,visit,returnPage,backTo}=s
- const back=backTo()
+ const s=useSite(),{route,current,m,night,theme,visit}=s
  return <div className="base">
-  {route!=='home'&&<div id="xbottom">{route==='skill'
-   ?<><Btn label="Previous skill" onClick={()=>visit('skill',(current+m.rows.length-1)%m.rows.length,true)}><Glyph name="left" size={16}/></Btn><Num v={current+1} f="pad"/> / {m.pad(m.rows.length-1)}<Btn label="Next skill" onClick={()=>visit('skill',(current+1)%m.rows.length,true)}><Glyph name="right" size={16}/></Btn></>
-   :<Btn label={'Back to '+ROUTE_LABEL[back.route]} onClick={returnPage} className="xback"><Glyph name="left" size={16}/>{back.route==='skill'?m.names[back.current]:ROUTE_LABEL[back.route]}</Btn>}</div>}
+  {route==='skill'&&<div id="xbottom"><Btn label="Previous skill" tip onClick={()=>visit('skill',(current+m.rows.length-1)%m.rows.length,true)}><Glyph name="left" size={16}/></Btn><Num v={current+1} f="pad"/> / {m.pad(m.rows.length-1)}<Btn label="Next skill" tip onClick={()=>visit('skill',(current+1)%m.rows.length,true)}><Glyph name="right" size={16}/></Btn></div>}
   <div className="tools" id="tools">
-   <Btn label={night?'Light theme':'Dark theme'} onClick={theme}><Glyph name={night?'sun':'moon'} size={18}/></Btn>
+   <Btn label={night?'Light theme':'Dark theme'} tip onClick={theme}><Glyph name={night?'sun':'moon'} size={18}/></Btn>
   </div>
   <div id="returnGate"></div>
  </div>
@@ -57,7 +54,7 @@ function WorldMenu({open,setOpen}:{open:boolean,setOpen:(b:boolean)=>void}){
  return <Menu.Root open={open} onOpenChange={setOpen} modal={false}>
   <Menu.Trigger className="switchWorld" aria-label={'World: '+WORLDS[mode]} openOnHover delay={80} closeDelay={180}>{petal(mode,22)}<span>{WORLDS[mode]}</span>{esvg('<path d="M6 9l6 6 6-6"/>',14)}</Menu.Trigger>
   <Menu.Portal><Menu.Positioner className="worldPos" side="bottom" align="end" sideOffset={8} collisionPadding={16}>
-   <Menu.Popup className="worldDrop" onKeyDown={e=>{if(e.key.toLowerCase()==='v'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();e.stopPropagation();setOpen(false)}}}><Menu.RadioGroup value={mode} onValueChange={pick} aria-label="World">
+   <Menu.Popup className="drop worldDrop" onKeyDown={e=>{if(e.key.toLowerCase()==='v'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();e.stopPropagation();setOpen(false)}}}><Menu.RadioGroup value={mode} onValueChange={pick} aria-label="World">
     {WORLDS.map((w,i)=><Menu.RadioItem key={w} value={i} closeOnClick className="worldItem">
      <span className="worldThumb"><img draggable={false} alt="" src={`/objects/${SWITCH_ART[i]}.webp`}/></span><span>{w}</span>
      <Menu.RadioItemIndicator className="worldTick">{esvg('<path d="M4 12l5 5L20 6"/>',16)}</Menu.RadioItemIndicator>
@@ -108,7 +105,7 @@ function useKeys(toggleSwitch:()=>void){
  useEffect(()=>{
   // noted before the menu's own Escape handler closes it, so one Escape never also leaves the page
   let menuOpen=false
-  const note=()=>{menuOpen=!!document.querySelector('.worldDrop[data-open]')}
+  const note=()=>{menuOpen=!!document.querySelector('.drop[data-open]')}
   const onKey=(e:KeyboardEvent)=>{
    const s=ref.current,t=e.target as HTMLElement
    if(s.choosing)return

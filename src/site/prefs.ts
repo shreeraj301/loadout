@@ -3,7 +3,7 @@
 export const KEY='loadout:visitor:1'
 export const SLOTS=6
 export const OWN_NIGHT=[false,true,true,false]
-const PAGES=['library','kit','test']
+const PAGES=['library','kit']
 
 export type Saved={known:boolean,mode:number,gate:number,themes:boolean[],still:boolean,kit:string[]|null}
 

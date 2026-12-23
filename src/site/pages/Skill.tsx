@@ -1,6 +1,8 @@
 'use client'
 // A skill's page in each world's layout. Facts come from the snapshot; unknown values stay words.
 import {useLayoutEffect,useRef,useState} from 'react'
+import {Popover} from '@base-ui/react/popover'
+import {Collapsible} from '@base-ui/react/collapsible'
 import {useSite} from '../store'
 import {Btn,Glyph,Icon,Pic,Num,Equip,Mark,Kv,Outside} from '../ui'
 import {ROUTE_LABEL} from '../model'
@@ -19,7 +21,7 @@ export function useCopy(){
   }
   if(!b.isConnected)return
   if(ok){b.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Copied';setTimeout(()=>{b.innerHTML=initial;b.disabled=false},1250)}
-  else{b.disabled=false;const el=document.getElementById('code') as HTMLDetailsElement|null;if(!el)return;el.open=true;const r=document.createRange();r.selectNodeContents(el.querySelector('code')!);getSelection()!.removeAllRanges();getSelection()!.addRange(r);el.scrollIntoView({block:'nearest'});flash('Command selected. Copy with '+(/mac/i.test(navigator.platform)?'⌘C':'Ctrl+C'))}
+  else{b.disabled=false;if(!document.getElementById('code'))document.getElementById('codeBtn')?.click();setTimeout(()=>{const el=document.getElementById('code');if(!el)return;const r=document.createRange();r.selectNodeContents(el);getSelection()!.removeAllRanges();getSelection()!.addRange(r)},120);flash('Command selected. Copy with '+(/mac/i.test(navigator.platform)?'⌘C':'Ctrl+C'))}
  }
 }
 export function Cta({j=-1}:{j?:number}){
@@ -30,7 +32,8 @@ export function Cta({j=-1}:{j?:number}){
 export function CommandLine({j=-1}:{j?:number}){
  const {kit,m}=useSite()
  if(j===-1&&!kit.length)return null
- return <details id="code"><summary>Install command</summary><code>{j<0?m.whole(kit):m.command(j)}</code></details>
+ return <Popover.Root><Popover.Trigger id="codeBtn" className="codeBtn">Install command<Icon inner='<path d="M6 9l6 6 6-6"/>' size={14}/></Popover.Trigger>
+  <Popover.Portal><Popover.Positioner className="worldPos" side="top" align="start" sideOffset={8} collisionPadding={16}><Popover.Popup className="drop codePop" aria-label="Install command"><code id="code">{j<0?m.whole(kit):m.command(j)}</code></Popover.Popup></Popover.Positioner></Popover.Portal></Popover.Root>
 }
 function DescHead({j}:{j:number}){
  const {m}=useSite(),r=m.rows[j]
@@ -44,7 +47,7 @@ export function LabelTable({j}:{j:number}){
   <Kv n="Always loaded">{always==null?'Not measured':<><Num v={always}/> tokens est.</>}</Kv>
   <Kv n="On trigger">{fires==null?'Not measured':<>+ <Num v={fires/1000} k/> tokens est.</>}</Kv>
   <Kv n="Ships">{r.ships}</Kv><Kv n="Shell">{r.shell}</Kv><Kv n="Network">{r.network}</Kv>
-  {r.audits.length?<details className="audit"><summary>Security <span>{m.auditSummary(j)} <Glyph name="right" size={14}/></span></summary>{r.audits.map(a=><Kv key={a.provider} n={a.provider}>{a.status}</Kv>)}<Outside href={r.source}>View audits</Outside></details>:<Kv n="Security">Not listed</Kv>}
+  {r.audits.length?<Collapsible.Root className="audit"><Collapsible.Trigger className="kv auditBtn"><span>Security</span><span>{m.auditSummary(j)} <Glyph name="right" size={14}/></span></Collapsible.Trigger><Collapsible.Panel>{r.audits.map(a=><Kv key={a.provider} n={a.provider}>{a.status}</Kv>)}<Outside href={r.source}>View audits</Outside></Collapsible.Panel></Collapsible.Root>:<Kv n="Security">Not listed</Kv>}
  </div>
 }
 function Chronology({j}:{j:number}){
@@ -52,8 +55,8 @@ function Chronology({j}:{j:number}){
  return <div className="timeline"><h3>What changed</h3>{m.rows[j].history.map(([date,title,url],i)=><a key={i} href={url} target="_blank" rel="noopener"><span>{date}</span><span>{title}</span><Glyph name="out" size={14}/></a>)}</div>
 }
 function Scenarios({j}:{j:number}){
- const {m,setTask,visit,openPane}=useSite()
- return <div className="trythis"><h3>Try a task</h3><Btn label="Test this task" onClick={()=>{setTask(m.rows[j].example);visit('test')}}>{m.rows[j].example}<Glyph name="arrow" size={16}/></Btn><Btn label="Before and after" onClick={()=>openPane('lab',j)} className="sampleAction underline">Before &amp; after <Glyph name="out" size={14}/></Btn></div>
+ const {openPane}=useSite()
+ return <div className="trythis"><Btn label="Before and after" onClick={()=>openPane('lab',j)} className="sampleAction underline">Before &amp; after <Glyph name="out" size={14}/></Btn></div>
 }
 function Related({j}:{j:number}){
  const {visit}=useSite()
@@ -66,7 +69,7 @@ function DetailImage({j}:{j:number}){
 }
 function DetailTabs({j}:{j:number}){
  const {detailTab,setDetailTab}=useSite()
- return <><div className="dTabs">{['Label','Changes','Try it'].map(v=><Btn key={v} label={v} onClick={()=>setDetailTab(v)} className={detailTab===v?'chosen':''}>{v}</Btn>)}</div>{detailTab==='Changes'?<Chronology j={j}/>:detailTab==='Try it'?<Scenarios j={j}/>:<LabelTable j={j}/>}</>
+ return <><div className="dTabs">{['Label','Changes','Demo'].map(v=><Btn key={v} label={v} onClick={()=>setDetailTab(v)} className={detailTab===v?'chosen':''}>{v}</Btn>)}</div>{detailTab==='Changes'?<Chronology j={j}/>:detailTab==='Demo'?<Scenarios j={j}/>:<LabelTable j={j}/>}</>
 }
 
 export function Skill(){
@@ -92,7 +95,7 @@ export function Skill(){
   :<Btn label="Library" onClick={()=>visit('library')} className="xback">Library<Glyph name="out" size={14}/></Btn>}</div>
  const art=<DetailImage j={j}/>
  let body
- if(mode===0)body=<><div className="stampHero">{art}<div><DescHead j={j}/></div></div><div className="spreadsheet"><div><h3>Skill label</h3><LabelTable j={j}/></div><div><Scenarios j={j}/><Chronology j={j}/><Related j={j}/></div></div></>
+ if(mode===0)body=<><div className="stampHero">{art}<div><DescHead j={j}/></div></div><div className="spreadsheet"><div><h3>Skill label</h3><LabelTable j={j}/></div><div><Chronology j={j}/><Scenarios j={j}/><Related j={j}/></div></div></>
  else if(mode===1)body=<div className="objectStudy"><div className="artColumn">{art}</div><article><DescHead j={j}/><DetailTabs j={j}/><Related j={j}/></article></div>
  else if(mode===2)body=<div className="folioStudy"><div className="artColumn">{art}<i>Fig. {m.pad(j)}</i></div><article><DescHead j={j}/><Scenarios j={j}/><h3>Skill label</h3><LabelTable j={j}/><Chronology j={j}/><Related j={j}/></article></div>
  else body=<div className="loadStudy"><article><DescHead j={j}/><Scenarios j={j}/><LabelTable j={j}/><Chronology j={j}/><Related j={j}/></article><div className="artColumn">{art}<div className="weightMeasure"><div><Num v={m.tokens[j]} k/><small> tokens est.</small></div><div className="ruler"><i style={{width:m.weightOf(j)*25+'%'}}/></div><div className="pair"><span><Num v={r.tokens.always??0}/> always loaded</span><span>+ <Num v={(r.tokens.fires??0)/1000} k/> on trigger</span></div></div></div></div>

@@ -100,7 +100,7 @@ function useSiteState(snap:Snapshot){
   idx,setIdx,plant,setPlant,route,current,transit,visit,skill,returnPage,backTo,toggle,
   theme:()=>setThemes(t=>t.map((b,i)=>i===mode?!b:b)),
   motion:()=>setStill(s=>!s),
-  openPane:(k:string,j?:number)=>{if(['library','kit','test','home'].includes(k)){visit(k);return}setPane({kind:k as any,j})},
+  openPane:(k:string,j?:number)=>{if(['library','kit','home'].includes(k)){visit(k);return}setPane({kind:k as any,j})},
   closePane:()=>{setPane(null);setHover(-1)},
   hits:()=>m.hits(task),
  }

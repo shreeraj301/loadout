@@ -156,22 +156,136 @@ body #header>.right .switchWorld{gap:4px}
 
 /* World switcher menu. One structure; each world brings its own type, colours and corner. */
 .worldPos{z-index:60;outline:0}
-.worldDrop{--r:16px;--lit:color-mix(in srgb,var(--ink) 7%,transparent);box-sizing:border-box;width:264px;max-width:var(--available-width);max-height:var(--available-height);overflow-y:auto;overscroll-behavior:contain;padding:8px;border-radius:var(--r);background:var(--sheet);color:var(--ink);box-shadow:0 0 0 1px var(--rule),0 16px 48px #08090c26;font-weight:500;font-size:15px;line-height:20px;letter-spacing:-.02em;outline:0;transform-origin:var(--transform-origin);transition:opacity .16s ease-out,transform .2s cubic-bezier(.2,.68,.24,1)}
-.worldDrop[data-starting-style]{opacity:0;transform:translateY(-6px) scale(.98)}
-.worldDrop[data-ending-style]{opacity:0;transition-duration:.1s}
+.drop{--r:16px;--lit:color-mix(in srgb,var(--ink) 7%,transparent);box-sizing:border-box;max-width:var(--available-width);max-height:var(--available-height);overflow-y:auto;overscroll-behavior:contain;padding:8px;border-radius:var(--r);background:var(--sheet);color:var(--ink);box-shadow:0 0 0 1px var(--rule),0 16px 48px #08090c26;font-weight:500;font-size:15px;line-height:20px;letter-spacing:-.02em;outline:0;transform-origin:var(--transform-origin);transition:opacity .16s ease-out,transform .2s cubic-bezier(.2,.68,.24,1)}
+.drop[data-starting-style]{opacity:0;transform:translateY(-6px) scale(.98)}
+.drop[data-ending-style]{opacity:0;transition-duration:.1s}
+.worldDrop{width:264px}
 .worldItem{display:grid;grid-template-columns:48px 1fr 16px;align-items:center;gap:12px;padding:6px 12px 6px 6px;border-radius:calc(var(--r) - 6px);cursor:pointer;user-select:none;outline:0}
 .worldItem+.worldItem{margin-top:4px}
-.worldItem[data-highlighted]{background:var(--lit)}
-.worldDrop:has(:focus-visible) .worldItem[data-highlighted]{box-shadow:inset 0 0 0 2px var(--ink)}
+.worldItem[data-highlighted],.dropItem[data-highlighted]{background:var(--lit)}
+.drop:has(:focus-visible) :is(.worldItem,.dropItem)[data-highlighted]{box-shadow:inset 0 0 0 2px var(--ink)}
 .worldThumb{display:grid;place-items:center;width:48px;height:48px;overflow:hidden;border-radius:calc(var(--r) - 8px);background:color-mix(in srgb,var(--ink) 8%,var(--sheet))}
 .worldThumb img{width:84%;height:84%;object-fit:contain}
 .night .worldThumb{background:color-mix(in srgb,var(--ink) 34%,var(--sheet))}
 .worldTick{display:flex}
 .switchWorld>svg:last-child{transition:rotate .2s var(--ease)}
 .switchWorld[data-popup-open]>svg:last-child{rotate:180deg}
-.obj .worldDrop{--r:24px}
-.bal .worldDrop{--r:4px}
-.bal .worldItem,.bal .worldThumb{border-radius:0}
+.plain .drop{--r:20px}
+.obj .drop{--r:24px}
+.bal .drop{--r:4px}
+.bal .worldItem,.bal .worldThumb,.bal .dropItem{border-radius:0}
 .bal .worldTick{color:var(--accent)}
-.frozen .worldDrop,.frozen .switchWorld>svg{transition:none}
-@media(prefers-reduced-motion:reduce){.worldDrop,.switchWorld>svg{transition:none!important}}
+.frozen .drop,.frozen .switchWorld>svg{transition:none}
+@media(prefers-reduced-motion:reduce){.drop,.switchWorld>svg{transition:none!important}}
+
+.dropItem{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 12px;border-radius:calc(var(--r,20px) - 8px);cursor:pointer;user-select:none;outline:0}
+.dropItem small{margin-left:auto;font:460 13px/20px var(--ui);color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dropItem b{font-weight:600}
+.dropItem[aria-checked=true]{font-weight:620}
+.dropLabel{padding:8px 12px 4px;font-size:13px;line-height:20px;color:var(--soft)}
+.pickList{width:176px}.pickList .worldTick{margin-left:auto}
+.pickWide{width:576px}.pickWide>[role=group]{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.pickWide .dropItem{min-height:56px;padding:4px 12px 4px 8px}
+.pickArt{width:44px;height:44px;flex:none;display:grid;place-items:center}
+.pickArt .pic{display:block;width:44px;height:44px;object-fit:contain}
+.codePop{width:min(520px,calc(100vw - 32px));padding:16px 20px}
+.codePop code{display:block;font:450 14px/24px 'dm-sans';letter-spacing:0;overflow-wrap:anywhere;user-select:all}
+.codeBtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--soft)}
+.codeBtn svg{transition:rotate .2s var(--ease)}.codeBtn[data-popup-open] svg{rotate:180deg}
+.auditBtn{width:100%;font-weight:inherit;letter-spacing:inherit}.auditBtn>span:last-child{display:flex;align-items:center;gap:4px}.auditBtn svg{transition:rotate .2s}.auditBtn[data-panel-open] svg{rotate:90deg}
+.facts [role=region],.audit>div{padding-left:16px}
+
+/* Library filters: one button style per world, the same dropdown everywhere. */
+.facets{justify-content:flex-start;gap:12px}
+.pickBtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;font-size:15px;font-weight:520;white-space:nowrap;border:1px solid var(--rule);border-radius:16px}
+.pickBtn small{font:460 13px/20px var(--ui);color:var(--soft);font-variant-numeric:tabular-nums}
+.pickBtn:hover{opacity:1;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.pickBtn svg{transition:rotate .2s var(--ease)}.pickBtn[data-popup-open] svg{rotate:180deg}
+.obj .pickBtn{border-radius:22px}.botany .pickBtn{border-radius:0}.bal .pickBtn{border-radius:4px}
+
+/* The site's own tooltip, for buttons that are only an icon. */
+:where([data-tip]){position:relative}
+@media(hover:hover){
+[data-tip]::after{content:attr(data-tip);position:absolute;z-index:8;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);padding:4px 10px;border-radius:10px;background:var(--sheet);color:var(--ink);box-shadow:0 0 0 1px var(--rule),0 4px 16px #0000001a;font:500 13px/20px var(--ui);letter-spacing:-.01em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .16s,transform .16s}
+[data-tip]:is(:hover,:focus-visible)::after{opacity:1;transform:translate(-50%,0)}
+.tools [data-tip]::after{left:0;transform:translate(0,4px)}.tools [data-tip]:is(:hover,:focus-visible)::after{transform:none}
+}
+
+/* The before-and-after slider. */
+.slide{flex:1}.slideHit{display:flex;align-items:center;height:32px;cursor:pointer;touch-action:none}
+.slideTrack{position:relative;width:100%;height:4px;border-radius:4px;background:var(--rule)}.slideFill{border-radius:4px;background:var(--ink)}
+.slideThumb{width:20px;height:20px;border-radius:50%;background:var(--sheet);box-shadow:0 0 0 1.5px var(--ink)}.slideThumb:has(:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+
+/* One place for the header in every world, page and window height (24 Dec). */
+body{--nav:24px}
+body #header,body.sub #header{top:var(--nav);height:40px}
+body .base,body.sub .base,body.obj .base{bottom:24px}
+@media(max-height:760px) and (min-width:761px){body .base,body.sub .base,body.obj .base{bottom:16px}}
+@media(max-width:760px){body{--nav:16px}body .base,body.sub .base,body.obj .base{bottom:12px}}
+@media(max-height:540px){body{--nav:8px}body #header,body.sub #header{height:32px}body .base,body.sub .base,body.obj .base{bottom:8px}}
+
+/* ---- Blind Emboss, 24 Dec ---- */
+/* the theme button is a tile that matches the kit: same height, corner and centre line */
+.plain{--dock:66px;--dockAt:32px}
+.plain .dock{bottom:var(--dockAt);height:var(--dock)}
+.plain:not(.sub) .base{bottom:var(--dockAt);height:var(--dock)}
+body.plain .tools button{width:var(--dock);height:var(--dock);border-radius:24px;background:var(--sheet);border:1px solid #0001;box-shadow:0 1px 2px #10101912,0 8px 32px #10101916,inset 0 1px #ffffff33}
+.plain .tools button:hover{opacity:1}.plain .tools button svg{width:24px;height:24px;transition:.32s}.plain .tools button:hover svg{transform:translateY(-2px)}
+body.plain.sub .tools button{width:48px;height:48px;border-radius:16px}.plain.sub .tools button svg{width:20px;height:20px}
+body.plain.sub .base{bottom:16px}
+/* the finder: a box that opens into one sheet */
+.plain .askbox:has(.open){z-index:7}
+.finder{position:relative;height:66px}
+.plain .askbox h1{margin-top:0}
+.entry.sheet{position:absolute;inset:0 0 auto;display:block;padding:0;overflow:hidden}
+.entryLine{display:flex;align-items:center;gap:16px;height:64px;padding:0 7px 0 20px}
+.entryLine>svg{color:var(--soft);flex:none}
+.go{width:50px;height:50px;flex:none;border-radius:13px;background:var(--ink);color:var(--sheet)}
+.suggest{position:relative;padding:9px 8px 8px;max-height:calc(60dvh - 104px);overflow-y:auto;overscroll-behavior:contain;font-size:15px;outline:0}
+.suggest:before{content:'';position:absolute;top:0;left:20px;right:20px;height:1px;background:var(--rule)}
+.suggest .pic{width:36px;height:36px;border-radius:50%}
+.suggest .dropItem[data-highlighted]{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.suggest .dropItem i{display:grid;place-items:center;width:36px;color:var(--soft)}
+.suggest .dropItem>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.suggest .none{padding-bottom:12px}
+/* every page lines up with the header; measured from the window so a scrollbar never shifts it */
+.plain #pages .wrap{width:calc(100vw - var(--g)*2);max-width:none;margin:0 0 0 var(--g)}
+.plain .libhead,.plain .libhead .facets{display:flex;align-items:center;gap:12px;margin:0}
+.plain .libhead h1{margin-right:auto}
+.plain .libhead{margin-bottom:24px}
+.plain .libhead .locate{flex:0 1 400px;width:auto;height:56px}
+.plain .pickBtn{height:56px;background:var(--sheet);border-color:#83858a26;box-shadow:0 4px 16px #161a2108,0 1px 3px #161a210c}
+/* the kit is one screen at every size */
+.plain #pages .kitpage{height:var(--stageH);min-height:0;padding:clamp(0px,2.4vh,24px) 0 0;display:grid;grid-template-columns:1.12fr 1fr;grid-template-rows:minmax(0,1fr);gap:clamp(40px,7vw,128px);align-items:stretch}
+.plain .kitVisual,.plain .kitEdit{display:flex;flex-direction:column;min-height:0}
+.plain .kitVisual h1{font-size:clamp(44px,min(4.7vw,7.6vh),80px)}
+.plain .arrangement{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(8px,2.4vh,24px) 24px;margin:clamp(12px,3vh,32px) 0;width:100%}
+.plain .arrangement button{height:100%;min-height:0}
+.plain .kitEdit .xline,.plain .kitEdit .vacant{flex:1 1 0;min-height:44px;max-height:112px;padding:0}
+.plain .kitEdit .xline .pic{width:clamp(36px,6.4vh,56px);height:clamp(36px,6.4vh,56px)}
+.plain .kitEdit .kitBottom{margin-top:auto;padding-top:16px}
+@media(max-width:1000px) and (orientation:portrait) and (min-width:761px){
+.plain .libhead .locate{flex:1 1 200px}.plain .libhead h1{margin-right:12px}
+.plain #pages .kitpage{gap:40px;grid-template-columns:1fr 1.1fr}
+.plain .arrangement{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:24px 16px}
+.plain .kitEdit .xline,.plain .kitEdit .vacant{max-height:none}
+}
+@media(max-height:760px) and (min-width:761px){.plain{--dockAt:24px}.plain .libhead .locate,.plain .pickBtn{height:48px}.plain .libhead{margin-bottom:12px}body.plain.sub .base{bottom:8px}}
+@media(max-width:760px){
+.pickWide{width:calc(100vw - 32px);max-height:min(56dvh,var(--available-height))}.pickWide>[role=group]{grid-template-columns:1fr}
+.plain{--dock:56px;--dockAt:20px}
+.plain .dock{left:calc(var(--g) + 64px);right:var(--g);transform:none;gap:2px;border-radius:20px;padding:4px}
+.plain .dock button{flex:1;width:auto;min-width:0;min-height:0;height:46px;border-radius:15px}
+body.plain:not(.sub) .tools button{width:56px;height:56px;border-radius:20px}
+body.plain.sub .tools button{width:44px;height:44px;border-radius:14px}body.plain.sub .base{bottom:8px}
+.finder{height:58px}.entryLine{height:56px;gap:12px;padding:0 5px 0 16px}.go{width:46px;height:46px;border-radius:11px}
+.plain .libhead{flex-wrap:wrap}.plain .libhead h1{flex:1 0 100%}.plain .libhead .locate{flex:1 0 100%;height:48px}
+.plain .libhead .facets{width:100%}.plain .pickBtn{height:48px;flex:1;justify-content:space-between}
+.plain #pages .kitpage{display:flex;flex-direction:column;gap:12px;padding:0}
+.plain .arrangement{display:none}.plain .kitVisual h1{font-size:44px;margin-bottom:12px}
+.plain .kitEdit{flex:1}.plain .kitEdit .kitBottom{padding-top:12px;margin-top:auto}
+.plain .kitEdit .xline,.plain .kitEdit .vacant{max-height:88px}
+}
+.indexline .openSkill>span{text-align:left}
+.pickBtn,body .tools button{transition:opacity .2s,transform .28s}
+body.plain,body.plain.night{--accent:var(--ink)}

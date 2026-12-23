@@ -263,14 +263,18 @@ body .base,body.sub .base,body.obj .base{bottom:24px}
 .plain .kitVisual h1{font-size:clamp(44px,min(4.7vw,7.6vh),80px)}
 .plain .arrangement{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(8px,2.4vh,24px) 24px;margin:clamp(12px,3vh,32px) 0;width:100%}
 .plain .arrangement button{height:100%;min-height:0}
-.plain .kitEdit .xline,.plain .kitEdit .vacant{flex:1 1 0;min-height:44px;max-height:112px;padding:0}
+.plain .budget{min-height:8px}
+/* always six rows of one height, however many are filled */
+.kitRows{display:contents}
+.plain .kitRows{--row:112px;display:grid;flex:1;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(6,minmax(0,var(--row)));align-content:start}
+.plain .kitEdit .xline,.plain .kitEdit .vacant{min-height:0;padding:0}
 .plain .kitEdit .xline .pic{width:clamp(36px,6.4vh,56px);height:clamp(36px,6.4vh,56px)}
-.plain .kitEdit .kitBottom{margin-top:auto;padding-top:16px}
+.plain .kitEdit .kitBottom{box-sizing:border-box;min-height:70px;margin-top:auto;padding-top:16px}
 @media(max-width:1000px) and (orientation:portrait) and (min-width:761px){
 .plain .libhead .locate{flex:1 1 200px}.plain .libhead h1{margin-right:12px}
 .plain.sub #pages .kitpage{gap:40px;grid-template-columns:1fr 1.1fr}
 .plain .arrangement{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:24px 16px}
-.plain .kitEdit .xline,.plain .kitEdit .vacant{max-height:none}
+.plain .kitRows{--row:1fr}
 }
 @media(max-height:760px) and (min-width:761px){.plain{--dockAt:24px}.plain .libhead .locate,.plain .pickBtn{height:48px}.plain .libhead{margin-bottom:12px}}
 @media(max-width:760px){
@@ -284,8 +288,8 @@ body .base,body.sub .base,body.obj .base{bottom:24px}
 .plain .libhead .facets{width:100%}.plain .pickBtn{height:48px;flex:1;justify-content:space-between}
 .plain.sub #pages .kitpage{display:flex;flex-direction:column;gap:12px;padding:0}
 .plain .arrangement{display:none}.plain .kitVisual h1{font-size:44px;margin-bottom:12px}
-.plain .kitEdit{flex:1}.plain .kitEdit .kitBottom{padding-top:12px;margin-top:auto}
-.plain .kitEdit .xline,.plain .kitEdit .vacant{max-height:88px}
+.plain .kitEdit{flex:1}.plain .kitEdit .kitBottom{min-height:66px;padding-top:12px}
+.plain .kitRows{--row:88px}
 }
 .indexline .openSkill>span{text-align:left}
 .pickBtn,body .tools button{transition:opacity .2s,transform .28s}
@@ -360,6 +364,12 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 }
 .logoMark{display:none}
 @media(max-width:1000px){.plain #pages{scrollbar-width:none}.plain #pages::-webkit-scrollbar{display:none}}
+/* tablet and laptop share one header in Blind Emboss: Library in the middle, the world by name, no menu button */
+@media(min-width:761px){
+.plain #header>.nav{display:flex!important}
+.plain #header .smalllib,.plain #header>.right .quick{display:none}
+.plain #header>.right{gap:24px}.plain #header>.right .switchWorld{gap:8px}.plain #header .switchWorld>span{display:inline}.plain #header .switchWorld>svg:first-child{width:22px;height:22px}
+}
 /* phone header in Blind Emboss: mark left, Library centred, worlds then light and dark at the right */
 @media(max-width:760px){
 .plain #header .logo,.plain #header>.right .quick{display:none}

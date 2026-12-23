@@ -87,8 +87,7 @@ function useSiteState(snap:Snapshot){
   setKit(k=>{
    const {kit:next,full}=nextKit(k,j)
    if(full){flash('Kit is full. Remove a skill to equip '+m.names[j]+'.');return k}
-   const on=next.includes(j)
-   if(route!=='home')flash(m.names[j]+(on?' equipped':' removed'))
+   if(route!=='home'&&next.includes(j))flash(m.names[j]+' equipped') // removing says nothing: the row is gone
    return next
   })
   setHover(-1)

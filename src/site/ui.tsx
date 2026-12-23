@@ -1,5 +1,6 @@
 'use client'
 // Small shared pieces. Markup and class names match the old reader exactly, so experience.css applies unchanged.
+import {MAKERS} from './makers'
 import NumberFlow from '@number-flow/react'
 import type {ReactNode,MouseEvent,CSSProperties} from 'react'
 import {useSite} from './store'
@@ -22,9 +23,10 @@ export function Seal({j,size=24}:{j:number,size?:number}){
  const inner=svg.slice(svg.indexOf('>')+1,svg.lastIndexOf('</svg>'))
  return <svg width={size} height={size} viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{__html:inner}}/>
 }
-export function Mark({j,size=24}:{j:number,size?:number}){
- const {m}=useSite()
- return <span className="imprint" style={{rotate:m.stampTurn(j)+'deg'}}><Seal j={j} size={size}/></span>
+// The maker's own logo, or nothing when they don't have an official one-colour version. The name beside it says who it is.
+export function MakerLogo({repo}:{repo:string}){
+ const l=MAKERS[repo.split('/')[0]];if(!l)return null
+ return <svg className="makerLogo" width={l.w} height={l.h} viewBox={l.box} fill="currentColor" aria-hidden="true" dangerouslySetInnerHTML={{__html:l.art}}/>
 }
 
 // `tip` shows the label in the site's own tooltip, for buttons that are only an icon.

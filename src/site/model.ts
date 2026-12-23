@@ -30,11 +30,10 @@ export function model(snap:Snapshot){
   const a=rows[j].audits.map(x=>x.status),count=(v:string,w:string)=>{const k=a.filter(x=>x===v).length;return k?k+' '+w+(k>1&&w!=='pass'?'s':''):''}
   return a.length?[count('Pass','pass'),count('Fail','fail'),count('Warning','warning')].filter(Boolean).join(', '):'Not listed'
  }
- const stampTurn = (j:number)=>[...(rows[j].revision||rows[j].id)].reduce((v,c)=>v+c.charCodeAt(0),0)%32
  const pad = (i:number)=>String(i+1).padStart(2,'0')
  const home = snap.home.map(at).filter(j=>j>=0)
  const mobile = snap.mobile.map(s=>({...s,j:at(s.id)}))
- return {snap,rows,at,names,tokens,matchers,weightOf,pic,command,CLASH,FILTERS,auditSummary,stampTurn,pad,home,mobile,
+ return {snap,rows,at,names,tokens,matchers,weightOf,pic,command,CLASH,FILTERS,auditSummary,pad,home,mobile,
   // Finds skills for what someone typed, best first: name, then maker, category or alias, then a skill made for that task.
   find:(text:string)=>{
    const q=text.trim().toLowerCase(),words=q.split(/\s+/)

@@ -414,9 +414,9 @@ body .smalllib{display:none}
 
 .profile{padding-top:4px;max-width:1240px}
 .xback:hover{color:var(--ink);opacity:1}
-.authorship{gap:12px;margin-bottom:16px}
+.authorship{gap:8px;margin-bottom:16px}
 .authorship .outside{font-size:16px}
-.imprint{display:inline-block;line-height:0}
+.authorship{min-height:24px}.makerLogo{flex:none;display:block}
 .profile h1,.obj .profile h1,.botany .profile h1,.bal .profile h1{font-size:clamp(40px,4.45vw,84px);overflow-wrap:anywhere}
 .profile .intro{font-size:18px;letter-spacing:-.022em;line-height:28px;color:var(--soft);max-width:440px;margin:16px 0 24px;text-wrap:pretty}
 .actset{gap:12px}

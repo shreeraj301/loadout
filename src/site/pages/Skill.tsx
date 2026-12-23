@@ -4,7 +4,7 @@ import {Fragment,useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {nameWidth} from '../model'
 import {Collapsible} from '@base-ui/react/collapsible'
 import {useSite} from '../store'
-import {Btn,Step,PageNo,Glyph,Icon,Pic,Num,Equip,Mark,Kv,Outside} from '../ui'
+import {Btn,Step,PageNo,Glyph,Icon,Pic,Num,Equip,MakerLogo,Kv,Outside} from '../ui'
 
 // The install command, always in view, with its copy button. `line` keeps a long one (the whole kit) on one row that scrolls.
 export function Command({j=-1,line=false}:{j?:number,line?:boolean}){
@@ -23,7 +23,7 @@ export function Command({j=-1,line=false}:{j?:number,line?:boolean}){
 }
 function DescHead({j}:{j:number}){
  const {m}=useSite(),r=m.rows[j]
- return <><div className="authorship"><Mark j={j} size={20}/><Outside href={'https://github.com/'+r.repo}>{r.maker}</Outside></div><h1 style={{['--ems' as string]:nameWidth(r.id).toFixed(3)}}>{r.id}</h1><p className="intro">{r.intro}</p><div className="take"><Command j={j}/><div className="actset"><Equip j={j} large/></div></div></>
+ return <><div className="authorship"><MakerLogo repo={r.repo}/><Outside href={'https://github.com/'+r.repo}>{r.maker}</Outside></div><h1 style={{['--ems' as string]:nameWidth(r.id).toFixed(3)}}>{r.id}</h1><p className="intro">{r.intro}</p><div className="take"><Command j={j}/><div className="actset"><Equip j={j} large/></div></div></>
 }
 export function LabelTable({j}:{j:number}){
  const {m}=useSite(),r=m.rows[j],{always,fires}=r.tokens

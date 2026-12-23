@@ -15,9 +15,9 @@ import {BalanceHome} from './worlds/Balance'
 import {Panes} from './Panes'
 import {Gate} from './Gate'
 import {Logo,LogoMark} from './Logo'
+import {Swatches} from './Swatches'
 
 const esvg=(inner:string,size=20,view=24)=><svg width={size} height={size} viewBox={`0 0 ${view} ${view}`} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" fill="none" aria-hidden="true" dangerouslySetInnerHTML={{__html:inner}}/>
-const petal=(active:number,size=28)=>esvg(WORLDS.map((_,i)=>`<path d="M15 15 C10 15 2 14 2 7.7 C2 .2 13 -1 14.25 9.7 Z" transform="rotate(${90*i} 16 16)" fill="${(active<0||i===active)?'currentColor':'none'}" stroke-width="1.5"/>`).join(''),size,32)
 function Header({switching,setSwitching}:{switching:boolean,setSwitching:(b:boolean)=>void}){
  const s=useSite(),{mode,route,kit,openPane,visit,night,theme}=s
  const cur=(k:string)=>route===k||(k==='library'&&route==='skill')?'page':undefined
@@ -51,10 +51,10 @@ function Base(){
 // keyboard, focus and dismissal. The popup is portalled to <body>, so it takes each world's type and colours.
 const SWITCH_ART=['tides','form1','leaf0','pivot']
 function WorldMenu({open,setOpen}:{open:boolean,setOpen:(b:boolean)=>void}){
- const {mode,setMode,still}=useSite()
+ const {mode,setMode,still}=useSite(),first=useRef(mode),moved=first.current!==mode||undefined
  const pick=(i:number)=>{if(i!==mode){setMode(i);if(!still)document.getElementById('scene')?.animate([{opacity:.12},{opacity:1}],{duration:460,easing:'ease-out'})}}
  return <Menu.Root open={open} onOpenChange={setOpen} modal={false}>
-  <Menu.Trigger className="switchWorld" aria-label={'World: '+WORLDS[mode]} openOnHover delay={80} closeDelay={180}>{petal(mode,22)}<span>{WORLDS[mode]}</span>{esvg('<path d="M6 9l6 6 6-6"/>',14)}</Menu.Trigger>
+  <Menu.Trigger className="switchWorld" aria-label={'World: '+WORLDS[mode]} openOnHover delay={80} closeDelay={180}><Swatches open={open} world={mode} still={still}/><span key={mode} className={moved?'swapped':undefined}>{WORLDS[mode]}</span>{esvg('<path d="M6 9l6 6 6-6"/>',14)}</Menu.Trigger>
   <Menu.Portal><Menu.Positioner className="worldPos" side="bottom" align="end" sideOffset={8} collisionPadding={16}>
    <Menu.Popup className="drop worldDrop" onKeyDown={e=>{if(e.key.toLowerCase()==='v'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();e.stopPropagation();setOpen(false)}}}><Menu.RadioGroup value={mode} onValueChange={pick} aria-label="World">
     {WORLDS.map((w,i)=><Menu.RadioItem key={w} value={i} closeOnClick className="worldItem">

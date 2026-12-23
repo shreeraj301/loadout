@@ -6,8 +6,11 @@
 #scene:focus,#gates:focus{outline:none}
 #returnGate{display:flex;align-items:center}
 header .switchWorld{font:500 14px/20px var(--ui);letter-spacing:-.02em;gap:8px}
-.switchWorld>svg:first-child{transition:rotate .56s var(--ease)}
-.switchWorld:hover>svg:first-child{rotate:90deg}
+/* the swatch icon: Swatches.tsx moves the cards, this fills the front one while the menu is open */
+.swatches{overflow:visible}.swatchFront{fill:currentColor;fill-opacity:0;transition:fill-opacity .2s ease-out}.swatches.on .swatchFront{fill-opacity:1}
+.swatchPin{transition:stroke .2s ease-out}.swatches.on .swatchPin{stroke:var(--back)}
+.switchWorld .swapped{animation:swapped .32s var(--ease) both}@keyframes swapped{from{opacity:0;transform:translateY(6px)}}
+.frozen .switchWorld .swapped,.frozen .swatchFront{animation:none;transition:none}@media(prefers-reduced-motion:reduce){.switchWorld .swapped{animation:none}.swatchFront,.swatchPin{transition:none}}
 .sub .switchWorld:hover,.switchWorld:hover{opacity:1}
 .gate{--fg:#18191b;--secondary:#505255;--bg:#eff0f2;--x:0;--y:0;--hr:#16161824;--letter:"instrument-sans";position:fixed;inset:0;overflow:hidden;background:var(--bg);color:var(--fg);font:500 16px/24px var(--ui);letter-spacing:-.024em;z-index:20;isolation:isolate;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .gate button,.gate h1{color:inherit}

@@ -368,10 +368,8 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .plain #header .smalllib{display:inline-flex;position:absolute;left:50%;transform:translateX(-50%);min-height:44px;padding:0 12px;font-size:15px}
 .plain #header>.right{gap:12px}.plain #header .switchWorld{min-width:44px}
 }
-/* Library, maker column: logos sit centred in their own slot, so every name and the heading start on one line */
-.indexline>span:nth-child(2){--slot:28px;position:relative;padding-left:calc(var(--slot) + 12px)}
-.indexline .makerLogo{position:absolute;left:0;top:50%;width:var(--slot);max-height:20px;translate:0 -50%;color:var(--ink)}
-@media(min-width:1001px){.indexline{grid-template-columns:minmax(252px,2fr) minmax(232px,1fr) .72fr .7fr .72fr 32px}}
-@media(min-width:761px) and (max-width:1000px){.indexline{grid-template-columns:minmax(0,1fr) 230px 68px 68px 32px}}
-@media(min-width:761px) and (max-width:830px){.indexline{grid-template-columns:minmax(0,1fr) 204px 60px 64px 32px;gap:10px}.indexline .openSkill{font-size:16px}.indexline>span:nth-child(2){--slot:24px;padding-left:32px;font-size:14px}}
-@media(min-width:1001px) and (max-width:1260px){.indexline{grid-template-columns:minmax(0,1fr) 234px 72px 76px 84px 32px;gap:14px}.indexline .openSkill{font-size:17px;gap:14px}}
+/* Library table: maker names stay on one line and long skill names never reach them */
+@media(min-width:1001px){.indexline{grid-template-columns:minmax(252px,2fr) minmax(196px,1fr) .72fr .7fr .72fr 32px}}
+@media(min-width:1001px) and (max-width:1260px){.indexline{grid-template-columns:minmax(0,1fr) 196px 72px 76px 84px 32px;gap:14px}.indexline .openSkill{font-size:17px;gap:14px}}
+@media(min-width:761px) and (max-width:1000px){.indexline{grid-template-columns:minmax(0,1fr) 192px 68px 68px 32px}}
+@media(min-width:761px) and (max-width:830px){.indexline{grid-template-columns:minmax(0,1fr) 176px 60px 64px 32px;gap:12px}.indexline .openSkill{font-size:16px}.indexline>span:nth-child(2){font-size:14px}}

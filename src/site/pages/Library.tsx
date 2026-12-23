@@ -5,7 +5,7 @@ import {useState} from 'react'
 import {Menu} from '@base-ui/react/menu'
 import {useSite} from '../store'
 import {Btn,Glyph,Icon,Pic,Num,Equip} from '../ui'
-import {perRow,tok} from '../model'
+import {nameWidth,perRow,tok} from '../model'
 
 export function useChoices(){
  const {m,query,category,order,kit}=useSite()
@@ -60,7 +60,7 @@ function Items({set}:{set:number[]}){
  const Open=({j,children,cl=''}:{j:number,children:React.ReactNode,cl?:string})=><Btn label={'Open '+m.names[j]} onClick={e=>go(j,e.currentTarget)} className={'openSkill '+cl}>{children}</Btn>
  const r=(j:number)=>m.rows[j]
  if(mode===0)return <><div className="indexline headings"><span>Name</span><span>Maker</span><span>Installs</span><span>Repo stars</span><span>Tokens est.</span><span>Kit</span></div>
-  {set.map(j=><div className="indexline" key={j}><Open j={j}><Pic j={j}/><span>{m.names[j]}<small>{r(j).maker}</small></span></Open><span>{r(j).maker}</span><span><Num v={r(j).installCount} f="compact"/></span><span><Num v={r(j).starCount} f="compact"/></span><span><Num v={m.tokens[j]} k/></span><Equip j={j}/></div>)}</>
+  {set.map(j=><div className="indexline" key={j}><Open j={j}><Pic j={j}/><span style={{['--ems' as string]:nameWidth(m.names[j]).toFixed(2)}}>{m.names[j]}<small>{r(j).maker}</small></span></Open><span>{r(j).maker}</span><span><Num v={r(j).installCount} f="compact"/></span><span><Num v={r(j).starCount} f="compact"/></span><span><Num v={m.tokens[j]} k/></span><Equip j={j}/></div>)}</>
  if(mode===1)return <div className="exhibit" style={{['--count' as string]:set.length,['--per' as string]:perRow(set.length)}}>{set.map(j=><div className="plinth" key={j}><Open j={j}><span className="sculpt"><Pic j={j}/></span><strong>{m.names[j]}</strong><small>{r(j).maker}</small></Open><div className="pedestal"><Equip j={j} large/></div></div>)}</div>
  if(mode===2){
   const focus=set.includes(held)?held:set[0]

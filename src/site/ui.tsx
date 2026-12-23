@@ -7,7 +7,7 @@ import {useSite} from './store'
 
 const P=(d:string)=>`<path d="${d}"/>`,circle=(x:number,y:number,r:number)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`
 export const rep=(n:number,fn:(i:number)=>string)=>Array.from({length:n},(_,i)=>fn(i)).join('')
-const GLYPHS:Record<string,string>={sun:circle(12,12,4)+rep(8,i=>'<g transform="rotate('+i*45+' 12 12)">'+P('M12 2v2')+'</g>'),moon:P('M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z'),left:P('M15 6l-6 6 6 6'),right:P('M9 6l6 6-6 6'),arrow:P('M4 12h16m-7-7 7 7-7 7'),up:P('M12 20V4m-7 7 7-7 7 7'),search:circle(10.5,10.5,7)+P('m16 16 5 5'),play:P('M6 4l13 8-13 8Z'),pause:P('M8 5v14M16 5v14'),add:P('M5 12h14M12 5v14'),minus:P('M5 12h14'),check:P('M4 12l5 5L20 6'),close:P('M5 5l14 14M19 5 5 19'),menu:P('M2 9h20M2 15h20'),out:P('M5 19 19 5M5 5h14v14'),copy:'<rect x="8" y="8" width="13" height="13" rx="3"/>'+P('M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1'),kit:P('M3 8l9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 17l9 5 9-5'),
+const GLYPHS:Record<string,string>={sun:circle(12,12,4)+rep(8,i=>'<g transform="rotate('+i*45+' 12 12)">'+P('M12 2v2')+'</g>'),moon:P('M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z'),left:P('M15 6l-6 6 6 6'),right:P('M9 6l6 6-6 6'),arrow:P('M4 12h16m-7-7 7 7-7 7'),up:P('M12 20V4m-7 7 7-7 7 7'),search:circle(10.5,10.5,7)+P('m16 16 5 5'),play:P('M6 4l13 8-13 8Z'),pause:P('M8 5v14M16 5v14'),add:P('M5 12h14M12 5v14'),minus:P('M5 12h14'),check:P('M4 12l5 5L20 6'),close:P('M5 5l14 14M19 5 5 19'),menu:P('M2 9h20M2 15h20'),out:P('M5 19 19 5M5 5h14v14'),copy:'<rect x="8" y="8" width="13" height="13" rx="3"/>'+P('M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1'),library:P('m16 6 4 14M12 6v14M8 8v12M4 4v16'),kit:P('M3 8l9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 17l9 5 9-5'),
  sort:P('M5 5v14m-4-4 4 4 4-4M18 19V5m-4 4 4-4 4 4'),lens:circle(10.5,10.5,7)+P('m16 5 5 5M8 10.5h5M10.5 8v5'),spare:circle(16,16,13)+P('M11 16h10M16 11v10')}
 
 export function Icon({inner,size=20,box=24,dash}:{inner:string,size?:number,box?:number,dash?:boolean}){
@@ -30,7 +30,7 @@ export function MakerLogo({repo}:{repo:string}){
 }
 
 // `tip` shows the label in the site's own tooltip, for buttons that are only an icon.
-export function Btn({label,onClick,children,className='',tip=false,tipText,...rest}:{label:string,tip?:boolean,tipText?:string,onClick?:(e:MouseEvent<HTMLButtonElement>)=>void,children?:ReactNode,className?:string,style?:CSSProperties,disabled?:boolean,'aria-pressed'?:boolean,'data-id'?:number,tabIndex?:number,onPointerEnter?:(e:any)=>void,onFocus?:()=>void}){
+export function Btn({label,onClick,children,className='',tip=false,tipText,...rest}:{label:string,tip?:boolean,tipText?:string,onClick?:(e:MouseEvent<HTMLButtonElement>)=>void,children?:ReactNode,className?:string,style?:CSSProperties,disabled?:boolean,'aria-pressed'?:boolean,'aria-current'?:'page','data-id'?:number,tabIndex?:number,onPointerEnter?:(e:any)=>void,onFocus?:()=>void}){
  return <button type="button" aria-label={label} data-tip={tip?tipText??label:undefined} className={className} onClick={onClick} {...rest}>{children}</button>
 }
 

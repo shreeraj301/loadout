@@ -14,7 +14,7 @@ import {GardenHome} from './worlds/Garden'
 import {BalanceHome} from './worlds/Balance'
 import {Panes} from './Panes'
 import {Gate} from './Gate'
-import {Logo,LogoMark} from './Logo'
+import {Logo} from './Logo'
 import {Swatches} from './Swatches'
 
 const esvg=(inner:string,size=20,view=24)=><svg width={size} height={size} viewBox={`0 0 ${view} ${view}`} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" fill="none" aria-hidden="true" dangerouslySetInnerHTML={{__html:inner}}/>
@@ -22,12 +22,12 @@ function Header({switching,setSwitching}:{switching:boolean,setSwitching:(b:bool
  const s=useSite(),{mode,route,kit,openPane,visit,night,theme}=s
  const cur=(k:string)=>route===k||(k==='library'&&route==='skill')?'page':undefined
  return <header id="header">
-  <Btn label="Loadout" onClick={()=>route==='home'?openPane('about'):visit('home')} className="brand"><Logo/>{mode===0&&<LogoMark/>}</Btn>
+  <Btn label="Loadout" onClick={()=>route==='home'?openPane('about'):visit('home')} className="brand"><Logo/></Btn>
   <nav className="nav">
    <button type="button" aria-label="Library" className="underline" aria-current={cur('library')} onClick={()=>openPane('library')}>Library</button>
   </nav>
   <div className="right row">
-   <Btn label="Library" onClick={()=>visit('library')} className="smalllib">Library</Btn>
+   <Btn label="Library" onClick={()=>visit('library')} aria-current={cur('library')} className="smalllib">{mode===0?<Glyph name="library" size={22}/>:'Library'}</Btn>
    <WorldMenu open={switching} setOpen={setSwitching}/>
    {mode===0?<Switch.Root className="themeSwitch" checked={night} onCheckedChange={theme} aria-label="Dark theme"><Glyph name="sun" size={16}/><Glyph name="moon" size={16}/><Switch.Thumb className="themeThumb"/></Switch.Root>
    :<Btn label="Your kit" onClick={()=>openPane('kit')} className="kitbtn"><Glyph name="kit" size={16}/> Kit <span><Num v={kit.length}/>/6</span></Btn>}

@@ -413,7 +413,6 @@ body .smalllib{display:none}
 .frozen *,.frozen *:after,.frozen *:before{animation:none!important;transition:none!important}
 
 .profile{padding-top:4px;max-width:1240px}
-.detailNav{margin-bottom:24px}
 .xback:hover{color:var(--ink);opacity:1}
 .authorship{gap:12px;margin-bottom:16px}
 .authorship .outside{font-size:16px}
@@ -660,7 +659,6 @@ body.sub .base{bottom:16px}
 .xline,.vacant{min-height:56px}
 .xline .pic{height:40px;width:40px}
 .kitBottom{margin-top:16px}
-.detailNav{margin-bottom:12px}
 .objectStudy article,.loadStudy article,.folioStudy article{padding-top:16px}
 .stampHero{margin:16px 0 32px}
 }
@@ -724,7 +722,6 @@ body.sub .review .rnum{width:auto}
 .scaleEntry>.disc{position:absolute;top:160px;right:0}
 .scaleEntry small{font-size:13px}
 #pages .profile{padding-top:0}
-.detailNav{margin-bottom:12px}
 .stampHero,.objectStudy,.folioStudy,.loadStudy,.spreadsheet,#pages .kitpage{display:flex;flex-direction:column;gap:24px;align-items:stretch}
 .stampHero{margin:8px 0 32px}
 .stampHero .specArt{width:min(44vw,24vh)}

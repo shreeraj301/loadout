@@ -227,8 +227,6 @@ body .base,body.sub .base,body.obj .base{bottom:24px}
 .plain.sub{--foot:calc(var(--dock) + var(--dockAt) + 16px)}
 .plain.sub #pages{bottom:0}
 .plain.sub #pages .wrap{padding-bottom:calc(var(--foot) + 16px)}
-.pagerTop{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
-.pagerTop{gap:4px;margin-right:-8px}.pagerTop button{width:32px;color:var(--ink)}
 .pageNo{display:inline-flex;align-items:baseline;gap:4px}.pageNo i{font-style:normal;opacity:.6}
 /* light and dark: a switch in the header, where the kit pill was */
 .themeSwitch{position:relative;display:flex;align-items:center;justify-content:space-between;width:68px;height:36px;flex:none;padding:0 9px;border-radius:18px;border:1px solid color-mix(in srgb,currentColor 21%,transparent);color:var(--ink)}
@@ -294,9 +292,11 @@ body .base,body.sub .base,body.obj .base{bottom:24px}
 body.plain,body.plain.night{--accent:var(--ink)}
 
 /* The install command, always in view. */
-.cmd{--r:16px;position:relative;display:flex;align-items:center;gap:12px;width:100%;max-width:640px;padding:5px 5px 5px 18px;border:1px solid var(--rule);border-radius:var(--r);background:var(--sheet);text-align:left}
+.cmd{--r:16px;position:relative;display:flex;align-items:center;gap:12px;width:100%;max-width:680px;padding:5px 5px 5px 18px;border:1px solid var(--rule);border-radius:var(--r);background:var(--sheet);text-align:left}
 .cmd code{flex:1;min-width:0;padding:8px 0;font:450 14px/22px 'dm-sans';letter-spacing:0;color:var(--ink);user-select:all;overflow-wrap:anywhere}
-.cmdCopy{flex:none;align-self:flex-end;gap:8px;height:42px;min-width:92px;padding:0 14px;border-radius:calc(var(--r) - 5px);background:var(--ink);color:var(--sheet);font-size:14px;font-weight:540}
+.cmdCopy{flex:none;gap:8px;width:104px;height:42px;padding:0;border-radius:calc(var(--r) - 5px);background:var(--ink);color:var(--sheet);font-size:14px;font-weight:540}
+/* words stay whole: a long command wraps between them, never inside claude-code */
+.cmd code span{display:inline-block;max-width:100%}
 .cmd+.actset{margin-top:12px}
 .cmd.line{max-width:none}
 .cmd.line code{white-space:nowrap;overflow-x:auto;scrollbar-width:none;outline-offset:-2px;mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
@@ -305,3 +305,14 @@ body.plain,body.plain.night{--accent:var(--ink)}
 .obj .cmd{--r:26px}.botany .cmd{--r:0px}.botany .cmdCopy{border-radius:0}.bal .cmd{--r:8px}
 .plain .cmd{border-color:#83858a26;box-shadow:0 4px 16px #161a2108,0 1px 3px #161a210c}
 body:not(.plain) .cmd+.actset{margin-bottom:32px}
+/* in a narrow column the copy button is just its icon, so the command keeps the room */
+.cmd{container-type:inline-size}
+@container(max-width:480px){.cmd:not(.line) .cmdCopy,.cmdCopy:not(.line *){width:42px}.cmdCopy:not(.line *)>span{display:none}}
+
+/* previous and next, either side of the seal */
+.sealNav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;justify-items:center;gap:20px 12px;width:100%;max-width:440px}
+.sealNav .step{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--sheet)}
+.sealNav .step:hover{opacity:1;background:var(--ink);color:var(--sheet)}
+.sealNav .pageNo{grid-column:1/-1;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.plain .stampHero{margin-top:24px}
+@media(max-width:760px){.sealNav{max-width:none;row-gap:12px}.plain .stampHero{margin-top:0}}

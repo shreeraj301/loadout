@@ -1,10 +1,9 @@
 'use client'
 // A skill's page in each world's layout. Facts come from the snapshot; unknown values stay words.
-import {useEffect,useLayoutEffect,useRef,useState} from 'react'
+import {Fragment,useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {Collapsible} from '@base-ui/react/collapsible'
 import {useSite} from '../store'
-import {Btn,Pager,Glyph,Icon,Pic,Num,Equip,Mark,Kv,Outside} from '../ui'
-import {ROUTE_LABEL} from '../model'
+import {Btn,Step,PageNo,Glyph,Icon,Pic,Num,Equip,Mark,Kv,Outside} from '../ui'
 
 // The install command, always in view, with its copy button. `line` keeps a long one (the whole kit) on one row that scrolls.
 export function Command({j=-1,line=false}:{j?:number,line?:boolean}){
@@ -18,8 +17,8 @@ export function Command({j=-1,line=false}:{j?:number,line?:boolean}){
   if(document.execCommand?.('copy')){sel.removeAllRanges();setDone(true)}
   else flash('Command selected. Copy with '+(/mac/i.test(navigator.platform)?'⌘C':'Ctrl+C'))
  }
- return <div className={'cmd'+(line?' line':'')}><code ref={code} tabIndex={line?0:undefined} aria-label={line?'Install command for your kit':undefined}>{text}</code>
-  <button type="button" className="cmdCopy" aria-label={j<0?'Copy the install command for your kit':'Copy install command'} onClick={copy}><Glyph name={done?'check':'copy'} size={16}/>{done?'Copied':'Copy'}</button><span className="hush" role="status">{done?'Copied':''}</span></div>
+ return <div className={'cmd'+(line?' line':'')}><code ref={code} tabIndex={line?0:undefined} aria-label={line?'Install command for your kit':undefined}>{line?text:text.split(' ').map((w,i)=><Fragment key={i}>{i?' ':''}<span>{w}</span></Fragment>)}</code>
+  <button type="button" className="cmdCopy" aria-label={j<0?'Copy the install command for your kit':'Copy install command'} onClick={copy}><Glyph name={done?'check':'copy'} size={16}/><span>{done?'Copied':'Copy'}</span></button><span className="hush" role="status">{done?'Copied':''}</span></div>
 }
 function DescHead({j}:{j:number}){
  const {m}=useSite(),r=m.rows[j]
@@ -42,8 +41,10 @@ function Chronology({j}:{j:number}){
 }
 // The picture is only a picture: it moves on hover, nothing opens.
 function DetailImage({j}:{j:number}){
- const {m}=useSite()
- return <div className="viewer"><span className="specArt" style={{['--hook' as string]:(0.5-m.rows[j].art.hook)*100+'%'}}><Pic j={j}/></span></div>
+ const {m,mode}=useSite()
+ const pic=<div className="viewer"><span className="specArt" style={{['--hook' as string]:(0.5-m.rows[j].art.hook)*100+'%'}}><Pic j={j}/></span></div>
+ // Blind Emboss: the arrows sit either side of the seal, which never changes size, so they stay under the cursor
+ return mode===0?<div className="sealNav"><Step by={-1}/>{pic}<Step by={1}/><PageNo/></div>:pic
 }
 function DetailTabs({j}:{j:number}){
  const {detailTab,setDetailTab}=useSite()
@@ -51,8 +52,7 @@ function DetailTabs({j}:{j:number}){
 }
 
 export function Skill(){
- const s=useSite(),{current:j,mode,m,visit,returnPage,backTo}=s,r=m.rows[j]
- const back=backTo()
+ const s=useSite(),{current:j,mode,m}=s,r=m.rows[j]
  const ref=useRef<HTMLDivElement>(null)
  // the picture flies in from where it was clicked in the Library, as before
  useLayoutEffect(()=>{
@@ -68,14 +68,11 @@ export function Skill(){
   document.querySelectorAll('.transit').forEach(p=>p.remove());document.body.appendChild(stand);photo.style.opacity='0'
   stand.animate([{transform:`translate(${dx}px,${dy}px) scale(${scale})`},{transform:'none'}],{duration:540,easing:'cubic-bezier(.22,.74,.23,1)'}).finished.finally(()=>{stand.remove();photo.style.opacity=''})
  },[j])
- const nav=<div className="detailNav">{back.route==='library'
-  ?<Btn label={'Back to '+ROUTE_LABEL.library} onClick={returnPage} className="xback"><Glyph name="left" size={16}/>Library</Btn>
-  :<Btn label="Library" onClick={()=>visit('library')} className="xback">Library<Glyph name="out" size={14}/></Btn>}{mode===0&&<div className="pagerTop"><Pager/></div>}</div>
  const art=<DetailImage j={j}/>
  let body
  if(mode===0)body=<><div className="stampHero">{art}<div><DescHead j={j}/></div></div><div className="spreadsheet"><div><h3>Label</h3><LabelTable j={j}/></div><div><Chronology j={j}/></div></div></>
  else if(mode===1)body=<div className="objectStudy"><div className="artColumn">{art}</div><article><DescHead j={j}/><DetailTabs j={j}/></article></div>
  else if(mode===2)body=<div className="folioStudy"><div className="artColumn">{art}<i>Fig. {m.pad(j)}</i></div><article><DescHead j={j}/><h3>Label</h3><LabelTable j={j}/><Chronology j={j}/></article></div>
  else body=<div className="loadStudy"><article><DescHead j={j}/><LabelTable j={j}/><Chronology j={j}/></article><div className="artColumn">{art}<div className="weightMeasure"><div><Num v={m.tokens[j]} k/><small> tokens est.</small></div><div className="ruler"><i style={{width:m.weightOf(j)*25+'%'}}/></div><div className="pair"><span><Num v={r.tokens.always??0}/> always loaded</span><span>+ <Num v={(r.tokens.fires??0)/1000} k/> on trigger</span></div></div></div></div>
- return <div className="wrap profile" ref={ref}>{nav}{body}</div>
+ return <div className="wrap profile" ref={ref}>{body}</div>
 }

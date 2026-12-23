@@ -108,27 +108,28 @@ function Finder(){
      <Autocomplete.Input spellCheck={false} autoComplete="off" enterKeyHint="search" placeholder="Describe your next task" id="ask" aria-label="Find a skill for your task" onFocus={()=>setOpen(true)} onKeyDown={e=>{if(e.key==='Escape'&&on){e.preventDefault();e.nativeEvent.stopImmediatePropagation();setOpen(false)}}}/>
      <button aria-label="Show matching skills" className="go"><Glyph name="arrow" size={20}/></button></div>
     {on&&<Autocomplete.List className="suggest" onPointerDown={e=>e.preventDefault()}>
-     {named.length>0&&<Autocomplete.Group><Autocomplete.GroupLabel className="dropLabel">Skills</Autocomplete.GroupLabel>{named.map(x=><Row key={x.j} j={x.j}/>)}</Autocomplete.Group>}
+     {named.length>0&&<Autocomplete.Group aria-label="By name">{named.map(x=><Row key={x.j} j={x.j}/>)}</Autocomplete.Group>}
      {fit.length>0&&<Autocomplete.Group><Autocomplete.GroupLabel className="dropLabel">Good for this task</Autocomplete.GroupLabel>{fit.map(x=><Row key={x.j} j={x.j}/>)}</Autocomplete.Group>}
-     {found.length>shown.length&&<Autocomplete.Item value="all" className="dropItem" onClick={all}><i><Glyph name="arrow" size={16}/></i><span>See all {found.length} in the Library</span></Autocomplete.Item>}
-     {!found.length&&<p className="dropLabel none">No skill matches yet. Try fewer words.</p>}
+     {found.length>shown.length&&<Autocomplete.Item value="all" className="dropItem" onClick={all}><i><Glyph name="arrow" size={16}/></i><span>See all in Library</span></Autocomplete.Item>}
+     {!found.length&&<p className="dropLabel none">No matches yet. Try fewer words.</p>}
     </Autocomplete.List>}
    </div>
   </Autocomplete.Root>
  </form>
 }
 
-export function EmbossHome(){
- const s=useSite(),{m,kit,task,openPane,toggle,skill}=s
- const hs=m.hits(task)
- const empty=m.rows.findIndex((_,j)=>!kit.includes(j))
- return <>
-  <Relief/>
-  <div className="askbox"><h1>Skills worth equipping.</h1><Finder/>  </div>
-  <div className="dock" id="dock">{Array.from({length:6},(_,i)=>{
+// The kit, bottom middle of every Blind Emboss page. Each icon opens its skill; the last tile opens the kit.
+export function KitDock(){
+ const {m,kit,task,route,openPane,toggle,skill,visit}=useSite()
+ const hs=route==='home'?m.hits(task):[],empty=m.rows.findIndex((_,j)=>!kit.includes(j))
+ return <div className="dock" id="dock" role="group" aria-label="Your kit">{Array.from({length:6},(_,i)=>{
    const j=kit[i]??-1,n=j===-1?(i===kit.length&&empty>=0?'Add '+m.names[empty]:'Browse library'):m.names[j]
    return <button key={i} aria-label={n} data-focus={j} className={j<0?'nil':hs.includes(j)?'hit':''}
     onClick={()=>j===-1?(i===kit.length&&empty>=0?toggle(empty):openPane('library')):skill(j)}>
-    {j<0?<Glyph name="add" size={20}/>:<Seal j={j} size={26}/>}<span>{n}</span></button>})}</div>
- </>
+    {j<0?<Glyph name="add" size={20}/>:<Seal j={j} size={26}/>}<span>{n}</span></button>})}
+  <button className="toKit" aria-label="Open your kit" aria-current={route==='kit'?'page':undefined} onClick={()=>visit('kit')}><Glyph name="kit" size={22}/><span>Your kit</span></button></div>
+}
+
+export function EmbossHome(){
+ return <><Relief/><div className="askbox"><h1>Skills worth equipping.</h1><Finder/></div></>
 }

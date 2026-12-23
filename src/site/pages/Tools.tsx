@@ -37,10 +37,10 @@ export function Kit(){
   const points=[[12,48,42,-36],[27,28,44,-12],[51,14,52,1],[73,36,50,22],[46,52,46,6],[62,4,40,16]]
   return <div className="wrap kitpage bouquet"><div className="kitVisual"><div className="flowersKit">{kit.map((j,i)=>{const [x,y,size,rot]=points[i]
     return <button key={j} type="button" aria-label={m.names[j]} style={{left:x+'%',top:y+'%',width:size+'%',rotate:rot+'deg'}} className="picked" onClick={()=>skill(j)}><Pic j={j}/></button>})}
-    {!kit.length&&<Go to="library" label="Browse skills" cl="underline"><Glyph name="out" size={16}/></Go>}</div></div>
+    {!kit.length&&<Go to="library" label="Browse library" cl="underline"><Glyph name="out" size={16}/></Go>}</div></div>
    <div className="kitEdit"><h1>Your kit</h1><Budget/>{kit.map(j=><SkillRow key={j} j={j} meta={<TokMeta j={j}/>}/>)}{extra}{kitControl}</div></div>
  }
- const kitart=mode===3?<div id="hangSpot"><Mobile/></div>:<div className="arrangement">{Array.from({length:6},(_,i)=>kit[i]==null?<Btn key={i} label="Browse skills" onClick={()=>visit('library')} className="spare"><Seal j={-1} size={36}/></Btn>:<Btn key={i} label={m.names[kit[i]]} onClick={()=>skill(kit[i])}><Pic j={kit[i]}/></Btn>)}</div>
+ const kitart=mode===3?<div id="hangSpot"><Mobile/></div>:<div className="arrangement">{Array.from({length:6},(_,i)=>kit[i]==null?<Btn key={i} label="Browse library" onClick={()=>visit('library')} className="spare"><Seal j={-1} size={36}/></Btn>:<Btn key={i} label={m.names[kit[i]]} onClick={()=>skill(kit[i])}><Pic j={kit[i]}/></Btn>)}</div>
  return <div className="wrap kitpage"><div className="kitVisual"><h1>Your kit</h1>{kitart}<Budget/></div>
   <div className="kitEdit">{kit.map(j=><SkillRow key={j} j={j} meta={<TokMeta j={j}/>}/>)}{extra}
    <div className="kitBottom"><CommandLine/><Cta/></div></div></div>

@@ -225,14 +225,24 @@ body .base,body.sub .base,body.obj .base{bottom:24px}
 @media(max-height:540px){body{--nav:8px}body #header,body.sub #header{height:32px}body .base,body.sub .base,body.obj .base{bottom:8px}}
 
 /* ---- Blind Emboss, 24 Dec ---- */
-/* the theme button is a tile that matches the kit: same height, corner and centre line */
+/* the kit bar floats bottom middle on every page; pages scroll beneath it */
 .plain{--dock:66px;--dockAt:32px}
-.plain .dock{bottom:var(--dockAt);height:var(--dock)}
-.plain:not(.sub) .base{bottom:var(--dockAt);height:var(--dock)}
-body.plain .tools button{width:var(--dock);height:var(--dock);border-radius:24px;background:var(--sheet);border:1px solid #0001;box-shadow:0 1px 2px #10101912,0 8px 32px #10101916,inset 0 1px #ffffff33}
-.plain .tools button:hover{opacity:1}.plain .tools button svg{width:24px;height:24px;transition:.32s}.plain .tools button:hover svg{transform:translateY(-2px)}
-body.plain.sub .tools button{width:48px;height:48px;border-radius:16px}.plain.sub .tools button svg{width:20px;height:20px}
-body.plain.sub .base{bottom:16px}
+.plain .dock{bottom:var(--dockAt);height:var(--dock);z-index:5}
+.plain .toKit{margin-left:9px;color:var(--ink)}
+.plain .toKit:before{content:'';position:absolute;left:-7px;top:10px;bottom:10px;width:1px;background:var(--rule)}
+.plain .toKit[aria-current]{background:var(--rule)}
+.plain.sub{--foot:calc(var(--dock) + var(--dockAt) + 16px)}
+.plain.sub #pages{bottom:0}
+.plain.sub #pages .wrap{padding-bottom:calc(var(--foot) + 16px)}
+.pagerTop{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.pagerTop button{width:32px;color:var(--ink)}
+/* light and dark: a switch in the header, where the kit pill was */
+.themeSwitch{position:relative;display:flex;align-items:center;justify-content:space-between;width:68px;height:36px;flex:none;padding:0 9px;border-radius:18px;border:1px solid color-mix(in srgb,currentColor 21%,transparent);color:var(--ink)}
+.themeSwitch svg{position:relative;z-index:1;transition:color .24s}
+.themeSwitch svg:first-of-type,.themeSwitch[data-checked] svg:last-of-type{color:var(--sheet)}
+.themeSwitch[data-checked] svg:first-of-type{color:inherit}
+.themeThumb{position:absolute;left:3px;top:3px;width:28px;height:28px;border-radius:50%;background:var(--ink);transition:translate .28s cubic-bezier(.2,.68,.24,1)}
+.themeThumb[data-checked]{translate:32px 0}
 /* the finder: a box that opens into one sheet */
 .plain .askbox:has(.open){z-index:7}
 .finder{position:relative;height:66px}
@@ -245,7 +255,7 @@ body.plain.sub .base{bottom:16px}
 .suggest:before{content:'';position:absolute;top:0;left:20px;right:20px;height:1px;background:var(--rule)}
 .suggest .pic{width:36px;height:36px;border-radius:50%}
 .suggest .dropItem[data-highlighted]{background:color-mix(in srgb,var(--ink) 7%,transparent)}
-.suggest .dropItem i{display:grid;place-items:center;width:36px;color:var(--soft)}
+.suggest .dropItem i{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:50%;background:color-mix(in srgb,var(--ink) 7%,var(--sheet));box-shadow:inset 0 0 0 1px var(--rule)}
 .suggest .dropItem>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .suggest .none{padding-bottom:12px}
 /* every page lines up with the header; measured from the window so a scrollbar never shifts it */
@@ -256,7 +266,7 @@ body.plain.sub .base{bottom:16px}
 .plain .libhead .locate{flex:0 1 400px;width:auto;height:56px}
 .plain .pickBtn{height:56px;background:var(--sheet);border-color:#83858a26;box-shadow:0 4px 16px #161a2108,0 1px 3px #161a210c}
 /* the kit is one screen at every size */
-.plain #pages .kitpage{height:var(--stageH);min-height:0;padding:clamp(0px,2.4vh,24px) 0 0;display:grid;grid-template-columns:1.12fr 1fr;grid-template-rows:minmax(0,1fr);gap:clamp(40px,7vw,128px);align-items:stretch}
+.plain.sub #pages .kitpage{height:var(--stageH);min-height:0;padding:clamp(0px,2.4vh,24px) 0 0;display:grid;grid-template-columns:1.12fr 1fr;grid-template-rows:minmax(0,1fr);gap:clamp(40px,7vw,128px);align-items:stretch}
 .plain .kitVisual,.plain .kitEdit{display:flex;flex-direction:column;min-height:0}
 .plain .kitVisual h1{font-size:clamp(44px,min(4.7vw,7.6vh),80px)}
 .plain .arrangement{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(8px,2.4vh,24px) 24px;margin:clamp(12px,3vh,32px) 0;width:100%}
@@ -266,22 +276,21 @@ body.plain.sub .base{bottom:16px}
 .plain .kitEdit .kitBottom{margin-top:auto;padding-top:16px}
 @media(max-width:1000px) and (orientation:portrait) and (min-width:761px){
 .plain .libhead .locate{flex:1 1 200px}.plain .libhead h1{margin-right:12px}
-.plain #pages .kitpage{gap:40px;grid-template-columns:1fr 1.1fr}
+.plain.sub #pages .kitpage{gap:40px;grid-template-columns:1fr 1.1fr}
 .plain .arrangement{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:24px 16px}
 .plain .kitEdit .xline,.plain .kitEdit .vacant{max-height:none}
 }
-@media(max-height:760px) and (min-width:761px){.plain{--dockAt:24px}.plain .libhead .locate,.plain .pickBtn{height:48px}.plain .libhead{margin-bottom:12px}body.plain.sub .base{bottom:8px}}
+@media(max-height:760px) and (min-width:761px){.plain{--dockAt:24px}.plain .libhead .locate,.plain .pickBtn{height:48px}.plain .libhead{margin-bottom:12px}}
 @media(max-width:760px){
 .pickWide{width:calc(100vw - 32px);max-height:min(56dvh,var(--available-height))}.pickWide>[role=group]{grid-template-columns:1fr}
 .plain{--dock:56px;--dockAt:20px}
-.plain .dock{left:calc(var(--g) + 64px);right:var(--g);transform:none;gap:2px;border-radius:20px;padding:4px}
+.plain .dock{left:var(--g);right:var(--g);transform:none;gap:2px;border-radius:20px;padding:4px}
 .plain .dock button{flex:1;width:auto;min-width:0;min-height:0;height:46px;border-radius:15px}
-body.plain:not(.sub) .tools button{width:56px;height:56px;border-radius:20px}
-body.plain.sub .tools button{width:44px;height:44px;border-radius:14px}body.plain.sub .base{bottom:8px}
+.plain .toKit{margin-left:7px}.themeSwitch{width:60px;height:32px;padding:0 7px}.themeThumb{width:24px;height:24px}.themeThumb[data-checked]{translate:28px 0}
 .finder{height:58px}.entryLine{height:56px;gap:12px;padding:0 5px 0 16px}.go{width:46px;height:46px;border-radius:11px}
 .plain .libhead{flex-wrap:wrap}.plain .libhead h1{flex:1 0 100%}.plain .libhead .locate{flex:1 0 100%;height:48px}
 .plain .libhead .facets{width:100%}.plain .pickBtn{height:48px;flex:1;justify-content:space-between}
-.plain #pages .kitpage{display:flex;flex-direction:column;gap:12px;padding:0}
+.plain.sub #pages .kitpage{display:flex;flex-direction:column;gap:12px;padding:0}
 .plain .arrangement{display:none}.plain .kitVisual h1{font-size:44px;margin-bottom:12px}
 .plain .kitEdit{flex:1}.plain .kitEdit .kitBottom{padding-top:12px;margin-top:auto}
 .plain .kitEdit .xline,.plain .kitEdit .vacant{max-height:88px}

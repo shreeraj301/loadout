@@ -17,13 +17,13 @@ export function useChoices(){
 
 function Look(){
  const {query,setQuery}=useSite()
- return <label className="locate"><Glyph name="search" size={20}/><input type="search" id="find" spellCheck={false} autoComplete="off" value={query} aria-label="Search skills" placeholder="Search skills or makers" onChange={e=>setQuery(e.target.value)}/>
+ return <label className="locate"><Glyph name="search" size={20}/><input type="search" id="find" spellCheck={false} autoComplete="off" value={query} aria-label="Search the Library" placeholder="Search by name or maker" onChange={e=>setQuery(e.target.value)}/>
   <button type="button" aria-label="Clear search" id="clearLib" hidden={!query} onClick={()=>{setQuery('');document.getElementById('find')?.focus()}}><Glyph name="close" size={16}/></button></label>
 }
 function Facets(){
  const {m,category,setCategory,order,setOrder,kit}=useSite()
  const inside=(k:string)=>k==='All'?m.rows.map((_,j)=>j):k==='Equipped'?kit:m.rows.flatMap((r,j)=>r.category===k?[j]:[])
- const name=(k:string)=>k==='All'?'All skills':k==='Equipped'?'In your kit':k
+ const name=(k:string)=>k==='All'?'All':k==='Equipped'?'In your kit':k
  return <div className="facets"><Pick label="Category" value={category} onPick={setCategory} wide show={<>{name(category)} <small>{inside(category).length}</small></>}
    items={m.FILTERS.map(k=>{const js=inside(k);return {k,body:<><span className="pickArt">{js.length?<Pic j={k==='All'?js[js.length-1]:js[0]}/>:null}</span><span>{name(k)}</span><small>{js.length}</small></>}})}/>
   <Pick label="Sort" value={order} onPick={setOrder} show={order} items={['Installs','Lightest','Name'].map(k=>({k,body:<span>{k}</span>}))}/></div>
@@ -56,10 +56,10 @@ function Items({set}:{set:number[]}){
   skill(j)
  }
  const [held,setHeld]=useState(-1)
- if(!set.length)return <div className="emptylib">No matching skills<Btn label="Reset filters" onClick={()=>{setQuery('');setCategory('All')}} className="underline">Show all <Glyph name="arrow" size={16}/></Btn></div>
+ if(!set.length)return <div className="emptylib">No matches<Btn label="Reset filters" onClick={()=>{setQuery('');setCategory('All')}} className="underline">Show all <Glyph name="arrow" size={16}/></Btn></div>
  const Open=({j,children,cl=''}:{j:number,children:React.ReactNode,cl?:string})=><Btn label={'Open '+m.names[j]} onClick={e=>go(j,e.currentTarget)} className={'openSkill '+cl}>{children}</Btn>
  const r=(j:number)=>m.rows[j]
- if(mode===0)return <><div className="indexline headings"><span>Skill</span><span>Maker</span><span>Installs</span><span>Repo stars</span><span>Tokens est.</span><span>Kit</span></div>
+ if(mode===0)return <><div className="indexline headings"><span>Name</span><span>Maker</span><span>Installs</span><span>Repo stars</span><span>Tokens est.</span><span>Kit</span></div>
   {set.map(j=><div className="indexline" key={j}><Open j={j}><Pic j={j}/><span>{m.names[j]}<small>{r(j).maker}</small></span></Open><span>{r(j).maker}</span><span><Num v={r(j).installCount} f="compact"/></span><span><Num v={r(j).starCount} f="compact"/></span><span><Num v={m.tokens[j]} k/></span><Equip j={j}/></div>)}</>
  if(mode===1)return <div className="exhibit" style={{['--count' as string]:set.length,['--per' as string]:perRow(set.length)}}>{set.map(j=><div className="plinth" key={j}><Open j={j}><span className="sculpt"><Pic j={j}/></span><strong>{m.names[j]}</strong><small>{r(j).maker}</small></Open><div className="pedestal"><Equip j={j} large/></div></div>)}</div>
  if(mode===2){

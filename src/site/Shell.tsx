@@ -3,11 +3,12 @@
 // and the world switcher. Same DOM and class names as the old reader, so the existing styles apply unchanged.
 import {useEffect,useRef,useState,type ReactNode} from 'react'
 import {Menu} from '@base-ui/react/menu'
+import {Switch} from '@base-ui/react/switch'
 import {SiteProvider,useSite} from './store'
-import {Btn,Glyph,Num} from './ui'
+import {Btn,Glyph,Num,Pager} from './ui'
 import {WORLDS,BODY,ROUTE_LABEL} from './model'
 import type {Snapshot} from '../catalog'
-import {EmbossHome} from './worlds/Emboss'
+import {EmbossHome,KitDock} from './worlds/Emboss'
 import {ObjectsHome} from './worlds/Objects'
 import {GardenHome} from './worlds/Garden'
 import {BalanceHome} from './worlds/Balance'
@@ -18,7 +19,7 @@ import {Logo} from './Logo'
 const esvg=(inner:string,size=20,view=24)=><svg width={size} height={size} viewBox={`0 0 ${view} ${view}`} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" fill="none" aria-hidden="true" dangerouslySetInnerHTML={{__html:inner}}/>
 const petal=(active:number,size=28)=>esvg(WORLDS.map((_,i)=>`<path d="M15 15 C10 15 2 14 2 7.7 C2 .2 13 -1 14.25 9.7 Z" transform="rotate(${90*i} 16 16)" fill="${(active<0||i===active)?'currentColor':'none'}" stroke-width="1.5"/>`).join(''),size,32)
 function Header({switching,setSwitching}:{switching:boolean,setSwitching:(b:boolean)=>void}){
- const s=useSite(),{mode,route,kit,openPane,visit}=s
+ const s=useSite(),{mode,route,kit,openPane,visit,night,theme}=s
  const cur=(k:string)=>route===k||(k==='library'&&route==='skill')?'page':undefined
  return <header id="header">
   <Btn label="Loadout" onClick={()=>route==='home'?openPane('about'):visit('home')} className="brand"><Logo/></Btn>
@@ -28,19 +29,20 @@ function Header({switching,setSwitching}:{switching:boolean,setSwitching:(b:bool
   <div className="right row">
    <Btn label="Library" onClick={()=>visit('library')} className="smalllib">Library</Btn>
    <WorldMenu open={switching} setOpen={setSwitching}/>
-   <Btn label="Your kit" onClick={()=>openPane('kit')} className="kitbtn"><Glyph name="kit" size={16}/> Kit <span><Num v={kit.length}/>/6</span></Btn>
+   {mode===0?<Switch.Root className="themeSwitch" checked={night} onCheckedChange={theme} aria-label="Dark theme"><Glyph name="sun" size={16}/><Glyph name="moon" size={16}/><Switch.Thumb className="themeThumb"/></Switch.Root>
+   :<Btn label="Your kit" onClick={()=>openPane('kit')} className="kitbtn"><Glyph name="kit" size={16}/> Kit <span><Num v={kit.length}/>/6</span></Btn>}
    <Btn label="Menu" onClick={()=>openPane('menu')} className="quick"><Glyph name="menu"/></Btn>
   </div>
  </header>
 }
 
 function Base(){
- const s=useSite(),{route,current,m,night,theme,visit}=s
+ const s=useSite(),{route,mode,night,theme}=s
  return <div className="base">
-  {route==='skill'&&<div id="xbottom"><Btn label="Previous skill" tip onClick={()=>visit('skill',(current+m.rows.length-1)%m.rows.length,true)}><Glyph name="left" size={16}/></Btn><Num v={current+1} f="pad"/> / {m.pad(m.rows.length-1)}<Btn label="Next skill" tip onClick={()=>visit('skill',(current+1)%m.rows.length,true)}><Glyph name="right" size={16}/></Btn></div>}
-  <div className="tools" id="tools">
+  {route==='skill'&&mode!==0&&<div id="xbottom"><Pager/></div>}
+  {mode!==0&&<div className="tools" id="tools">
    <Btn label={night?'Light theme':'Dark theme'} tip onClick={theme}><Glyph name={night?'sun':'moon'} size={18}/></Btn>
-  </div>
+  </div>}
   <div id="returnGate"></div>
  </div>
 }
@@ -88,6 +90,7 @@ function Chrome({children}:{children:ReactNode}){
    <div className="noise"></div>
    <Header switching={switching} setSwitching={setSwitching}/>
    <Base/>
+   {mode===0&&<KitDock/>}
   </main>
   <Panes/>
   <div id="notice" role="status" hidden={!notice}>{notice}</div>

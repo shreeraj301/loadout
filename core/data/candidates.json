@@ -25,7 +25,7 @@
   "summary": "Ad creative for any paid platform.",
   "repository": "coreyhaines31/marketingskills",
   "skillPath": "skills/ad-creative/SKILL.md",
-  "commit": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+  "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
   "possibleSuccessor": null,
   "checkedAt": "2026-12-18"
  },
@@ -55,7 +55,7 @@
   "summary": "Records technical decisions with context and consequences.",
   "repository": "wshobson/agents",
   "skillPath": "plugins/documentation-generation/skills/architecture-decision-records/SKILL.md",
-  "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+  "commit": "a6ee6549fcabcf4909df1c3dcc7ca02d85a564fc",
   "possibleSuccessor": null,
   "checkedAt": "2026-12-18"
  },
@@ -119,7 +119,7 @@
   "summary": "Sentry's code review checklist.",
   "repository": "getsentry/skills",
   "skillPath": "skills/code-review/SKILL.md",
-  "commit": "c6bfe453920f579a497019f3b03e8adbf182c32d",
+  "commit": "6bc9c0e69772c3511c424a063e78f396566927dd",
   "possibleSuccessor": null,
   "checkedAt": "2026-12-18"
  },
@@ -168,7 +168,7 @@
   "summary": "Structured design feedback across usability, hierarchy and consistency.",
   "repository": "anthropics/knowledge-work-plugins",
   "skillPath": "design/skills/design-critique/SKILL.md",
-  "commit": "8c4d3998a134409430a7596fff7167de6260ed16",
+  "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
   "possibleSuccessor": null,
   "checkedAt": "2026-12-18"
  },
@@ -183,7 +183,7 @@
   "summary": "A strict process for hard bugs.",
   "repository": "mattpocock/skills",
   "skillPath": "skills/engineering/diagnosing-bugs/SKILL.md",
-  "commit": "61703f8f71d668e40369940cc95e0d758d02e67b",
+  "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
   "possibleSuccessor": null,
   "checkedAt": "2026-12-18"
  },
@@ -228,7 +228,7 @@
   "summary": "Web search with full-page content.",
   "repository": "firecrawl/cli",
   "skillPath": "skills/firecrawl-search/SKILL.md",
-  "commit": "5de741d7953e504b4ba130ba6634ce261d7ec2b2",
+  "commit": "b48d9e732b1aa091081e725ec23643c1ff92c84a",
   "possibleSuccessor": null,
   "checkedAt": "2026-12-18"
  },
@@ -363,7 +363,7 @@
   "summary": "Reviews a whole interface and ranks what to fix.",
   "repository": "jakubkrehel/skills",
   "skillPath": "skills/interface-review/SKILL.md",
-  "commit": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+  "commit": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a",
   "possibleSuccessor": null,
   "checkedAt": "2026-12-18"
  },
@@ -378,7 +378,7 @@
   "summary": "Templates for company updates, FAQs and newsletters.",
   "repository": "anthropics/skills",
   "skillPath": "skills/internal-comms/SKILL.md",
-  "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+  "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
   "possibleSuccessor": null,
   "checkedAt": "2026-12-18"
  },
@@ -393,7 +393,7 @@
   "summary": "Creates and edits Lark documents.",
   "repository": "larksuite/cli",
   "skillPath": "skills/lark-doc/SKILL.md",
-  "commit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
+  "commit": "7f640c3ba298099fe0234e110da1b8eab00b5d79",
   "possibleSuccessor": null,
   "checkedAt": "2026-12-18"
  },
@@ -483,7 +483,7 @@
   "summary": "App Router, Server Components and streaming patterns for Next.js.",
   "repository": "wshobson/agents",
   "skillPath": "plugins/frontend-mobile-development/skills/nextjs-app-router-patterns/SKILL.md",
-  "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+  "commit": "a6ee6549fcabcf4909df1c3dcc7ca02d85a564fc",
   "possibleSuccessor": null,
   "checkedAt": "2026-12-18"
  },
@@ -528,7 +528,7 @@
   "summary": "Takes clean, well-framed screenshots of software for case studies and docs.",
   "repository": "ibelick/skills",
   "skillPath": "skills/photographing-software/SKILL.md",
-  "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+  "commit": "301548b627b2415413756e85203f1cd1d47b77b4",
   "possibleSuccessor": null,
   "checkedAt": "2026-12-18"
  },
@@ -562,7 +562,7 @@
   "summary": "Prisma CLI commands for migrations and database work.",
   "repository": "prisma/skills",
   "skillPath": "prisma-cli/SKILL.md",
-  "commit": "76973cd0a86111a590b20fa3a2f7549b2eba0988",
+  "commit": "2e495ae6e31ccd7cbca4433ef0a15b823653ca9a",
   "possibleSuccessor": null,
   "checkedAt": "2026-12-18"
  },
@@ -592,7 +592,7 @@
   "summary": "SEO pages at scale from templates and data.",
   "repository": "coreyhaines31/marketingskills",
   "skillPath": "skills/programmatic-seo/SKILL.md",
-  "commit": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+  "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
   "possibleSuccessor": null,
   "checkedAt": "2026-12-18"
  },
@@ -622,7 +622,7 @@
   "summary": "Renders Remotion compositions locally or in the cloud.",
   "repository": "remotion-dev/skills",
   "skillPath": "skills/remotion-render/SKILL.md",
-  "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+  "commit": "2d814248b8204fd4ee081ec67a8d334f020a3b88",
   "possibleSuccessor": null,
   "checkedAt": "2026-12-18"
  },
@@ -637,7 +637,7 @@
   "summary": "Moves a Remotion project to HyperFrames.",
   "repository": "heygen-com/hyperframes",
   "skillPath": "skills/remotion-to-hyperframes/SKILL.md",
-  "commit": "cbd684ee73f2d182aa18659bffe5d449bb2e3b33",
+  "commit": "fe3465b6b85e76d86300a9883fbfbc3a3c4250d7",
   "possibleSuccessor": null,
   "checkedAt": "2026-12-18"
  },
@@ -652,7 +652,7 @@
   "summary": "Sentry's security review of code changes.",
   "repository": "getsentry/skills",
   "skillPath": "skills/security-review/SKILL.md",
-  "commit": "c6bfe453920f579a497019f3b03e8adbf182c32d",
+  "commit": "6bc9c0e69772c3511c424a063e78f396566927dd",
   "possibleSuccessor": null,
   "checkedAt": "2026-12-18"
  },
@@ -697,7 +697,7 @@
   "summary": "Write the spec first, then build from it.",
   "repository": "addyosmani/agent-skills",
   "skillPath": "skills/spec-driven-development/SKILL.md",
-  "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+  "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
   "possibleSuccessor": null,
   "checkedAt": "2026-12-18"
  },
@@ -712,7 +712,7 @@
   "summary": "Provisions Stripe projects through MCP or the CLI.",
   "repository": "stripe/ai",
   "skillPath": "skills/stripe-projects/SKILL.md",
-  "commit": "c7a0580169add3913fded64b9aeb6c43e87ca794",
+  "commit": "a5ce32a26dfa46cc41835fb33dbbf0b1d7443618",
   "possibleSuccessor": null,
   "checkedAt": "2026-12-18"
  },
@@ -727,7 +727,7 @@
   "summary": "Writes design-system files that keep Stitch output from looking generic.",
   "repository": "google-labs-code/stitch-skills",
   "skillPath": "plugins/stitch-utilities/skills/taste-design/SKILL.md",
-  "commit": "10b1e077b1f59054af29a3bce87988741f4784e3",
+  "commit": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
   "possibleSuccessor": null,
   "checkedAt": "2026-12-18"
  },
@@ -757,7 +757,7 @@
   "summary": "Ready-made font and colour themes for decks, docs and pages.",
   "repository": "anthropics/skills",
   "skillPath": "skills/theme-factory/SKILL.md",
-  "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+  "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
   "possibleSuccessor": null,
   "checkedAt": "2026-12-18"
  },

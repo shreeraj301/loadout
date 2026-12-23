@@ -38,7 +38,17 @@
   "seo-audit",
   "verification-before-completion",
   "subagent-driven-development",
-  "google-agents-cli-adk-code"
+  "google-agents-cli-adk-code",
+  "agentation",
+  "web-artifacts-builder",
+  "hallmark",
+  "canvas-design",
+  "remotion-captions",
+  "vercel-react-native-skills",
+  "marketing-psychology",
+  "karpathy-guidelines",
+  "humanizer",
+  "figma-use"
  ],
  "aliases": {
   "design-taste-frontend": "taste-skill",

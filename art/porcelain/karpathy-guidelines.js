@@ -1,0 +1,2 @@
+// A smooth egg with one clean cut, only where the change goes (re-made 23 Dec: the drop's cut cube was too close to ui-ux-pro-max).
+(u,t,v,helpers)=>{const {sin,cos,max,min,exp,PI}=Math;const ss=(a,b,x)=>{const q=min(1,max(0,(x-a)/(b-a)));return q*q*(3-2*q)};const env=max(0,cos(v))**.55,d=((u+PI/2-.45+PI)%(2*PI)+2*PI)%(2*PI)-PI,cut=.4*exp(-((d/.075)**2))*ss(-.1,.25,sin(v)),r=env*(1.05+.09*cos(u))*(1-cut);return [r*cos(u),r*sin(u),1.55*sin(v)+.12*cos(v)*cos(u)]}

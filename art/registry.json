@@ -798,6 +798,237 @@
     "file": "/objects/google-agents-cli-adk-code-weight.webp",
     "hook": 0.45
    }
+  },
+  "agentation": {
+   "seal": "/objects/agentation-seal.webp",
+   "mark": "marks/agentation.svg",
+   "form": "/objects/agentation-form.webp",
+   "porcelain": {
+    "module": "porcelain/agentation.js",
+    "U": 480,
+    "V": 520,
+    "open": true,
+    "turn": [
+     0.22,
+     0.42,
+     0.96
+    ]
+   },
+   "flower": "/objects/agentation-leaf.webp",
+   "weight": {
+    "file": "/objects/agentation-weight.webp",
+    "hook": 0.301
+   }
+  },
+  "web-artifacts-builder": {
+   "seal": "/objects/web-artifacts-builder-seal.webp",
+   "mark": "marks/web-artifacts-builder.svg",
+   "form": "/objects/web-artifacts-builder-form.webp",
+   "porcelain": {
+    "module": "porcelain/web-artifacts-builder.js",
+    "U": 480,
+    "V": 520,
+    "open": true,
+    "turn": [
+     0.19,
+     -0.16,
+     0.22
+    ]
+   },
+   "flower": "/objects/web-artifacts-builder-leaf.webp",
+   "weight": {
+    "file": "/objects/web-artifacts-builder-weight.webp",
+    "hook": 0.412
+   }
+  },
+  "hallmark": {
+   "seal": "/objects/hallmark-seal.webp",
+   "mark": "marks/hallmark.svg",
+   "form": "/objects/hallmark-form.webp",
+   "porcelain": {
+    "module": "porcelain/hallmark.js",
+    "U": 480,
+    "V": 520,
+    "open": true,
+    "turn": [
+     0.29,
+     0.21,
+     0.78
+    ]
+   },
+   "flower": "/objects/hallmark-leaf.webp",
+   "weight": {
+    "file": "/objects/hallmark-weight.webp",
+    "hook": 0.396
+   }
+  },
+  "canvas-design": {
+   "seal": "/objects/canvas-design-seal.webp",
+   "mark": "marks/canvas-design.svg",
+   "form": "/objects/canvas-design-form.webp",
+   "porcelain": {
+    "module": "porcelain/canvas-design.js",
+    "U": 480,
+    "V": 520,
+    "open": true,
+    "turn": [
+     0.34,
+     0.17,
+     -0.4
+    ]
+   },
+   "flower": "/objects/canvas-design-leaf.webp",
+   "weight": {
+    "file": "/objects/canvas-design-weight.webp",
+    "hook": 0.336
+   }
+  },
+  "remotion-captions": {
+   "seal": "/objects/remotion-captions-seal.webp",
+   "mark": "marks/remotion-captions.svg",
+   "form": "/objects/remotion-captions-form.webp",
+   "porcelain": {
+    "module": "porcelain/remotion-captions.js",
+    "U": 384,
+    "V": 360,
+    "open": true,
+    "turn": [
+     0.24,
+     -0.42,
+     0.29
+    ]
+   },
+   "flower": "/objects/remotion-captions-leaf.webp",
+   "weight": {
+    "file": "/objects/remotion-captions-weight.webp",
+    "hook": 0.358
+   }
+  },
+  "vercel-react-native-skills": {
+   "seal": "/objects/vercel-react-native-skills-seal.webp",
+   "mark": "marks/vercel-react-native-skills.svg",
+   "form": "/objects/vercel-react-native-skills-form.webp",
+   "porcelain": {
+    "module": "porcelain/vercel-react-native-skills.js",
+    "U": 640,
+    "V": 320,
+    "open": true,
+    "turn": [
+     0.9,
+     0.2,
+     0.4
+    ]
+   },
+   "flower": "/objects/vercel-react-native-skills-leaf.webp",
+   "weight": {
+    "file": "/objects/vercel-react-native-skills-weight.webp",
+    "hook": 0.301
+   }
+  },
+  "marketing-psychology": {
+   "seal": "/objects/marketing-psychology-seal.webp",
+   "mark": "marks/marketing-psychology.svg",
+   "form": "/objects/marketing-psychology-form.webp",
+   "porcelain": {
+    "module": "porcelain/marketing-psychology.js",
+    "U": 200,
+    "V": 520,
+    "open": true,
+    "turn": [
+     0.18,
+     0.02,
+     -0.42
+    ]
+   },
+   "flower": "/objects/marketing-psychology-leaf.webp",
+   "weight": {
+    "file": "/objects/marketing-psychology-weight.webp",
+    "hook": 0.287
+   }
+  },
+  "karpathy-guidelines": {
+   "seal": "/objects/karpathy-guidelines-seal.webp",
+   "mark": "marks/karpathy-guidelines.svg",
+   "form": "/objects/karpathy-guidelines-form.webp",
+   "porcelain": {
+    "module": "porcelain/karpathy-guidelines.js",
+    "U": 640,
+    "V": 320,
+    "open": true,
+    "turn": [
+     0.25,
+     0,
+     0.1
+    ]
+   },
+   "flower": "/objects/karpathy-guidelines-leaf.webp",
+   "weight": {
+    "file": "/objects/karpathy-guidelines-weight.webp",
+    "hook": 0.396
+   }
+  },
+  "humanizer": {
+   "seal": "/objects/humanizer-seal.webp",
+   "mark": "marks/humanizer.svg",
+   "form": "/objects/humanizer-form.webp",
+   "porcelain": {
+    "module": "porcelain/humanizer.js",
+    "U": 480,
+    "V": 520,
+    "open": true,
+    "turn": [
+     -0.16,
+     -0.27,
+     0.31
+    ]
+   },
+   "flower": "/objects/humanizer-leaf.webp",
+   "weight": {
+    "file": "/objects/humanizer-weight.webp",
+    "hook": 0.374
+   }
+  },
+  "react-bits": {
+   "seal": "/objects/react-bits-seal.webp",
+   "mark": "marks/react-bits.svg",
+   "form": "/objects/react-bits-form.webp",
+   "porcelain": {
+    "module": "porcelain/react-bits.js",
+    "U": 640,
+    "V": 320,
+    "open": true,
+    "turn": [
+     0.25,
+     -0.2,
+     0.3
+    ]
+   },
+   "flower": "/objects/react-bits-leaf.webp",
+   "weight": {
+    "file": "/objects/react-bits-weight.webp",
+    "hook": 0.393
+   }
+  },
+  "figma-use": {
+   "seal": "/objects/figma-use-seal.webp",
+   "mark": "marks/figma-use.svg",
+   "form": "/objects/figma-use-form.webp",
+   "porcelain": {
+    "module": "porcelain/figma-use.js",
+    "U": 480,
+    "V": 520,
+    "open": true,
+    "turn": [
+     0.29,
+     0.25,
+     -0.45
+    ]
+   },
+   "flower": "/objects/figma-use-leaf.webp",
+   "weight": {
+    "file": "/objects/figma-use-weight.webp",
+    "hook": 0.343
+   }
   }
  }
 }

@@ -1,0 +1,15 @@
+{
+ "intro": "Rewrite stiff, predictable prose while keeping the meaning and the writer\u2019s voice.",
+ "example": "Make this product announcement sound like something I would actually say.",
+ "matcher": "humanize|sound like|rewrite.*(prose|announcement|draft)|less robotic",
+ "compare": "copywriting",
+ "demo": {
+  "kind": "summary",
+  "title": "Editing a product announcement"
+ },
+ "rules": [
+  "Preserve supported claims.",
+  "Remove inflated language.",
+  "Read the draft aloud and listen for repeated rhythms."
+ ]
+}

@@ -1,9 +1,15 @@
 {
- "generatedAt": "2026-12-18T10:16:06.940Z",
- "snapshotRevision": "6e5a21e64a504cdc",
+ "generatedAt": "2026-12-23T14:49:09.521Z",
+ "snapshotRevision": "acb8b9a58f6b1ccc",
  "gaps": [
   {
    "id": "agent-legible",
+   "kind": "unlisted-on-skills.sh",
+   "detail": "Installs, stars, first-listed date and audits are unknown.",
+   "severity": "low"
+  },
+  {
+   "id": "agentation",
    "kind": "unlisted-on-skills.sh",
    "detail": "Installs, stars, first-listed date and audits are unknown.",
    "severity": "low"
@@ -46,6 +52,18 @@
   },
   {
    "id": "handoff-set",
+   "kind": "unlisted-on-skills.sh",
+   "detail": "Installs, stars, first-listed date and audits are unknown.",
+   "severity": "low"
+  },
+  {
+   "id": "humanizer",
+   "kind": "unlisted-on-skills.sh",
+   "detail": "Installs, stars, first-listed date and audits are unknown.",
+   "severity": "low"
+  },
+  {
+   "id": "karpathy-guidelines",
    "kind": "unlisted-on-skills.sh",
    "detail": "Installs, stars, first-listed date and audits are unknown.",
    "severity": "low"
@@ -106,6 +124,12 @@
   },
   {
    "id": "wayfind",
+   "kind": "unlisted-on-skills.sh",
+   "detail": "Installs, stars, first-listed date and audits are unknown.",
+   "severity": "low"
+  },
+  {
+   "id": "web-artifacts-builder",
    "kind": "unlisted-on-skills.sh",
    "detail": "Installs, stars, first-listed date and audits are unknown.",
    "severity": "low"

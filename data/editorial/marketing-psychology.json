@@ -1,0 +1,15 @@
+{
+ "intro": "Understand why customers hesitate, what shapes their choices and how to persuade them honestly.",
+ "example": "Why are customers abandoning my pricing page before choosing a plan?",
+ "matcher": "marketing psychology|social proof|anchoring|loss aversion|why (are|do) (customers|buyers)|choice overload",
+ "rules": [
+  "Start with the product and its audience.",
+  "Identify the behaviour you want to change and what prevents it.",
+  "Explain the psychology behind each recommendation and how to apply it ethically."
+ ],
+ "demo": {
+  "kind": "slider",
+  "title": "How context changes value"
+ },
+ "compare": "copywriting"
+}

@@ -1,0 +1,15 @@
+{
+ "intro": "Turn speech into timed captions that stay in step with your video.",
+ "example": "Add animated captions to this interview and keep them in sync with the speaker.",
+ "matcher": "captions?|subtitles?|srt\\b|transcribe (this |the )?(audio|video)",
+ "rules": [
+  "Store captions as JSON using the Caption type from Remotion.",
+  "Preserve the spaces before words when displaying captions.",
+  "Use Basic Captions unless the design calls for a different treatment."
+ ],
+ "demo": {
+  "kind": "frames",
+  "title": "Words in time"
+ },
+ "compare": "remotion-best-practices"
+}

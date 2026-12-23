@@ -1,0 +1,15 @@
+{
+ "intro": "Inspect and edit Figma files through the Plugin API while respecting the structure already in place.",
+ "example": "Turn these pricing cards into reusable Figma components with auto layout.",
+ "matcher": "figma|auto.?layout|bind variables",
+ "compare": "frontend-design",
+ "demo": {
+  "kind": "window",
+  "title": "Building a reusable component"
+ },
+ "rules": [
+  "Inspect the file before making changes.",
+  "Build the outer structure first.",
+  "Return changed node IDs and verify the result."
+ ]
+}

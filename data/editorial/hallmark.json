@@ -1,0 +1,15 @@
+{
+ "intro": "Design a page around its audience, its material and the first thing a visitor should understand.",
+ "example": "Design a landing page for an independent architecture practice using its actual projects.",
+ "matcher": "hallmark|landing page|page hierarchy|hero section",
+ "compare": "taste-skill",
+ "demo": {
+  "kind": "slider",
+  "title": "The first impression"
+ },
+ "rules": [
+  "Decide the composition before choosing a theme.",
+  "Use genuine material.",
+  "Build and critique the opening section first."
+ ]
+}

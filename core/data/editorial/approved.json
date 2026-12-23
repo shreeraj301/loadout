@@ -2767,6 +2767,50 @@
    "summary": "Financial ratio analysis from Anthropic's cookbooks.",
    "note": "Low installs (421)",
    "id": "analyzing-financial-statements"
+  },
+  {
+   "listed": "benjitaylor/agentation/agentation",
+   "name": "agentation",
+   "pick": "Yes",
+   "domain": "Frontend",
+   "maker": "Benji Taylor",
+   "makerKind": "individual",
+   "summary": "Adds a feedback toolbar to a running Next.js app so comments reach your coding agent with the element they point at.",
+   "note": "Added 23 Dec 2026 with its art drop.",
+   "id": "agentation"
+  },
+  {
+   "listed": "anthropics/skills/web-artifacts-builder",
+   "name": "web-artifacts-builder",
+   "pick": "Yes",
+   "domain": "Frontend",
+   "maker": "Anthropic",
+   "makerKind": "company",
+   "summary": "Builds multi-component claude.ai artifacts with React, Tailwind and shadcn/ui, bundled into one HTML file.",
+   "note": "Added 23 Dec 2026 with its art drop.",
+   "id": "web-artifacts-builder"
+  },
+  {
+   "listed": "forrestchang/andrej-karpathy-skills/karpathy-guidelines",
+   "name": "karpathy-guidelines",
+   "pick": "Yes",
+   "domain": "Workflow",
+   "maker": "Forrest Chang",
+   "makerKind": "individual",
+   "summary": "Keeps coding agents to small, surgical changes: state assumptions, avoid overbuilding, define how you'll check it works.",
+   "note": "Added 23 Dec 2026 with its art drop.",
+   "id": "karpathy-guidelines"
+  },
+  {
+   "listed": "blader/humanizer/humanizer",
+   "name": "humanizer",
+   "pick": "Yes",
+   "domain": "Writing & Marketing",
+   "maker": "blader",
+   "makerKind": "individual",
+   "summary": "Rewrites AI-sounding prose so it reads like the writer, without changing what it says.",
+   "note": "Added 23 Dec 2026 with its art drop.",
+   "id": "humanizer"
   }
  ]
 }

@@ -1,0 +1,15 @@
+{
+ "intro": "Build an interactive React artifact and package its components, styles and behaviour in a standalone HTML file.",
+ "example": "Create an interactive quotation builder with editable line items and a live total.",
+ "matcher": "web.artifact|interactive (quote|quotation|artifact)|bundle.*html|standalone html",
+ "compare": "frontend-design",
+ "demo": {
+  "kind": "window",
+  "title": "Build your quote"
+ },
+ "rules": [
+  "Start with the supplied scaffold.",
+  "Keep the entry HTML at the project root.",
+  "Bundle dependencies before sharing."
+ ]
+}

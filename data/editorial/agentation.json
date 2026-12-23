@@ -1,0 +1,15 @@
+{
+ "intro": "Leave feedback directly on a running interface and send the selected element and comment to your coding agent.",
+ "example": "Add an annotation toolbar to my Next.js app and verify that my agent receives the comments.",
+ "matcher": "agentation|annotat.*(app|toolbar|page|interface)|feedback toolbar",
+ "compare": "agent-browser",
+ "demo": {
+  "kind": "drawer",
+  "title": "Did the comment arrive?"
+ },
+ "rules": [
+  "Check for an existing installation.",
+  "Keep the toolbar development-only.",
+  "Verify live sync with a real annotation."
+ ]
+}

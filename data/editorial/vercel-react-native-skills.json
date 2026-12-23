@@ -1,0 +1,15 @@
+{
+ "intro": "Build React Native and Expo screens that scroll smoothly and feel at home on the device.",
+ "example": "Fix the stuttering product feed in my Expo app.",
+ "matcher": "react native|expo app|flashlist|reanimated|native tabs",
+ "rules": [
+  "Use FlashList for large lists and memoize the items.",
+  "Animate transforms and opacity.",
+  "Prefer native stacks and tabs for navigation."
+ ],
+ "demo": {
+  "kind": "drawer",
+  "title": "A smoother mobile feed"
+ },
+ "compare": "vercel-react-best-practices"
+}

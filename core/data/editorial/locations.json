@@ -913,6 +913,22 @@
   "analyzing-financial-statements": {
    "repo": "anthropics/claude-cookbooks",
    "path": "skills/custom_skills/analyzing-financial-statements/SKILL.md"
+  },
+  "agentation": {
+   "repo": "benjitaylor/agentation",
+   "path": "skills/agentation/SKILL.md"
+  },
+  "web-artifacts-builder": {
+   "repo": "anthropics/skills",
+   "path": "skills/web-artifacts-builder/SKILL.md"
+  },
+  "karpathy-guidelines": {
+   "repo": "forrestchang/andrej-karpathy-skills",
+   "path": "skills/karpathy-guidelines/SKILL.md"
+  },
+  "humanizer": {
+   "repo": "blader/humanizer",
+   "path": "skills/humanizer/SKILL.md"
   }
  }
 }

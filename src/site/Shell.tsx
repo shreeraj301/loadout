@@ -12,6 +12,7 @@ import {EmbossHome,KitDock} from './worlds/Emboss'
 import {ObjectsHome} from './worlds/Objects'
 import {GardenHome} from './worlds/Garden'
 import {BalanceHome,Beam,useTilt} from './worlds/Balance'
+import {useSwing} from './worlds/swing'
 import {Panes} from './Panes'
 import {Gate} from './Gate'
 import {Logo} from './Logo'
@@ -70,6 +71,7 @@ function WorldMenu({open,setOpen}:{open:boolean,setOpen:(b:boolean)=>void}){
 function Chrome({children}:{children:ReactNode}){
  const s=useSite(),{mode,night,still,route,current,m,pane,notice}=s
  const [switching,setSwitching]=useStateBool(),tilt=useTilt()
+ useSwing(mode===3)
  // body classes drive the world's whole look, as before
  useEffect(()=>{document.body.className=BODY[mode]+(night?' night':'')+(still?' frozen':'')+(route!=='home'?' sub':'')},[mode,night,still,route])
  useEffect(()=>{document.title=(route==='home'?'Loadout':route==='skill'?m.names[current]:ROUTE_LABEL[route]||'Not found')+' / '+WORLDS[mode]},[route,current,mode,m])

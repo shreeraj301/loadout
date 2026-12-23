@@ -6,8 +6,7 @@ import {useEffect,useRef,useState} from 'react'
 import {useSite} from '../store'
 import {Num,Pic,Glyph,Btn} from '../ui'
 import type {Model} from '../model'
-
-const physics={ba:[0,0,0],vel:[0,0,0],sw:[0,0,0,0,0],sv:[0,0,0,0,0],clock:0,mx:0}
+import {physics,push} from './swing'
 
 export function Mobile(){
  const s=useSite(),live=useRef(s);live.current=s
@@ -79,18 +78,22 @@ export function Mobile(){
 // How far a beam tips, in degrees, from what hangs on it: tokens times distance from the middle (-1 to 1). It eases
 // off as the load grows, so the heaviest kit still tips by `most` at most.
 export const lean=(load:[number,number][],most:number)=>+(most*Math.tanh(load.reduce((v,[t,at])=>v+t*at,0)/6)).toFixed(3)
-// The beam across the top: the kit hangs on its left side, the skill you are reading on its right.
+// The beam across the top: three of the kit either side of its total, in the middle of the beam. On a skill page the same
+// group slides to the left and the skill hangs on the right.
 export function useTilt(){
  const {m,kit,route,current}=useSite()
- return lean([...kit.map((j,i):[number,number]=>[m.tokens[j],-.9+i*.09]),...(route==='skill'?[[m.tokens[current],.42] as [number,number]]:[])],.8)
+ return lean([...kit.map((j,i):[number,number]=>[m.tokens[j],route==='skill'?-.9+i*.09:[-1,-.7,-.4,.4,.7,1][i]]),...(route==='skill'?[[m.tokens[current],.42] as [number,number]]:[])],.8)
 }
 // One weight on its wire. The wire ends where the picture's own hook is.
-export const Hung=({j,m}:{j:number,m:Model})=><span className="hung" style={{['--hook' as string]:(0.5-m.rows[j].art.hook)*100+'%',['--idx' as string]:j}}><Pic j={j}/></span>
+export const Hung=({j,m}:{j:number,m:Model})=><span className="hung" style={{['--hook' as string]:(0.5-m.rows[j].art.hook)*100+'%',}}><Pic j={j}/></span>
 const heft=(m:Model,j:number)=>({['--cube' as string]:Math.cbrt(m.tokens[j]).toFixed(3)})
 const Hook=({label}:{label:string})=>{
  const {visit}=useSite()
  return <Btn label={label} className="hookAdd" onClick={()=>{visit('library');setTimeout(()=>document.getElementById('find')?.focus(),60)}}><Glyph name="add" size={20}/></Btn>
 }
+
+// places either side of the middle, in steps of one; the total sits at 0
+const seat=(i:number)=>i<3?i-3.1:i-1.9
 
 export function Beam(){
  const {m,kit,skill,visit,route,current}=useSite(),bar=useRef<HTMLDivElement>(null)
@@ -99,10 +102,10 @@ export function Beam(){
   const p=document.getElementById('pages')!,on=()=>bar.current?.toggleAttribute('data-away',p.scrollTop>4)
   on();p.addEventListener('scroll',on,{passive:true});return ()=>p.removeEventListener('scroll',on)
  },[route,current])
- return <div className="beam" ref={bar} role="group" aria-label="Your kit"><div className="rod"/>
-  {kit.map((j,i)=><div className="onBeam" key={j} style={{['--at' as string]:i,...heft(m,j)}}><Btn label={m.names[j]} tip onClick={()=>skill(j)}><Hung j={j} m={m}/></Btn></div>)}
-  {kit.length<6&&<div className="onBeam" key="add" style={{['--at' as string]:kit.length}}><Hook label="Add from the Library"/></div>}
-  {Array.from({length:Math.max(0,5-kit.length)},(_,i)=><i className="onBeam stub" key={'stub'+i} style={{['--at' as string]:kit.length+1+i}}/>)}
+ return <div className={'beam'+(route==='skill'?' aside':'')} ref={bar} role="group" aria-label="Your kit"><div className="rod"/>
+  {kit.map((j,i)=><div className="onBeam" key={j} style={{['--at' as string]:seat(i),...heft(m,j)}}><Btn label={m.names[j]} tip onClick={()=>skill(j)}><Hung j={j} m={m}/></Btn></div>)}
+  {kit.length<6&&<div className="onBeam" key="add" style={{['--at' as string]:seat(kit.length)}}><Hook label="Add from the Library"/></div>}
+  {Array.from({length:Math.max(0,5-kit.length)},(_,i)=><i className="onBeam stub" key={'stub'+i} style={{['--at' as string]:seat(kit.length+1+i)}}/>)}
   <Btn label="Open your kit" className="beamSum" onClick={()=>visit('kit')}><strong><Num v={m.cost(kit)} k/></strong><span>Your kit</span></Btn>
   {route==='skill'&&<i className="link"/>}</div>
 }
@@ -110,13 +113,16 @@ export function Beam(){
 // A skill's weight with the next lighter and heavier one either side.
 export function Trio({j}:{j:number}){
  const {m,visit,transit,still}=useSite()
+ const main=useRef<HTMLDivElement>(null)
+ // the weight you came for is still swinging a little when it arrives
+ useEffect(()=>{const t=setTimeout(()=>push(main.current?.querySelector<HTMLElement>('.hung'),22),still?0:420);return ()=>clearTimeout(t)},[j,still])
  const side=(by:1|-1)=>{
   const k=m.beside(j,by)
   return <div className={'spot '+(by<0?'lighter':'heavier')}>{k>=0&&<Btn label={(by<0?'Lighter: ':'Heavier: ')+m.names[k]} tip tipText={m.names[k]} onClick={e=>{
     const pic=e.currentTarget.querySelector('.pic');if(pic&&!still)transit.current={j:k,rect:pic.getBoundingClientRect()}
     visit('skill',k,true)}}><Hung j={k} m={m}/><small>{by<0?'Lighter':'Heavier'}</small></Btn>}</div>
  }
- return <div className="trio"><div className="rod"/>{side(-1)}<div className="spot main viewer"><Hung j={j} m={m}/></div>{side(1)}</div>
+ return <div className="trio"><div className="rod"/>{side(-1)}<div className="spot main viewer" ref={main}><Hung j={j} m={m}/></div>{side(1)}</div>
 }
 
 // The kit page: six places on one hanging beam (two beams of three on a phone).

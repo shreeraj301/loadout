@@ -392,7 +392,6 @@ body .smalllib{display:none}
 .bal.night.sub{background:radial-gradient(ellipse 57% 74% at 47% 48%,#353536,#121213);--soft:#c1c2c5}
 .bal .directory{padding-top:24px}
 .bal .libhead .locate{margin-left:auto;margin-right:48px}
-@keyframes suspended{from{rotate:-2deg}to{rotate:2deg}}
 .ruler{width:100%;position:relative;height:8px;background:repeating-linear-gradient(to right,var(--soft) 0 1px,transparent 1px 2.5%);opacity:.95;margin:12px 0 16px}
 .ruler i{display:block;height:100%;background:var(--ink);transition:background .32s}
 .bal .budget span{background:var(--accent)}

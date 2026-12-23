@@ -9,24 +9,6 @@ header .switchWorld{font:500 14px/20px var(--ui);letter-spacing:-.02em;gap:8px}
 .switchWorld>svg:first-child{transition:rotate .56s var(--ease)}
 .switchWorld:hover>svg:first-child{rotate:90deg}
 .sub .switchWorld:hover,.switchWorld:hover{opacity:1}
-#worlds{--fg:#16171a;--mute:#52545a;--bg:#fafafa;--hr:#0002;--surface:#e9eaeb;border:none;background:var(--bg);color:var(--fg);padding:24px 28px;border-radius:24px;box-shadow:0 12px 56px #08090c24;max-width:calc(100vw - 32px);max-height:92dvh;overscroll-behavior:contain;font:500 15px/20px var(--ui)}
-#worlds.nocturne{--fg:#f0f0f0;--mute:#b8b8bc;--bg:#191a1c;--hr:#fff2;--surface:#27282a}
-#worlds::backdrop{background:#08090c4d;backdrop-filter:blur(14px)}
-#worlds .switchHead,#worlds .g-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.switchHead h2{font:540 28px/32px var(--ui);letter-spacing:-.056em}
-.switchHead button{width:36px;height:36px;border-radius:50%;border:1px solid var(--hr)}
-#worlds .switchGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
-.worldMenu{width:min(816px,96vw)}
-#worlds .switchGrid button{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:12px;white-space:normal;outline-offset:4px;border-radius:8px}
-#worlds .switchGrid button:hover{opacity:1}
-#worlds .switchGrid button:focus:not(:focus-visible){outline:0}
-#worlds .switchGrid button:focus-visible{outline:1px solid var(--fg)}
-.g-thumb{display:grid;place-items:center;aspect-ratio:1;overflow:hidden;background:var(--surface);border-radius:12px}
-.g-thumb img{width:80%;height:auto;transition:transform .6s var(--ease)}
-.g-title{font-size:16px;letter-spacing:-.035em}
-.g-title small{font-size:13px;color:var(--mute)}
-.worldMenu .switchGrid button:hover .g-thumb img{transform:scale(1.12) rotate(-4deg)}
-#worlds .switchGrid button:is([aria-pressed=true],:hover) .g-thumb{box-shadow:0 0 0 1px var(--fg)}
 .gate{--fg:#18191b;--secondary:#505255;--bg:#eff0f2;--x:0;--y:0;--hr:#16161824;--letter:"instrument-sans";position:fixed;inset:0;overflow:hidden;background:var(--bg);color:var(--fg);font:500 16px/24px var(--ui);letter-spacing:-.024em;z-index:20;isolation:isolate;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .gate button,.gate h1{color:inherit}
 .gate button:hover{opacity:1}
@@ -129,12 +111,6 @@ body #header .switchWorld{min-width:32px;margin:0;gap:0}
 body #header .switchWorld>svg:last-child{display:none}
 body #header>.right,body.obj #header>.right,body.botany #header>.right,body.bal #header>.right{gap:8px}
 #returnGate{gap:8px}
-#worlds{padding:20px}
-#worlds.worldMenu{width:min(440px,94vw)}
-#worlds .switchGrid{grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-#worlds .g-title{font-size:15px;gap:4px}
-.switchHead h2{font-size:24px}
-#worlds .switchGrid button{gap:8px}
 }
 @media(max-width:760px){
 body #header .kitbtn svg{display:none}
@@ -155,7 +131,6 @@ body #header .switchWorld>svg:first-child{width:21px}
 @media(max-width:360px){
 body #header .smalllib{display:none}
 body #header .kitbtn span{display:inline}
-#worlds .g-title svg{width:12px}
 }
 @media(max-height:690px) and (orientation:portrait){
 :root{--nav-h:60px}
@@ -178,3 +153,25 @@ body #header .kitbtn span{display:inline}
 @media(min-width:761px) and (max-width:1280px){
 body #header>.right .switchWorld{gap:4px}
 }
+
+/* World switcher menu. One structure; each world brings its own type, colours and corner. */
+.worldPos{z-index:60;outline:0}
+.worldDrop{--r:16px;--lit:color-mix(in srgb,var(--ink) 7%,transparent);box-sizing:border-box;width:264px;max-width:var(--available-width);max-height:var(--available-height);overflow-y:auto;overscroll-behavior:contain;padding:8px;border-radius:var(--r);background:var(--sheet);color:var(--ink);box-shadow:0 0 0 1px var(--rule),0 16px 48px #08090c26;font-weight:500;font-size:15px;line-height:20px;letter-spacing:-.02em;outline:0;transform-origin:var(--transform-origin);transition:opacity .16s ease-out,transform .2s cubic-bezier(.2,.68,.24,1)}
+.worldDrop[data-starting-style]{opacity:0;transform:translateY(-6px) scale(.98)}
+.worldDrop[data-ending-style]{opacity:0;transition-duration:.1s}
+.worldItem{display:grid;grid-template-columns:48px 1fr 16px;align-items:center;gap:12px;padding:6px 12px 6px 6px;border-radius:calc(var(--r) - 6px);cursor:pointer;user-select:none;outline:0}
+.worldItem+.worldItem{margin-top:4px}
+.worldItem[data-highlighted]{background:var(--lit)}
+.worldDrop:has(:focus-visible) .worldItem[data-highlighted]{box-shadow:inset 0 0 0 2px var(--ink)}
+.worldThumb{display:grid;place-items:center;width:48px;height:48px;overflow:hidden;border-radius:calc(var(--r) - 8px);background:color-mix(in srgb,var(--ink) 8%,var(--sheet))}
+.worldThumb img{width:84%;height:84%;object-fit:contain}
+.night .worldThumb{background:color-mix(in srgb,var(--ink) 34%,var(--sheet))}
+.worldTick{display:flex}
+.switchWorld>svg:last-child{transition:rotate .2s var(--ease)}
+.switchWorld[data-popup-open]>svg:last-child{rotate:180deg}
+.obj .worldDrop{--r:24px}
+.bal .worldDrop{--r:4px}
+.bal .worldItem,.bal .worldThumb{border-radius:0}
+.bal .worldTick{color:var(--accent)}
+.frozen .worldDrop,.frozen .switchWorld>svg{transition:none}
+@media(prefers-reduced-motion:reduce){.worldDrop,.switchWorld>svg{transition:none!important}}

@@ -2,6 +2,7 @@
 // The frame around every page: the world's home scene, the page layer, header, tools, pager, the pane, the notice
 // and the world switcher. Same DOM and class names as the old reader, so the existing styles apply unchanged.
 import {useEffect,useRef,useState,type ReactNode} from 'react'
+import {Menu} from '@base-ui/react/menu'
 import {SiteProvider,useSite} from './store'
 import {Btn,Glyph,Num} from './ui'
 import {WORLDS,BODY,ROUTE_LABEL} from './model'
@@ -16,7 +17,7 @@ import {Logo} from './Logo'
 
 const esvg=(inner:string,size=20,view=24)=><svg width={size} height={size} viewBox={`0 0 ${view} ${view}`} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" fill="none" aria-hidden="true" dangerouslySetInnerHTML={{__html:inner}}/>
 const petal=(active:number,size=28)=>esvg(WORLDS.map((_,i)=>`<path d="M15 15 C10 15 2 14 2 7.7 C2 .2 13 -1 14.25 9.7 Z" transform="rotate(${90*i} 16 16)" fill="${(active<0||i===active)?'currentColor':'none'}" stroke-width="1.5"/>`).join(''),size,32)
-function Header({onSwitch}:{onSwitch:()=>void}){
+function Header({switching,setSwitching}:{switching:boolean,setSwitching:(b:boolean)=>void}){
  const s=useSite(),{mode,route,kit,openPane,visit}=s
  const cur=(k:string)=>route===k||(k==='library'&&route==='skill')?'page':undefined
  return <header id="header">
@@ -26,7 +27,7 @@ function Header({onSwitch}:{onSwitch:()=>void}){
   </nav>
   <div className="right row">
    <Btn label="Library" onClick={()=>visit('library')} className="smalllib">Library</Btn>
-   <button type="button" className="switchWorld" title="Switch experience" aria-label="Switch experience" onClick={onSwitch}>{petal(mode,22)}<span>{WORLDS[mode]}</span>{esvg('<path d="M6 9l6 6 6-6"/>',14)}</button>
+   <WorldMenu open={switching} setOpen={setSwitching}/>
    <Btn label="Your kit" onClick={()=>openPane('kit')} className="kitbtn"><Glyph name="kit" size={16}/> Kit <span><Num v={kit.length}/>/6</span></Btn>
    <Btn label="Menu" onClick={()=>openPane('menu')} className="quick"><Glyph name="menu"/></Btn>
   </div>
@@ -47,17 +48,23 @@ function Base(){
  </div>
 }
 
+// The world switcher: a menu under the header button. Opens on hover, click, tap, Enter or V; Base UI handles the
+// keyboard, focus and dismissal. The popup is portalled to <body>, so it takes each world's type and colours.
 const SWITCH_ART=['tides','form1','leaf0','pivot']
-function WorldMenu({open,close}:{open:boolean,close:()=>void}){
- const {mode,setMode,night,still}=useSite(),ref=useRef<HTMLDialogElement>(null)
- useEffect(()=>{const d=ref.current;if(!d)return;if(open&&!d.open){d.showModal();d.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({preventScroll:true});if(!still)d.animate([{opacity:.12},{opacity:1}],{duration:220,easing:'ease-out'})}if(!open&&d.open)d.close()},[open,still])
- const pick=(i:number)=>{close();if(i!==mode){setMode(i);if(!still)document.getElementById('scene')?.animate([{opacity:.12},{opacity:1}],{duration:460,easing:'ease-out'})}}
- return <dialog id="worlds" ref={ref} aria-labelledby="switchName" className={'worldMenu'+(night?' nocturne':'')} onClose={close} onCancel={e=>{e.preventDefault();close()}}
-  onClick={e=>{const d=ref.current!;if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}}}
-  onKeyDown={e=>{const k=e.key.toLowerCase();if(['arrowright','arrowleft','arrowdown','arrowup'].includes(k)){const list=[...ref.current!.querySelectorAll<HTMLElement>('.switchGrid button')];const n=list.indexOf(document.activeElement as HTMLElement);list[(n+(['arrowright','arrowdown'].includes(k)?1:-1)+4)%4].focus();e.preventDefault()}}}>
-  {open&&<><div className="switchHead"><h2 id="switchName">Switch experience</h2><button type="button" title="Close" aria-label="Close" onClick={close}>{esvg('<path d="M5 5l14 14M5 19 19 5"/>',18)}</button></div>
-  <div className="switchGrid">{WORLDS.map((w,i)=><button key={w} type="button" aria-pressed={mode===i} onClick={()=>pick(i)}><span className="g-thumb"><img draggable={false} alt="" src={`/objects/${SWITCH_ART[i]}.webp`}/></span><span className="g-title">{w}{mode===i&&esvg('<path d="M4 12l5 5L20 6"/>',16)}</span></button>)}</div></>}
- </dialog>
+function WorldMenu({open,setOpen}:{open:boolean,setOpen:(b:boolean)=>void}){
+ const {mode,setMode,still}=useSite()
+ const pick=(i:number)=>{if(i!==mode){setMode(i);if(!still)document.getElementById('scene')?.animate([{opacity:.12},{opacity:1}],{duration:460,easing:'ease-out'})}}
+ return <Menu.Root open={open} onOpenChange={setOpen} modal={false}>
+  <Menu.Trigger className="switchWorld" aria-label={'World: '+WORLDS[mode]} openOnHover delay={80} closeDelay={180}>{petal(mode,22)}<span>{WORLDS[mode]}</span>{esvg('<path d="M6 9l6 6 6-6"/>',14)}</Menu.Trigger>
+  <Menu.Portal><Menu.Positioner className="worldPos" side="bottom" align="end" sideOffset={8} collisionPadding={16}>
+   <Menu.Popup className="worldDrop" onKeyDown={e=>{if(e.key.toLowerCase()==='v'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();e.stopPropagation();setOpen(false)}}}><Menu.RadioGroup value={mode} onValueChange={pick} aria-label="World">
+    {WORLDS.map((w,i)=><Menu.RadioItem key={w} value={i} closeOnClick className="worldItem">
+     <span className="worldThumb"><img draggable={false} alt="" src={`/objects/${SWITCH_ART[i]}.webp`}/></span><span>{w}</span>
+     <Menu.RadioItemIndicator className="worldTick">{esvg('<path d="M4 12l5 5L20 6"/>',16)}</Menu.RadioItemIndicator>
+    </Menu.RadioItem>)}
+   </Menu.RadioGroup></Menu.Popup>
+  </Menu.Positioner></Menu.Portal>
+ </Menu.Root>
 }
 
 function Chrome({children}:{children:ReactNode}){
@@ -82,12 +89,11 @@ function Chrome({children}:{children:ReactNode}){
    <section id="balance" hidden={mode!==3}>{mode===3&&<BalanceHome/>}</section>
    <div id="pages" tabIndex={-1} data-page={route} ref={pages}>{route==='home'?null:children}</div>
    <div className="noise"></div>
-   <Header onSwitch={()=>setSwitching(true)}/>
+   <Header switching={switching} setSwitching={setSwitching}/>
    <Base/>
   </main>
   <Panes/>
   <div id="notice" role="status" hidden={!notice}>{notice}</div>
-  <WorldMenu open={switching} close={()=>setSwitching(false)}/>
   <div id="liveTitle" aria-live="polite">{s.choosing?'':WORLDS[mode]}</div>
  </div>{s.choosing&&<Gate/>}</>
 }
@@ -100,11 +106,14 @@ function useKeys(toggleSwitch:()=>void){
  const ref=useRef(s);ref.current=s
  const sw=useRef(toggleSwitch);sw.current=toggleSwitch
  useEffect(()=>{
+  // noted before the menu's own Escape handler closes it, so one Escape never also leaves the page
+  let menuOpen=false
+  const note=()=>{menuOpen=!!document.querySelector('.worldDrop[data-open]')}
   const onKey=(e:KeyboardEvent)=>{
    const s=ref.current,t=e.target as HTMLElement
    if(s.choosing)return
    if(e.ctrlKey||e.metaKey||e.altKey||t.tagName==='SELECT')return
-   if((document.getElementById('worlds') as HTMLDialogElement)?.open)return
+   if(menuOpen&&e.key.toLowerCase()!=='v')return
    if(['INPUT','TEXTAREA'].includes(t.tagName)){if(e.key==='Escape'&&!s.pane)t.blur();return}
    if(s.pane)return
    const k=e.key.toLowerCase()
@@ -125,8 +134,9 @@ function useKeys(toggleSwitch:()=>void){
     else s.setMode((s.mode+v+4)%4)
    }
   }
+  document.addEventListener('keydown',note,true)
   document.addEventListener('keydown',onKey)
-  return ()=>document.removeEventListener('keydown',onKey)
+  return ()=>{document.removeEventListener('keydown',note,true);document.removeEventListener('keydown',onKey)}
  },[])
 }
 

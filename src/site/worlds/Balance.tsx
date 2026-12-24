@@ -82,7 +82,7 @@ export const lean=(load:[number,number][],most:number)=>+(most*Math.tanh(load.re
 // group slides to the left and the skill hangs on the right.
 export function useTilt(){
  const {m,kit,route,current}=useSite()
- return lean([...kit.map((j,i):[number,number]=>[m.tokens[j],route==='skill'?-.9+i*.09:[-1,-.7,-.4,.4,.7,1][i]]),...(route==='skill'?[[m.tokens[current],.42] as [number,number]]:[])],.8)
+ return lean([...kit.map((j,i):[number,number]=>[m.tokens[j],route==='skill'||route==='missing'?-.9+i*.09:[-1,-.7,-.4,.4,.7,1][i]]),...(route==='skill'?[[m.tokens[current],.42] as [number,number]]:[])],.8)
 }
 // One weight on its wire. The wire ends where the picture's own hook is.
 export const Hung=({j,m}:{j:number,m:Model})=><span className="hung" data-w={j} style={{['--hook' as string]:(0.5-m.rows[j].art.hook)*100+'%'}}><Pic j={j}/></span>
@@ -111,12 +111,12 @@ export function Beam(){
   const p=document.getElementById('pages')!,on=()=>bar.current?.toggleAttribute('data-away',p.scrollTop>4)
   on();p.addEventListener('scroll',on,{passive:true});return ()=>p.removeEventListener('scroll',on)
  },[route,current])
- return <div className={'beam'+(route==='skill'?' aside':'')} ref={bar} role="group" aria-label="Your kit"><div className="rod"/>
+ return <div className={'beam'+(route==='skill'||route==='missing'?' aside':'')} ref={bar} role="group" aria-label="Your kit"><div className="rod"/>
   {kit.map((j,i)=><div className="onBeam" key={j} style={{['--at' as string]:seat(i),...heft(m,j)}}><Remove j={j}/></div>)}
   {kit.length<6&&<div className="onBeam" key={'add'+next} style={{['--at' as string]:seat(kit.length),...heft(m,next)}}><Offer j={next} tip/></div>}
   {Array.from({length:Math.max(0,5-kit.length)},(_,i)=><i className="onBeam stub" key={'stub'+i} style={{['--at' as string]:seat(kit.length+1+i)}}/>)}
   <Btn label="Open your kit" className="beamSum" onClick={()=>visit('kit')}><strong><Num v={m.cost(kit)} k/></strong><span>Your kit</span></Btn>
-  {route==='skill'&&<i className="link"/>}</div>
+  {(route==='skill'||route==='missing')&&<i className="link"/>}</div>
 }
 
 // A skill's weight with the next lighter and heavier one either side.

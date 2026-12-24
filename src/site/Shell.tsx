@@ -65,7 +65,7 @@ function Chrome({children}:{children:ReactNode}){
  useSwing(mode===3)
  // body classes drive the world's whole look, as before
  useEffect(()=>{document.body.className=BODY[mode]+(night?' night':'')+(still?' frozen':'')+(route!=='home'?' sub':'')},[mode,night,still,route])
- useEffect(()=>{document.title=(route==='home'?'Loadout':route==='skill'?m.names[current]:ROUTE_LABEL[route]||'Not found')+' / '+WORLDS[mode]},[route,current,mode,m])
+ useEffect(()=>{document.title=route==='home'?'Loadout':(route==='skill'?m.names[current]:ROUTE_LABEL[route]||'Not found')+' / Loadout'},[route,current,m])
  // page entrance, as before: a short rise when the page changes
  const pages=useRef<HTMLDivElement>(null),lastKey=useRef('')
  useEffect(()=>{

@@ -13,6 +13,7 @@ import {LOOP,beside,spiral,tell,useSpiral,type Api} from './spiral/bridge'
 
 // everything with its own colour, in pieces small enough to change one by one
 const TEXT='#header .brand,#header .switchWorld,#header .themeSwitch,.turnHead h1,.turnHead .locate,.pickBtn,.turnCard .by,.turnCard h2,.turnCard .xbtn,.kitSum,.turnStudy .authorship,.turnStudy h1,.turnStudy .intro,.turnStudy .cmd,.turnStudy .xbtn,.turnStudy .facts,.turnStudy .kv,.turnStudy .timeline>*,.turnKit h1,.turnKit .weighs,.turnKit .cmd,.setting,.hole,.turnSteps .step'
+const NONE:number[]=[]
 // A name beside the ring: its box is slid out along its flower's direction until its nearest point is the same distance
 // from the ring as every other name's.
 const around=(b:HTMLElement,[x,y]:number[],[c,s]:number[],far:number)=>{const w=b.offsetWidth/2-6,h=b.offsetHeight/2-3;let a=far,z=far+w+h
@@ -29,7 +30,8 @@ export function Spiral(){
  const list=route==='skill'&&!found.includes(current)?all.current:ranked,top=!!s.query.trim()||s.order!=='Installs'||s.category!=='All'
  const host=useRef<HTMLDivElement>(null),tip=useRef<HTMLDivElement>(null),tags=useRef<HTMLDivElement>(null)
  const live=useRef({skill,visit,returnPage});live.current={skill,visit,returnPage}
- const view=['library','skill','kit'].includes(route)?route:'home'
+ // no page here: the same place as the kit, with nothing on it
+ const gone=route==='missing',laid=gone?NONE:kit,view=gone?'kit':['library','skill','kit'].includes(route)?route:'home'
  const [lit,setLit]=useState(false)
  useEffect(()=>{
   let api:Api|null=null,gone=false
@@ -63,11 +65,11 @@ export function Spiral(){
   held.current=[...document.querySelectorAll<HTMLElement>(TEXT)].map(e=>{const g=document.createRange();g.selectNodeContents(e);const r=g.getBoundingClientRect();return [e,Math.hypot(r.x+r.width/2-x,r.y+r.height/2-y)]})
   api.night(night,[x,y]);pass()},[api,night])
  useEffect(()=>drop,[])
- useEffect(()=>{if(!api)return;api.order(list,top&&view==='library');api.kit(kit);api.show(view,current)},[api,view,current,list.join()])
- useEffect(()=>{api?.kit(kit)},[api,kit])
+ useEffect(()=>{if(!api)return;api.order(list,top&&view==='library');api.kit(laid);api.show(view,current)},[api,view,current,list.join()])
+ useEffect(()=>{api?.kit(laid)},[api,laid])
  // taller than wide: the picture thins out behind the words above and below it
  useEffect(()=>{if(!api)return
-  const measure=()=>{const el=(q:string)=>document.querySelector(q)?.getBoundingClientRect(),h=el('.turnHead')??(pond?el(view==='kit'?'.turnKit h1':'#header'):undefined),c=view==='library'?el('.turnCard'):view==='skill'?el('.turnStudy .authorship'):innerWidth>760?el('.turnKit .kitFoot'):el('.places')
+  const measure=()=>{const el=(q:string)=>document.querySelector(q)?.getBoundingClientRect(),h=el('.turnHead')??(pond?el(view==='kit'?'.turnKit h1':'#header'):undefined),c=view==='library'?el('.turnCard'):view==='skill'?el('.turnStudy .authorship'):innerWidth>760||gone?el('.turnKit .kitFoot'):el('.places')
    if(!c||innerWidth>innerHeight*1.02){api.edges(null)
     const n=view==='library'?el('.turnCard h2'):null;api.words?.(view==='library'&&h?[h.right,h.bottom]:[0,0],n?[n.x+n.width/2,n.width/2,innerHeight-n.top+30]:[0,0,0]);return}
    const a=h?h.bottom:-99,b=host.current!.clientHeight-c.top-(view==='skill'?document.getElementById('pages')!.scrollTop:0);api.edges([a-6,a+30,b-6,b+44])}
@@ -89,7 +91,7 @@ export function Spiral(){
   {view==='library'&&!sp.failed&&<div className="ramp" role="listbox" tabIndex={0} aria-label={pond?'Skills on the pond. Arrow keys drift along it, Enter opens.':'Skills on the spiral. Arrow keys turn it, Enter opens.'} aria-activedescendant={sp.hot>=0?'on-ramp-'+sp.hot:undefined}
    onKeyDown={e=>{const by={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1,PageDown:11,PageUp:-11}[e.key];if(by){e.preventDefault();e.stopPropagation();e.nativeEvent.stopImmediatePropagation();api?.step(by)}else if(e.key==='Home'||e.key==='End'){e.preventDefault();api?.end(e.key==='Home'?-1:1)}else if(e.key==='Enter'&&sp.hot>=0)skill(sp.hot)}}>
    {list.map(j=><div role="option" id={'on-ramp-'+j} key={j} aria-selected={j===sp.hot} onClick={()=>skill(j)}>{m.names[j]}, {m.rows[j].maker}</div>)}</div>}
-  {view==='kit'&&!sp.failed&&<div className="places" ref={tags}>{kit.map((j,i)=><div className="setting" key={j} data-i={i} data-lit={sp.over===j||undefined} onPointerEnter={e=>{if(e.pointerType==='mouse')api?.lift(j)}} onPointerLeave={()=>api?.lift(-1)}><button type="button" aria-label={'Open '+m.names[j]} onClick={()=>skill(j)}><span>{m.names[j]}</span><small><Num v={m.tokens[j]} k/> tokens</small></button>
+  {view==='kit'&&!gone&&!sp.failed&&<div className="places" ref={tags}>{kit.map((j,i)=><div className="setting" key={j} data-i={i} data-lit={sp.over===j||undefined} onPointerEnter={e=>{if(e.pointerType==='mouse')api?.lift(j)}} onPointerLeave={()=>api?.lift(-1)}><button type="button" aria-label={'Open '+m.names[j]} onClick={()=>skill(j)}><span>{m.names[j]}</span><small><Num v={m.tokens[j]} k/> tokens</small></button>
      <button type="button" className="takeOut" aria-label={'Remove '+m.names[j]+' from kit'} onClick={()=>{api?.lift(-1);toggle(j)}}><Glyph name="minus" size={14}/></button></div>)}
    {pond&&kit.length<6&&next>=0&&<button type="button" className="hole" key="hole" data-i={kit.length} tabIndex={-1} aria-hidden="true" onClick={()=>toggle(next)}><Glyph name="add" size={18}/></button>}
    {kit.length<6&&next>=0&&<div className="setting offer" key="add" data-i={kit.length}><button type="button" aria-label={'Add '+m.names[next]} onClick={()=>toggle(next)}><span><Glyph name="add" size={14}/>{m.names[next]}</span></button></div>}</div>}

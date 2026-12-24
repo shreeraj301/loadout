@@ -7,6 +7,8 @@ import {useSite} from '../store'
 import {Btn,Glyph,Icon,Pic,Num,Equip} from '../ui'
 import {Hung} from '../worlds/Balance'
 import {nameWidth,perRow} from '../model'
+import {Card} from '../worlds/Spiral'
+import {useSpiral} from '../worlds/spiral/bridge'
 
 export function useChoices(){
  const {m,query,category,order,kit}=useSite()
@@ -41,9 +43,10 @@ function Pick({label,value,onPick,show,items,wide=false}:{label:string,value:str
 }
 
 export function Library(){
- const {mode}=useSite(),set=useChoices()
+ const {mode}=useSite(),set=useChoices(),spiral=useSpiral()
  const title=<h1>Library<sup id="numLib"><Num v={set.length}/></sup></h1>
  const panel=<div id="shelf"><Items set={set}/></div>
+ if(mode===1&&!spiral.failed)return <div className="directory wrap turnLib"><div className="turnHead">{title}<Look/><Facets/></div><Card none={!set.length}/></div>
  return <div className="directory wrap">{mode===2
   ?<><div className="fieldhead">{title}<Look/><Facets/></div>{panel}</>
   :<><div className="libhead">{title}<Look/>{mode!==1&&<Facets/>}</div>{mode===1&&<Facets/>}{panel}</>}

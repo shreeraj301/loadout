@@ -51,7 +51,6 @@ function useSiteState(snap:Snapshot){
  const flash=useCallback((text:string,ms=1800)=>{clearTimeout(noticeTimer.current);setNotice(text);noticeTimer.current=window.setTimeout(()=>setNotice(null),ms)},[])
  // library, rules, scan, duel: kept across pages for the session, as before
  const [query,setQuery]=useState(''),[category,setCategory]=useState('All'),[order,setOrder]=useState('Installs')
- const [detailTab,setDetailTab]=useState('Label')
  const [idx,setIdx]=useState(Math.max(0,snap.home.length?m.at(snap.home[0]):0))
  const [plant,setPlant]=useState(Math.max(0,m.at(snap.home[0])))
  // in-site history, for "Back to ..." and Escape
@@ -70,7 +69,6 @@ function useSiteState(snap:Snapshot){
 
  const visit=useCallback((key:string,j=current,replace=false)=>{
   setPane(null)
-  if(key==='skill'&&route!=='skill')setDetailTab('Label')
   if(key==='skill'){setIdx(j);setPlant(j)}
   const to=pathOf(key,j,m)
   replace?router.replace(to,{scroll:false}):router.push(to,{scroll:false})
@@ -94,7 +92,7 @@ function useSiteState(snap:Snapshot){
 
  const night=themes[mode]
  return {m,mode,setMode,choosing,enter,night,themes,setThemes,still,setStill,kit,setKit,ready,task,setTask,hover,setHover,pane,setPane,notice,flash,
-  query,setQuery,category,setCategory,order,setOrder,detailTab,setDetailTab,
+  query,setQuery,category,setCategory,order,setOrder,
   idx,setIdx,plant,setPlant,route,current,transit,visit,skill,returnPage,backTo,toggle,
   theme:()=>setThemes(t=>t.map((b,i)=>i===mode?!b:b)),
   motion:()=>setStill(s=>!s),

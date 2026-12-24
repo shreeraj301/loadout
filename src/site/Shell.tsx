@@ -19,11 +19,13 @@ import {Logo} from './Logo'
 import {Swatches} from './Swatches'
 import {LibraryIcon,SkyIcon} from './HeaderIcons'
 import {Flight} from './worlds/Flight'
+import {Spiral} from './worlds/Spiral'
+import {beside,spiral} from './worlds/spiral/bridge'
 
 const esvg=(inner:string,size=20,view=24)=><svg width={size} height={size} viewBox={`0 0 ${view} ${view}`} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" fill="none" aria-hidden="true" dangerouslySetInnerHTML={{__html:inner}}/>
 function Header({switching,setSwitching}:{switching:boolean,setSwitching:(b:boolean)=>void}){
  const s=useSite(),{mode,route,kit,openPane,visit,night,theme,still}=s
- const own=mode===0||mode===3 // worlds whose own header is built
+ const own=mode!==2 // worlds whose own header is built
  const cur=(k:string)=>route===k||(k==='library'&&route==='skill')?'page':undefined
  return <header id="header">
   <Btn label="Loadout" onClick={()=>route==='home'?openPane('about'):visit('home')} className="brand"><Logo/></Btn>
@@ -33,7 +35,7 @@ function Header({switching,setSwitching}:{switching:boolean,setSwitching:(b:bool
   <div className="right row">
    <Btn label="Library" onClick={()=>visit('library')} aria-current={cur('library')} className="smalllib">{own?<LibraryIcon still={still}/>:'Library'}</Btn>
    <WorldMenu open={switching} setOpen={setSwitching}/>
-   {own?<Switch.Root className="themeSwitch" checked={night} onCheckedChange={theme} aria-label="Dark theme">{mode===3&&<i className="cord"/>}{mode===3?<SkyIcon sun={night} still={still}/>:<><SkyIcon sun still={still} size={16}/><SkyIcon sun={false} still={still} size={16}/></>}<Switch.Thumb className="themeThumb"/></Switch.Root>
+   {own?<Switch.Root className="themeSwitch" checked={night} onCheckedChange={theme} aria-label="Dark theme">{mode===3&&<i className="cord"/>}{mode===1?<i className="sunpath"><b/></i>:mode===3?<SkyIcon sun={night} still={still}/>:<><SkyIcon sun still={still} size={16}/><SkyIcon sun={false} still={still} size={16}/></>}<Switch.Thumb className="themeThumb"/></Switch.Root>
    :<Btn label="Your kit" onClick={()=>openPane('kit')} className="kitbtn"><Glyph name="kit" size={16}/> Kit <span><Num v={kit.length}/>/6</span></Btn>}
    <Btn label="Menu" onClick={()=>openPane('menu')} className="quick"><Glyph name="menu"/></Btn>
   </div>
@@ -43,8 +45,8 @@ function Header({switching,setSwitching}:{switching:boolean,setSwitching:(b:bool
 function Base(){
  const s=useSite(),{route,mode,night,theme}=s
  return <div className="base">
-  {route==='skill'&&mode!==0&&mode!==3&&<div id="xbottom"><Pager/></div>}
-  {mode!==0&&mode!==3&&<div className="tools" id="tools">
+  {route==='skill'&&mode===2&&<div id="xbottom"><Pager/></div>}
+  {mode===2&&<div className="tools" id="tools">
    <Btn label={night?'Light theme':'Dark theme'} tip onClick={theme}><Glyph name={night?'sun':'moon'} size={18}/></Btn>
   </div>}
   <div id="returnGate"></div>
@@ -91,6 +93,7 @@ function Chrome({children}:{children:ReactNode}){
    <section id="objects" hidden={mode!==1}>{mode===1&&<ObjectsHome/>}</section>
    <section id="garden" hidden={mode!==2}>{mode===2&&<GardenHome/>}</section>
    <section id="balance" hidden={mode!==3}>{mode===3&&<BalanceHome/>}</section>
+   {mode===1&&<Spiral/>}
    <div id="pages" tabIndex={-1} data-page={route} ref={pages}>{route==='home'?null:children}</div>
    <div className="noise"></div>
    <Header switching={switching} setSwitching={setSwitching}/>
@@ -134,7 +137,8 @@ function useKeys(toggleSwitch:()=>void){
    if(k==='escape'&&s.route!=='home'){s.returnPage();return}
    if(k==='arrowleft'||k==='arrowright'){
     const v=k==='arrowleft'?-1:1,n=s.m.rows.length
-    if(s.route!=='home'){if(s.route==='skill'){e.preventDefault();const to=s.mode===3?s.m.beside(s.current,v):(s.current+n+v)%n;if(to>=0)s.visit('skill',to,true)}return}
+    if(s.route==='library'&&s.mode===1){e.preventDefault();spiral.api?.step(v);return}
+    if(s.route!=='home'){if(s.route==='skill'){e.preventDefault();const to=s.mode===3?s.m.beside(s.current,v):s.mode===1&&spiral.on?beside(s.current,v):(s.current+n+v)%n;if(to>=0)s.visit('skill',to,true)}return}
     e.preventDefault()
     if(s.mode===1)s.setIdx(i=>(i+v+n)%n)
     else if(s.mode===2){const h=s.m.home.slice(0,10),k2=h.indexOf(s.plant);s.setPlant(h[((k2<0?0:k2)+v+h.length)%h.length])}

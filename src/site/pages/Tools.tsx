@@ -6,6 +6,7 @@ import {Btn,Glyph,Icon,Pic,Num,Equip,Seal} from '../ui'
 import {Command} from './Skill'
 import {ROUTE_LABEL} from '../model'
 import {KitMobile} from '../worlds/Balance'
+import {useSpiral} from '../worlds/spiral/bridge'
 
 function Go({to,label=ROUTE_LABEL[to],cl='',children}:{to:string,label?:string,cl?:string,children?:ReactNode}){
  const {visit}=useSite()
@@ -23,12 +24,13 @@ function Budget(){
 }
 const TokMeta=({j}:{j:number})=>{const {m}=useSite();return <><Num v={m.tokens[j]} k/> tokens est.</>}
 export function Kit(){
- const {mode,m,kit,toggle,visit,skill}=useSite()
+ const {mode,m,kit,toggle,visit,skill}=useSite(),spiral=useSpiral()
  const next=m.rows.findIndex((_,j)=>!kit.includes(j))
  const install=kit.length?<Command line/>:<Btn label="Browse library" onClick={()=>visit('library')} className="xbtn solid">Browse library<Glyph name="arrow" size={16}/></Btn>
  // nothing to add once the six slots are taken
  const extra=kit.length>=6?null:next<0?<Go to="library" label="Browse library" cl="vacant"><Glyph name="add" size={16}/></Go>:<Btn label={'Add '+m.names[next]} onClick={()=>toggle(next)} className="vacant">{'Add '+m.names[next]}<Glyph name="add" size={16}/></Btn>
  const kitControl=<><div className="kitBottom">{install}</div></>
+ if(mode===1&&!spiral.failed)return <div className="wrap turnKit"><h1>Your kit</h1><div className="kitFoot"><div className="weighs"><strong><Num v={m.cost(kit)} k/></strong><small>tokens if all fire · est.</small></div>{install}</div></div>
  if(mode===1)return <div className="wrap kitShelf"><div className="pair"><h1>Your kit</h1><div className="shelfBudget"><Budget/></div></div>
   <div className="collectionKit">{Array.from({length:6},(_,i)=>{const j=kit[i]
    return j===undefined?<div className="unused" key={i}>{i===kit.length&&next>=0?<Btn label={'Add '+m.names[next]} onClick={()=>toggle(next)}><Seal j={-1} size={48}/>{m.names[next]}</Btn>:<Btn label="Library" onClick={()=>visit('library')}><Seal j={-1} size={40}/></Btn>}</div>

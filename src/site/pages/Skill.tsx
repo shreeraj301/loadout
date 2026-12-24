@@ -4,8 +4,9 @@ import {Fragment,useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {nameWidth} from '../model'
 import {Collapsible} from '@base-ui/react/collapsible'
 import {useSite} from '../store'
-import {Btn,Step,PageNo,Glyph,Icon,Pic,Num,Equip,MakerLogo,Kv,Outside} from '../ui'
+import {Step,PageNo,Glyph,Icon,Pic,Num,Equip,MakerLogo,Kv,Outside} from '../ui'
 import {Trio} from '../worlds/Balance'
+import {useSpiral} from '../worlds/spiral/bridge'
 
 // The install command, always in view, with its copy button. `line` keeps a long one (the whole kit) on one row that scrolls.
 export function Command({j=-1,line=false}:{j?:number,line?:boolean}){
@@ -23,8 +24,8 @@ export function Command({j=-1,line=false}:{j?:number,line?:boolean}){
   <button type="button" className="cmdCopy" aria-label={j<0?'Copy the install command for your kit':'Copy install command'} onClick={copy}><Glyph name={done?'check':'copy'} size={16}/><span>{done?'Copied':'Copy'}</span></button><span className="hush" role="status">{done?'Copied':''}</span></div>
 }
 function DescHead({j}:{j:number}){
- const {m}=useSite(),r=m.rows[j]
- return <><div className="authorship"><MakerLogo repo={r.repo}/><Outside href={'https://github.com/'+r.repo}>{r.maker}</Outside></div><h1 style={{['--ems' as string]:nameWidth(r.id).toFixed(3)}}>{r.id}</h1><p className="intro">{r.intro}</p><div className="take"><Command j={j}/><div className="actset"><Equip j={j} large/></div></div></>
+ const {m,mode}=useSite(),r=m.rows[j]
+ return <><div className="authorship"><MakerLogo repo={r.repo}/><Outside href={'https://github.com/'+r.repo}>{r.maker}</Outside></div><h1 style={{['--ems' as string]:nameWidth(r.id,mode===1).toFixed(3)}}>{r.id}</h1><p className="intro">{r.intro}</p><div className="take"><Command j={j}/><div className="actset"><Equip j={j} large/></div></div></>
 }
 export function LabelTable({j}:{j:number}){
  const {m}=useSite(),r=m.rows[j],{always,fires}=r.tokens
@@ -48,14 +49,9 @@ function DetailImage({j}:{j:number}){
  // Blind Emboss: the arrows sit either side of the seal, which never changes size, so they stay under the cursor
  return mode===0?<div className="sealNav"><Step by={-1}/>{pic}<Step by={1}/><PageNo/></div>:pic
 }
-function DetailTabs({j}:{j:number}){
- const {detailTab,setDetailTab}=useSite()
- return <><div className="dTabs">{['Label','Changes'].map(v=><Btn key={v} label={v} onClick={()=>setDetailTab(v)} className={detailTab===v?'chosen':''}>{v}</Btn>)}</div>{detailTab==='Changes'?<Chronology j={j}/>:<LabelTable j={j}/>}</>
-}
-
 export function Skill(){
  const s=useSite(),{current:j,mode,m}=s
- const ref=useRef<HTMLDivElement>(null)
+ const ref=useRef<HTMLDivElement>(null),spiral=useSpiral()
  // the picture flies in from where it was clicked in the Library, as before
  useLayoutEffect(()=>{
   const from=s.transit.current;s.transit.current=null
@@ -73,7 +69,8 @@ export function Skill(){
  const art=<DetailImage j={j}/>
  let body
  if(mode===0)body=<><div className="stampHero">{art}<div><DescHead j={j}/></div></div><div className="spreadsheet"><div><h3>Label</h3><LabelTable j={j}/></div><div><Chronology j={j}/></div></div></>
- else if(mode===1)body=<div className="objectStudy"><div className="artColumn">{art}</div><article><DescHead j={j}/><DetailTabs j={j}/></article></div>
+ else if(mode===1&&!spiral.failed)body=<div className="turnStudy"><article><DescHead j={j}/><LabelTable j={j}/><Chronology j={j}/></article></div>
+ else if(mode===1)body=<div className="objectStudy"><div className="artColumn">{art}</div><article><DescHead j={j}/><LabelTable j={j}/><Chronology j={j}/></article></div>
  else if(mode===2)body=<div className="folioStudy"><div className="artColumn">{art}<i>Fig. {m.pad(j)}</i></div><article><DescHead j={j}/><h3>Label</h3><LabelTable j={j}/><Chronology j={j}/></article></div>
  else body=<div className="hangStudy"><div className="hangSide"><Trio j={j}/><div className="weighs"><strong><Num v={m.tokens[j]} k/></strong><small>tokens est.</small></div></div><article><DescHead j={j}/><LabelTable j={j}/><Chronology j={j}/></article></div>
  return <div className="wrap profile" ref={ref}>{body}</div>

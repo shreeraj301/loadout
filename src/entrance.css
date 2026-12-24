@@ -365,26 +365,26 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 @media(max-width:1000px){.plain #pages{scrollbar-width:none}.plain #pages::-webkit-scrollbar{display:none}}
 /* tablet and laptop share one header in Blind Emboss: Library in the middle, the world by name, no menu button */
 @media(min-width:761px){
-:is(.plain,.bal) #header>.nav{display:flex!important}
-:is(.plain,.bal) #header .smalllib,:is(.plain,.bal) #header>.right .quick{display:none}
-:is(.plain,.bal) #header>.right{gap:24px}:is(.plain,.bal) #header>.right .switchWorld{gap:8px}:is(.plain,.bal) #header .switchWorld>span{display:inline}:is(.plain,.bal) #header .switchWorld>svg:first-child{width:22px;height:22px}
+:is(.plain,.bal,.obj) #header>.nav{display:flex!important}
+:is(.plain,.bal,.obj) #header .smalllib,:is(.plain,.bal,.obj) #header>.right .quick{display:none}
+:is(.plain,.bal,.obj) #header>.right{gap:24px}:is(.plain,.bal,.obj) #header>.right .switchWorld{gap:8px}:is(.plain,.bal,.obj) #header .switchWorld>span{display:inline}:is(.plain,.bal,.obj) #header .switchWorld>svg:first-child{width:22px;height:22px}
 }
 /* phone header in Blind Emboss: the logo, then Library, world and theme as three equal icons */
 @media(max-width:760px){
-:is(.plain,.bal) #header .logo{width:116px;height:auto}:is(.plain,.bal) #header .brand{min-height:44px}
-:is(.plain,.bal) #header>.right{gap:0;margin-right:-11px}
-:is(.plain,.bal) #header>.right>button,:is(.plain,.bal) #header .themeSwitch{display:flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;padding:0;margin:0;border:0;border-radius:12px}
-:is(.plain,.bal) #header>.right>.quick{display:none}
-:is(.plain,.bal) #header .switchWorld>svg:first-child{width:22px;height:22px}
-:is(.plain,.bal) #header .smalllib{position:relative}:is(.plain,.bal) #header .smalllib[aria-current]:after{content:'';position:absolute;left:11px;right:11px;bottom:4px;width:auto;height:1.5px;background:currentColor}
+:is(.plain,.bal,.obj) #header .logo{width:116px;height:auto}:is(.plain,.bal,.obj) #header .brand{min-height:44px}
+:is(.plain,.bal,.obj) #header>.right{gap:0;margin-right:-11px}
+:is(.plain,.bal,.obj) #header>.right>button,:is(.plain,.bal,.obj) #header .themeSwitch{display:flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;padding:0;margin:0;border:0;border-radius:12px}
+:is(.plain,.bal,.obj) #header>.right>.quick{display:none}
+:is(.plain,.bal,.obj) #header .switchWorld>svg:first-child{width:22px;height:22px}
+:is(.plain,.bal,.obj) #header .smalllib{position:relative}:is(.plain,.bal,.obj) #header .smalllib[aria-current]:after{content:'';position:absolute;left:11px;right:11px;bottom:4px;width:auto;height:1.5px;background:currentColor}
 /* the theme switch as one icon: it shows what a tap gives you, and the two trade places */
-:is(.plain,.bal) #header .themeThumb{display:none}
-:is(.plain,.bal) #header .themeSwitch svg{position:absolute;width:22px;height:22px;color:var(--ink);transition:opacity .2s,rotate .36s cubic-bezier(.2,.68,.24,1),scale .36s cubic-bezier(.2,.68,.24,1)}
-:is(.plain,.bal) #header .themeSwitch svg:first-of-type{opacity:0;rotate:-60deg;scale:.6}
-:is(.plain,.bal) #header .themeSwitch[data-checked] svg:first-of-type{opacity:1;rotate:0deg;scale:1}
-:is(.plain,.bal) #header .themeSwitch[data-checked] svg:last-of-type{opacity:0;rotate:60deg;scale:.6}
+:is(.plain,.bal,.obj) #header .themeThumb{display:none}
+:is(.plain,.bal,.obj) #header .themeSwitch svg{position:absolute;width:22px;height:22px;color:var(--ink);transition:opacity .2s,rotate .36s cubic-bezier(.2,.68,.24,1),scale .36s cubic-bezier(.2,.68,.24,1)}
+:is(.plain,.bal,.obj) #header .themeSwitch svg:first-of-type{opacity:0;rotate:-60deg;scale:.6}
+:is(.plain,.bal,.obj) #header .themeSwitch[data-checked] svg:first-of-type{opacity:1;rotate:0deg;scale:1}
+:is(.plain,.bal,.obj) #header .themeSwitch[data-checked] svg:last-of-type{opacity:0;rotate:60deg;scale:.6}
 }
-@media(prefers-reduced-motion:reduce){:is(.plain,.bal) #header .themeSwitch svg{transition:none}}.frozen #header .themeSwitch svg{transition:none}
+@media(prefers-reduced-motion:reduce){:is(.plain,.bal,.obj) #header .themeSwitch svg{transition:none}}.frozen #header .themeSwitch svg{transition:none}
 /* Library table: maker names stay on one line and long skill names never reach them */
 @media(min-width:1001px){.indexline{grid-template-columns:minmax(252px,2fr) minmax(196px,1fr) .72fr .7fr .72fr 32px}}
 @media(min-width:1001px) and (max-width:1260px){.indexline{grid-template-columns:minmax(0,1fr) 196px 72px 76px 84px 32px;gap:14px}.indexline .openSkill{font-size:17px;gap:14px}}
@@ -570,7 +570,112 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .hanger .hung .pic{transition:opacity .2s}.hanger.out .hung .pic{opacity:.13}
 .flying{position:fixed;left:0;top:0;z-index:40;pointer-events:none;object-fit:contain;will-change:transform}.bal.night .flying{filter:brightness(1.12)}
 /* the header icons */
-:is(.plain,.bal) #header .nav button{display:inline-flex;align-items:center;gap:9px}
+:is(.plain,.bal,.obj) #header .nav button{display:inline-flex;align-items:center;gap:9px}
 .bal #header .themeSwitch .sky{opacity:1!important;rotate:none!important;scale:none!important}
 /* by touch: the first tap names the weight */
 @media(hover:none){[data-armed]::after{content:attr(data-tip);position:absolute;z-index:8;top:calc(100% + 2px);left:50%;transform:translate(-50%,0);padding:4px 10px;border-radius:3px;background:var(--sheet);color:var(--ink);box-shadow:0 0 0 1px var(--rule),0 4px 16px #0000001a;font:500 13px/20px var(--ui);white-space:nowrap}}
+
+/* ---- Porcelain, 24 Dec: one spiral behind every page ---- */
+.obj.sub{background:#e6e8ea}.obj.night.sub{background:#111113}
+.obj.sub #scene:before{display:none}
+#spiral{position:absolute;inset:0;color:var(--ink)}
+#spiral[data-view=home]{pointer-events:none}#spiral[data-view=home]>:not(.kitSum){visibility:hidden}
+.air,.stand{position:absolute;inset:0}
+.air{background:radial-gradient(ellipse 80% 74% at 44% 40%,#fbfbfc,#d3d6da)}
+.air.dark{background:radial-gradient(ellipse 72% 66% at 46% 40%,#35363a,#1b1c1f 52%,#0c0c0e);opacity:0;transition:opacity .6s}.night .air.dark{opacity:1}
+.stand{opacity:0;transition:opacity .5s;cursor:grab;user-select:none;-webkit-user-select:none}.stand:active{cursor:grabbing}.stand canvas{display:block}
+#spiral[data-lit]:not([data-view=home]) .stand{opacity:1}
+.obj.sub #pages:has(.turnLib,.turnStudy,.turnKit){pointer-events:none;top:0;bottom:0;scrollbar-width:none}
+.obj #pages:has(.turnLib,.turnStudy,.turnKit)::-webkit-scrollbar{display:none}
+.obj #pages:has(.turnLib,.turnKit){overflow:hidden}
+.obj #pages .wrap:is(.turnLib,.turnKit,:has(.turnStudy)){position:relative;width:calc(100vw - var(--g)*2);max-width:none;margin:0 0 0 var(--g);padding:0;height:100%;color:var(--ink)}
+/* the names carry the ramp's list for the keyboard and screen readers */
+.ramp{position:absolute;inset:88px 12% 24px 32%;pointer-events:none;outline:0;border-radius:24px}.ramp:focus-visible{outline:2px solid var(--ink);outline-offset:0}
+.ramp>*{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Library: title, search and filters at the top left, the piece at the front below them */
+.turnHead{position:absolute;left:0;top:calc(var(--nav) + 64px);width:clamp(280px,23vw,400px);pointer-events:auto}
+.obj #pages .turnHead h1{font-size:clamp(52px,min(6vw,11vh),88px)}.turnHead h1 sup{font:460 14px/20px 'dm-sans';letter-spacing:0;vertical-align:super;margin-left:10px;color:var(--soft)}
+.obj .turnHead .locate{display:flex;align-items:center;gap:12px;width:100%;height:48px;margin:12px 0 0;padding:0;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:none;box-shadow:none}
+.obj .turnHead .locate:focus-within{border-color:var(--ink);outline:0}.turnHead .locate svg{color:var(--soft)}.turnHead .locate input{flex:1;min-width:0;height:100%;padding:0;font-size:16px;outline:0}
+.obj .turnHead .facets{display:flex;gap:8px;margin:16px 0 0}
+.obj .turnHead .pickBtn{height:40px;padding:0 16px;border-radius:20px;background:color-mix(in srgb,var(--sheet) 56%,transparent)}
+.turnCard{position:absolute;left:0;bottom:32px;width:clamp(280px,21vw,380px);height:154px;container-type:inline-size}
+.turnCard .by{height:24px;font-size:14px;line-height:24px;color:var(--soft);white-space:nowrap}
+.turnCard h2{height:56px;display:flex;align-items:center;font:400 min(46px,calc(97cqw/var(--ems,8)))/1 newsreader;letter-spacing:-.055em;white-space:nowrap}
+.turnCard .acts{display:flex;gap:8px;margin-top:18px;pointer-events:auto}
+.obj :is(.turnCard,.turnStudy) .xbtn{height:48px;min-height:48px;padding:0 20px;border-radius:24px;font-size:15px}
+.obj .turnCard .acts .xbtn:first-child,.obj .turnStudy .actset .xbtn{width:136px}
+.obj :is(.turnCard,.turnStudy) .xbtn:not(.solid){background:color-mix(in srgb,var(--sheet) 56%,transparent);box-shadow:inset 0 0 0 1px var(--rule);border:0}
+/* the kit's total, beside its table */
+.kitSum{position:absolute;right:var(--g);bottom:32px;flex-direction:column;align-items:flex-end;gap:0;min-height:58px;pointer-events:auto}
+.kitSum strong{font:400 34px/36px newsreader;letter-spacing:-.05em}.kitSum span{font-size:14px;line-height:20px;color:var(--soft)}
+.pieceTip{position:absolute;left:0;top:0;padding:7px 14px 8px;border-radius:18px;background:var(--sheet);box-shadow:0 0 0 1px var(--rule),0 8px 24px #08090c1f;font-size:14px;line-height:20px;font-weight:520;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .14s}.pieceTip[data-on]{opacity:1}
+.pieceTip small{margin-left:8px;font:inherit;font-weight:450;color:var(--soft)}
+#spiral[data-view=skill] .pieceTip{opacity:0}
+/* a skill: the piece on its plinth at the left, everything about it at the right */
+.turnSteps{position:absolute;left:calc(var(--g) - 12px);bottom:32px;display:flex;gap:4px}
+.turnSteps .step{width:48px;height:48px;border-radius:50%;color:var(--ink)}.turnSteps .step:hover{opacity:1;background:var(--rule)}.turnSteps .step:disabled{opacity:.28;background:none}
+.turnSteps svg{transition:translate .28s cubic-bezier(.2,.68,.24,1)}.turnSteps .prev:hover:not(:disabled) svg{translate:-2px 0}.turnSteps .next:hover:not(:disabled) svg{translate:2px 0}
+.obj #pages .wrap:has(.turnStudy){height:auto}.turnStudy{--col:min(500px,37vw)}
+#spiral[data-view=skill] .kitSum{right:calc(var(--g) + min(500px,37vw) + clamp(32px,4vw,72px))}
+.turnStudy article{width:var(--col);margin-left:auto;padding:max(calc(var(--nav) + 76px),calc(50vh - 280px)) 0 72px;pointer-events:auto;container-type:inline-size}
+.obj #pages .turnStudy h1{height:84px;display:flex;align-items:center;margin:0;font:400 min(76px,calc(98cqw/var(--ems)))/1 newsreader;letter-spacing:-.055em;white-space:nowrap}
+.turnStudy .authorship{height:24px;margin:0}
+.turnStudy .intro{min-height:56px;margin:0;font-size:18px;line-height:28px;color:var(--soft);max-width:none}
+.turnStudy .take{margin-top:20px}.obj .turnStudy .cmd{max-width:none;min-height:64px;--r:32px;padding:5px 7px 5px 24px}.obj .turnStudy .cmdCopy{height:48px}
+.obj .turnStudy .cmd+.actset{margin:12px 0 0}.turnStudy .facts{margin-top:32px;border-top:1px solid var(--rule)}.turnStudy .timeline{margin-top:40px}
+/* the words fade as they pass under the header, and the ground behind them is calmer */
+@media(min-aspect-ratio:1.02/1){.obj #pages:has(.turnStudy){-webkit-mask-image:linear-gradient(transparent calc(var(--nav) + 32px),#000 calc(var(--nav) + 72px),#000 calc(100% - 48px),transparent);mask-image:linear-gradient(transparent calc(var(--nav) + 32px),#000 calc(var(--nav) + 72px),#000 calc(100% - 48px),transparent)}
+#spiral:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s;background:linear-gradient(90deg,transparent 46%,#eceef0d4 66%)}.night #spiral:after{background:linear-gradient(90deg,transparent 46%,#17181ad4 66%)}#spiral[data-view=skill]:after{opacity:1}}
+#spiral>:is(.kitSum,.turnSteps,.places,.pieceTip){z-index:1}
+/* your kit: names stand round the table */
+.turnKit h1{position:absolute;left:0;top:calc(var(--nav) + 64px)}.obj #pages .turnKit h1{font-size:clamp(52px,min(6vw,11vh),88px)}
+.turnKit .kitFoot{position:absolute;left:0;right:0;bottom:32px;display:flex;align-items:flex-end;justify-content:space-between;gap:32px}.turnKit .kitFoot>*{pointer-events:auto}
+.turnKit .weighs{display:flex;align-items:baseline;gap:14px}.turnKit .weighs strong{font:400 clamp(60px,min(7vw,13vh),104px)/.86 newsreader;letter-spacing:-.06em}.turnKit .weighs small{font-size:14px;color:var(--soft)}
+.obj .turnKit .cmd{width:min(560px,46vw);--r:32px;padding:5px 7px 5px 24px}.obj .turnKit .cmdCopy{height:48px}
+.places{position:absolute;inset:0;pointer-events:none}
+.places button{position:absolute;left:0;top:0;flex-direction:column;gap:0;min-height:44px;padding:0 6px;font:440 19px/22px newsreader;letter-spacing:-.035em;pointer-events:auto;transition:opacity .2s}
+.places button{max-width:168px;white-space:normal;text-align:center;text-wrap:balance;overflow-wrap:anywhere}.places button:active{scale:none}.places small{font:450 13px/18px 'dm-sans';letter-spacing:0;color:var(--soft)}.places span{display:inline-flex;align-items:center;gap:6px}.places .offer{color:var(--soft)}.places .offer:hover{opacity:1;color:var(--ink)}
+/* light and dark: the sun goes over */
+.obj #header .themeSwitch{width:52px;height:44px;padding:0;border:0;border-radius:12px}.obj .themeThumb{display:none}
+.sunpath{position:absolute;inset:0;overflow:hidden}.sunpath:before{content:'';position:absolute;left:4px;top:12px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);clip-path:inset(0 0 50% 0);opacity:.4}
+.sunpath b{position:absolute;left:26px;top:34px;width:0;height:0;rotate:-58deg;transition:rotate .8s cubic-bezier(.4,0,.2,1)}.sunpath b:after{content:'';position:absolute;left:-7px;top:-28px;width:14px;height:14px;border-radius:50%;background:var(--ink);transition:scale .3s cubic-bezier(.3,1.7,.5,1)}
+.themeSwitch[data-checked] .sunpath b{rotate:58deg}.themeSwitch:hover .sunpath b:after{scale:1.2}
+.obj #header .themeSwitch:hover{opacity:1}
+/* home: the arrows are only arrows */
+.obj .navcircle{border:0}
+.obj #header .smalllib[aria-current]:after{background:var(--ink)}
+@media(max-height:700px) and (min-aspect-ratio:1.02/1){
+.turnHead,.turnKit h1{top:calc(var(--nav) + 48px)}.obj .turnHead .locate{height:44px;margin-top:4px}.obj .turnHead .facets{margin-top:12px}.turnCard,.kitSum,.turnSteps,.turnKit .kitFoot{bottom:20px}
+.turnCard{height:138px}.turnCard h2{height:48px}.turnCard .acts{margin-top:14px}.obj #pages .turnStudy h1{height:68px;font-size:min(60px,calc(98cqw/var(--ems)))}
+}
+@media(max-height:480px) and (min-aspect-ratio:1.02/1){
+.obj #pages .turnHead h1,.obj #pages .turnKit h1{font-size:34px;line-height:36px}.turnHead,.turnKit h1{top:calc(var(--nav) + 36px)}.turnHead{width:280px}.obj .turnHead .locate{height:40px;margin:0}.obj .turnHead .facets{margin-top:8px}.obj .turnHead .pickBtn{height:36px}
+.turnCard{height:112px;bottom:10px}.turnCard .by{height:20px;line-height:20px}.turnCard h2{height:38px;font-size:min(30px,calc(97cqw/var(--ems,8)))}.turnCard .acts{margin-top:10px}.obj .turnCard .xbtn{height:44px;min-height:44px}.kitSum,.turnSteps,.turnKit .kitFoot{bottom:10px}.turnKit .weighs strong{font-size:44px}
+.turnStudy article{padding-top:calc(var(--nav) + 44px)}.obj #pages .turnStudy h1{height:44px;font-size:min(40px,calc(98cqw/var(--ems)))}.turnStudy .intro{font-size:15px;line-height:20px;min-height:40px}.turnStudy .take{margin-top:10px}.places button{font-size:13px;line-height:15px;min-height:34px;max-width:96px}.places small{display:none}
+}
+/* taller than wide: words above, the ramp in the middle, the piece at the front below */
+@media(max-aspect-ratio:1.02/1){
+.ramp{inset:240px 16px 190px}
+.turnHead{right:0;width:auto;top:calc(var(--nav) + 56px);display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 16px}
+.turnHead .locate{grid-column:1/-1;grid-row:2}.obj .turnHead .facets{margin:0}.obj #pages .turnHead h1,.obj #pages .turnKit h1{font-size:clamp(44px,8vw,72px);line-height:1}
+.turnCard{right:0;width:auto;bottom:24px}.turnCard .acts{margin-top:16px}
+.kitSum{bottom:126px}
+.obj #pages .turnStudy article{width:100%;padding:52vh 0 32px}
+.obj #pages:has(.turnStudy){-webkit-mask-image:linear-gradient(transparent calc(var(--nav) + 32px),#000 calc(var(--nav) + 64px));mask-image:linear-gradient(transparent calc(var(--nav) + 32px),#000 calc(var(--nav) + 64px))}
+.turnSteps{left:0;right:0;top:calc(var(--nav) + 40px);bottom:auto;height:calc(52vh - var(--nav) - 64px);align-items:center;justify-content:space-between;padding:0 calc(var(--g) - 12px);pointer-events:none}.turnSteps button{pointer-events:auto}
+#spiral[data-view=skill] .kitSum{display:none}
+.turnKit h1{top:calc(var(--nav) + 56px)}.turnKit .weighs{justify-content:flex-start}.turnKit .kitFoot{flex-direction:column;align-items:stretch;gap:16px;bottom:20px}.obj .turnKit .cmd{width:100%}
+}
+@media(max-width:760px){
+.obj #pages .turnHead h1,.obj #pages .turnKit h1{font-size:44px}.turnHead,.turnKit h1{top:calc(var(--nav) + 48px)}.turnHead h1 sup{display:none}
+.obj .turnHead .pickBtn{height:40px;padding:0 13px;gap:6px;font-size:14px}.turnHead .pickBtn small{display:none}.obj .turnHead .locate{height:46px;margin-top:8px}
+.turnCard{height:142px;bottom:18px}.turnCard h2{height:48px;font-size:min(38px,calc(97cqw/var(--ems,8)))}.turnCard .acts{margin-top:14px}.obj .turnCard .acts .xbtn{flex:1;width:auto}
+.kitSum{bottom:98px}#spiral[data-view=home] .kitSum{bottom:20px}.kitSum strong{font-size:28px;line-height:30px}.turnCard .by{max-width:calc(100% - 84px);overflow:hidden;text-overflow:ellipsis}.turnCard h2{width:calc(100% - 84px);container-type:normal;font-size:min(38px,calc(74cqw/var(--ems,8)))}
+.obj #pages .turnStudy h1{height:52px;font-size:min(46px,calc(98cqw/var(--ems)))}.turnStudy .intro{font-size:15px;line-height:24px;min-height:48px}.turnStudy .take{margin-top:12px}
+.obj .turnStudy .actset .xbtn{width:100%}.turnStudy .cmd code{white-space:nowrap;overflow-x:auto;scrollbar-width:none}.obj .turnStudy .cmd{min-height:56px}.obj .turnStudy .cmdCopy{height:44px}
+.places{inset:auto var(--g) 178px;display:grid;grid-template-columns:1fr 1fr;gap:0 20px;pointer-events:auto}.places button{position:static;max-width:none;text-align:left;transform:none!important;align-items:flex-start;justify-content:center;min-height:56px;padding:0;border-top:1px solid var(--rule);font-size:18px}
+.turnKit .weighs strong{font-size:56px}
+.obj #header .themeSwitch{width:52px!important;margin-left:4px}
+}
+@media(prefers-reduced-motion:reduce){.stand,.air,.sunpath b,#spiral:after{transition:none!important}}

@@ -53,10 +53,7 @@
     "favicon/apple-touch-icon.png": "180 × 180 px opaque home-screen tile for Apple devices.",
     "favicon/icon-192.png": "192 × 192 px web app icon for general use.",
     "favicon/icon-512.png": "512 × 512 px web app icon for general use.",
-    "favicon/icon-maskable-512.png": "512 × 512 px maskable web app icon with the symbol inside the central safe circle.",
-    "og/og-default.png": "Ready-to-publish 1200 × 630 px library share image.",
-    "og/og-default.svg": "Vector source for the generic 1200 × 630 px share image, including the outlined tagline.",
-    "og/og-skill.svg": "Editable 1200 × 630 px skill card with a name, maker and square object. Export as PNG for sharing."
+    "favicon/icon-maskable-512.png": "512 × 512 px maskable web app icon with the symbol inside the central safe circle."
   },
   "domain": "loadout.shreerajnarwade.com",
   "creator": "Shreeraj Narwade",

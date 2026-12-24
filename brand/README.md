@@ -122,53 +122,16 @@ The launcher tiles are opaque, with square edges for the device to mask. The mas
 
 ## Share images
 
+The website makes these itself on every build, with [`ops/build-og.mjs`](../ops/build-og.mjs), so a new entry gets its card without anyone drawing one.
+
 | File | Use |
 | --- | --- |
-| [`og/og-default.png`](og/og-default.png) | Ready-to-publish 1200 × 630 px library share image. |
-| [`og/og-default.svg`](og/og-default.svg) | Vector source for the generic 1200 × 630 px share image, including the outlined tagline. |
-| [`og/og-skill.svg`](og/og-skill.svg) | Editable 1200 × 630 px skill card with a name, maker and square object. Export as PNG for sharing. |
+| `public/og/default.jpg` | 1200 × 630 px. The entrance: four worlds, the logo and the tagline. Used by every page without its own card. |
+| `public/og/skills/<id>.jpg` | 1200 × 630 px. The same four panels holding that skill's own seal, form, flower and weight, with its name and maker. |
 
-The generic card keeps the complete identity inside the centre square for narrower previews. The skill layout reserves the left side for type and the right side for a single object. The swatch book is an example to replace.
+A name stays on one line. It starts at 128 px and gets smaller only when it would not fit. The cards are JPEG files under 300 KB, because some chat apps skip heavier previews.
 
-### Making a skill card
-
-1. Duplicate the template. Edit the layer **01 | Skill name** or replace the text in `#skill-name`. Keep the right edge of the text left of x = 618.
-2. Edit **02 | Maker** at `#maker`. Enter only the name. The word “by” stays in the parent line.
-3. Replace the swatch book in **03 | Object image**. Use a square transparent PNG or WebP with enough contrast on near-black. The 480 × 480 px image box begins at (651, 75). The image scales proportionally and remains centred.
-4. In code, set the `xlink:href` of `#object-image` to a complete `data:image/png;base64,...` or `data:image/webp;base64,...` URI. Embedding the image keeps the file portable. Escape XML characters in names or use `textContent`.
-5. Export the full artboard at **1200 × 630 px** as an opaque PNG. Use that PNG as the skill page’s share image.
-
-Long names need manual line breaks. For two lines, use 72 px type with −3 px tracking and baselines at 250 and 328. Keep the maker on its existing baseline. If either line is still wider than 550 px, reduce its type size. SVG text does not wrap automatically.
-
-```xml
-<text id="skill-name" x="66" y="250" font-family="DM Sans, sans-serif"
-      font-weight="700" font-size="72" letter-spacing="-3">
-  <tspan x="66" y="250">Interface</tspan>
-  <tspan x="66" y="328">Review</tspan>
-</text>
-```
-
-### Preparing WebP for an editor
-
-WebP support depends on the SVG renderer. The Inkscape build used to check this kit displayed embedded PNGs but could not decode embedded WebP. For a portable copy, first convert the WebP to a transparent PNG. You can also run this optional Python 3 example with Pillow from the extracted folder. It accepts either format, preserves alpha and inserts the image into a new SVG. Change the input filename to match your object.
-
-```python
-from base64 import b64encode
-from io import BytesIO
-from pathlib import Path
-from PIL import Image
-import re
-
-source = Path("object.webp")
-template = Path("og/og-skill.svg").read_text(encoding="utf-8")
-png = BytesIO()
-with Image.open(source) as image:
-    image.convert("RGBA").save(png, format="PNG")
-uri = "data:image/png;base64," + b64encode(png.getvalue()).decode("ascii")
-result = re.sub(r'xlink:href="[^"]+"', 'xlink:href="' + uri + '"', template, count=1)
-with Path("skill-with-object.svg").open("x", encoding="utf-8") as output:
-    output.write(result)
-```
+`fonts/share-serif.ttf` and `fonts/share-sans.ttf` are single weights cut from Newsreader and DM Sans, renamed, for this script only. Both fonts are under the SIL Open Font License 1.1.
 
 ## Lettering and font licences
 

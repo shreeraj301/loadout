@@ -6,7 +6,7 @@ import {Menu} from '@base-ui/react/menu'
 import {Switch} from '@base-ui/react/switch'
 import {SiteProvider,useSite} from './store'
 import {Btn} from './ui'
-import {WORLDS,BODY,ROUTE_LABEL} from './model'
+import {BAR,BAR_ENTRANCE,WORLDS,BODY,ROUTE_LABEL} from './model'
 import type {Snapshot} from '../catalog'
 import {EmbossHome,KitDock} from './worlds/Emboss'
 import {Library} from './pages/Library'
@@ -60,10 +60,11 @@ function WorldMenu({open,setOpen}:{open:boolean,setOpen:(b:boolean)=>void}){
 }
 
 function Chrome({children}:{children:ReactNode}){
- const s=useSite(),{mode,night,still,route,current,m,pane,notice}=s
+ const s=useSite(),{mode,night,still,route,current,m,pane,notice,choosing}=s
  const [switching,setSwitching]=useStateBool(),tilt=useTilt()
  useSwing(mode===3)
  // body classes drive the world's whole look, as before
+ useEffect(()=>{document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content=choosing?BAR_ENTRANCE:BAR[mode][night?1:0]},[mode,night,choosing])
  useEffect(()=>{document.body.className=BODY[mode]+(night?' night':'')+(still?' frozen':'')+(route!=='home'?' sub':'')},[mode,night,still,route])
  useEffect(()=>{document.title=route==='home'?'Loadout':(route==='skill'?m.names[current]:ROUTE_LABEL[route]||'Not found')+' / Loadout'},[route,current,m])
  // page entrance, as before: a short rise when the page changes

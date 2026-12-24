@@ -13,7 +13,7 @@ art/*.png
 
 src/site/snapshot.generated.json
 src/site/forms.generated.js
-public/og/skills/
+public/og/
 public/objects/porcelain.bin
 src/site/plants.generated.js
 public/objects/pond/

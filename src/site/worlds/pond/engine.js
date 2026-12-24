@@ -74,7 +74,8 @@ export function createPond(host,{ids,flowers,on}){
  // pictures are unpacked off the main thread, and at most one goes to the graphics card per frame
  const made=[];let left=ids.length
  const fetchTo=async(k,url,big)=>{try{const r=await fetch(url);if(!r.ok)throw 0;const i=await createImageBitmap(await r.blob(),{premultiplyAlpha:'premultiply',colorSpaceConversion:'none',imageOrientation:'flipY'});if(dead){i.close();return}made.push([k,i,big]);wake()}catch{if(!big)left--}}
- const take=()=>{const q=made.shift();if(!q)return;const [k,i,big]=q,f=F[k],t=new T.Texture(i);t.flipY=false;t.premultiplyAlpha=false;t.colorSpace=T.NoColorSpace;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true;gl.initTexture(t)
+ // a full-size picture waits until nothing is travelling, so it never costs a moving frame
+ const take=all=>{const busy=!all&&shown&&(turn.move||F.some(f=>f.trip)),n=made.findIndex(q=>!q[2]||!busy);if(n<0)return;const [k,i,big]=made.splice(n,1)[0],f=F[k],t=new T.Texture(i);t.flipY=false;t.premultiplyAlpha=false;t.colorSpace=T.NoColorSpace;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true;gl.initTexture(t)
   const w=i.width;i.close();if(big){f.big?.dispose();f.big=t}else{f.tex=t;left--}const u=f.m.material.uniforms;u.map.value=t;u.lod.value=w;if(!big){f.shade.material.uniforms.map.value=t;f.shade.material.uniforms.lod.value=w}}
  const kept=[]
  const sharp=k=>{const f=F[k];if(!f||f.ask)return;f.ask=1;fetchTo(k,flowers[k],true);kept.push(k)
@@ -146,7 +147,7 @@ export function createPond(host,{ids,flowers,on}){
    f.shade.position.copy(f.m.position);f.shade.position.x+=z*.5*f.s;f.shade.position.y-=z*f.s;f.shade.rotation.z=f.r;f.shade.scale.copy(f.m.scale).multiplyScalar(1.02);f.shade.renderOrder=loose?-20:f.m.renderOrder-.5
    s.blur.value=.018+z*.12+f.b;s.fade.value=show*mix(.34,.72,U.night.value)*(1-m.fog.value*.6)
   }
-  const k=list[Math.round(cl(turn.goal??turn.u,0,turn.end()))]??-1;if((st.over<0||st.view!=='library')&&k!==hot){hot=k;on.hot(k);clearTimeout(api.s);api.s=setTimeout(()=>sharp(hot),160)}
+  const k=list[Math.round(cl(turn.goal??turn.u,0,turn.end()))]??-1;if((st.over<0||st.view!=='library')&&k!==hot){hot=k;on.hot(k);if(st.view==='library'){clearTimeout(api.s);api.s=setTimeout(()=>sharp(hot),160)}}
   return any||!st.calm
  }
  function draw(dt){if(!st.calm)ripple(dt);water.material.uniforms.t.value=a.texture;gl.info.reset();gl.render(scene,cam)}
@@ -209,7 +210,7 @@ export function createPond(host,{ids,flowers,on}){
    const before=new Map(F.filter(f=>f.at==='kit').map(f=>[f,st.kit.indexOf(f.k)]));st.kit=ks.slice();settle(now_)
    // when one is taken out the others move up to close the gap
    if(!now_&&!st.calm)for(const [f,i] of before)if(f.at==='kit'&&!f.trip&&st.kit.indexOf(f.k)!==i)f.want={ms:700,lift:0};wake()},
-  show(view,j,now_){const was=st.view,first=now_||was==='home';st.view=view;st.scroll=0;point(-1);el.style.cursor='';if(view==='skill'){st.cur=j;const i=list.indexOf(j);if(i>=0)first?turn.jump(i):turn.to(i);sharp(j)}
+  show(view,j,now_){const was=st.view,first=now_||was==='home';st.view=view;st.scroll=0;point(-1);el.style.cursor='';if(view==='skill'){st.cur=j;const i=list.indexOf(j);if(i>=0)first?turn.jump(i):turn.to(i);sharp(j);clearTimeout(api.s);api.s=setTimeout(()=>{sharp(list[i+1]);sharp(list[i-1])},700)}
    if(view==='kit'&&!small)st.kit.forEach(sharp);settle(first);if(first){fresh=true;C.open=+(view==='skill');C.kit=+(view==='kit');C.vel={};U.night.value=st.night;tone()}dirty=true;wake()},
   go(k){const i=list.indexOf(k);if(i>=0){turn.to(i);point(-1);wake()}},
   step(v){turn.to(cl(Math.round(turn.goal??turn.u)+v,0,turn.end()));point(-1);wake()},
@@ -227,7 +228,7 @@ export function createPond(host,{ids,flowers,on}){
   seat(i){const q=seat(i),[x,y,r]=rim(),c=Math.cos(q.n),s=-Math.sin(q.n);return {at:project(q.x,q.y,q.z),out:[x+c*(r+18),y+s*(r+18)],dir:[c,s]}},
   state:()=>({u:turn.u,v:turn.v,goal:turn.goal,view:st.view,hot,ready:F.filter(f=>f.tex).length,ratio,ms:api.ms,asleep:!raf,calls:gl.info.render.calls}),
   // for the review scripts: run frames by hand
-  run(n,dt=1/60){cancelAnimationFrame(raf);raf=1;while(made.length)take();for(let i=0;i<n;i++)tick(dt);draw(dt);on.frame()},
+  run(n,dt=1/60){cancelAnimationFrame(raf);raf=1;while(made.length)take(1);for(let i=0;i<n;i++)tick(dt);draw(dt);on.frame()},
   destroy(){dead=true;cancelAnimationFrame(raf);clearTimeout(api.t);clearTimeout(api.s);off.forEach(f=>f());made.forEach(q=>q[1].close());scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});F.forEach(f=>{f.tex?.dispose();f.big?.dispose()});[a,b,sim,scene.environment].forEach(x=>x.dispose());gl.dispose();gl.forceContextLoss();el.remove()},
  }
  // the first ones you see come first

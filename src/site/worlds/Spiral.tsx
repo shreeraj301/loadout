@@ -66,13 +66,13 @@ export function Spiral(){
  return <div id="spiral" data-view={view} data-lit={lit||undefined}>
   <div className="air"/><div className="air dark"/>
   <div className="stand" ref={host} aria-hidden="true"/>
-  {view==='library'&&<div className="ramp" role="listbox" tabIndex={0} aria-label="Skills on the spiral. Arrow keys turn it, Enter opens." aria-activedescendant={sp.hot>=0?'on-ramp-'+sp.hot:undefined}
+  {view==='library'&&!sp.failed&&<div className="ramp" role="listbox" tabIndex={0} aria-label="Skills on the spiral. Arrow keys turn it, Enter opens." aria-activedescendant={sp.hot>=0?'on-ramp-'+sp.hot:undefined}
    onKeyDown={e=>{const by={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1,PageDown:11,PageUp:-11}[e.key];if(by){e.preventDefault();e.stopPropagation();e.nativeEvent.stopImmediatePropagation();api?.step(by)}else if(e.key==='Home'||e.key==='End'){e.preventDefault();api?.end(e.key==='Home'?-1:1)}else if(e.key==='Enter'&&sp.hot>=0)skill(sp.hot)}}>
    {list.map(j=><div role="option" id={'on-ramp-'+j} key={j} aria-selected={j===sp.hot} onClick={()=>skill(j)}>{m.names[j]}, {m.rows[j].maker}</div>)}</div>}
-  {view==='kit'&&<div className="places" ref={tags}>{kit.map((j,i)=><button type="button" key={j} data-i={i} aria-label={'Open '+m.names[j]} onClick={()=>skill(j)}><span>{m.names[j]}</span><small><Num v={m.tokens[j]} k/> tokens</small></button>)}
+  {view==='kit'&&!sp.failed&&<div className="places" ref={tags}>{kit.map((j,i)=><button type="button" key={j} data-i={i} aria-label={'Open '+m.names[j]} onClick={()=>skill(j)}><span>{m.names[j]}</span><small><Num v={m.tokens[j]} k/> tokens</small></button>)}
    {kit.length<6&&next>=0&&<button type="button" key="add" className="offer" data-i={kit.length} aria-label={'Add '+m.names[next]} onClick={()=>toggle(next)}><span><Glyph name="add" size={14}/>{m.names[next]}</span></button>}</div>}
   <div className="pieceTip" ref={tip} data-on={sp.over>=0||undefined}>{sp.over>=0&&<>{m.names[sp.over]}{kit.includes(sp.over)&&view!=='skill'&&<small>Click to put back</small>}</>}</div>
-  {view!=='kit'&&<button type="button" className="kitSum" aria-label="Your kit" onClick={()=>visit('kit')}><strong><Num v={m.cost(kit)} k/></strong><span>Your kit</span></button>}
+  {view!=='kit'&&!(sp.failed&&view!=='home')&&<button type="button" className="kitSum" aria-label="Your kit" onClick={()=>visit('kit')}><strong><Num v={m.cost(kit)} k/></strong><span>Your kit</span></button>}
   {view==='skill'&&<div className="turnSteps"><Btn label="Previous" className="step prev" disabled={prev<0} onClick={()=>visit('skill',prev,true)}><Glyph name="left" size={24}/></Btn><Btn label="Next" className="step next" disabled={after<0} onClick={()=>visit('skill',after,true)}><Glyph name="right" size={24}/></Btn></div>}
  </div>
 }

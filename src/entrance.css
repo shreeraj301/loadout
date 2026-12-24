@@ -680,3 +680,6 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .obj #header .themeSwitch{width:52px!important;margin-left:4px}
 }
 @media(prefers-reduced-motion:reduce){.stand,.air,.sunpath b,#spiral:after{transition:none!important}}
+/* without WebGL: the pictures on an ordinary grid */
+.obj #pages .exhibit{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:40px 24px;height:auto;padding-bottom:48px}
+.obj #pages .exhibit .plinth{width:auto;min-width:0;margin:0}.obj #pages .exhibit .openSkill{width:100%}.obj #pages .exhibit .sculpt{height:132px}.obj #pages .exhibit strong{display:grid;place-items:center;height:44px;font-size:18px;line-height:22px;white-space:normal;overflow-wrap:anywhere;text-align:center}.obj #pages .exhibit .pedestal{height:auto;margin-top:12px;background:none;box-shadow:none}.obj #pages .exhibit .pedestal:is(:before,:after){display:none}

@@ -332,7 +332,7 @@ body .smalllib{display:none}
 .fieldfigure .held{opacity:1;pointer-events:auto}
 .fieldfigure .pic{position:absolute;width:110%;height:100%;object-fit:contain;transform:scale(.92) rotate(8deg);transition:transform 1s cubic-bezier(.17,.7,.2,1);mask-image:linear-gradient(black 78%,transparent 99%)}
 .fieldfigure .held .pic{transform:none}
-.fieldfigure button span{position:absolute;bottom:16px;right:24px;font:400 20px/24px italic;letter-spacing:-.02em}
+.fieldfigure button span{position:absolute;bottom:16px;left:24px;font:400 20px/24px italic;letter-spacing:-.02em}
 .botany .directory .common{justify-content:flex-start;margin-top:24px}
 .bal.sub{background:radial-gradient(ellipse 57% 74% at 47% 48%,#fff,#e6e6e7)}
 .bal.night.sub{background:radial-gradient(ellipse 57% 74% at 47% 48%,#353536,#121213);--soft:#c1c2c5}

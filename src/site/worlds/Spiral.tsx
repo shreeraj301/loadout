@@ -11,6 +11,8 @@ import {nameWidth} from '../model'
 import {useChoices} from '../pages/Library'
 import {LOOP,beside,spiral,tell,useSpiral,type Api} from './spiral/bridge'
 
+// everything with its own colour, in pieces small enough to change one by one
+const TEXT='#header .brand,#header .switchWorld,#header .themeSwitch,.turnHead h1,.turnHead .locate,.pickBtn,.turnCard .by,.turnCard h2,.turnCard .xbtn,.kitSum,.turnStudy .authorship,.turnStudy h1,.turnStudy .intro,.turnStudy .cmd,.turnStudy .xbtn,.turnStudy .facts,.turnStudy .kv,.turnStudy .timeline>*,.turnKit h1,.turnKit .weighs,.turnKit .cmd,.setting,.hole,.turnSteps .step'
 // A name beside the ring: its box is slid out along its flower's direction until its nearest point is the same distance
 // from the ring as every other name's.
 const around=(b:HTMLElement,[x,y]:number[],[c,s]:number[],far:number)=>{const w=b.offsetWidth/2-6,h=b.offsetHeight/2-3;let a=far,z=far+w+h
@@ -50,7 +52,17 @@ export function Spiral(){
  const {api}=sp
  useEffect(()=>{tell({list,loop:pond&&list.length>=LOOP})},[list.join()])
  useEffect(()=>{api?.calm(still||matchMedia('(prefers-reduced-motion: reduce)').matches)},[api,still])
- useEffect(()=>{api?.night(night)},[api,night])
+ // Herbarium: night spreads over the water from the switch, and every piece of text changes as the edge passes it. This
+ // runs just before the page itself turns, so whatever the edge has not reached yet is held in the old light.
+ const was=useRef(night),held=useRef<[HTMLElement,number][]>([]),drop=()=>{held.current.forEach(([e])=>delete e.dataset.tone);held.current=[]}
+ const pass=()=>{if(!held.current.length)return;const R=spiral.api?.spread?.();if(R==null){drop();return}for(const [e,d] of held.current){const t=R>d?'night':'day';if(e.dataset.tone!==t)e.dataset.tone=t}}
+ useEffect(()=>{if(!api)return
+  const b=document.querySelector('.themeSwitch svg')?.getBoundingClientRect(),turned=was.current!==night;was.current=night
+  if(!pond||!turned||!b||still||matchMedia('(prefers-reduced-motion: reduce)').matches){api.night(night);return}
+  const x=b.x+b.width/2,y=b.y+b.height/2;drop()
+  held.current=[...document.querySelectorAll<HTMLElement>(TEXT)].map(e=>{const g=document.createRange();g.selectNodeContents(e);const r=g.getBoundingClientRect();return [e,Math.hypot(r.x+r.width/2-x,r.y+r.height/2-y)]})
+  api.night(night,[x,y]);pass()},[api,night])
+ useEffect(()=>drop,[])
  useEffect(()=>{if(!api)return;api.order(list,top&&view==='library');api.kit(kit);api.show(view,current)},[api,view,current,list.join()])
  useEffect(()=>{api?.kit(kit)},[api,kit])
  // taller than wide: the picture thins out behind the words above and below it
@@ -66,6 +78,7 @@ export function Spiral(){
  useEffect(()=>{if(view==='home')return;const t=setTimeout(()=>{if(view!=='kit')router.prefetch('/kit');if(view!=='library')router.prefetch('/library');for(const j of view==='skill'?[beside(current,-1),beside(current,1)]:view==='kit'?kit:[sp.over,sp.hot])if(j>=0)router.prefetch('/skills/'+m.names[j])},180);return ()=>clearTimeout(t)},[view,current,sp.hot,sp.over,kit])
  // names stay on their pieces: placed straight from the drawing, not through React
  const follow=()=>{const a=spiral.api,w=host.current?.clientWidth??0;if(!a)return
+  pass()
   if(spiral.over>=0&&tip.current){const t=a.where(spiral.over).top,h=tip.current.offsetWidth/2+12;tip.current.style.transform=`translate(${Math.max(h,Math.min(w-h,t[0]))}px,${t[1]-12}px) translate(-50%,-100%)`}
   if(tags.current)for(const b of tags.current.children as unknown as HTMLElement[]){const q=a.seat(Number(b.dataset.i));if(b.className==='hole'){b.style.transform=`translate(${q.at![0]}px,${q.at![1]}px) translate(-50%,-50%)`;continue}const p=q.back?q.top!:q.out;b.style.transform=q.dir?around(b,q.at0!,q.dir,q.far!):q.back?`translate(${p[0]}px,${p[1]-10}px) translate(-50%,-100%)`:`translate(${p[0]}px,${p[1]}px) translateX(-50%)`}}
  useEdge(follow)

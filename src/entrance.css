@@ -720,23 +720,19 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .botany .turnStudy article{margin-left:0}
 .botany #spiral[data-view=skill] .kitSum{right:auto;left:calc(var(--g) + min(500px,37vw) + clamp(28px,3vw,56px));align-items:flex-start}
 .botany .turnSteps{left:auto;right:calc(var(--g) - 14px);bottom:calc(var(--low) - 1px);gap:16px}.botany .turnSteps .step{align-items:flex-end}
-.botany #spiral:after{background:linear-gradient(90deg,#d7dade 26%,transparent 50%)}.botany.night #spiral:after{background:linear-gradient(90deg,#0f1011 26%,transparent 50%)}.botany #spiral[data-view=skill]:after{opacity:.62}
+.botany #spiral:after{display:none}
 }
 .botany .turnSteps .step{width:auto;height:48px;padding:0 6px;gap:6px;border-radius:0;font:400 19px/24px italic;letter-spacing:-.01em}.botany .turnSteps .step:hover{background:none}
-/* light and dark: a flower that is open by day and shut at night */
-.botany #header .themeSwitch{width:44px;height:44px;min-width:44px;padding:0;border:0;border-radius:0;justify-content:center;margin:0 -8px}.botany #header .themeSwitch:hover{opacity:1}.botany .themeThumb{display:none}
-.bud{display:block;width:32px;height:32px}.botany #header .themeSwitch .bud svg{position:static;width:32px;height:32px;opacity:1;rotate:0deg;scale:1;color:var(--ink);transition:translate .8s cubic-bezier(.3,1.3,.5,1);overflow:visible}
-.botany #header .themeSwitch[data-checked] .bud svg{opacity:1;rotate:0deg;scale:1;translate:4px 9.5px}
-.bud path{transition:transform .8s cubic-bezier(.3,1.3,.5,1)}.bud circle{fill:currentColor;stroke:none;transition:scale .5s}
-[data-checked] .bud path{transform:scale(.92,1.32)}[data-checked] .bud g:nth-child(2) path{transform:rotate(-47deg) scale(.72,1.2)}[data-checked] .bud g:nth-child(5) path{transform:rotate(47deg) scale(.72,1.2)}[data-checked] .bud g:nth-child(3) path{transform:rotate(-120deg) scale(0)}[data-checked] .bud g:nth-child(4) path{transform:rotate(120deg) scale(0)}[data-checked] .bud circle{scale:0}
-@media(hover:hover){.themeSwitch:not([data-checked]):hover .bud path{transform:scale(.86,.94)}
-.themeSwitch[data-checked]:hover .bud g:nth-child(2) path{transform:rotate(-30deg) scale(.8,1.14)}.themeSwitch[data-checked]:hover .bud g:nth-child(5) path{transform:rotate(30deg) scale(.8,1.14)}}
-@media(prefers-reduced-motion:reduce){.bud *,.botany #header .themeSwitch .bud svg{transition:none!important}}.frozen .bud *{transition:none!important}
+/* light and dark: the moon comes up out of the pond */
+.botany #header .themeSwitch{width:44px;height:44px;min-width:44px;padding:0;border:0;border-radius:0;justify-content:center;margin:0 -11px}.botany #header .themeSwitch:hover{opacity:1}.botany .themeThumb{display:none}
+.botany #header .themeSwitch svg.moonrise{position:static;flex:none;width:26px;height:26px;opacity:1!important;rotate:0deg!important;scale:1!important;color:inherit;overflow:visible;transition:none}
+/* while night spreads, each piece of text keeps the light it is standing in */
+[data-tone=night]{--back:#111211;--ink:#f0f0ed;--soft:#afb0ad;--rule:#ffffff25;--sheet:#191a1c}[data-tone=day]{--back:#ebedee;--ink:#151619;--soft:#52565d;--rule:#0002;--sheet:#fff}:where([data-tone]),button:where([data-tone]){color:var(--ink)}[data-tone],[data-tone] *{transition:none!important}
 @media(max-aspect-ratio:1.02/1){
 .botany .cmd{height:58px;gap:8px;padding:0 4px 0 16px}
 .botany .turnSteps .step i{display:none}
 }
 @media(max-width:760px){
-.botany #header .themeSwitch{width:44px!important;margin:0 5px 0 0}
+.botany #header .themeSwitch{width:44px!important;margin:0}
 .botany .turnStudy .intro{font-size:min(17.4px,4.46vw);line-height:25px;min-height:50px}
 }

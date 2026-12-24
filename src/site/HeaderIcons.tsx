@@ -70,5 +70,26 @@ export function SkyIcon({sun,still,size=22}:{sun:boolean,still:boolean,size?:num
  return <svg ref={svg} className="sky" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
   <path d={disc(first[0],first[1])}/>{[1,2,3,4,5,6,7,8].map(i=><path key={i} d={ray(i,first[2])} style={{opacity:first[2]}}/>)}</svg>
 }
-// Herbarium: a flower that is open by day and shut at night. Pointing at it starts it on its way. The movement is in CSS.
-export const Bud=()=><i className="bud"><svg viewBox="-14 -14 28 28" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">{[0,1,2,3,4].map(i=><g key={i} transform={`rotate(${i*72})`}><path d="M0 0C-5.4-3.4-5-10.6 0-12.4C5-10.6 5.4-3.4 0 0Z"/></g>)}<circle r="1.9"/></svg></i>
+// Herbarium: the sun goes down into the pond and the moon comes up out of it. The lines below are its reflection, and they
+// ripple while it moves or while you point at it.
+const lit=(cy:number,b:number)=>{const c=12,r=4.6,q=r*.84,d=r*.58;if(!b)return `M${c-r} ${cy.toFixed(2)}a${r} ${r} 0 1 1 ${2*r} 0a${r} ${r} 0 1 1 ${-2*r} 0`
+ const a=(d*d+r*r-q*q)/(2*d),h=Math.sqrt(r*r-a*a),x=c+.72*a,y=cy-.69*a,f=(v:number)=>v.toFixed(2)
+ return `M${f(x+.69*h)} ${f(y+.72*h)}A${r} ${r} 0 ${a>0?1:0} 1 ${f(x-.69*h)} ${f(y-.72*h)}A${f(q)} ${f(q)} 0 ${d-a>0?0:1} 0 ${f(x+.69*h)} ${f(y+.72*h)}Z`}
+const ripple=(i:number,go:number,t:number)=>{const w=[9.4,5.4,2.4][i]*(1+Math.sin(t*5+i*2)*.12*go),y=14.6+i*3.3;if(go<.004)return `M${12-w} ${y}H${12+w}`
+ let d='';for(let k=0;k<=14;k++){const x=12-w+w*k/7;d+=(k?'L':'M')+x.toFixed(2)+' '+(y+Math.sin(x*.75+t*7+i*1.7)*go*.75).toFixed(2)}return d}
+const between=(a:number,b:number,x:number)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
+export function Moonrise({night,still}:{night:boolean,still:boolean}){
+ const svg=useRef<SVGSVGElement>(null),first=useRef(night).current,live=useRef(still);live.current=still
+ const rig=useRef({p:spring(+first,52,.86),h:spring(0,190,.62),t:0,raf:0,last:0}).current
+ const draw=()=>{const [sun,moon,...lines]=svg.current?.querySelectorAll('path')??[],{p,h,t}=rig,go=Math.min(1,Math.abs(p.v)*.22+Math.max(0,h.at)*.5);if(!sun)return
+  sun.setAttribute('d',lit(8+between(0,.52,p.at)*12+h.at*(1-p.at)*1.6,0));moon.setAttribute('d',lit(8+(1-between(.48,1,p.at))*12-h.at*p.at*1.2,1));lines.forEach((l,i)=>l.setAttribute('d',ripple(i,go,t)))}
+ const step=(n:number)=>{let left=Math.min(.05,(n-rig.last)/1000);rig.last=n;rig.t+=left;const both=[rig.p,rig.h]
+  for(;left>0;left-=.004){const d=Math.min(left,.004);for(const s of both){s.v+=((s.go-s.at)*s.k-s.v*2*s.z*Math.sqrt(s.k))*d;s.at+=s.v*d}}
+  const busy=rig.h.go>0||both.some(s=>Math.abs(s.go-s.at)>.001||Math.abs(s.v)>.01);if(!busy)both.forEach(s=>{s.at=s.go;s.v=0});draw();rig.raf=busy?requestAnimationFrame(step):0}
+ const go=()=>{if(live.current||matchMedia('(prefers-reduced-motion:reduce)').matches){rig.h.go=0;for(const s of [rig.p,rig.h]){s.at=s.go;s.v=0}draw();return}if(!rig.raf){rig.last=performance.now();rig.raf=requestAnimationFrame(step)}}
+ useHover(svg,on=>{rig.h.go=+on;go()})
+ useEffect(()=>{if(rig.p.go!==+night){rig.p.go=+night;go()}},[night])
+ useEffect(()=>()=>{cancelAnimationFrame(rig.raf);rig.raf=0},[])
+ return <svg ref={svg} className="moonrise" width={26} height={26} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <clipPath id="waterline"><rect x="-4" y="-8" width="32" height="21.4"/></clipPath><g clipPath="url(#waterline)" fill="currentColor"><path d={lit(first?20:8,0)}/><path d={lit(first?8:20,1)}/></g>{[0,1,2].map(i=><path key={i} d={ripple(i,0,0)}/>)}</svg>
+}

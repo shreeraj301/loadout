@@ -16,7 +16,7 @@ import {Panes} from './Panes'
 import {Gate} from './Gate'
 import {Logo} from './Logo'
 import {Swatches} from './Swatches'
-import {Bud,LibraryIcon,SkyIcon} from './HeaderIcons'
+import {LibraryIcon,Moonrise,SkyIcon} from './HeaderIcons'
 import {Flight} from './worlds/Flight'
 import {Spiral} from './worlds/Spiral'
 import {beside,spiral} from './worlds/spiral/bridge'
@@ -35,7 +35,7 @@ function Header({switching,setSwitching}:{switching:boolean,setSwitching:(b:bool
   <div className="right row">
    {link&&<Btn label="Library" onClick={()=>visit('library')} aria-current={cur('library')} className="smalllib"><LibraryIcon still={still}/></Btn>}
    <WorldMenu open={switching} setOpen={setSwitching}/>
-   <Switch.Root className="themeSwitch" checked={night} onCheckedChange={theme} aria-label="Dark theme">{mode===3&&<i className="cord"/>}{mode===1?<i className="sunpath"><b/></i>:mode===2?<Bud/>:mode===3?<SkyIcon sun={night} still={still}/>:<><SkyIcon sun still={still} size={16}/><SkyIcon sun={false} still={still} size={16}/></>}<Switch.Thumb className="themeThumb"/></Switch.Root>
+   <Switch.Root className="themeSwitch" checked={night} onCheckedChange={theme} aria-label="Dark theme">{mode===3&&<i className="cord"/>}{mode===1?<i className="sunpath"><b/></i>:mode===2?<Moonrise night={night} still={still}/>:mode===3?<SkyIcon sun={night} still={still}/>:<><SkyIcon sun still={still} size={16}/><SkyIcon sun={false} still={still} size={16}/></>}<Switch.Thumb className="themeThumb"/></Switch.Root>
   </div>
  </header>
 }

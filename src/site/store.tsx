@@ -15,9 +15,11 @@ const pathOf=(key:string,j:number,m:ReturnType<typeof model>)=>path0(key,j,m.nam
 function useSiteState(snap:Snapshot){
  const m=useMemo(()=>model(snap),[snap])
  const router=useRouter(),path=usePathname()||'/'
- const {route,current}=routeOf(path,m)
+ const {route:at,current}=routeOf(path,m)
  // saved preference (read after mount; the server renders Blind Emboss)
  const [mode,setMode]=useState(0)
+ // Porcelain and Herbarium have no home page of their own: they open on the Library
+ const route=at==='home'&&(mode===1||mode===2)?'library':at
  const [themes,setThemes]=useState(OWN_NIGHT.slice())
  const [still,setStill]=useState(false)
  const [kit,setKit]=useState<number[]>(()=>snap.startingKit.map(m.at).filter(j=>j>=0))
@@ -51,8 +53,6 @@ function useSiteState(snap:Snapshot){
  const flash=useCallback((text:string,ms=1800)=>{clearTimeout(noticeTimer.current);setNotice(text);noticeTimer.current=window.setTimeout(()=>setNotice(null),ms)},[])
  // library, rules, scan, duel: kept across pages for the session, as before
  const [query,setQuery]=useState(''),[category,setCategory]=useState('All'),[order,setOrder]=useState('Installs')
- const [idx,setIdx]=useState(Math.max(0,snap.home.length?m.at(snap.home[0]):0))
- const [plant,setPlant]=useState(Math.max(0,m.at(snap.home[0])))
  // in-site history, for "Back to ..." and Escape
  const transit=useRef<{j:number,rect:DOMRect}|null>(null)
  const trail=useRef<{route:string,current:number}[]>([])
@@ -69,7 +69,6 @@ function useSiteState(snap:Snapshot){
 
  const visit=useCallback((key:string,j=current,replace=false)=>{
   setPane(null)
-  if(key==='skill'){setIdx(j);setPlant(j)}
   const to=pathOf(key,j,m)
   replace?router.replace(to,{scroll:false}):router.push(to,{scroll:false})
  },[current,route,m,router])
@@ -77,7 +76,7 @@ function useSiteState(snap:Snapshot){
  const returnPage=useCallback(()=>{
   const back=trail.current.at(-1)
   if(back){router.back();return}
-  visit(route==='skill'||route==='kit'&&(mode===1||mode===2)?'library':'home',current,true)
+  visit(route==='skill'||mode===1||mode===2?'library':'home',current,true)
  },[router,visit,route,current,mode])
  const backTo=()=>trail.current.at(-1)||{route:'home',current}
 
@@ -93,7 +92,7 @@ function useSiteState(snap:Snapshot){
  const night=themes[mode]
  return {m,mode,setMode,choosing,enter,night,themes,setThemes,still,setStill,kit,setKit,ready,task,setTask,hover,setHover,pane,setPane,notice,flash,
   query,setQuery,category,setCategory,order,setOrder,
-  idx,setIdx,plant,setPlant,route,current,transit,visit,skill,returnPage,backTo,toggle,
+  route,atHome:at==='home',current,transit,visit,skill,returnPage,backTo,toggle,
   theme:()=>setThemes(t=>t.map((b,i)=>i===mode?!b:b)),
   motion:()=>setStill(s=>!s),
   openPane:(k:string,j?:number)=>{if(['library','kit','home'].includes(k)){visit(k);return}setPane({kind:k as any,j})},

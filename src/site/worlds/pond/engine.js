@@ -5,9 +5,12 @@
 import * as T from 'three'
 import {PLANTS} from '../../plants.generated.js'
 import {Turn,Trip,ease} from '../spiral/motion.js'
+import {LOOP} from '../spiral/bridge'
 
 const PI=Math.PI,TAU=PI*2,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t,sm=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)}
 const hash=n=>{const x=Math.sin(n*127.1+3.7)*43758.5453;return x-Math.floor(x)}
+// The Library is a loop: after the last flower comes the first again. A list shorter than LOOP has ends, because one flower
+// cannot float in two places at once.
 // how far apart the flowers float along the water, how far to either side, and how high above it you are
 const LANE=[0,1.12,-.94,.55,-.56],UP=6.2,FOV=34,HALF=Math.tan(FOV*PI/360),NEAR=4,FAR=8
 // the ring your kit floats in: its thickness, and how far out its flowers sit
@@ -90,22 +93,24 @@ export function createPond(host,{ids,flowers,on}){
 
  // ---- where everything is
  const st={view:'home',cur:-1,over:-1,kit:[],night:0,calm:false,scroll:0},C={open:0,kit:0,vel:{}},M={x:0,y:0,vx:0,vy:0,in:0,sx:0,sy:0,on:0,lx:0,ly:0,vel:{}},turn=new Turn(ids.length),K={x:0,y:0,r:1,gx:0,gy:0,gr:1,vel:{},spin:0,v:0,goal:0,grip:0}
+ // how far a place is from the front, the short way round
+ const from=i=>{const t=i-turn.u,n=turn.n;return turn.loop?t-n*Math.round(t/n):t},round=i=>turn.u+from(i),front=()=>{const i=Math.round(turn.goal??turn.u),n=turn.n;return turn.loop?(i%n+n)%n:cl(i,0,turn.end())}
  let list=[],hot=-1,now=0,raf=0,last=0,gap=16.7,quiet=0,skip=0,shown=false,dirty=true,dead=false,fresh=true,grip=null,edges=null
  const GAP=()=>wide?1.1:.88,MID=()=>wide?.25:0
  const spot=(x,y,d)=>{const t=HALF*d;return {x:cam.position.x+x*t*asp,y:cam.position.y+y*t,z:UP-d}},tall=(f,d)=>f*2*HALF*d
  // the ring in pixels: small above the kit's total, and on the kit's page in the room between the title and what is below
  const small_=()=>{const r=wide?H*(H<480?.13:.155):Math.min(H*.095,W*.15),low=wide?H<480?68:H<=700?78:90:(edges?edges[2]+6:150);return [W-(wide?Math.max(24,Math.min(96,W*.0444)):20)-r*1.03,H-low-16-r*1.03,r]}
- const dock=()=>{if(wide)return H<480?[W*.36,H*.52,H*.3]:[W/2,H*.475,H*.3];const a=(edges?edges[0]+6:120)+(W>760?44:12),b=H-(edges?edges[2]+6:H*.36)-(W>760?56:16),r=Math.max(56,Math.min((b-a)/2,W>760?W/2-190:W*.41));return [W/2,W>760?a+(b-a)*.44:(a+b)/2,r]}
+ const dock=()=>{if(wide)return H<480?[W*.36,H*.52,H*.3]:[W/2,(H-36)/2,Math.min(H*.3,(H-164)/2-H*.07)];const a=(edges?edges[0]+6:120)+(W>760?44:12),b=H-(edges?edges[2]+6:H*.36)-(W>760?56:16),r=Math.max(56,Math.min((b-a)/2,W>760?W/2-190:W*.41));return [W/2,W>760?a+(b-a)*.44:(a+b)/2,r]}
  const V=new T.Vector3,project=(x,y,z)=>{V.set(x,y,z).project(cam);return [(V.x+1)/2*W,(1-V.y)/2*H]}
  const place=k=>st.view==='skill'&&st.cur===k?'open':st.kit.includes(k)?'kit':'home'
  const settle=now_=>{for(const f of F){const to=place(f.k);if(to===f.at)continue;const was=f.at;f.at=to;if(now_||!was||st.calm||to==='home'&&f.slot<0){f.trip=null;f.want=null;if(to==='home')f.here=0;continue}f.want={ms:was==='open'||to==='open'?1050:1100,lift:to==='kit'||was==='kit'?.35:.12}}}
 
  // its place on the open water: it drifts, gives way to the hand and to its neighbours, and comes back
- const home=(f,dt)=>{const i=f.slot,t=i-turn.u,off=i<0||Math.abs(t)>FAR
+ const home=(f,dt)=>{const i=f.slot,t=from(i),off=i<0||Math.abs(t)>FAR
   if(off){f.ox=f.oy=f.vx=f.vy=0;return {x:t*GAP(),y:0,z:0,s:1,off:true}}
   const c=sm(1.3,0,Math.abs(t)),x=t*GAP()+MID()+(f.h[0]-.5)*.3*(1-c),y=(LANE[i%5]+(f.h[1]-.5)*.46)*(1-c)*(wide?1:1.25)+(wide?mix(.1,H<480?.34:.14,c):mix(.18,.27,c)),still=st.calm?0:1
   if(still){let ax=-f.ox*5-f.vx*1.7,ay=-f.oy*5-f.vy*1.7;const dx=f.pos.x-M.px,dy=f.pos.y-M.py,d=Math.hypot(dx,dy)||1,hit=Math.exp(-d*d*1.5)*M.in;ax+=(cl(M.vx*asp,-5,5)*2.6+dx/d*1.4)*hit;ay+=(cl(M.vy,-5,5)*2.6+dy/d*1.4)*hit
-   for(const g of F){if(g===f||g.at!=='home'||g.trip||g.slot<0||Math.abs(g.slot-i)>4)continue;const X=f.pos.x-g.pos.x,Y=f.pos.y-g.pos.y,q=Math.hypot(X,Y)||1,r=(f.s*f.span+g.s*g.span)*.4;if(q<r){const w=(r-q)*13;ax+=X/q*w;ay+=Y/q*w}}
+   for(const g of F){if(g===f||g.at!=='home'||g.trip||g.slot<0||Math.abs(from(g.slot)-t)>4)continue;const X=f.pos.x-g.pos.x,Y=f.pos.y-g.pos.y,q=Math.hypot(X,Y)||1,r=(f.s*f.span+g.s*g.span)*.4;if(q<r){const w=(r-q)*13;ax+=X/q*w;ay+=Y/q*w}}
    f.vx+=ax*dt;f.vy+=ay*dt;f.ox+=f.vx*dt;f.oy+=f.vy*dt;f.sv+=((f.vx*.35-f.vy*.2)*hit*4-f.sw*1.2-f.sv*1.1)*dt;f.sw+=f.sv*dt}else f.ox=f.oy=f.sw=0
   const o=U.dim.value,n=now+i*2.1;return {x:x+f.ox+Math.sin(n*.31)*.03,y:y+f.oy+Math.sin(n*.43+1)*.03,z:0,s:(1.22+f.h[2]*.22)*(1+c*.34)*(wide?1:.86),r:(f.h[3]-.5)*.9*(1-c)+f.sw+Math.sin(n*.27)*.03+t*.05,b:o*.02,g:o*.78+sm(3.4,6,Math.abs(t))*.35,a:sm(FAR,6.4,Math.abs(t)),order:c>.5?5:f.h[1]}}
  // opened, it comes up out of the water; it still gives a little when you touch it
@@ -115,7 +120,7 @@ export function createPond(host,{ids,flowers,on}){
 
  function tick(dt){
   if(!st.calm)now+=dt;U.time.value=now;let any=false
-  const u0=turn.u;turn.step(dt);const du=turn.u-u0;if(du||turn.move)any=true
+  const u0=turn.u;turn.step(dt);const du=turn.u-u0;if(turn.loop&&!turn.move&&Math.abs(turn.u)>turn.n)turn.u%=turn.n;if(du||turn.move)any=true
   const nk=U.night.value;if(nk!==st.night){U.night.value=st.calm||Math.abs(st.night-nk)<.003?st.night:mix(nk,st.night,1-Math.exp(-dt*6));tone();any=true}
   for(const [n,g] of[['open',st.view==='skill'],['kit',st.view==='kit']])if(st.calm){any||=C[n]!==+g;C[n]=+g}else if(ease(C,n,+g,5.2,dt))any=true
   U.dim.value=Math.max(C.open,C.kit)
@@ -129,15 +134,15 @@ export function createPond(host,{ids,flowers,on}){
    if(!K.grip){if(Math.abs(K.v)>.4){K.spin+=K.v*dt;K.v*=Math.exp(-dt*1.9);K.goal=Math.round((K.spin+K.v*.4)/TURN)*TURN;any=true}else{const e={spin:K.spin,vel:{spin:K.v}};if(st.calm){K.spin=K.goal;K.v=0}else if(ease(e,'spin',K.goal,5,dt))any=true;K.spin=e.spin;K.v=e.vel.spin}}}
   // the hand leaves a wake
   if(M.in&&!st.calm){const v=Math.hypot(M.vx*asp,M.vy),x=M.x*.5+.5,y=M.y*.5+.5,n=M.on?Math.min(6,Math.ceil(Math.hypot((x-M.lx)*asp,y-M.ly)/.014)):1;if(v>.15)for(let i=1;i<=n;i++)splat(M.on?mix(M.lx,x,i/n):x,M.on?mix(M.ly,y,i/n):y,.022,-cl(v*.012,0,.05)/Math.sqrt(n));M.lx=x;M.ly=y}M.on=M.in
-  if(now>next&&st.view==='library'){next=now+2.1;const f=F[list[Math.round(turn.u)]];if(f?.at==='home'&&!f.trip){const [x,y]=over(f.pos);splat(x,y,.05,-.055)}else splat(hash(now)*.8+.1,hash(now+3)*.8+.1,.02,-.05)}
+  if(now>next&&st.view==='library'){next=now+2.1;const f=F[list[front()]];if(f?.at==='home'&&!f.trip){const [x,y]=over(f.pos);splat(x,y,.05,-.055)}else splat(hash(now)*.8+.1,hash(now+3)*.8+.1,.02,-.05)}
   for(const f of F){
    const h=f.at==='open'?open(f,dt):f.at==='kit'?seat(st.kit.indexOf(f.k)):home(f,dt),q={x:h.x,y:h.y,z:h.z,s:h.s,r:h.r||0,b:h.b||0,g:h.g||0,a:h.a??1}
    if(f.want){const w=f.want;f.want=null;if(!h.off&&!f.off)f.trip=new Trip({x:f.pos.x-q.x,y:f.pos.y-q.y,z:f.pos.z-q.z,s:f.s-q.s,r:f.r-q.r,b:f.b-q.b,g:f.g-q.g,a:f.a-q.a},{...f.vel},w.ms,w.lift*tall(1,NEAR));else f.here=0}
    let up=0;if(f.trip){const t=f.trip;t.t+=dt;const s=t.at();for(const n in q)q[n]+=s.left(n);up=s.up;any=true;if(s.s>=1){f.trip=null;if(f.at==='home'){const [x,y]=over(q);splat(x,y,.075,-.16)}}}
    const ox=f.pos.x,oy=f.pos.y,oz=f.pos.z;f.pos.set(q.x,q.y+up,q.z);if(dt){f.vel.x=(f.pos.x-ox)/dt;f.vel.y=(f.pos.y-oy)/dt;f.vel.z=(f.pos.z-oz)/dt}f.s=q.s;f.r=q.r;f.b=q.b;f.g=q.g;f.a=q.a;f.off=h.off&&!f.trip
-   if(f.at==='home'&&!f.trip&&!h.off&&!st.calm&&Math.abs(f.slot-turn.u)<6){const v=Math.hypot(f.vel.x+du*GAP()/Math.max(dt,.001),f.vel.y);if(v>.25&&v<30&&hash(now*7+f.k)<.35){const [x,y]=over(f.pos);splat(x,y,.06,-cl(v*.003,0,.008))}}
+   if(f.at==='home'&&!f.trip&&!h.off&&!st.calm&&Math.abs(from(f.slot))<6){const v=Math.hypot(f.vel.x+du*GAP()/Math.max(dt,.001),f.vel.y);if(v>.25&&v<30&&hash(now*7+f.k)<.35){const [x,y]=over(f.pos);splat(x,y,.06,-cl(v*.003,0,.008))}}
    // it opens the first time its picture is there, and fades in or out when a search puts it on or off the water
-   if(f.in<1&&f.tex&&shown){f.in=st.calm?1:Math.min(1,f.in+dt/(.7+.05*Math.min(8,Math.abs(f.slot-turn.u))));any=true}
+   if(f.in<1&&f.tex&&shown){f.in=st.calm?1:Math.min(1,f.in+dt/(.7+.05*Math.min(8,Math.abs(from(f.slot)))));any=true}
    const here=h.off&&!f.trip||f.gone?0:1;if(f.here!==here){f.here=st.calm||h.off?here:here?Math.min(1,f.here+dt/.45):Math.max(0,f.here-dt/.2);any=true}
    const raise=st.over===f.k&&!f.trip&&st.view!=='skill'?1:0;if(st.calm)f.up.lift=raise;else if(ease(f.up,'lift',raise,14,dt))any=true
    const e=(1-(1-f.in)**3)*(.6+.4*f.here),show=(1-(1-f.in)**3)*f.here*cl(f.a,0,1),z=f.trip?.14:f.at==='open'?.16:.045,loose=f.at==='home'&&!f.trip
@@ -147,7 +152,7 @@ export function createPond(host,{ids,flowers,on}){
    f.shade.position.copy(f.m.position);f.shade.position.x+=z*.5*f.s;f.shade.position.y-=z*f.s;f.shade.rotation.z=f.r;f.shade.scale.copy(f.m.scale).multiplyScalar(1.02);f.shade.renderOrder=loose?-20:f.m.renderOrder-.5
    s.blur.value=.018+z*.12+f.b;s.fade.value=show*mix(.34,.72,U.night.value)*(1-m.fog.value*.6)
   }
-  const k=list[Math.round(cl(turn.goal??turn.u,0,turn.end()))]??-1;if((st.over<0||st.view!=='library')&&k!==hot){hot=k;on.hot(k);if(st.view==='library'){clearTimeout(api.s);api.s=setTimeout(()=>sharp(hot),160)}}
+  const k=list[front()]??-1;if((st.over<0||st.view!=='library')&&k!==hot){hot=k;on.hot(k);if(st.view==='library'){clearTimeout(api.s);api.s=setTimeout(()=>sharp(hot),160)}}
   return any||!st.calm
  }
  function draw(dt){if(!st.calm)ripple(dt);water.material.uniforms.t.value=a.texture;gl.info.reset();gl.render(scene,cam)}
@@ -169,7 +174,7 @@ export function createPond(host,{ids,flowers,on}){
 
  // ---- hands
  const off=[],listen=(n,f,o)=>{el.addEventListener(n,f,o);off.push(()=>el.removeEventListener(n,f,o))};el.style.touchAction='none'
- const pick=(x,y)=>{let best=null,b=1e9;for(const f of F){if(!f.m.visible||f.trip||f.m.material.uniforms.fade.value<.3||f.at==='open'||st.view==='kit'&&f.at!=='kit')continue;const p=project(f.pos.x,f.pos.y,f.pos.z),e=project(f.pos.x,f.pos.y+f.s*f.span*.44,f.pos.z),r=Math.abs(e[1]-p[1]),d=Math.hypot(p[0]-x,p[1]-y);if(d<r){const z=-f.m.renderOrder*1e3+d;if(z<b){b=z;best=f}}}return best}
+ const pick=(x,y)=>{let best=null,b=1e9;const ringed=inRing(x,y);for(const f of F){if(ringed&&f.at!=='kit'||!f.m.visible||f.trip||f.m.material.uniforms.fade.value<.3||f.at==='open'||st.view==='kit'&&f.at!=='kit')continue;const p=project(f.pos.x,f.pos.y,f.pos.z),e=project(f.pos.x,f.pos.y+f.s*f.span*.44,f.pos.z),r=Math.abs(e[1]-p[1]),d=Math.hypot(p[0]-x,p[1]-y);if(d<r){const z=-f.m.renderOrder*1e3+d;if(z<b){b=z;best=f}}}return best}
  const at=e=>{const r=el.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]},rim=()=>{const c=project(K.x,K.y,UP-NEAR),e=project(K.x+K.r,K.y,UP-NEAR);return [c[0],c[1],Math.abs(e[0]-c[0])]}
  const inRing=(x,y)=>{const [a,b,r]=rim();return st.view!=='skill'&&Math.hypot(x-a,y-b)<r*1.06}
  const point=k=>{if(k!==st.over){st.over=k;if(k>=0&&st.view==='library'&&F[k].at==='home'&&hot!==k){hot=k;on.hot(k);clearTimeout(api.s);api.s=setTimeout(()=>sharp(k),160)}on.over(k)}}
@@ -204,17 +209,17 @@ export function createPond(host,{ids,flowers,on}){
   order(ks,top){if(ks.length===list.length&&ks.every((k,i)=>list[i]===k))return
    const first=!list.length,cur=hot;list=ks.slice()
    // a different list: those that stay drift to their new places, the rest sink away and the new ones come up
-   const deal=()=>{turn.set(list.length);const j=list.indexOf(cur);turn.jump(top?0:!first&&j>=0?j:Math.min(3,list.length-1));for(const f of F){f.gone=false;const i=list.indexOf(f.k);if(i===f.slot&&first)continue;const was=f.slot;f.slot=i;if(f.at!=='home')continue;f.trip=null;if(!first&&!st.calm&&was>=0&&i>=0&&!f.off&&Math.abs(i-turn.u)<=FAR)f.want={ms:900,lift:0};else f.here=st.view==='library'&&!first?0:1}hot=-2;wake()}
+   const deal=()=>{turn.loop=list.length>=LOOP;turn.set(list.length);const j=list.indexOf(cur);turn.jump(top?0:!first&&j>=0?j:turn.loop?0:Math.min(3,list.length-1));for(const f of F){f.gone=false;const i=list.indexOf(f.k);if(i===f.slot&&first)continue;const was=f.slot;f.slot=i;if(f.at!=='home')continue;f.trip=null;if(!first&&!st.calm&&was>=0&&i>=0&&!f.off&&Math.abs(from(i))<=FAR)f.want={ms:900,lift:0};else f.here=st.view==='library'&&!first?0:1}hot=-2;wake()}
    clearTimeout(api.t);if(first||st.calm||st.view!=='library')deal();else{for(const f of F)if(f.at==='home')f.gone=!list.includes(f.k);api.t=setTimeout(deal,190)}wake()},
   kit(ks,now_){if(ks.length===st.kit.length&&ks.every((k,i)=>st.kit[i]===k))return
    const before=new Map(F.filter(f=>f.at==='kit').map(f=>[f,st.kit.indexOf(f.k)]));st.kit=ks.slice();settle(now_)
    // when one is taken out the others move up to close the gap
    if(!now_&&!st.calm)for(const [f,i] of before)if(f.at==='kit'&&!f.trip&&st.kit.indexOf(f.k)!==i)f.want={ms:700,lift:0};wake()},
-  show(view,j,now_){const was=st.view,first=now_||was==='home';st.view=view;st.scroll=0;point(-1);el.style.cursor='';if(view==='skill'){st.cur=j;const i=list.indexOf(j);if(i>=0)first?turn.jump(i):turn.to(i);sharp(j);clearTimeout(api.s);api.s=setTimeout(()=>{sharp(list[i+1]);sharp(list[i-1])},700)}
+  show(view,j,now_){const was=st.view,first=now_||was==='home';st.view=view;st.scroll=0;point(-1);el.style.cursor='';if(view==='skill'){st.cur=j;const i=list.indexOf(j);if(i>=0)first?turn.jump(i):turn.to(Math.round(round(i)));sharp(j);clearTimeout(api.s);api.s=setTimeout(()=>{const n=list.length;sharp(list[(i+1)%n]);sharp(list[(i+n-1)%n])},700)}
    if(view==='kit'&&!small)st.kit.forEach(sharp);settle(first);if(first){fresh=true;C.open=+(view==='skill');C.kit=+(view==='kit');C.vel={};U.night.value=st.night;tone()}dirty=true;wake()},
-  go(k){const i=list.indexOf(k);if(i>=0){turn.to(i);point(-1);wake()}},
-  step(v){turn.to(cl(Math.round(turn.goal??turn.u)+v,0,turn.end()));point(-1);wake()},
-  end(v){turn.to(v<0?0:turn.end());wake()},
+  go(k){const i=list.indexOf(k);if(i>=0){turn.to(Math.round(round(i)));point(-1);wake()}},
+  step(v){turn.to(Math.round(turn.goal??turn.u)+v);point(-1);wake()},
+  end(v){turn.to(Math.round(round(v<0?0:turn.end())));wake()},
   // a name being pointed at lifts its flower
   lift(k){if(st.over!==k){st.over=k;wake()}},
   night(n){st.night=n?1:0;if(!shown){U.night.value=st.night;tone()}wake()},
@@ -225,7 +230,7 @@ export function createPond(host,{ids,flowers,on}){
   size,wake,
   where(k){const f=F[k],p=project(f.pos.x,f.pos.y,f.pos.z),t=project(f.pos.x,f.pos.y+f.s*f.span*.5,f.pos.z);return {base:p,top:t}},
   // a name sits just outside the ring, on the side its flower is on
-  seat(i){const q=seat(i),[x,y,r]=rim(),c=Math.cos(q.n),s=-Math.sin(q.n);return {at:project(q.x,q.y,q.z),out:[x+c*(r+18),y+s*(r+18)],dir:[c,s]}},
+  seat(i){const q=seat(i),[x,y,r]=rim(),c=Math.cos(q.n),s=-Math.sin(q.n);return {at:project(q.x,q.y,q.z),out:[x,y],at0:[x,y],far:r*1.03+20,dir:[c,s]}},
   state:()=>({u:turn.u,v:turn.v,goal:turn.goal,view:st.view,hot,ready:F.filter(f=>f.tex).length,ratio,ms:api.ms,asleep:!raf,calls:gl.info.render.calls}),
   // for the review scripts: run frames by hand
   run(n,dt=1/60){cancelAnimationFrame(raf);raf=1;while(made.length)take(1);for(let i=0;i<n;i++)tick(dt);draw(dt);on.frame()},

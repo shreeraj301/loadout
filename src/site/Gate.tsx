@@ -18,6 +18,8 @@ export function Gate(){
  const [picked,setPicked]=useState<number|null>(null)
  const busy=useRef(false),focusWorld=useRef(0)
  const live=useRef(s);live.current=s
+ // these two open on a 3D Library, so it starts to load while you are still pointing at them
+ useEffect(()=>{if(focus===1){import('./worlds/spiral/engine.js');fetch('/objects/porcelain.bin').catch(()=>{})}if(focus===2)import('./worlds/pond/engine.js')},[focus])
 
  async function choose(n:number){
   const gate=ref.current;if(busy.current||!gate)return

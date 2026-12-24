@@ -9,8 +9,7 @@ import {Btn} from './ui'
 import {WORLDS,BODY,ROUTE_LABEL} from './model'
 import type {Snapshot} from '../catalog'
 import {EmbossHome,KitDock} from './worlds/Emboss'
-import {ObjectsHome} from './worlds/Objects'
-import {GardenHome} from './worlds/Garden'
+import {Library} from './pages/Library'
 import {BalanceHome,Beam,useTilt} from './worlds/Balance'
 import {useSwing} from './worlds/swing'
 import {Panes} from './Panes'
@@ -26,9 +25,10 @@ const esvg=(inner:string,size=20,view=24)=><svg width={size} height={size} viewB
 function Header({switching,setSwitching}:{switching:boolean,setSwitching:(b:boolean)=>void}){
  const s=useSite(),{mode,route,openPane,visit,night,theme,still}=s
  const plain=mode===2 // Herbarium sets the word, without an icon
+ const start=mode===1||mode===2?'library':'home'
  const cur=(k:string)=>route===k||(k==='library'&&route==='skill')?'page':undefined
  return <header id="header">
-  <Btn label="Loadout" onClick={()=>route==='home'?openPane('about'):visit('home')} className="brand"><Logo/></Btn>
+  <Btn label="Loadout" onClick={()=>route===start?openPane('about'):visit(start)} className="brand"><Logo/></Btn>
   <nav className="nav">
    <button type="button" aria-label="Library" className="underline" aria-current={cur('library')} onClick={()=>openPane('library')}>{!plain&&<LibraryIcon still={still} size={20}/>}Library</button>
   </nav>
@@ -78,11 +78,9 @@ function Chrome({children}:{children:ReactNode}){
  return <><div id="experience" inert={s.choosing||undefined}>
   <main id="scene" tabIndex={-1} style={mode===3?{['--tilt' as string]:tilt+'deg'}:undefined}>
    <section id="emboss" hidden={mode!==0}>{mode===0&&<EmbossHome/>}</section>
-   <section id="objects" hidden={mode!==1}>{mode===1&&<ObjectsHome/>}</section>
-   <section id="garden" hidden={mode!==2}>{mode===2&&<GardenHome/>}</section>
    <section id="balance" hidden={mode!==3}>{mode===3&&<BalanceHome/>}</section>
    {(mode===1||mode===2)&&<Spiral key={mode}/>}
-   <div id="pages" tabIndex={-1} data-page={route} ref={pages}>{route==='home'?null:children}</div>
+   <div id="pages" tabIndex={-1} data-page={route} ref={pages}>{route==='home'?null:s.atHome?<Library/>:children}</div>
    <div className="noise"></div>
    <Header switching={switching} setSwitching={setSwitching}/>
    {mode===0&&<KitDock/>}
@@ -121,15 +119,13 @@ function useKeys(toggleSwitch:()=>void){
    if(k==='k')s.visit('kit')
    if(k==='/'||k==='l'){e.preventDefault();s.visit('library');setTimeout(()=>document.getElementById('find')?.focus(),60)}
    if(k==='[')s.setMode((s.mode+3)%4);if(k===']')s.setMode((s.mode+1)%4)
-   if(k==='escape'&&s.route!=='home'){s.returnPage();return}
+   if(k==='escape'&&s.route!=='home'&&!(s.route==='library'&&(s.mode===1||s.mode===2))){s.returnPage();return}
    if(k==='arrowleft'||k==='arrowright'){
     const v=k==='arrowleft'?-1:1,n=s.m.rows.length
     if(s.route==='library'&&(s.mode===1||s.mode===2)&&spiral.on){e.preventDefault();spiral.api?.step(v);return}
     if(s.route!=='home'){if(s.route==='skill'){e.preventDefault();const to=s.mode===3?s.m.beside(s.current,v):(s.mode===1||s.mode===2)&&spiral.on?beside(s.current,v):(s.current+n+v)%n;if(to>=0)s.visit('skill',to,true)}return}
     e.preventDefault()
-    if(s.mode===1)s.setIdx(i=>(i+v+n)%n)
-    else if(s.mode===2){const h=s.m.home.slice(0,10),k2=h.indexOf(s.plant);s.setPlant(h[((k2<0?0:k2)+v+h.length)%h.length])}
-    else s.setMode((s.mode+v+4)%4)
+    s.setMode((s.mode+v+4)%4)
    }
   }
   document.addEventListener('keydown',note,true)

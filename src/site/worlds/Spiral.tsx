@@ -9,8 +9,13 @@ import {useSite} from '../store'
 import {Btn,Equip,Glyph,Num} from '../ui'
 import {nameWidth} from '../model'
 import {useChoices} from '../pages/Library'
-import {beside,spiral,tell,useSpiral,type Api} from './spiral/bridge'
+import {LOOP,beside,spiral,tell,useSpiral,type Api} from './spiral/bridge'
 
+// A name beside the ring: its box is slid out along its flower's direction until its nearest point is the same distance
+// from the ring as every other name's.
+const around=(b:HTMLElement,[x,y]:number[],[c,s]:number[],far:number)=>{const w=b.offsetWidth/2-6,h=b.offsetHeight/2-3;let a=far,z=far+w+h
+ for(let i=0;i<14;i++){const d=(a+z)/2;Math.hypot(Math.max(0,Math.abs(c*d)-w),Math.max(0,Math.abs(s*d)-h))<far?a=d:z=d}
+ return `translate(${(x+c*z).toFixed(2)}px,${(y+s*z).toFixed(2)}px) translate(-50%,-50%)`}
 const useEdge=typeof window==='undefined'?useEffect:useLayoutEffect
 export function Spiral(){
  const s=useSite(),{m,mode,route,current,kit,night,still,toggle,skill,visit,returnPage}=s,sp=useSpiral(),pond=mode===2
@@ -38,13 +43,12 @@ export function Spiral(){
     tell({api});await api.warm();if(!gone){setLit(true);tell({on:true})}
    }catch{if(!gone)tell({failed:true})}
   }
-  // on the home page it gets ready quietly, once the page itself is done
-  const soon=view==='home'?setTimeout(start,900):(start(),0)
+  start()
   const ro=new ResizeObserver(()=>spiral.api?.size());ro.observe(host.current!)
-  return ()=>{gone=true;clearTimeout(soon);ro.disconnect();api?.destroy();tell({api:null,on:false,hot:-1,over:-1})}
+  return ()=>{gone=true;ro.disconnect();api?.destroy();tell({api:null,on:false,hot:-1,over:-1})}
  },[])
  const {api}=sp
- useEffect(()=>{tell({list})},[list.join()])
+ useEffect(()=>{tell({list,loop:pond&&list.length>=LOOP})},[list.join()])
  useEffect(()=>{api?.calm(still||matchMedia('(prefers-reduced-motion: reduce)').matches)},[api,still])
  useEffect(()=>{api?.night(night)},[api,night])
  useEffect(()=>{if(!api)return;api.order(list,top&&view==='library');api.kit(kit);api.show(view,current)},[api,view,current,list.join()])
@@ -63,7 +67,7 @@ export function Spiral(){
  // names stay on their pieces: placed straight from the drawing, not through React
  const follow=()=>{const a=spiral.api,w=host.current?.clientWidth??0;if(!a)return
   if(spiral.over>=0&&tip.current){const t=a.where(spiral.over).top,h=tip.current.offsetWidth/2+12;tip.current.style.transform=`translate(${Math.max(h,Math.min(w-h,t[0]))}px,${t[1]-12}px) translate(-50%,-100%)`}
-  if(tags.current)for(const b of tags.current.children as unknown as HTMLElement[]){const q=a.seat(Number(b.dataset.i));if(b.className==='hole'){b.style.transform=`translate(${q.at![0]}px,${q.at![1]}px) translate(-50%,-50%)`;continue}const p=q.back?q.top!:q.out;b.style.transform=q.dir?`translate(${p[0]}px,${p[1]}px) translate(${q.dir[0]*50-50}%,${q.dir[1]*50-50}%)`:q.back?`translate(${p[0]}px,${p[1]-10}px) translate(-50%,-100%)`:`translate(${p[0]}px,${p[1]}px) translateX(-50%)`}}
+  if(tags.current)for(const b of tags.current.children as unknown as HTMLElement[]){const q=a.seat(Number(b.dataset.i));if(b.className==='hole'){b.style.transform=`translate(${q.at![0]}px,${q.at![1]}px) translate(-50%,-50%)`;continue}const p=q.back?q.top!:q.out;b.style.transform=q.dir?around(b,q.at0!,q.dir,q.far!):q.back?`translate(${p[0]}px,${p[1]-10}px) translate(-50%,-100%)`:`translate(${p[0]}px,${p[1]}px) translateX(-50%)`}}
  useEdge(follow)
  const next=m.suggest(kit),hot=sp.over>=0&&view==='library'?sp.over:sp.hot,prev=beside(current,-1),after=beside(current,1),fig=(j:number)=>'Fig. '+(m.byInstalls.indexOf(j)+1)
  return <div id="spiral" data-view={view} data-lit={lit||undefined}>
@@ -77,7 +81,7 @@ export function Spiral(){
    {pond&&kit.length<6&&next>=0&&<button type="button" className="hole" key="hole" data-i={kit.length} tabIndex={-1} aria-hidden="true" onClick={()=>toggle(next)}><Glyph name="add" size={18}/></button>}
    {kit.length<6&&next>=0&&<div className="setting offer" key="add" data-i={kit.length}><button type="button" aria-label={'Add '+m.names[next]} onClick={()=>toggle(next)}><span><Glyph name="add" size={14}/>{m.names[next]}</span></button></div>}</div>}
   <div className="pieceTip" ref={tip} data-on={sp.over>=0&&view==='library'||undefined}>{sp.over>=0&&m.names[sp.over]}</div>
-  {view!=='kit'&&!(sp.failed&&view!=='home')&&<button type="button" className="kitSum" aria-label="Your kit" onClick={()=>visit('kit')}><strong><Num v={m.cost(kit)} k/></strong><span>Your kit</span></button>}
+  {(view==='library'||view==='skill'&&!sp.failed)&&<button type="button" className="kitSum" aria-label="Your kit" onClick={()=>visit('kit')}><strong><Num v={m.cost(kit)} k/></strong><span>Your kit</span></button>}
   {view==='skill'&&<div className="turnSteps"><Btn label="Previous" className="step prev" disabled={prev<0} onClick={()=>visit('skill',prev,true)}><Glyph name="left" size={24}/>{pond&&prev>=0&&<i>{fig(prev)}</i>}</Btn><Btn label="Next" className="step next" disabled={after<0} onClick={()=>visit('skill',after,true)}>{pond&&after>=0&&<i>{fig(after)}</i>}<Glyph name="right" size={24}/></Btn></div>}
  </div>
 }

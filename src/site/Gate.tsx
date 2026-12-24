@@ -79,7 +79,7 @@ export function Gate(){
   className={'gate gate1'+(still?' g-still':'')} data-focus={focus??undefined} onPointerMove={move} onPointerLeave={leave}>
   <div className="g-light"></div>
   <div className="g-top"><div className="g-word"><Logo/></div></div>
-  <div className="gateMain"><h1>Choose your experience</h1><div className="gateUnits">
+  <div className="gateMain"><h2>Choose your experience</h2><div className="gateUnits">
    {WORLDS.map((w,i)=><button key={w} type="button" data-world={i} aria-label={'Enter '+w} className={'gate-choice g-film'+(picked===i?' picked':'')}
     onClick={()=>choose(i)}
     onFocus={e=>{focusWorld.current=i;if(e.currentTarget.matches(':focus-visible'))setFocus(i)}}

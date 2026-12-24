@@ -14,7 +14,7 @@ const at=(sel:string,j:number)=>{
 }
 const box=(el:HTMLElement):Shot=>({rect:el.querySelector('.pic')!.getBoundingClientRect(),turn:parseFloat(el.style.rotate)||0})
 const link=():Shot=>{
- const b=[...document.querySelectorAll('#header .nav button,#header .smalllib')].map(e=>e.getBoundingClientRect()).find(r=>r.width>0)
+ const b=[...document.querySelectorAll('#header .nav .btn,#header .smalllib')].map(e=>e.getBoundingClientRect()).find(r=>r.width>0)
  const s=20,x=b?b.left+Math.min(12,b.width/2):innerWidth/2,y=b?b.top+b.height/2:0
  return {rect:new DOMRect(x-s/2,y-s/2,s,s),turn:0}
 }

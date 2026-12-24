@@ -61,7 +61,7 @@ function Items({set}:{set:number[]}){
  }
  const [held,setHeld]=useState(-1)
  if(!set.length)return <div className="emptylib">No matches<Btn label="Reset filters" onClick={()=>{setQuery('');setCategory('All')}} className="underline">Show all <Glyph name="arrow" size={16}/></Btn></div>
- const Open=({j,children,cl=''}:{j:number,children:React.ReactNode,cl?:string})=><Btn onClick={e=>go(j,e.currentTarget)} className={'openSkill '+cl}>{children}</Btn>
+ const Open=({j,children,cl=''}:{j:number,children:React.ReactNode,cl?:string})=><Btn href={m.link(j)} onClick={e=>go(j,e.currentTarget)} className={'openSkill '+cl}>{children}</Btn>
  const r=(j:number)=>m.rows[j]
  if(mode===0)return <><div className="indexline headings"><span>Name</span><span>Maker</span><span>Installs</span><span>Repo stars</span><span>Tokens est.</span><span>Kit</span></div>
   {set.map(j=><div className="indexline" key={j}><Open j={j}><Pic j={j}/><span style={{['--ems' as string]:nameWidth(m.names[j]).toFixed(2)}}>{m.names[j]}<small>{r(j).maker}</small></span></Open><span>{r(j).maker}</span><span><Num v={r(j).installCount} f="compact"/></span><span><Num v={r(j).starCount} f="compact"/></span><span><Num v={m.tokens[j]} k/></span><Equip j={j}/></div>)}</>

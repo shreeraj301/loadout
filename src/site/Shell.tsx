@@ -6,6 +6,7 @@ import {Menu} from '@base-ui/react/menu'
 import {Switch} from '@base-ui/react/switch'
 import {SiteProvider,useSite} from './store'
 import {Btn} from './ui'
+import {TITLE,skillTitle} from './share'
 import {BAR,BAR_ENTRANCE,WORLDS,BODY,ROUTE_LABEL} from './model'
 import type {Snapshot} from '../catalog'
 import {EmbossHome,KitDock} from './worlds/Emboss'
@@ -28,12 +29,12 @@ function Header({switching,setSwitching}:{switching:boolean,setSwitching:(b:bool
  const start=mode===1||mode===2?'library':'home',link=start==='home'
  const cur=(k:string)=>route===k||(k==='library'&&route==='skill')?'page':undefined
  return <header id="header">
-  <Btn label={link?'Loadout':route===start?'About Loadout':'Loadout, to the Library'} onClick={()=>route===start?openPane('about'):visit(start)} className="brand"><Logo/></Btn>
+  <Btn label={link?'Loadout':route===start?'About Loadout':'Loadout, to the Library'} href={route===start?undefined:start==='home'?'/':'/library'} onClick={()=>route===start?openPane('about'):visit(start)} className="brand"><Logo/></Btn>
   {link&&<nav className="nav">
-   <button type="button" aria-label="Library" className="underline" aria-current={cur('library')} onClick={()=>openPane('library')}><LibraryIcon still={still} size={20}/>Library</button>
+   <Btn label="Library" href="/library" className="underline" aria-current={cur('library')} onClick={()=>visit('library')}><LibraryIcon still={still} size={20}/>Library</Btn>
   </nav>}
   <div className="right row">
-   {link&&<Btn label="Library" onClick={()=>visit('library')} aria-current={cur('library')} className="smalllib"><LibraryIcon still={still}/></Btn>}
+   {link&&<Btn label="Library" href="/library" onClick={()=>visit('library')} aria-current={cur('library')} className="smalllib"><LibraryIcon still={still}/></Btn>}
    <WorldMenu open={switching} setOpen={setSwitching}/>
    <Switch.Root className="themeSwitch" checked={night} onCheckedChange={theme} aria-label="Dark theme">{mode===3&&<i className="cord"/>}{mode===1?<i className="sunpath"><b/></i>:mode===2?<Moonrise night={night} still={still}/>:mode===3?<SkyIcon sun={night} still={still}/>:<><SkyIcon sun still={still} size={16}/><SkyIcon sun={false} still={still} size={16}/></>}<Switch.Thumb className="themeThumb"/></Switch.Root>
   </div>
@@ -66,7 +67,7 @@ function Chrome({children}:{children:ReactNode}){
  // body classes drive the world's whole look, as before
  useEffect(()=>{document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content=choosing?BAR_ENTRANCE:BAR[mode][night?1:0]},[mode,night,choosing])
  useEffect(()=>{document.body.className=BODY[mode]+(night?' night':'')+(still?' frozen':'')+(route!=='home'?' sub':'')},[mode,night,still,route])
- useEffect(()=>{document.title=route==='home'?'Loadout':(route==='skill'?m.names[current]:ROUTE_LABEL[route]||'Not found')+' / Loadout'},[route,current,m])
+ useEffect(()=>{document.title=s.atHome?TITLE.home:(route==='skill'?skillTitle(m.rows[current]):route==='library'?TITLE.library:ROUTE_LABEL[route]||'Not found')+' / Loadout'},[route,s.atHome,current,m])
  // page entrance, as before: a short rise when the page changes
  const pages=useRef<HTMLDivElement>(null),lastKey=useRef('')
  useEffect(()=>{

@@ -10,6 +10,7 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "predev": "node --experimental-strip-types --no-warnings ops/build-data.mjs && node ops/build-og.mjs",
     "prebuild": "node --experimental-strip-types --no-warnings ops/build-data.mjs && node ops/build-og.mjs",
+    "postbuild": "node ops/check-out.mjs",
     "preview": "node ops/serve.mjs",
     "review": "node ops/review/serve.mjs"
   },

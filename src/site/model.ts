@@ -22,6 +22,7 @@ export function model(snap:Snapshot){
  const matchers = rows.map(r=>new RegExp(r.matcher,'i'))
  const weightOf = (j:number)=>Math.min(4,Math.max(.5,.7+.8*Math.log2(Math.max(1,tokens[j]*1000)/700)))
  const pic = (j:number,m:number)=>{const a=rows[j].art;return [a.seal,a.form,a.flower,a.weight][m]}
+ const link = (j:number)=>j<0?undefined:'/skills/'+names[j]
  const command = (j:number)=>rows[j].install||'npx skills add '+rows[j].repo+' --skill '+rows[j].id
  const clashAt = rows.findIndex(r=>r.clash&&at(r.clash.with)>=0)
  const CLASH = clashAt<0?null:{pair:[clashAt,at(rows[clashAt].clash!.with)] as [number,number],word:rows[clashAt].clash!.word,label:rows[clashAt].clash!.label}
@@ -42,7 +43,7 @@ export function model(snap:Snapshot){
  const byInstalls = rows.map((_,j)=>j).sort((a,b)=>(rows[b].installCount??-1)-(rows[a].installCount??-1)||a-b)
  const home = snap.home.map(at).filter(j=>j>=0)
  const mobile = snap.mobile.map(s=>({...s,j:at(s.id)}))
- return {snap,rows,at,names,tokens,matchers,weightOf,pic,command,CLASH,FILTERS,auditSummary,pad,home,mobile,beside,suggest,byInstalls,
+ return {snap,rows,at,names,tokens,matchers,weightOf,pic,link,command,CLASH,FILTERS,auditSummary,pad,home,mobile,beside,suggest,byInstalls,
   // Finds skills for what someone typed, best first: name, then maker, category or alias, then a skill made for that task.
   find:(text:string)=>{
    const q=text.trim().toLowerCase(),words=q.split(/\s+/)

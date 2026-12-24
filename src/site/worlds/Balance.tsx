@@ -129,7 +129,7 @@ export function Trio({j}:{j:number}){
  useEffect(()=>{const t=setTimeout(()=>push(main.current?.querySelector<HTMLElement>('.hung'),22),still?0:420);return ()=>clearTimeout(t)},[j,still])
  const side=(by:1|-1)=>{
   const k=m.beside(j,by)
-  return <div className={'spot '+(by<0?'lighter':'heavier')}>{k>=0&&<Btn label={(by<0?'Lighter: ':'Heavier: ')+m.names[k]} tip tipText={m.names[k]} onClick={e=>{
+  return <div className={'spot '+(by<0?'lighter':'heavier')}>{k>=0&&<Btn label={(by<0?'Lighter: ':'Heavier: ')+m.names[k]} tip tipText={m.names[k]} href={m.link(k)} onClick={e=>{
     const pic=e.currentTarget.querySelector('.pic');if(pic&&!still)transit.current={j:k,rect:pic.getBoundingClientRect()}
     visit('skill',k,true)}}><Hung j={k} m={m}/><small>{by<0?'Lighter':'Heavier'}</small></Btn>}</div>
  }
@@ -144,7 +144,7 @@ export function KitMobile(){
   <div className="rod first"/><div className="rod second"/>
   {Array.from({length:6},(_,i)=>{const j=kit[i],free=i===kit.length
    return <div className="place" key={j??'free'+i+(free?next:'')} style={{['--i' as string]:i,...(j===undefined&&!free?{}:heft(m,j??next))}}>{j===undefined?(free?<><Offer j={next}/><span className="tag free"><strong>Add {m.names[next]}</strong><small><Num v={m.tokens[next]} k/> tokens</small></span></>:<i className="bare"/>)
-    :<><Remove j={j} className="lift"/><div className="tag"><Btn label={'Open '+m.names[j]} className="openName" onClick={()=>skill(j)}><strong>{m.names[j]}</strong></Btn><small><Num v={m.tokens[j]} k/> tokens</small></div></>}</div>})}
+    :<><Remove j={j} className="lift"/><div className="tag"><Btn label={'Open '+m.names[j]} href={m.link(j)} className="openName" onClick={()=>skill(j)}><strong>{m.names[j]}</strong></Btn><small><Num v={m.tokens[j]} k/> tokens</small></div></>}</div>})}
  </div>
 }
 

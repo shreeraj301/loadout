@@ -29,9 +29,15 @@ export function MakerLogo({repo}:{repo:string}){
  return <svg className="makerLogo" width={l.w} height={l.h} viewBox={l.box} fill="currentColor" aria-hidden="true" dangerouslySetInnerHTML={{__html:l.art}}/>
 }
 
+// A button that leads to another page is a real link (`href`): search engines can follow it, and it opens in a new tab like any
+// link. A plain click still moves inside the site. A disabled one has nowhere to go, so it stays a button.
 // With no label, the button is named by the words in it. `tip` shows the label in the site's own tooltip, for buttons that are only an icon.
-export function Btn({label,onClick,children,className='',tip=false,tipText,...rest}:{label?:string,tip?:boolean,tipText?:string,onClick?:(e:MouseEvent<HTMLButtonElement>)=>void,children?:ReactNode,className?:string,style?:CSSProperties,disabled?:boolean,'aria-pressed'?:boolean,'aria-current'?:'page','data-id'?:number,tabIndex?:number,onPointerEnter?:(e:any)=>void,onFocus?:()=>void}){
- return <button type="button" aria-label={label} data-tip={tip?tipText??label:undefined} className={className} onClick={onClick} {...rest}>{children}</button>
+export function Btn({label,onClick,children,className='',tip=false,tipText,href,...rest}:{label?:string,href?:string,tip?:boolean,tipText?:string,onClick?:(e:MouseEvent<HTMLElement>)=>void,children?:ReactNode,className?:string,style?:CSSProperties,disabled?:boolean,'aria-pressed'?:boolean,'aria-current'?:'page','data-id'?:number,tabIndex?:number,onPointerEnter?:(e:any)=>void,onFocus?:()=>void}){
+ const tag={'aria-label':label,'data-tip':tip?tipText??label:undefined}
+ if(href&&!rest.disabled){
+  const {disabled,...link}=rest
+  return <a href={href} draggable={false} {...tag} className={'btn '+className} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();onClick?.(e)}} {...link}>{children}</a>}
+ return <button type="button" {...tag} className={className} onClick={onClick} {...rest}>{children}</button>
 }
 
 export const small=(src:string)=>src.replace('/objects/','/objects/small/')
@@ -70,8 +76,8 @@ export function Equip({j,large=false}:{j:number,large?:boolean}){
 
 // Steps through the skills in listing order.
 export function Step({by}:{by:1|-1}){
- const {m,current,visit,mode}=useSite(),n=m.rows.length
- return <Btn label={by<0?'Previous':'Next'} className={'step '+(by<0?'prev':'next')} onClick={()=>visit('skill',(current+by+n)%n,true)}><Glyph name={by<0?'left':'right'} size={mode===0?24:16}/></Btn>
+ const {m,current,visit,mode}=useSite(),n=m.rows.length,to=(current+by+n)%n
+ return <Btn label={by<0?'Previous':'Next'} href={m.link(to)} className={'step '+(by<0?'prev':'next')} onClick={()=>visit('skill',to,true)}><Glyph name={by<0?'left':'right'} size={mode===0?24:16}/></Btn>
 }
 export function PageNo(){
  const {m,current}=useSite()

@@ -6,12 +6,12 @@ import Shell from '../src/site/Shell'
 import snapshot from '../src/site/snapshot.generated.json'
 import type {Snapshot} from '../src/catalog'
 import {BAR,BAR_ENTRANCE} from '../src/site/model'
-import {facts,share,siteFacts} from '../src/site/share'
+import {HOME,TITLE,facts,share,siteFacts} from '../src/site/share'
 
 export const metadata:Metadata={
- ...share({title:'Loadout',description:'Skills worth equipping.',path:'/'}),alternates:{},
+ ...share({title:TITLE.home,description:HOME,path:'/'}),alternates:{},
  metadataBase:new URL('https://loadout.shreerajnarwade.com'),
- title:{default:'Loadout',template:'%s / Loadout'},
+ title:{default:TITLE.home,template:'%s / Loadout'},
  // '32x32' and not the ico's full list: otherwise Chrome takes the ico, which is black and disappears on a dark tab
  icons:{
   icon:[{url:'/favicon/favicon.ico',sizes:'32x32'},{url:'/favicon/favicon.svg',type:'image/svg+xml',sizes:'any'}],

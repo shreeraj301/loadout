@@ -12,7 +12,7 @@ header .switchWorld{font:500 14px/20px var(--ui);letter-spacing:-.02em;gap:8px}
 .frozen .switchWorld .swapped,.frozen .swatchFront{animation:none;transition:none}@media(prefers-reduced-motion:reduce){.switchWorld .swapped{animation:none}.swatchFront,.swatchPin{transition:none}}
 .sub .switchWorld:hover,.switchWorld:hover{opacity:1}
 .gate{--fg:#18191b;--secondary:#505255;--bg:#eff0f2;--x:0;--y:0;--hr:#16161824;--letter:"instrument-sans";position:fixed;inset:0;overflow:hidden;background:var(--bg);color:var(--fg);font:500 16px/24px var(--ui);letter-spacing:-.024em;z-index:20;isolation:isolate;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.gate button,.gate h1{color:inherit}
+.gate button,.gate h2{color:inherit}
 .gate button:hover{opacity:1}
 .gate button:focus-visible{outline-offset:-4px}
 .gate button:active{transform:none}
@@ -25,12 +25,12 @@ header .switchWorld{font:500 14px/20px var(--ui);letter-spacing:-.02em;gap:8px}
 .g-word{display:flex;align-items:center;gap:8px;font-size:26px;line-height:32px;font-weight:600;letter-spacing:-.07em}
 .gate .g-top button:focus-visible{outline-offset:2px}
 .gateMain{position:absolute;inset:0}
-.gate h1{font:510 clamp(40px,4vw,80px)/1.04 var(--ui);letter-spacing:-.066em;text-align:center}
+.gate h2{font:510 clamp(40px,4vw,80px)/1.04 var(--ui);letter-spacing:-.066em;text-align:center}
 .gate-choice{position:relative;white-space:normal;text-align:left}
 .g-still *,.g-still *::before,.g-still *::after{transition:none!important;animation:none!important}
 .gate1{background:#0b0c0e;color:#fafafa}
 .gate1 .g-word{font:460 30px/36px var(--display);letter-spacing:-.056em}
-.gate1 h1{position:absolute;top:32px;height:40px;display:flex;align-items:center;justify-content:center;left:50%;transform:translateX(-50%);font:440 16px/24px var(--text);letter-spacing:-.025em;z-index:6;pointer-events:none}
+.gate1 h2{position:absolute;top:32px;height:40px;display:flex;align-items:center;justify-content:center;left:50%;transform:translateX(-50%);font:440 16px/24px var(--text);letter-spacing:-.025em;z-index:6;pointer-events:none}
 .gate1 .gateUnits{position:absolute;inset:0;display:flex}
 .g-film{isolation:isolate;flex:1 1 0;min-width:0;height:100%;padding:0;overflow:hidden;display:flex;justify-content:flex-start;align-items:flex-end;transition:flex-grow 1s cubic-bezier(.19,.74,.21,1)}
 .shutter{position:absolute;inset:0;z-index:-1;display:grid;place-items:center;background:radial-gradient(ellipse at center,#65676b,#242528)}
@@ -55,7 +55,7 @@ header .switchWorld{font:500 14px/20px var(--ui);letter-spacing:-.02em;gap:8px}
 .gate1[data-focus] .g-film:not(:hover):not(:focus-visible) .shootLabel svg{opacity:0}
 .gate1[data-focus] .g-film:not(:hover):not(:focus-visible) .shootLabel{margin-inline:24px}
 }
-.gate1 h1{pointer-events:none}
+.gate1 h2{pointer-events:none}
 .gate1 .g-film:not(:hover):not(:focus-visible) .shootLabel svg{transition:opacity .5s}
 .gate1 .g-film .shootLabel{min-width:max-content}
 .gate1 .g-film .shootLabel>span{white-space:nowrap}
@@ -76,7 +76,7 @@ header .switchWorld>svg:first-child{width:24px;height:24px}
 @media(max-height:760px){
 :root{--nav-h:72px}
 .g-top{top:16px}
-.gate1 h1{top:16px}
+.gate1 h2{top:16px}
 }
 @media(min-aspect-ratio:2/1){
 .gate1 .g-film .shootLabel{margin-bottom:16vh}
@@ -92,7 +92,7 @@ header .switchWorld>svg:first-child{width:24px;height:24px}
 .g-word{font-size:23px;gap:8px}
 .g-word svg{width:24px;height:24px}
 .gate1 .g-word{font-size:28px}
-.gate1 h1{position:static;transform:none;height:auto;font:450 17px/24px "dm-sans";margin-bottom:24px}
+.gate1 h2{position:static;transform:none;height:auto;font:450 17px/24px "dm-sans";margin-bottom:24px}
 .gate1 .gateMain{inset:88px 0 76px;display:flex;flex-direction:column}
 .gate1 .gateUnits{position:relative;inset:auto;flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
 .gate1 .g-film{border:0}
@@ -127,7 +127,7 @@ body #header .smalllib{display:none}
 :root{--nav-h:60px}
 .g-top{top:8px}
 .gate1 .gateMain{inset-block:56px 60px}
-.gate1 h1{margin-bottom:12px}
+.gate1 h2{margin-bottom:12px}
 }
 @media(max-height:540px) and (orientation:landscape){
 :root{--inset:24px;--nav-h:48px}
@@ -137,7 +137,7 @@ body #header .smalllib{display:none}
 .gate .gateMain{inset:48px var(--inset)}
 .gate1 .gateMain{display:grid;place-items:center;inset:0}
 .gate1 .gateUnits{position:absolute;inset:0;display:flex}
-.gate1 h1{position:absolute;top:8px;left:50%;transform:translateX(-50%);height:32px;margin-bottom:0;font-size:14px}
+.gate1 h2{position:absolute;top:8px;left:50%;transform:translateX(-50%);height:32px;margin-bottom:0;font-size:14px}
 .gate1 .g-film .shootLabel{font-size:3vw;margin-inline:12px;margin-bottom:56px}
 .gate1 .shootLabel svg{display:none}
 }
@@ -224,7 +224,7 @@ body #header,body.sub #header{top:var(--nav);height:40px}
 /* the finder: a box that opens into one sheet */
 .plain .askbox:has(.open){z-index:7}
 .finder{position:relative;height:66px}
-.plain .askbox h1{margin-top:0}
+.plain .askbox .line{margin-top:0}
 .entry.sheet{position:absolute;inset:0 0 auto;display:block;padding:0;overflow:hidden}
 .entryLine{display:flex;align-items:center;gap:16px;height:64px;padding:0 7px 0 20px}
 .entryLine>svg{color:var(--soft);flex:none}
@@ -365,7 +365,7 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 @media(max-width:760px){
 :is(.plain,.bal,.obj,.botany) #header .logo{width:116px;height:auto}:is(.plain,.bal,.obj,.botany) #header .brand{min-height:44px}
 :is(.plain,.bal,.obj,.botany) #header>.right{gap:0;margin-right:-11px}
-:is(.plain,.bal,.obj,.botany) #header>.right>button,:is(.plain,.bal,.obj,.botany) #header .themeSwitch{display:flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;padding:0;margin:0;border:0;border-radius:12px}
+:is(.plain,.bal,.obj,.botany) #header>.right>:is(button,a),:is(.plain,.bal,.obj,.botany) #header .themeSwitch{display:flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;padding:0;margin:0;border:0;border-radius:12px}
 :is(.plain,.bal,.obj,.botany) #header .switchWorld>svg:first-child{width:22px;height:22px}
 :is(.plain,.bal,.obj,.botany) #header .smalllib{position:relative}:is(.plain,.bal,.obj,.botany) #header .smalllib[aria-current]:after{content:'';position:absolute;left:11px;right:11px;bottom:4px;width:auto;height:1.5px;background:currentColor}
 /* the theme switch as one icon: it shows what a tap gives you, and the two trade places */
@@ -403,7 +403,7 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .hung{position:relative;display:block;aspect-ratio:1;transform-origin:50% calc(var(--wire,40px)*-1)}
 .hung:before{content:'';position:absolute;left:calc(50% - .5px);bottom:calc(100% - var(--hook) - 2px);width:1px;height:calc(var(--wire,40px) + var(--hook) + 2px);background:var(--ink)}
 .hung:after{content:'';position:absolute;left:calc(50% - 2px);top:calc(var(--hook) - 2px);width:4px;height:4px;border-radius:50%;background:var(--ink)}
-.bal.night.sub .hung .pic{filter:brightness(1.12)}.bal.night .spot button .hung{opacity:.62}.bal.night .spot button:is(:hover,:focus-visible) .hung{opacity:1}
+.bal.night.sub .hung .pic{filter:brightness(1.12)}.bal.night .spot :is(button,a) .hung{opacity:.62}.bal.night .spot :is(button,a):is(:hover,:focus-visible) .hung{opacity:1}
 .hung .pic{position:relative;display:block;width:100%;height:100%;object-fit:contain}
 @keyframes hookOn{from{opacity:0;transform:translateY(-36px) rotate(14deg)}45%{opacity:1;transform:rotate(-7deg)}72%{transform:rotate(3deg)}to{transform:none}}
 
@@ -413,7 +413,7 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .onBeam{left:calc(var(--mid) + var(--at)*var(--pitch));width:0;z-index:-1}
 .onBeam>button{position:absolute;left:0;top:0;width:var(--pitch);height:var(--hang);margin-left:calc(var(--pitch)/-2);align-items:flex-start;animation:hookOn .8s cubic-bezier(.3,.8,.4,1) backwards;transform-origin:50% 0}
 .onBeam .hung{--wire:calc(12px + var(--cube,1)*7px);width:var(--w);top:var(--wire)}
-.onBeam>button:hover,.trio button:hover,.lift:hover,.hanger .openSkill:hover{opacity:1}
+.onBeam>button:hover,.trio :is(button,a):hover,.lift:hover,.hanger .openSkill:hover{opacity:1}
 /* the suggestion: faint until you point at it, with a plus on it */
 .offer>.hung{opacity:.3;transition:opacity .24s}.offer:is(:hover,:focus-visible){opacity:1}.offer:is(:hover,:focus-visible)>.hung{opacity:.85}
 .offer>svg{position:absolute;left:calc(50% - 9px);top:calc(12px + var(--cube,1)*7px + var(--w)/2 - 9px);transition:opacity .2s}.offer:is(:hover,:focus-visible)>svg{opacity:0}
@@ -472,10 +472,10 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .spot .hung{width:var(--art);left:calc(var(--art)/-2);top:var(--wire);--wire:14vh}
 .spot.main .hung:before{width:2px;left:calc(50% - 1px)}.spot.main .hung:after{width:7px;height:7px;left:calc(50% - 3.5px)}
 .spot.lighter{--x:54}.spot.heavier{--x:87}
-.spot button{--small:min(6.4vw,92px);position:absolute;top:0;left:calc(var(--small)/-2);width:var(--small);display:block;pointer-events:auto}
-.spot button .hung{opacity:.42;transition:opacity .2s}.spot button:is(:hover,:focus-visible) .hung{opacity:1}
-.spot button .hung{--wire:9vh;width:100%;left:0;margin-bottom:var(--wire)}.spot.heavier button .hung{--wire:14vh}
-.spot button small{display:block;padding:4px 0 8px;font-size:13px;color:var(--soft);text-align:center}.spot button:hover small{color:var(--ink)}
+.spot :is(button,a){--small:min(6.4vw,92px);position:absolute;top:0;left:calc(var(--small)/-2);width:var(--small);display:block;pointer-events:auto}
+.spot :is(button,a) .hung{opacity:.42;transition:opacity .2s}.spot :is(button,a):is(:hover,:focus-visible) .hung{opacity:1}
+.spot :is(button,a) .hung{--wire:9vh;width:100%;left:0;margin-bottom:var(--wire)}.spot.heavier :is(button,a) .hung{--wire:14vh}
+.spot :is(button,a) small{display:block;padding:4px 0 8px;font-size:13px;color:var(--soft);text-align:center}.spot :is(button,a):hover small{color:var(--ink)}
 .weighs{display:flex;align-items:baseline;gap:16px}.bal.sub :is(number-flow,number-flow-react){font-variant-numeric:proportional-nums}.weighs strong{font-weight:480;letter-spacing:-.085em;line-height:1}.weighs small{color:var(--soft);font-size:14px;letter-spacing:-.02em}
 .hangSide .weighs{position:absolute;left:58vw;bottom:clamp(28px,7vh,72px)}.hangSide .weighs strong{font-size:clamp(56px,min(7.2vw,12vh),120px)}
 .bal #pages .hangStudy h1{--fs:clamp(36px,4.6vw,84px);font-size:min(var(--fs),calc(97cqw / var(--ems) / var(--wide,1.06)));line-height:calc(var(--fs)*1.06);white-space:nowrap;font-weight:480;letter-spacing:-.075em}
@@ -508,7 +508,7 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 
 @media(max-width:1280px){.bal{--pitch:84px;--near:58px;--w:44px}.rack{--n:6}}
 @media(max-width:1000px){.bal{--pitch:72px;--near:50px;--w:38px}.beam.aside{--mid:calc(var(--near)*3.1 + 22px)}.rack{--n:4}.bal .libhead .locate{flex:1 1 180px;margin-right:0}.tag strong{font-size:14px;line-height:18px}
-.hangStudy article{width:43vw}.bal .hangStudy .intro{--lh:24px;--lines:3;font-size:16px}.bal .hangStudy .cmd{height:92px;padding-left:14px}.bal .hangStudy .cmd code{font-size:13px}.hangStudy{--art:min(34vw,38vh)}.spot{--x:75}.spot.lighter{--x:58}.spot.heavier{--x:91}.spot button{--small:64px}.spot button small{margin-inline:-8px}
+.hangStudy article{width:43vw}.bal .hangStudy .intro{--lh:24px;--lines:3;font-size:16px}.bal .hangStudy .cmd{height:92px;padding-left:14px}.bal .hangStudy .cmd code{font-size:13px}.hangStudy{--art:min(34vw,38vh)}.spot{--x:75}.spot.lighter{--x:58}.spot.heavier{--x:91}.spot :is(button,a){--small:64px}.spot :is(button,a) small{margin-inline:-8px}
 .kitFoot{grid-template-columns:auto 1fr;gap:16px 32px}.kitFoot .weighs{justify-content:flex-end}.kitFoot>:last-child{grid-column:1/-1}}
 @media(max-height:760px) and (min-width:761px){.bal{--beam:78px;--hang:80px;--w:42px}.bal #header .themeSwitch{height:140px}.cord{height:126px}.bal .themeThumb,.bal .themeThumb[data-checked]{top:94px}.bal .themeSwitch svg{top:116px}.bal .libhead{margin-bottom:24px}.bal #pages .wrap:not(.profile,.kitHang),.hangStudy article{padding-top:calc(var(--hang) + 34px)}}
 
@@ -529,7 +529,7 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .beam .link{display:block;position:absolute;z-index:-1;left:calc(50% - .5px);top:58px;width:1px;height:calc(var(--hang) - 30px);background:var(--ink);transition:opacity .16s}.beam[data-away] .link{opacity:0}
 .trio{position:relative;top:0;height:calc(var(--art) + 44px)}.trio .rod{display:block;left:var(--g);right:var(--g);--t:5px}
 .spot{--x:50;top:3px;translate:none}.spot .hung{--wire:20px}.spot.lighter{--x:14}.spot.heavier{--x:86}
-.spot button{--small:60px}.spot button .hung{--wire:24px}.spot.heavier button .hung{--wire:44px}
+.spot :is(button,a){--small:60px}.spot :is(button,a) .hung{--wire:24px}.spot.heavier :is(button,a) .hung{--wire:44px}
 .hangSide .weighs{position:static;margin:12px var(--g) 0}.hangSide .weighs strong{font-size:56px}
 .bal .hangStudy .intro{--lh:24px;--lines:2;font-size:15px}
 .bal .hangStudy .take{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px}.bal .hangStudy .cmd{display:contents}
@@ -562,7 +562,7 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .hanger .hung .pic{transition:opacity .2s}.hanger.out .hung .pic{opacity:.13}
 .flying{position:fixed;left:0;top:0;z-index:40;pointer-events:none;object-fit:contain;will-change:transform}.bal.night .flying{filter:brightness(1.12)}
 /* the header icons */
-:is(.plain,.bal,.obj,.botany) #header .nav button{display:inline-flex;align-items:center;gap:9px}
+:is(.plain,.bal,.obj,.botany) #header .nav :is(button,a){display:inline-flex;align-items:center;gap:9px}
 .bal #header .themeSwitch .sky{opacity:1!important;rotate:none!important;scale:none!important}
 /* by touch: the first tap names the weight */
 @media(hover:none){[data-armed]::after{content:attr(data-tip);position:absolute;z-index:8;top:calc(100% + 2px);left:50%;transform:translate(-50%,0);padding:4px 10px;border-radius:3px;background:var(--sheet);color:var(--ink);box-shadow:0 0 0 1px var(--rule),0 4px 16px #0000001a;font:500 13px/20px var(--ui);white-space:nowrap}}
@@ -663,7 +663,7 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 :is(.obj,.botany) #pages .turnStudy article{width:100%;padding:52vh 0 32px}
 .obj .cmd{--box:64px;gap:8px}.turnStudy .cmd code{font-size:13.5px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
 :is(.obj,.botany) #pages:has(.turnStudy){-webkit-mask-image:linear-gradient(transparent calc(var(--nav) + 32px),#000 calc(var(--nav) + 64px));mask-image:linear-gradient(transparent calc(var(--nav) + 32px),#000 calc(var(--nav) + 64px))}
-.turnSteps{left:0;right:0;top:calc(var(--nav) + 40px);bottom:auto;height:calc(52vh - var(--nav) - 64px);align-items:center;justify-content:space-between;padding:0 calc(var(--g) - 12px);pointer-events:none}.turnSteps button{pointer-events:auto}
+.turnSteps{left:0;right:0;top:calc(var(--nav) + 40px);bottom:auto;height:calc(52vh - var(--nav) - 64px);align-items:center;justify-content:space-between;padding:0 calc(var(--g) - 12px);pointer-events:none}.turnSteps :is(button,a){pointer-events:auto}
 #spiral[data-view=skill] .kitSum{display:none}
 .turnKit .kitFoot{flex-direction:column;align-items:stretch;gap:24px}:is(.obj,.botany) .turnKit .cmd{width:100%}
 }
@@ -714,7 +714,7 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .botany #header .themeSwitch{width:44px;height:44px;min-width:44px;padding:0;border:0;border-radius:0;justify-content:center;margin:0 -11px}.botany #header .themeSwitch:hover{opacity:1}.botany .themeThumb{display:none}
 .botany #header .themeSwitch svg.moonrise{position:static;flex:none;width:26px;height:26px;opacity:1!important;rotate:0deg!important;scale:1!important;color:inherit;overflow:visible;transition:none}
 /* while night spreads, each piece of text keeps the light it is standing in */
-[data-tone=night]{--back:#111211;--ink:#f0f0ed;--soft:#afb0ad;--rule:#ffffff25;--sheet:#191a1c}[data-tone=day]{--back:#ebedee;--ink:#151619;--soft:#52565d;--rule:#0002;--sheet:#fff}:where([data-tone]),button:where([data-tone]){color:var(--ink)}[data-tone],[data-tone] *{transition:none!important}
+[data-tone=night]{--back:#111211;--ink:#f0f0ed;--soft:#afb0ad;--rule:#ffffff25;--sheet:#191a1c}[data-tone=day]{--back:#ebedee;--ink:#151619;--soft:#52565d;--rule:#0002;--sheet:#fff}:where([data-tone]),:is(button,a):where([data-tone]){color:var(--ink)}[data-tone],[data-tone] *{transition:none!important}
 @media(max-aspect-ratio:1.02/1){
 .botany .cmd{height:58px;gap:8px;padding:0 4px 0 16px}
 .botany .turnSteps .step i{display:none}

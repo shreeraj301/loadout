@@ -36,6 +36,10 @@ jobs:
       git config user.name "Loadout daily" && git config user.email "actions@users.noreply.github.com"
       git add data && git commit -q --allow-empty -m "Data for $(TZ=Asia/Kolkata date +%F)"
       git push -q --force origin HEAD:"$LIVE"
+   - name: Tell search engines about new skills
+     if: steps.read.outputs.new != ''
+     continue-on-error: true
+     run: node ops/indexnow.mjs ${{ steps.read.outputs.new }}
    - name: Report unread numbers
      if: steps.read.outcome == 'failure'
      run: echo "Too many skills could not be read; see the summary. The site kept its last good numbers." && exit 1

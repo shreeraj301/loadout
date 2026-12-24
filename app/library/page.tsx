@@ -1,4 +1,5 @@
-import {share} from '../../src/site/share'
+import snapshot from '../../src/site/snapshot.generated.json'
+import {LIBRARY,TITLE,facts,libraryFacts,share} from '../../src/site/share'
 import {Library} from '../../src/site/pages/Library'
-export const metadata={title:'Library',...share({title:'Library / Loadout',description:'Hand-picked skills for AI agents, by installs, with real token costs.',path:'/library'})}
-export default function Page(){return <Library/>}
+export const metadata={title:TITLE.library,...share({title:TITLE.library,description:LIBRARY,path:'/library'})}
+export default function Page(){return <><Library/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:facts(libraryFacts(snapshot.skills.map(s=>s.id)))}}/></>}

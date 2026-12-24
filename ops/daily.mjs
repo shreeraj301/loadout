@@ -120,6 +120,7 @@ async function main(){
   if(bad>ids.length/4)process.exitCode=1 // the workflow still publishes what is good, then reports the failure
  }
  save('data/stats.json',stats)
+ if(process.env.GITHUB_OUTPUT&&out.length)appendFileSync(process.env.GITHUB_OUTPUT,'new='+['/library',...out.map(id=>'/skills/'+id)].join(' ')+'\n')
  if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,said.join('\n\n')+'\n')
 }
 if(process.argv[1]===fileURLToPath(import.meta.url))await main()

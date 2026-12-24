@@ -101,7 +101,7 @@ export function Spiral(){
    {kit.length<6&&next>=0&&<div className="setting offer" key="add" data-i={kit.length}><button type="button" aria-label={'Add '+m.names[next]} onClick={()=>toggle(next)}><span><Glyph name="add" size={14}/>{m.names[next]}</span></button></div>}</div>}
   <div className="pieceTip" ref={tip} data-on={sp.over>=0&&view==='library'||undefined}>{sp.over>=0&&m.names[sp.over]}</div>
   {(view==='library'||view==='skill'&&!sp.failed)&&<button type="button" className="kitSum" onClick={()=>visit('kit')}><strong><Num v={m.cost(kit)} k/></strong><span>Your kit</span></button>}
-  {view==='skill'&&<div className="turnSteps"><Btn label={pond&&prev>=0?'Previous, '+fig(prev):'Previous'} className="step prev" disabled={prev<0} onClick={()=>visit('skill',prev,true)}><Glyph name="left" size={24}/>{pond&&prev>=0&&<i>{fig(prev)}</i>}</Btn><Btn label={pond&&after>=0?'Next, '+fig(after):'Next'} className="step next" disabled={after<0} onClick={()=>visit('skill',after,true)}>{pond&&after>=0&&<i>{fig(after)}</i>}<Glyph name="right" size={24}/></Btn></div>}
+  {view==='skill'&&<div className="turnSteps"><Btn label={pond&&prev>=0?'Previous, '+fig(prev):'Previous'} className="step prev" href={m.link(prev)} disabled={prev<0} onClick={()=>visit('skill',prev,true)}><Glyph name="left" size={24}/>{pond&&prev>=0&&<i>{fig(prev)}</i>}</Btn><Btn label={pond&&after>=0?'Next, '+fig(after):'Next'} className="step next" href={m.link(after)} disabled={after<0} onClick={()=>visit('skill',after,true)}>{pond&&after>=0&&<i>{fig(after)}</i>}<Glyph name="right" size={24}/></Btn></div>}
  </div>
 }
 
@@ -114,5 +114,5 @@ export function Card({none}:{none:boolean}){
  const r=m.rows[j]
  return <div className="turnCard"><p className="by">{mode===2&&<i>Fig. {m.byInstalls.indexOf(j)+1}</i>}{r.maker}{r.installCount!=null&&<>, <Num v={r.installCount} f="compact"/> installs</>}</p>
   <h2 key={j} style={{['--ems' as string]:nameWidth(r.id,true).toFixed(2)}}>{r.id}</h2>
-  <div className="acts"><Equip j={j} large/><Btn label={'Open '+r.id} className="xbtn" onClick={()=>skill(j)}>Open</Btn></div></div>
+  <div className="acts"><Equip j={j} large/><Btn label={'Open '+r.id} href={m.link(j)} className="xbtn" onClick={()=>skill(j)}>Open</Btn></div></div>
 }

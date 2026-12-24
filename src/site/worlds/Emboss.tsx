@@ -132,5 +132,6 @@ export function KitDock(){
 }
 
 export function EmbossHome(){
- return <><Relief/><div className="askbox"><h1>Skills worth equipping.</h1><Finder/></div></>
+ const {route}=useSite(),Line=route==='home'?'h1':'p' // on the other pages this scene is only the ground, and they have their own heading
+ return <><Relief/><div className="askbox"><Line className="line">Skills worth equipping.</Line><Finder/></div></>
 }

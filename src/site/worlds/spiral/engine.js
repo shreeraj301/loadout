@@ -233,7 +233,7 @@ export function createSpiral(host,{ids,shade,on}){
   const p=pieces[st.cur];if(p&&p.at==='open'&&!calm){if(!grip){p.spin=mix(p.spin,.13,1-Math.exp(-dt*1.5));p.turn+=p.spin*dt}any=true}
   plinth.visible=st.view==='skill'||C.blur>.004&&lastOpen==='skill'
   if(!calm){for(const [n,g] of[['sx',M.x],['sy',M.y]])if(ease(M,n,g,5,dt)&&st.view==='library')any=back=true}
-  const a=aim();for(const n in a){if(calm)C[n]===a[n]||(C[n]=a[n],any=back=true);else if(ease(C,n,a[n],n==='blur'?6.5:4.6,dt))any=back=true;else if(C[n]!==a[n]){C[n]=a[n];any=back=true}}
+  const a=aim();for(const n in a){if(calm)C[n]===a[n]||(C[n]=a[n],any=back=true);else if(ease(C,n,a[n],n==='blur'?6.5:4.6,dt))any=back=true}
   if(st.view==='skill'||st.view==='kit')lastOpen=st.view
   look()
   const f=turn.goal??Math.round(cl(turn.u,0,turn.end())),k=list[Math.round(f)]??-1;if(st.over<0||st.view!=='library'){if(k!==hot){hot=k;on.hot(k)}}

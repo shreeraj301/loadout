@@ -39,7 +39,7 @@ export class Turn{
  }
 }
 // A value that eases to its goal without ever overshooting, whatever it was doing before.
-export const ease=(o,k,goal,w,dt)=>{const v=o.vel[k]||0,x=o[k]-goal,q=(v+w*x)*dt,e=Math.exp(-w*dt);o[k]=goal+(x+q)*e;o.vel[k]=(v-w*q)*e;return Math.abs(o[k]-goal)>1e-4||Math.abs(o.vel[k])>1e-3}
+export const ease=(o,k,goal,w,dt)=>{const v=o.vel[k]||0,x=o[k]-goal,q=(v+w*x)*dt,e=Math.exp(-w*dt);o[k]=goal+(x+q)*e;o.vel[k]=(v-w*q)*e;if(Math.abs(o[k]-goal)>1e-4||Math.abs(o.vel[k])>1e-3)return true;o[k]=goal;o.vel[k]=0;return false}
 // A trip between two places that may themselves be moving: the distance still to go shrinks along one smooth curve.
 export class Trip{
  constructor(off,vel,ms,lift){this.off=off;this.vel=vel;this.T=ms/1000;this.t=0;this.lift=lift}

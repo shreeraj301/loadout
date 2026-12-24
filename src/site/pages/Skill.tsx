@@ -20,7 +20,7 @@ export function Command({j=-1,line=false}:{j?:number,line?:boolean}){
   if(document.execCommand?.('copy')){sel.removeAllRanges();setDone(true)}
   else flash('Command selected. Copy with '+(/mac/i.test(navigator.platform)?'⌘C':'Ctrl+C'))
  }
- return <div className={'cmd'+(line?' line':'')}><code ref={code} tabIndex={line?0:undefined} aria-label={line?'Install command for your kit':undefined}>{line?text:text.split(' ').map((w,i)=><Fragment key={i}>{i?' ':''}<span>{w}</span></Fragment>)}</code>
+ return <div className={'cmd'+(line?' line':'')}><code ref={code} tabIndex={0} aria-label={line?'Install command for your kit':undefined}>{line?text:text.split(' ').map((w,i)=><Fragment key={i}>{i?' ':''}<span>{w}</span></Fragment>)}</code>
   <button type="button" className="cmdCopy" data-tip={mode===1?(done?'Copied':'Copy'):undefined} aria-label={j<0?'Copy the install command for your kit':'Copy install command'} onClick={copy}><Glyph name={done?'check':'copy'} size={16}/><span>{done?'Copied':'Copy'}</span></button><span className="hush" role="status">{done?'Copied':''}</span></div>
 }
 function DescHead({j}:{j:number}){
@@ -35,17 +35,18 @@ export function LabelTable({j}:{j:number}){
   <Kv n="Always loaded">{always==null?'Not measured':<><Num v={always}/> tokens est.</>}</Kv>
   <Kv n="On trigger">{fires==null?'Not measured':<>+ <Num v={fires/1000} k/> tokens est.</>}</Kv>
   <Kv n="Ships">{r.ships}</Kv><Kv n="Shell">{r.shell}</Kv><Kv n="Network">{r.network}</Kv>
+  <Kv n="Licence">{r.licence?r.licence.url?<Outside href={r.licence.url}>{r.licence.name}</Outside>:r.licence.name:'None found'}</Kv>
   {r.audits.length?<Collapsible.Root className="audit"><Collapsible.Trigger className="kv auditBtn"><span>Security</span><span>{m.auditSummary(j)} <Glyph name="right" size={14}/></span></Collapsible.Trigger><Collapsible.Panel>{r.audits.map(a=><Kv key={a.provider} n={a.provider}>{a.status}</Kv>)}<Outside href={r.source}>View audits</Outside></Collapsible.Panel></Collapsible.Root>:<Kv n="Security">Not listed</Kv>}
  </div>
 }
 function Chronology({j}:{j:number}){
  const {m}=useSite()
- return <div className="timeline"><h3>What changed</h3>{m.rows[j].history.map(([date,title,url],i)=><a key={i} href={url} target="_blank" rel="noopener"><span>{date}</span><span>{title}</span><Glyph name="out" size={14}/></a>)}</div>
+ return <div className="timeline"><h3 aria-level={2}>What changed</h3>{m.rows[j].history.map(([date,title,url],i)=><a key={i} href={url} target="_blank" rel="noopener"><span>{date}</span><span>{title}</span><Glyph name="out" size={14}/></a>)}</div>
 }
 // The picture is only a picture: it moves on hover, nothing opens.
 function DetailImage({j}:{j:number}){
  const {m,mode}=useSite()
- const pic=<div className="viewer"><span className="specArt" style={{['--hook' as string]:(0.5-m.rows[j].art.hook)*100+'%'}}><Pic j={j}/></span></div>
+ const pic=<div className="viewer"><span className="specArt" style={{['--hook' as string]:(0.5-m.rows[j].art.hook)*100+'%'}}><Pic j={j} now/></span></div>
  // Blind Emboss: the arrows sit either side of the seal, which never changes size, so they stay under the cursor
  return mode===0?<div className="sealNav"><Step by={-1}/>{pic}<Step by={1}/><PageNo/></div>:pic
 }
@@ -68,10 +69,10 @@ export function Skill(){
  },[j])
  const art=<DetailImage j={j}/>
  let body
- if(mode===0)body=<><div className="stampHero">{art}<div><DescHead j={j}/></div></div><div className="spreadsheet"><div><h3>Label</h3><LabelTable j={j}/></div><div><Chronology j={j}/></div></div></>
+ if(mode===0)body=<><div className="stampHero">{art}<div><DescHead j={j}/></div></div><div className="spreadsheet"><div><h3 aria-level={2}>Label</h3><LabelTable j={j}/></div><div><Chronology j={j}/></div></div></>
  else if((mode===1||mode===2)&&!spiral.failed)body=<div className="turnStudy"><article><DescHead j={j}/><LabelTable j={j}/><Chronology j={j}/></article></div>
  else if(mode===1)body=<div className="objectStudy"><div className="artColumn">{art}</div><article><DescHead j={j}/><LabelTable j={j}/><Chronology j={j}/></article></div>
- else if(mode===2)body=<div className="folioStudy"><div className="artColumn">{art}</div><article><DescHead j={j}/><h3>Label</h3><LabelTable j={j}/><Chronology j={j}/></article></div>
+ else if(mode===2)body=<div className="folioStudy"><div className="artColumn">{art}</div><article><DescHead j={j}/><h3 aria-level={2}>Label</h3><LabelTable j={j}/><Chronology j={j}/></article></div>
  else body=<div className="hangStudy"><div className="hangSide"><Trio j={j}/><div className="weighs"><strong><Num v={m.tokens[j]} k/></strong><small>tokens est.</small></div></div><article><DescHead j={j}/><LabelTable j={j}/><Chronology j={j}/></article></div>
  return <div className="wrap profile" ref={ref}>{body}</div>
 }

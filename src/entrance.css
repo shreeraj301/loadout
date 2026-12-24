@@ -4,7 +4,6 @@
 #experience{height:100%}
 #liveTitle{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
 #scene:focus,#gates:focus{outline:none}
-#returnGate{display:flex;align-items:center}
 header .switchWorld{font:500 14px/20px var(--ui);letter-spacing:-.02em;gap:8px}
 /* the swatch icon: Swatches.tsx moves the cards, this fills the front one while the menu is open */
 .swatches{overflow:visible}.swatchFront{fill:currentColor;fill-opacity:0;transition:fill-opacity .2s ease-out}.swatches.on .swatchFront{fill-opacity:1}
@@ -24,9 +23,6 @@ header .switchWorld{font:500 14px/20px var(--ui);letter-spacing:-.02em;gap:8px}
 .g-top{position:absolute;left:var(--inset);right:var(--inset);z-index:10;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
 .g-top{top:32px;height:40px}
 .g-word{display:flex;align-items:center;gap:8px;font-size:26px;line-height:32px;font-weight:600;letter-spacing:-.07em}
-.g-help{display:flex;align-items:center;gap:8px;pointer-events:auto}
-.g-help button{min-width:36px;min-height:36px;border-radius:50%}
-.g-help button:hover{background:#83878b22}
 .gate .g-top button:focus-visible{outline-offset:2px}
 .gateMain{position:absolute;inset:0}
 .gate h1{font:510 clamp(40px,4vw,80px)/1.04 var(--ui);letter-spacing:-.066em;text-align:center}
@@ -96,9 +92,6 @@ header .switchWorld>svg:first-child{width:24px;height:24px}
 .g-word{font-size:23px;gap:8px}
 .g-word svg{width:24px;height:24px}
 .gate1 .g-word{font-size:28px}
-.g-help{gap:4px}
-.g-help button{min-width:36px}
-.g-help .g-expand{display:none}
 .gate1 h1{position:static;transform:none;height:auto;font:450 17px/24px "dm-sans";margin-bottom:24px}
 .gate1 .gateMain{inset:88px 0 76px;display:flex;flex-direction:column}
 .gate1 .gateUnits{position:relative;inset:auto;flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
@@ -112,10 +105,8 @@ header .switchWorld>svg:first-child{width:24px;height:24px}
 .gate1[data-focus] .g-film:not(:hover):not(:focus-visible) .shootLabel{margin-inline:16px}
 body #header .switchWorld{min-width:32px;margin:0;gap:0}
 body #header>.right,body.obj #header>.right,body.botany #header>.right,body.bal #header>.right{gap:8px}
-#returnGate{gap:8px}
 }
 @media(max-width:760px){
-body #header .kitbtn svg{display:none}
 body.obj #header .brand,body.botany #header .brand{font-size:26px}
 body #header .brand{gap:4px}
 }
@@ -124,7 +115,6 @@ body #header .brand{gap:4px}
 .gate1 .shootLabel svg{display:none}
 .gate1 .g-film .shootLabel{margin-inline:12px}
 body #header .smalllib{font-size:12px}
-body #header .kitbtn{font-size:12px;padding:0 8px}
 body #header .switchWorld{min-width:28px}
 body #header .brand{font-size:21px}
 body #header .brand span{font-size:24px}
@@ -132,7 +122,6 @@ body #header .switchWorld>svg:first-child{width:21px}
 }
 @media(max-width:360px){
 body #header .smalllib{display:none}
-body #header .kitbtn span{display:inline}
 }
 @media(max-height:690px) and (orientation:portrait){
 :root{--nav-h:60px}
@@ -205,17 +194,14 @@ body #header>.right .switchWorld{gap:4px}
 @media(hover:hover){
 [data-tip]::after{content:attr(data-tip);position:absolute;z-index:8;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);padding:4px 10px;border-radius:10px;background:var(--sheet);color:var(--ink);box-shadow:0 0 0 1px var(--rule),0 4px 16px #0000001a;font:500 13px/20px var(--ui);letter-spacing:-.01em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .16s,transform .16s}
 [data-tip]:is(:hover,:focus-visible)::after{opacity:1;transform:translate(-50%,0)}
-.tools [data-tip]::after{left:0;transform:translate(0,4px)}.tools [data-tip]:is(:hover,:focus-visible)::after{transform:none}
 }
 
 
 /* One place for the header in every world, page and window height (24 Dec). */
 body{--nav:24px}
 body #header,body.sub #header{top:var(--nav);height:40px}
-body .base,body.sub .base,body.obj .base{bottom:24px}
-@media(max-height:760px) and (min-width:761px){body .base,body.sub .base,body.obj .base{bottom:16px}}
-@media(max-width:760px){body{--nav:16px}body .base,body.sub .base,body.obj .base{bottom:12px}}
-@media(max-height:540px){body{--nav:8px}body #header,body.sub #header{height:32px}body .base,body.sub .base,body.obj .base{bottom:8px}}
+@media(max-width:760px){body{--nav:16px}}
+@media(max-height:540px){body{--nav:8px}body #header,body.sub #header{height:32px}}
 
 /* ---- Blind Emboss, 24 Dec ---- */
 /* the kit bar floats bottom middle on every page; pages scroll beneath it */
@@ -292,7 +278,7 @@ body .base,body.sub .base,body.obj .base{bottom:24px}
 .plain .kitRows{--row:88px}
 }
 .indexline .openSkill>span{text-align:left}
-.pickBtn,body .tools button{transition:opacity .2s,transform .28s}
+.pickBtn{transition:opacity .2s,transform .28s}
 body.plain,body.plain.night{--accent:var(--ink)}
 
 /* The install command, always in view. */
@@ -331,15 +317,16 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
    is always one line, the description two, and the command box one height per screen size. */
 .plain .stampHero{--fs:clamp(40px,4.45vw,84px);--lh:28px;align-items:start;grid-template-columns:1fr minmax(0,1.75fr);gap:56px}
 .plain .stampHero>div:last-child{container-type:inline-size}
-.plain .stampHero h1{font-size:min(var(--fs),calc(98cqw / var(--ems)));line-height:calc(var(--fs)*1.06);white-space:nowrap;overflow-wrap:normal}
+.plain #pages .stampHero h1{font-size:min(var(--fs),calc(98cqw / var(--ems)));line-height:calc(var(--fs)*1.06);white-space:nowrap;overflow-wrap:normal}
 .plain .stampHero .intro{min-height:calc(var(--lh)*2);line-height:var(--lh);max-width:560px}
 .plain .stampHero .cmd{max-width:none;height:54px}
 .plain .stampHero .cmd code{white-space:nowrap;overflow-x:auto;scrollbar-width:none}
 .plain .sealNav{padding-top:8px}
-@media(min-width:1001px) and (max-width:1360px){.plain .stampHero{gap:44px;grid-template-columns:1fr minmax(0,1.85fr)}.plain .stampHero .cmd code{font-size:13px}}
+@media(min-width:761px) and (max-width:1360px){.plain .stampHero{gap:44px;grid-template-columns:1fr minmax(0,1.85fr)}.plain .stampHero .cmd code{font-size:13px}}
 @media(max-width:1160px){.plain .stampHero{--lh:24px}}
-/* tablet: the seal leads in the middle, everything lines up under it, the command is one full-width line */
-@media(max-width:1000px){
+/* tablet: the seal leads in the middle, everything lines up under it, the command is one full-width line.
+   A window that is wider than tall keeps the two columns, or the kit bar would cover Equip */
+@media(max-width:760px),(max-width:1000px) and (max-aspect-ratio:1.02/1){
 .plain .stampHero{--fs:clamp(36px,6.7vw,64px);display:flex;flex-direction:column;align-items:center;gap:20px;margin-top:8px}
 .plain .stampHero>div:last-child{width:100%;text-align:center}
 .plain .stampHero .sealNav{width:460px;max-width:100%;padding-top:0;row-gap:16px}
@@ -371,7 +358,7 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 /* tablet and laptop share one header in Blind Emboss: Library in the middle, the world by name, no menu button */
 @media(min-width:761px){
 :is(.plain,.bal,.obj,.botany) #header>.nav{display:flex!important}
-:is(.plain,.bal,.obj,.botany) #header .smalllib,:is(.plain,.bal,.obj,.botany) #header>.right .quick{display:none}
+:is(.plain,.bal,.obj,.botany) #header .smalllib{display:none}
 :is(.plain,.bal,.obj,.botany) #header>.right{gap:24px}:is(.plain,.bal,.obj,.botany) #header>.right .switchWorld{gap:8px}:is(.plain,.bal,.obj,.botany) #header .switchWorld>span{display:inline}:is(.plain,.bal,.obj,.botany) #header .switchWorld>svg:first-child{width:22px;height:22px}
 }
 /* phone header in Blind Emboss: the logo, then Library, world and theme as three equal icons */
@@ -379,7 +366,6 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 :is(.plain,.bal,.obj,.botany) #header .logo{width:116px;height:auto}:is(.plain,.bal,.obj,.botany) #header .brand{min-height:44px}
 :is(.plain,.bal,.obj,.botany) #header>.right{gap:0;margin-right:-11px}
 :is(.plain,.bal,.obj,.botany) #header>.right>button,:is(.plain,.bal,.obj,.botany) #header .themeSwitch{display:flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;padding:0;margin:0;border:0;border-radius:12px}
-:is(.plain,.bal,.obj,.botany) #header>.right>.quick{display:none}
 :is(.plain,.bal,.obj,.botany) #header .switchWorld>svg:first-child{width:22px;height:22px}
 :is(.plain,.bal,.obj,.botany) #header .smalllib{position:relative}:is(.plain,.bal,.obj,.botany) #header .smalllib[aria-current]:after{content:'';position:absolute;left:11px;right:11px;bottom:4px;width:auto;height:1.5px;background:currentColor}
 /* the theme switch as one icon: it shows what a tap gives you, and the two trade places */
@@ -553,7 +539,7 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .bal .hangStudy .actset{margin:0!important}.bal .hangStudy .facts{margin-top:28px}
 .kitFoot{gap:8px 16px}.bal .kitFoot h1{font-size:34px}.kitFoot .weighs{gap:6px}.kitFoot .weighs strong{font-size:38px}.kitFoot .weighs small{font-size:12px}
 }
-@media(max-width:760px),(max-width:1000px) and (orientation:portrait){
+@media(max-width:1000px) and (orientation:portrait){
 /* two beams of three */
 .kitMobile{--y:var(--drop1,80px);--tier:calc((100dvh - var(--y) - var(--under,176px))/2);--room:calc(var(--tier) - 104px);grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:var(--tier) var(--tier)}
 .kitMobile .rod{--t:6px;left:0;right:0}.kitMobile .first{rotate:var(--one)}.kitMobile .second{display:block;top:calc(var(--y) + var(--tier));rotate:var(--two)}
@@ -564,9 +550,10 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 }
 @media(min-width:761px) and (max-width:1000px) and (orientation:portrait){.kitMobile{--drop1:132px;--under:210px}.kitMobile .rod{left:4%;right:4%}:is(.lift,.place>.offer) .hung{--wire:calc(var(--room)*(.06 + var(--cube)*.05))}.beam{right:calc(var(--g) + 16px)}}
 .stub:before{content:'';position:absolute;left:-.5px;top:0;width:1px;height:14px;background:var(--soft)}
-@media(max-width:360px){.bal{--pitch:42px;--near:42px;--w:28px}.tag strong{font-size:12px;line-height:14px}.kitFoot .weighs small{white-space:nowrap;font-size:11px}.bal .kitFoot h1{font-size:28px}}
-/* a phone on its side is too short for the whole kit, so that page scrolls */
-@media(max-height:540px) and (orientation:landscape){.bal{--beam:60px}.bal #pages .kitHang{height:auto}.kitMobile{--y:88px;--room:190px;flex:none;height:calc(var(--y) + var(--room) + 100px)}.bal.sub[class] #pages:has(.kitHang){top:48px}}
+@media(max-width:360px){.bal{--pitch:41px;--near:41px;--w:33px}.tag strong{font-size:12px;line-height:14px}.kitFoot .weighs small{white-space:nowrap;font-size:11px}.bal .kitFoot h1{font-size:28px}}
+/* a phone on its side: the same one screen, everything shorter, the command beside the total */
+@media(max-height:540px) and (orientation:landscape){.bal{--beam:60px}.bal #pages .kitHang{padding-bottom:16px}.kitMobile{--y:70px;--room:clamp(96px,calc(100dvh - 214px),220px)}.tag strong{font-size:14px;line-height:17px}.tag small{margin-top:1px;font-size:12px}
+.kitFoot{grid-template-columns:auto auto minmax(0,1fr);gap:24px}.kitFoot>:last-child{grid-column:auto}.bal .kitFoot h1{font-size:30px}.kitFoot .weighs strong{font-size:34px}.bal .kitFoot .cmd{height:48px}}
 /* home: the total and its label share the right edge */
 .bal .counter{align-items:flex-end;text-align:right}.bal .counter :is(number-flow,number-flow-react){font-variant-numeric:proportional-nums}
 .bal .counter strong{margin-right:.055em}
@@ -630,7 +617,7 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .turnStudy .authorship{height:24px;margin:0}
 .turnStudy .intro{min-height:56px;margin:0;font-size:18px;line-height:28px;color:var(--soft);max-width:none}
 .turnStudy .take{margin-top:20px}:is(.obj,.botany) .turnStudy .cmd{max-width:none}
-:is(.obj,.botany) .turnStudy .cmd+.actset{margin:12px 0 0}.turnStudy .facts{margin-top:32px;border-top:1px solid var(--rule)}.turnStudy .timeline{margin-top:40px}
+:is(.obj,.botany) .turnStudy .cmd+.actset{margin:12px 0 0}.turnStudy .facts{margin-top:32px}.turnStudy .timeline{margin-top:40px}
 /* the words fade as they pass under the header, and the ground behind them is calmer */
 @media(min-aspect-ratio:1.02/1){:is(.obj,.botany) #pages:has(.turnStudy){-webkit-mask-image:linear-gradient(transparent calc(var(--top) - 44px),#000 calc(var(--top) - 4px),#000 calc(100% - 48px),transparent);mask-image:linear-gradient(transparent calc(var(--top) - 44px),#000 calc(var(--top) - 4px),#000 calc(100% - 48px),transparent)}
 #spiral:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s;background:linear-gradient(90deg,transparent 46%,#eceef0d4 66%)}.night #spiral:after{background:linear-gradient(90deg,transparent 46%,#17181ad4 66%)}#spiral[data-view=skill]:after{opacity:1;transition-delay:.35s}}
@@ -747,3 +734,7 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .digit b{position:absolute;inset:0;font-size:calc(var(--art)*1.36);line-height:var(--art);text-align:center;font-weight:640;letter-spacing:0;background:linear-gradient(105deg,#4c4e52,#17181a 46%,#303236);-webkit-background-clip:text;background-clip:text;color:transparent}.night .digit b{background-image:linear-gradient(105deg,#d9dadc,#77797e 46%,#b9bbbf)}.digit{--hook:1%}.spot:not(.main) .digit b{translate:-.13em 0}
 .gone .spot.lighter .hung{--wire:24vh}.gone .spot.main .hung{--wire:12vh}.gone .spot.heavier .hung{--wire:36vh}
 @media(max-width:760px){.hangStudy.gone .spot{--art:min(27vw,22vh)}.gone .trio{height:calc(min(27vw,22vh) + 25vh)}.gone .spot.lighter{--x:20}.gone .spot.heavier{--x:80}.gone .spot.lighter .hung{--wire:13vh}.gone .spot.main .hung{--wire:5vh}.gone .spot.heavier .hung{--wire:20vh}}
+/* Blind Emboss on a phone held sideways: a smaller kit bar, and the page starts higher so Equip stays clear of it */
+@media(max-height:480px) and (orientation:landscape){.plain{--dock:48px;--dockAt:6px}.plain .dock{padding:2px;border-radius:18px}.plain .dock button{min-height:0;height:44px;border-radius:14px}.plain .stampHero{margin-top:0}.plain .stampHero .cmd{height:46px}.plain #pages .profile{padding-top:4px}}
+/* taller than wide: once a skill's page is scrolled its words run under the arrows, so the arrows step aside */
+.turnSteps{transition:opacity .2s}@media(max-aspect-ratio:1.02/1){#spiral[data-away] .turnSteps{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}}

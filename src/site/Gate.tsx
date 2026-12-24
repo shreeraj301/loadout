@@ -79,7 +79,7 @@ export function Gate(){
     onBlur={()=>{if(picked===null)setFocus(null)}}
     onPointerMove={e=>{if(e.pointerType==='mouse'&&focus!==i)setFocus(i)}}
     onPointerLeave={()=>{if(picked===null)setFocus(null)}}>
-    <span className="shutter"><img draggable={false} alt="" loading="lazy" src={`/objects/${ART[i]}.webp`}/></span>
+    <span className="shutter"><img draggable={false} alt="" loading="lazy" sizes="(max-width:760px) 300px, 1400px" srcSet={`/objects/small/${ART[i]}.webp 960w, /objects/${ART[i]}.webp 1576w`} src={`/objects/${ART[i]}.webp`}/></span>
     <span className="shootLabel"><span>{w}</span>{esvg('<path d="M5 19 19 5M5 5h14v14"/>',21)}</span>
    </button>)}
   </div></div>

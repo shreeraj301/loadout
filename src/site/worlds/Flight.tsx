@@ -44,7 +44,7 @@ export class Flight extends Component<Props>{
   this.fly(b.j,b.from??link(),goal)
  }
  fly(j:number,from:Shot,goal?:HTMLElement){
-  const pic=goal?.querySelector<HTMLElement>('.pic'),img=new Image();img.src=this.props.art(j);img.alt='';img.className='flying'
+  const pic=goal?.querySelector<HTMLElement>('.pic'),img=new Image();img.src=pic instanceof HTMLImageElement&&pic.currentSrc||this.props.art(j);img.alt='';img.className='flying'
   document.getElementById('scene')!.append(img)
   if(pic)pic.style.opacity=goal!.closest('.hanger')?'.13':'0'
   const a=from.rect,start=performance.now(),ms=760

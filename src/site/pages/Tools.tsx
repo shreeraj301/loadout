@@ -14,7 +14,7 @@ function Go({to,label=ROUTE_LABEL[to],cl='',children}:{to:string,label?:string,c
 }
 export function SkillRow({j,meta}:{j:number,meta?:ReactNode}){
  const {m,skill}=useSite()
- return <div className="xline"><Btn label={'Open '+m.names[j]} onClick={()=>skill(j)}><Pic j={j}/><span>{m.names[j]}<small>{meta??m.rows[j].maker}</small></span></Btn><Equip j={j}/></div>
+ return <div className="xline"><Btn onClick={()=>skill(j)}><Pic j={j}/><span>{m.names[j]}<small>{meta??m.rows[j].maker}</small></span></Btn><Equip j={j}/></div>
 }
 function Budget(){
  const {m,kit}=useSite(),all=m.cost(kit)||1

@@ -27,15 +27,15 @@ function Facets(){
  const {m,category,setCategory,order,setOrder,kit}=useSite()
  const inside=(k:string)=>k==='All'?m.rows.map((_,j)=>j):k==='Equipped'?kit:m.rows.flatMap((r,j)=>r.category===k?[j]:[])
  const name=(k:string)=>k==='All'?'All':k==='Equipped'?'In your kit':k
- return <div className="facets"><Pick label="Category" value={category} onPick={setCategory} wide show={<>{name(category)} <small>{inside(category).length}</small></>}
+ return <div className="facets"><Pick label="Category" value={category} onPick={setCategory} count={inside(category).length} wide show={<>{name(category)} <small>{inside(category).length}</small></>}
    items={m.FILTERS.map(k=>{const js=inside(k);return {k,body:<><span className="pickArt">{js.length?<Pic j={k==='All'?js[js.length-1]:js[0]}/>:null}</span><span>{name(k)}</span><small>{js.length}</small></>}})}/>
   <Pick label="Sort" value={order} onPick={setOrder} show={order} items={['Installs','Lightest','Name'].map(k=>({k,body:<span>{k}</span>}))}/></div>
 }
 
 // One dropdown for the whole Library. Base UI Menu handles keyboard, focus and dismissal; the look is the world's own.
-function Pick({label,value,onPick,show,items,wide=false}:{label:string,value:string,onPick:(k:string)=>void,show:React.ReactNode,items:{k:string,body:React.ReactNode}[],wide?:boolean}){
+function Pick({label,value,onPick,show,items,count,wide=false}:{label:string,count?:number,value:string,onPick:(k:string)=>void,show:React.ReactNode,items:{k:string,body:React.ReactNode}[],wide?:boolean}){
  return <Menu.Root modal={false}>
-  <Menu.Trigger className="pickBtn" aria-label={label+': '+value}>{show}<Icon inner='<path d="M6 9l6 6 6-6"/>' size={14}/></Menu.Trigger>
+  <Menu.Trigger className="pickBtn" aria-label={label+': '+value+(count===undefined?'':' '+count)}>{show}<Icon inner='<path d="M6 9l6 6 6-6"/>' size={14}/></Menu.Trigger>
   <Menu.Portal><Menu.Positioner className="worldPos" side="bottom" align="end" sideOffset={8} collisionPadding={16}>
    <Menu.Popup className={'drop '+(wide?'pickWide':'pickList')}><Menu.RadioGroup value={value} onValueChange={onPick} aria-label={label}>
     {items.map(x=><Menu.RadioItem key={x.k} value={x.k} closeOnClick className="dropItem">{x.body}{!wide&&<Menu.RadioItemIndicator className="worldTick"><Glyph name="check" size={16}/></Menu.RadioItemIndicator>}</Menu.RadioItem>)}
@@ -61,7 +61,7 @@ function Items({set}:{set:number[]}){
  }
  const [held,setHeld]=useState(-1)
  if(!set.length)return <div className="emptylib">No matches<Btn label="Reset filters" onClick={()=>{setQuery('');setCategory('All')}} className="underline">Show all <Glyph name="arrow" size={16}/></Btn></div>
- const Open=({j,children,cl=''}:{j:number,children:React.ReactNode,cl?:string})=><Btn label={'Open '+m.names[j]} onClick={e=>go(j,e.currentTarget)} className={'openSkill '+cl}>{children}</Btn>
+ const Open=({j,children,cl=''}:{j:number,children:React.ReactNode,cl?:string})=><Btn onClick={e=>go(j,e.currentTarget)} className={'openSkill '+cl}>{children}</Btn>
  const r=(j:number)=>m.rows[j]
  if(mode===0)return <><div className="indexline headings"><span>Name</span><span>Maker</span><span>Installs</span><span>Repo stars</span><span>Tokens est.</span><span>Kit</span></div>
   {set.map(j=><div className="indexline" key={j}><Open j={j}><Pic j={j}/><span style={{['--ems' as string]:nameWidth(m.names[j]).toFixed(2)}}>{m.names[j]}<small>{r(j).maker}</small></span></Open><span>{r(j).maker}</span><span><Num v={r(j).installCount} f="compact"/></span><span><Num v={r(j).starCount} f="compact"/></span><span><Num v={m.tokens[j]} k/></span><Equip j={j}/></div>)}</>

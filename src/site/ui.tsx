@@ -29,15 +29,21 @@ export function MakerLogo({repo}:{repo:string}){
  return <svg className="makerLogo" width={l.w} height={l.h} viewBox={l.box} fill="currentColor" aria-hidden="true" dangerouslySetInnerHTML={{__html:l.art}}/>
 }
 
-// `tip` shows the label in the site's own tooltip, for buttons that are only an icon.
-export function Btn({label,onClick,children,className='',tip=false,tipText,...rest}:{label:string,tip?:boolean,tipText?:string,onClick?:(e:MouseEvent<HTMLButtonElement>)=>void,children?:ReactNode,className?:string,style?:CSSProperties,disabled?:boolean,'aria-pressed'?:boolean,'aria-current'?:'page','data-id'?:number,tabIndex?:number,onPointerEnter?:(e:any)=>void,onFocus?:()=>void}){
+// With no label, the button is named by the words in it. `tip` shows the label in the site's own tooltip, for buttons that are only an icon.
+export function Btn({label,onClick,children,className='',tip=false,tipText,...rest}:{label?:string,tip?:boolean,tipText?:string,onClick?:(e:MouseEvent<HTMLButtonElement>)=>void,children?:ReactNode,className?:string,style?:CSSProperties,disabled?:boolean,'aria-pressed'?:boolean,'aria-current'?:'page','data-id'?:number,tabIndex?:number,onPointerEnter?:(e:any)=>void,onFocus?:()=>void}){
  return <button type="button" aria-label={label} data-tip={tip?tipText??label:undefined} className={className} onClick={onClick} {...rest}>{children}</button>
 }
 
-// One skill picture in the current world (or a given one).
-export function Pic({j,cls='',world}:{j:number,cls?:string,world?:number}){
- const {m,mode}=useSite()
- return <img alt="" draggable={false} className={'pic '+cls} src={m.pic(j,world??mode)}/>
+export const small=(src:string)=>src.replace('/objects/','/objects/small/')
+// One skill picture in the current world (or a given one). The browser picks the small file or the full one by how large
+// it is shown, and fetches it when it comes near the screen. `now` is for the one picture a page is about.
+export function Pic({j,cls='',world,now=false}:{j:number,cls?:string,world?:number,now?:boolean}){
+ const {m,mode}=useSite(),w=world??mode,src=m.pic(j,w),wide=m.rows[j].art.wide?.[w]
+ if(now&&wide){ // the small file is usually here already, so it stands in until the full one arrives
+  const done=(e:HTMLImageElement|null)=>{if(e?.complete&&e.naturalWidth)e.style.background='none'}
+  return <img key={src} ref={done} onLoad={e=>done(e.currentTarget)} alt="" draggable={false} className={'pic '+cls} src={src} style={{background:`url(${small(src)}) center/contain no-repeat`}}/>}
+ if(!wide)return <img alt="" draggable={false} className={'pic '+cls} src={src}/>
+ return <img alt="" draggable={false} className={'pic '+cls} loading="lazy" sizes="auto, 180px" srcSet={small(src)+' 360w, '+src+' '+wide+'w'} src={src}/>
 }
 
 export const Kv=({n,children}:{n:string,children:ReactNode})=><div className="kv"><span>{n}</span><span>{children}</span></div>

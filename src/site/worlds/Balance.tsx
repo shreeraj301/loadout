@@ -4,7 +4,7 @@
 // where it was when you move between them.
 import {useEffect,useRef,useState} from 'react'
 import {useSite} from '../store'
-import {Num,Pic,Glyph,Btn} from '../ui'
+import {Num,Pic,Glyph,Btn,small} from '../ui'
 import type {Model} from '../model'
 import {physics,push} from './swing'
 
@@ -60,7 +60,7 @@ export function Mobile(){
    onPointerEnter={e=>{if(e.pointerType==='mouse')show(i)}} onPointerLeave={()=>{if(pin.current.i<0)show(-1)}} onFocus={()=>show(i)} onBlur={()=>show(-1)}
    onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();s.toggle(j)}}}>
    <path className="wire" d={`M${x} ${y}V${fy}`}/><circle cx={x} cy={fy} r="4" className="hook"/>{disk(x,fy+1,3)}
-   <g className="weight" id={'weight'+i} data-out={on?undefined:''}><image x={x-w/2} y={cy-w/2} width={w} height={w} preserveAspectRatio="xMidYMid meet" href={r.art.weight}/></g>
+   <g className="weight" id={'weight'+i} data-out={on?undefined:''}><image x={x-w/2} y={cy-w/2} width={w} height={w} preserveAspectRatio="xMidYMid meet" href={s.route==='home'?r.art.weight:small(r.art.weight)}/></g>
    <circle className="focusring" fill="transparent" cx={x} cy={cy} r={w*.42}/></g>
  }
  // the hover name sits under the weight, as before
@@ -115,7 +115,7 @@ export function Beam(){
   {kit.map((j,i)=><div className="onBeam" key={j} style={{['--at' as string]:seat(i),...heft(m,j)}}><Remove j={j}/></div>)}
   {kit.length<6&&<div className="onBeam" key={'add'+next} style={{['--at' as string]:seat(kit.length),...heft(m,next)}}><Offer j={next} tip/></div>}
   {Array.from({length:Math.max(0,5-kit.length)},(_,i)=><i className="onBeam stub" key={'stub'+i} style={{['--at' as string]:seat(kit.length+1+i)}}/>)}
-  <Btn label="Open your kit" className="beamSum" onClick={()=>visit('kit')}><strong><Num v={m.cost(kit)} k/></strong><span>Your kit</span></Btn>
+  <Btn className="beamSum" onClick={()=>visit('kit')}><strong><Num v={m.cost(kit)} k/></strong><span>Your kit</span></Btn>
   {(route==='skill'||route==='missing')&&<i className="link"/>}</div>
 }
 

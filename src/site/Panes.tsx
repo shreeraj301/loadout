@@ -3,6 +3,7 @@
 import {useEffect,useRef,type ReactNode} from 'react'
 import {useSite} from './store'
 import {Btn,Glyph} from './ui'
+import {day} from '../catalog'
 
 function Frame({title,wide='',children}:{title:string,wide?:string,children:ReactNode}){
  const {closePane,still,pane}=useSite(),ref=useRef<HTMLDialogElement>(null)
@@ -19,8 +20,11 @@ function NavLink({to,label}:{to:string,label:string}){
 }
 
 export function Panes(){
- const {pane}=useSite()
+ const {pane,m}=useSite(),asOf=day(m.snap.asOf)
  if(!pane)return <dialog id="pane"/>
- if(pane.kind==='about')return <Frame title="Loadout"><p>Hand-picked skills by <a href="https://shreerajnarwade.com" target="_blank" rel="noopener">Shreeraj Narwade</a>.</p><NavLink to="library" label="Library"/><p><small>Token costs are estimates.</small></p></Frame>
+ if(pane.kind==='about')return <Frame title="Loadout"><p>Hand-picked skills by <a href="https://shreerajnarwade.com" target="_blank" rel="noopener">Shreeraj Narwade</a>.</p><NavLink to="library" label="Library"/><h3>Credits</h3>
+  <p>Installs, stars, dates and security checks are from <a href="https://skills.sh" target="_blank" rel="noopener noreferrer">skills.sh</a>{asOf&&', read on '+asOf}. Token costs are estimates.</p>
+  <p>Each skill belongs to its maker, under the licence on its page. Logos belong to their companies.</p>
+  <p>Typefaces and code: <a href="/licences.txt" target="_blank">licences</a>.</p></Frame>
  return <dialog id="pane"/>
 }

@@ -52,7 +52,7 @@ function Relief(){
    }
    dirty=true
   }
-  source.src='/objects/normal.webp'
+  let asked=false // the dunes are only on this world's home, so their picture waits until that is what is shown
   const dunes=()=>{
    if(earth===undefined)return
    const s=live.current
@@ -71,6 +71,7 @@ function Relief(){
   const loop=(ts:number)=>{
    if(stopped)return
    const s=live.current,dt=Math.min(.04,(ts-last)/1000),paneOpen=!!s.pane
+   if(!asked&&s.ready&&s.mode===0&&s.route==='home'){asked=true;source.src='/objects/normal.webp'}
    if(!document.hidden&&s.mode===0&&s.route==='home'&&((!s.still&&!paneOpen&&dt>.027)||dirty)){
     last=ts;if(!s.still&&!paneOpen)clock+=dt
     mx+=(tx-mx)*.055;my+=(ty-my)*.055
@@ -105,7 +106,7 @@ function Finder(){
   <Autocomplete.Root inline open={on} onOpenChange={(o,d)=>{if(!o&&d.reason!=='item-press')setOpen(false)}} items={items} filter={null} mode="none" value={task} onValueChange={(v,d)=>{if(d.reason==='item-press')return;setTask(v);setOpen(true)}}>
    <div className={'entry sheet'+(on?' open':'')}>
     <div className="entryLine"><Glyph name="search" size={20}/>
-     <Autocomplete.Input spellCheck={false} autoComplete="off" enterKeyHint="search" placeholder="Describe your next task" id="ask" aria-label="Find a skill for your task" onFocus={()=>setOpen(true)} onKeyDown={e=>{if(e.key==='Escape'&&on){e.preventDefault();e.nativeEvent.stopImmediatePropagation();setOpen(false)}}}/>
+     <Autocomplete.Input spellCheck={false} autoComplete="off" enterKeyHint="search" placeholder="Describe your next task" id="ask" aria-expanded={on} aria-label="Find a skill for your task" onFocus={()=>setOpen(true)} onKeyDown={e=>{if(e.key==='Escape'&&on){e.preventDefault();e.nativeEvent.stopImmediatePropagation();setOpen(false)}}}/>
      <button aria-label="Show matching skills" className="go"><Glyph name="arrow" size={20}/></button></div>
     {on&&<Autocomplete.List className="suggest" onPointerDown={e=>e.preventDefault()}>
      {named.length>0&&<Autocomplete.Group aria-label="By name">{named.map(x=><Row key={x.j} j={x.j}/>)}</Autocomplete.Group>}

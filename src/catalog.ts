@@ -6,7 +6,7 @@
 type Missing = {value:null}
 type CoreRecord = {
  id:string, aliases?:string[],
- identity:{maker:{name:string},repository:string,repositoryUrl:string,skillPath?:string},
+ identity:{maker:{name:string},repository:string,repositoryUrl:string,skillPath?:string,commit?:string|null,licence?:{spdx:string|null,file:string|null}|null},
  discovery:{summary:string,domain:string},
  activity:{installs:{value:number|null},repoStars:{value:number|null},firstListed:{value:string|null}|Missing,
   latestSkillChange?:{date:string}|null,changelog:{date:string,commit:string,summary:string}[]},
@@ -27,12 +27,13 @@ export interface SiteSkill {
  installs:string|null, stars:string|null, installCount:number|null, starCount:number|null, first:string|null,
  category:string, intro:string, example:string, matcher:string,
  ships:string, shell:string, network:string,
+ licence:{name:string,url:string|null}|null, // as found in the maker's repository; null when none was found
  audits:{provider:string,status:'Pass'|'Warning'|'Fail',report:string|null}[],
  history:[string,string,string][], revision:string,
  rules:{text:string,url:string|null}[],
  tokens:{always:number|null,fires:number|null,tokenizer:string|null},
  compare:string, clash:{with:string,word:string,label:string}|null,
- art:{seal:string,mark:string,form:string,flower:string,weight:string,hook:number},
+ art:{seal:string,mark:string,form:string,flower:string,weight:string,hook:number,wide?:number[]}, // wide: each picture's width, added by ops/thumbs.mjs
  porcelain:{U:number,V:number,open:boolean,turn:[number,number,number]},
 }
 export interface Snapshot {version:2, asOf:string|null, focus:number, home:string[], skills:SiteSkill[], aliases:Record<string,string>, trending:string[], startingKit:string[], mobile:Mobile['slots']}
@@ -91,6 +92,7 @@ export function buildSnapshot(input:{catalog:{skills:CoreRecord[]},stats:Stats,l
    installs:compact(installs),stars:compact(stars),installCount:installs??null,starCount:stars??null,first:day(first),
    category:r.discovery.domain,intro:e.intro,example:e.example,matcher:e.matcher,
    ships:ships(r.contents),shell:exposure(r.contents.shell),network:exposure(r.contents.network),
+   licence:r.identity.licence?.spdx?{name:r.identity.licence.spdx,url:r.identity.licence.file?`${r.identity.repositoryUrl}/blob/${r.identity.commit}/${r.identity.licence.file}`:null}:null,
    audits,history,revision:latest?latest.slice(8,10)+'.'+latest.slice(5,7):'',rules,
    tokens:{always:r.usage.alwaysLoaded.tokens,fires:r.usage.onTrigger.tokens,tokenizer:r.usage.tokenizer??null},
    compare:e.compare,clash:e.clash??null,

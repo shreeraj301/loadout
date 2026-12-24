@@ -51,7 +51,7 @@ function WorldMenu({open,setOpen}:{open:boolean,setOpen:(b:boolean)=>void}){
   <Menu.Portal><Menu.Positioner className="worldPos" side="bottom" align="end" sideOffset={8} collisionPadding={16}>
    <Menu.Popup className="drop worldDrop" onKeyDown={e=>{if(e.key.toLowerCase()==='v'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();e.stopPropagation();setOpen(false)}}}><Menu.RadioGroup value={mode} onValueChange={pick} aria-label="World">
     {WORLDS.map((w,i)=><Menu.RadioItem key={w} value={i} closeOnClick className="worldItem">
-     <span className="worldThumb"><img draggable={false} alt="" src={`/objects/${SWITCH_ART[i]}.webp`}/></span><span>{w}</span>
+     <span className="worldThumb"><img draggable={false} alt="" src={`/objects/small/${SWITCH_ART[i]}.webp`}/></span><span>{w}</span>
      <Menu.RadioItemIndicator className="worldTick">{esvg('<path d="M4 12l5 5L20 6"/>',16)}</Menu.RadioItemIndicator>
     </Menu.RadioItem>)}
    </Menu.RadioGroup></Menu.Popup>

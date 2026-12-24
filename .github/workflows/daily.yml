@@ -6,7 +6,7 @@ on:
  schedule:
   - cron: '17 1 * * *' # 06:47 in India
  push:
-  branches: [main, daily-numbers]
+  branches: [main]
  workflow_dispatch:
 permissions:
  contents: write
@@ -17,7 +17,7 @@ jobs:
   runs-on: ubuntu-latest
   timeout-minutes: 25
   env:
-   LIVE: ${{ github.ref_name == 'main' && 'live' || 'live-test' }}
+   LIVE: live
   steps:
    - uses: actions/checkout@v5
    - uses: actions/setup-node@v5
@@ -27,7 +27,7 @@ jobs:
    - name: Read, release, list
      id: read
      continue-on-error: true
-     run: node ops/daily.mjs --last "$RUNNER_TEMP/last.json" ${{ github.event_name == 'push' && github.ref_name == 'main' && '--release' || '' }}
+     run: node ops/daily.mjs --last "$RUNNER_TEMP/last.json" ${{ github.event_name == 'push' && '--release' || '' }}
    - run: npm ci --no-audit --no-fund
    - run: npm test
    - run: npm run build

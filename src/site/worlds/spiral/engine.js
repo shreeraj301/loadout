@@ -43,6 +43,7 @@ export function createSpiral(host,{ids,shade,on}){
  // the same clay, for a piece going in or out of focus: its sharp self fades over its blurred one
  const faded=[0,1].map(()=>{const m=clay.clone();m.onBeforeCompile=clay.onBeforeCompile;m.transparent=true;return m})
  const glaze=new T.MeshPhysicalMaterial({color:0xe9eaec,roughness:.34,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:.85})
+ const fadedGlaze=glaze.clone();fadedGlaze.transparent=true
  const none=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false})
  // What the glaze shows: the piece standing on it, turned over. Each point finds where you would see it on the surface,
  // and is left out if that place is off the plate or behind something.
@@ -83,7 +84,7 @@ export function createSpiral(host,{ids,shade,on}){
   // slim arms from the column to the inside edge
   const k=Math.floor((bottom+1)/(11/3)),arm=new T.InstancedMesh(new T.CylinderGeometry(.075,.04,1.72,18,1).translate(0,.9,0).rotateX(PI/2),glaze,k),m=new T.Matrix4();arm.castShadow=arm.receiveShadow=true;arm.frustumCulled=false
   for(let i=0;i<k;i++){const t=i*11/3-.5;m.makeRotationY(t*D).setPosition(0,-t*DROP-.075,0);arm.setMatrixAt(i,m)}ramp.add(arm)}
- const tray=new T.Group(),plinth=new T.Group();scene.add(tray,plinth)
+ const tray=new T.Group(),plinth=new T.Group();tray.sharp=0;plinth.down=1;plinth.vel={};scene.add(tray,plinth)
  solid(disc(1.3,.1),tray);solid(turned([[.62,-.1],[.4,-.16],[.13,-.34],[.1,-.8],[.12,-3],[.12,-9]]),tray)
  solid(disc(.92,.1),plinth);solid(turned([[.5,-.1],[.3,-.16],[.1,-.34],[.09,-.8],[.1,-3],[.1,-9]]),plinth)
  plinth.position.set(...SPOT);plinth.scale.setScalar(PLATE)
@@ -130,7 +131,7 @@ export function createSpiral(host,{ids,shade,on}){
  const far=(w,h,fov)=>Math.max(h/2/Math.tan(fov*PI/360),w/2/(Math.tan(fov*PI/360)*W/H))
  function aim(){const w=wide()
   if(st.view==='skill')return {x:SPOT[0],y:SPOT[1]+.7,z:SPOT[2],pitch:-.1,d:w?Math.max(7.4,far(5.9,0,26)):far(2.15,4.7,26),fov:26,ax:w?-.4:0,ay:w?.05:.44,blur:1}
-  if(st.view==='kit')return {x:tp.x,y:tp.y+.22*tp.s,z:tp.z,pitch:-.34,d:far(w?4.9*tp.s:3.05*tp.s,w?(H<480?3.5:2.95)*tp.s:3.9*tp.s,28),fov:28,ax:0,ay:w?.1:.3,blur:1}
+  if(st.view==='kit')return {x:tp.x,y:tp.y+.22*tp.s,z:tp.z,pitch:-.34,d:far(w?4.9*tp.s:3.05*tp.s,w?(H<480?3.2:2.95)*tp.s:3.9*tp.s,28),fov:28,ax:w&&H<480?-.24:0,ay:w?(H<480?.16:.1):.3,blur:1}
   // on a short, wide window the words at the left need the same room, so the ramp moves over a little more
   return w?{x:0,y:-.45,z:0,pitch:-.2,d:far(12.6,7.5,27),fov:27,ax:cl(.12+(1.5-W/H)*.12,.08,.17),ay:0,blur:0}:{x:0,y:-.75,z:0,pitch:-.2,d:far(7.3,8.6,27),fov:27,ax:0,ay:.02,blur:0}}
  const F=new T.Vector3(),X=new T.Vector3(),U=new T.Vector3()
@@ -150,14 +151,14 @@ export function createSpiral(host,{ids,shade,on}){
  let backdrop=false,edges=null
  // what stands in front of the blur: the plinth or the kit's table, and what is on it
  const table=()=>st.view==='kit'||st.view!=='skill'&&lastOpen==='kit',wants=p=>table()?p.at==='kit':p.k===st.cur&&(p.at==='open'||st.view!=='skill')
- const front=()=>[table()?tray:plinth,...pieces.filter(p=>p.sharp>0).map(p=>p.g)]
+ const front=()=>[...tray.sharp>0?[tray]:[],...plinth.visible?[plinth]:[],...pieces.filter(p=>p.sharp>0).map(p=>p.g)]
  let lastOpen='skill'
  function draw(moved){
-  const b=C.blur,near=b>.004?front():[],mid=pieces.filter(p=>p.body&&p.sharp>0&&p.sharp<1),still=b>.985&&!moved.back&&backdrop
+  const b=C.blur,near=b>.004?front():[],mid=pieces.filter(p=>p.body&&p.sharp>0&&p.sharp<1),half=tray.sharp>0&&tray.sharp<1,still=b>.985&&!moved.back&&backdrop
   gl.info.reset()
   if(b<=.004){backdrop=false;gl.shadowMap.needsUpdate=moved.any;gl.setRenderTarget(null);gl.clear();cam.layers.set(0);cam.layers.enable(1);gl.render(scene,cam)}
   else{
-   near.forEach(o=>o.traverse(x=>x.layers.set(1)));mid.forEach(p=>p.g.traverse(x=>x.layers.enable(0)))
+   near.forEach(o=>o.traverse(x=>x.layers.set(1)));mid.forEach(p=>p.g.traverse(x=>x.layers.enable(0)));if(half)tray.traverse(x=>x.layers.enable(0))
    if(!still){
     gl.shadowMap.needsUpdate=true
     // while it goes out of focus the sharp picture stays underneath, so there is no moment where it switches
@@ -168,15 +169,15 @@ export function createSpiral(host,{ids,shade,on}){
     lay.uniforms.k.value=k;if(k===1){gl.setRenderTarget(null);gl.clear()}
     lay.uniforms.t.value=B2.texture;pass(lay,null);if(k===1)gl.clearDepth();backdrop=k===1&&b>.985
    }else{gl.setRenderTarget(null);gl.clear();lay.uniforms.k.value=1;lay.uniforms.t.value=B2.texture;pass(lay,null);gl.shadowMap.needsUpdate=true}
-   mid.forEach((p,i)=>{const m=faded[Math.min(1,i)];m.opacity=p.sharp;p.body.material=m;if(p.close)p.close.material=m})
-   cam.layers.set(1);gl.setRenderTarget(null);gl.render(scene,cam);mid.forEach(p=>{p.body.material=clay;if(p.close)p.close.material=clay});near.forEach(o=>o.traverse(x=>x.layers.set(0)))
+   mid.forEach((p,i)=>{const m=faded[Math.min(1,i)];m.opacity=p.sharp;p.body.material=m;if(p.close)p.close.material=m});if(half){fadedGlaze.opacity=tray.sharp;tray.children.forEach(m=>m.material=fadedGlaze)}
+   cam.layers.set(1);gl.setRenderTarget(null);gl.render(scene,cam);mid.forEach(p=>{p.body.material=clay;if(p.close)p.close.material=clay});if(half)tray.children.forEach(m=>m.material=glaze);near.forEach(o=>o.traverse(x=>x.layers.set(0)))
   }
   const e=edges;if(e){const y=st.scroll;thin.uniforms.e.value.set(e[0]/H,e[1]/H,(e[2]+y)/H,(e[3]+y)/H);pass(thin,null)}
  }
 
  // ---- light and dark
  const day=new T.Color(0xe9eaec),dark=new T.Color(0x232427);let night=0
- const tone=()=>{const n=night;key.intensity=mix(3.9,2.3,n);scene.environmentIntensity=mix(.56,.2,n);glaze.color.lerpColors(day,dark,n);over.uniforms.g.value=mix(.92,.6,n)}
+ const tone=()=>{const n=night;key.intensity=mix(3.9,2.3,n);scene.environmentIntensity=mix(.56,.2,n);glaze.color.lerpColors(day,dark,n);fadedGlaze.color.copy(glaze.color);over.uniforms.g.value=mix(.92,.6,n)}
 
  // ---- every frame
  const m4=new T.Matrix4(),eu=new T.Euler(0,0,0,'YXZ'),qt=new T.Quaternion(),v3=new T.Vector3(),sc=new T.Vector3(),wv=new T.Vector3()
@@ -190,7 +191,11 @@ export function createSpiral(host,{ids,shade,on}){
   tray.rotation.y=dishA;tray.position.set(tp.x,tp.y,tp.z);tray.scale.setScalar(tp.s)
   if(Math.abs(st.night-night)>.002){night=calm?st.night:mix(night,st.night,1-Math.exp(-dt*7));if(Math.abs(st.night-night)<=.002)night=st.night;tone();any=back=true}
   soft.far.count=soft.near.count=rings.far.count=rings.near.count=0
-  const split=C.blur>.004,nearKit=split&&table()
+  const split=C.blur>.004,focus=(o,w)=>{if(o.sharp===w)return;o.sharp=calm||C.blur<.5?w:cl(o.sharp+(w?dt:-dt)/.3,0,1);any=back=true}
+  focus(tray,split&&table()?1:0)
+  // the plinth comes up from below when a piece is opened, and goes back down
+  {const w=st.view==='skill'?0:1;if(calm||fresh)plinth.down===w||(plinth.down=w,any=back=true);else if(ease(plinth,'down',w,w?5:8.5,dt))any=back=true;fresh=false}
+  plinth.visible=plinth.down<.999;plinth.position.y=SPOT[1]-plinth.down*3.4
   const along=turn.a*D*R*.04,out=turn.v*turn.v*D*D*R*.05
   
   for(const p of pieces){
@@ -203,7 +208,7 @@ export function createSpiral(host,{ids,shade,on}){
     if(a.s>=1){p.trip=null;const dx=t.off.x,dz=t.off.z,l=Math.hypot(dx,dz)||1;p.vx-=dx/l*.8;p.vz-=dz/l*.8;if(p.at==='kit')st.kit.forEach((k,i)=>{const o=pieces[k];if(o!==p&&!o.trip){o.vx+=(hash(i+3)-.5)*.5;o.vz+=(hash(i+9)-.5)*.5}})}
     any=back=true}
    const lx=p.pos.x,ly=p.pos.y,lz=p.pos.z;p.pos.set(q.x,q.y,q.z);if(dt){p.vel.x=(q.x-lx)/dt;p.vel.y=(q.y-ly)/dt;p.vel.z=(q.z-lz)/dt}p.yaw=q.yaw;p.s=q.s;p.tilt=q.tilt
-   const w=split&&wants(p)?1:0;if(p.sharp!==w){p.sharp=calm||C.blur<.5||p.sharp<0?w:cl(p.sharp+(w?dt:-dt)/.3,0,1);any=back=true}
+   focus(p,split&&wants(p)?1:0)
    // only what can be seen is drawn; the ramp runs on above and below the picture
    const inView=p.at!=='ramp'||p.trip||Math.abs(q.y+.4)<reach
    p.g.visible=inView&&!!p.body&&p.in>0;if(!p.g.visible){p.tx=p.tz=p.vx=p.vz=0;continue}
@@ -216,22 +221,21 @@ export function createSpiral(host,{ids,shade,on}){
    const e=1-(1-p.in)**3,drop=(1-e)*.75,air=up+drop+p.lift*1.6,size=q.s*(.8+.2*e)
    p.g.position.set(q.x,q.y+drop+.004,q.z);p.g.rotation.set(0,q.yaw,-q.tilt,'YXZ');p.g.scale.setScalar(size)
    const til=Math.hypot(p.tx,p.tz);if(til>1e-5){p.rock.rotation.set(p.tx*s+p.tz*c,0,-(p.tx*c-p.tz*s));p.rock.position.y=Math.sin(til)*p.pivot+p.lift}else{p.rock.rotation.set(0,0,0);p.rock.position.y=p.lift}
-   const cl_=p.close&&(p.at==='open'||st.view==='kit'&&p.at==='kit');p.body.visible=!cl_;if(p.close)p.close.visible=!!cl_
+   const cl_=p.close&&(p.at==='open'||p.at==='kit'&&(st.view==='kit'||p.sharp>0));p.body.visible=!cl_;if(p.close)p.close.visible=!!cl_
    // contact shadow, and the piece's reflection in the glaze
-   const near=p.sharp>.5&&(p.at!=='ramp'),a=soft[near?'near':'far'];eu.set(0,q.yaw,-q.tilt,'YXZ');qt.setFromEuler(eu);const co=Math.cos(q.yaw),si=Math.sin(q.yaw),X_=(p.fx*co+p.fz*si)*size,Z_=(-p.fx*si+p.fz*co)*size
+   const onto=p.at==='ramp'?0:p.sharp;eu.set(0,q.yaw,-q.tilt,'YXZ');qt.setFromEuler(eu);const co=Math.cos(q.yaw),si=Math.sin(q.yaw),X_=(p.fx*co+p.fz*si)*size,Z_=(-p.fx*si+p.fz*co)*size
    const g1=(1-cl(air*2.4,0,1))*e,g2=(1-cl(air*1.6,0,1))*e
-   m4.compose(v3.set(q.x+X_,q.y+.006,q.z+Z_),qt,sc.setScalar(p.snug*size));a.add_(m4,g1*.62);m4.compose(v3.set(q.x,q.y+.005,q.z),qt,sc.setScalar(p.wide*size));a.add_(m4,g2*.24)
+   const cast=k=>{soft.near.add_(m4,k*onto);if(onto<1)soft.far.add_(m4,k)};m4.compose(v3.set(q.x+X_,q.y+.006,q.z+Z_),qt,sc.setScalar(p.snug*size));cast(g1*.62);m4.compose(v3.set(q.x,q.y+.005,q.z),qt,sc.setScalar(p.wide*size));cast(g2*.24)
    const r=!p.trip&&p.in===1&&(p.at!=='ramp'||q.z>-1.4);p.refl.forEach(x=>x.visible=r);if(r){p.base.set(q.x,q.y+.002,q.z);p.up.set(Math.cos(q.yaw)*q.tilt,1,-Math.sin(q.yaw)*q.tilt).normalize();p.at==='ramp'?p.hub.set(0,0,INNER,OUTER):p.at==='kit'?p.hub.set(tp.x,tp.z,0,1.09*tp.s):p.hub.set(SPOT[0],SPOT[2],0,.71*PLATE)}
   }
   // rings: where a piece has been taken from, the empty places on the table, and the one at the front
   for(const p of pieces){const h=home(p),goal=!h||Math.abs(h.y+.4)>reach?0:p.at!=='ramp'?.5:hot===p.k&&st.view==='library'?.42:0
    if(p.ring!==goal){p.ring=calm?goal:mix(p.ring,goal,1-Math.exp(-dt*9));if(Math.abs(p.ring-goal)<.006)p.ring=goal;any=back=true}
    if(h&&p.ring){eu.set(0,h.yaw,-STEEP,'YXZ');m4.compose(v3.set(h.x,h.y+.006,h.z),qt.setFromEuler(eu),sc.setScalar(.36));rings.far.add_(m4,p.ring)}}
-  for(let i=0;i<6;i++){const k=st.kit[i],free=k==null||pieces[k].trip;if(free){const h=seat(i);m4.compose(v3.set(h.x,h.y+.006,h.z),qt.identity(),sc.setScalar(.2*tp.s));rings[split&&nearKit?'near':'far'].add_(m4,.55)}}
+  for(let i=0;i<6;i++){const k=st.kit[i],free=k==null||pieces[k].trip;if(free){const h=seat(i);m4.compose(v3.set(h.x,h.y+.006,h.z),qt.identity(),sc.setScalar(.2*tp.s));rings.near.add_(m4,.55*tray.sharp);if(tray.sharp<1)rings.far.add_(m4,.55)}}
   for(const s of[soft,rings]){s.far.done();s.near.done()}
   // the open piece keeps turning a little, and with your hand
   const p=pieces[st.cur];if(p&&p.at==='open'&&!calm){if(!grip){p.spin=mix(p.spin,.13,1-Math.exp(-dt*1.5));p.turn+=p.spin*dt}any=true}
-  plinth.visible=st.view==='skill'||C.blur>.004&&lastOpen==='skill'
   if(!calm){for(const [n,g] of[['sx',M.x],['sy',M.y]])if(ease(M,n,g,5,dt)&&st.view==='library')any=back=true}
   const a=aim();for(const n in a){if(calm)C[n]===a[n]||(C[n]=a[n],any=back=true);else if(ease(C,n,a[n],n==='blur'?6.5:4.6,dt))any=back=true}
   if(st.view==='skill'||st.view==='kit')lastOpen=st.view
@@ -241,7 +245,7 @@ export function createSpiral(host,{ids,shade,on}){
   if(turn.move)idle=0
   return {any,back}
  }
- let idle=0,reach=4.6,shown=false,grip=null
+ let fresh=true,idle=0,reach=4.6,shown=false,grip=null
  const hash=n=>{const x=Math.sin(n*127.1+3.7)*43758.5453;return x-Math.floor(x)}
 
  // ---- the loop sleeps when nothing moves
@@ -266,16 +270,19 @@ export function createSpiral(host,{ids,shade,on}){
  const pick=(x,y)=>{let best=null,b=1e9;for(const p of pieces){if(!p.g.visible||p.trip||p.in<1||p.at==='open'||st.view==='kit'&&p.at!=='kit')continue;const s=p.s,q=project(p.pos.x,p.pos.y+.5*s,p.pos.z),o=project(p.pos.x,p.pos.y+s,p.pos.z),r=Math.abs(o[1]-q[1])*1.02,d=Math.hypot(q[0]-x,q[1]-y);if(d<r){const z=q[2]*4000+d*.02;if(z<b){b=z;best=p}}}return best}
  const at=e=>{const b=el.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]}
  const perUnit=()=>{const a=project(-.5,0,R),b=project(.5,0,R);return Math.max(20,b[0]-a[0])}
- const onDish=(x,y)=>{const a=project(tp.x,tp.y,tp.z),b=project(tp.x+1.3*tp.s,tp.y,tp.z),r=Math.abs(b[0]-a[0]);return Math.abs(x-a[0])<r&&y>a[1]-r&&y<a[1]+r*.5}
- let rate=1,tapped=-1
+ // the kit's table as you see it, with a little room round it; in the kit view also the pieces' own surroundings
+ const onDish=(x,y)=>{const r=1.3*tp.s,a=project(tp.x+r,tp.y,tp.z),b=project(tp.x-r,tp.y,tp.z),c=project(tp.x,tp.y-.1*tp.s,tp.z+r),d=project(tp.x,tp.y,tp.z-r),near=st.view==='kit'?1.05:1.3
+  if(Math.hypot((x-(a[0]+b[0])/2)/((a[0]-b[0])/2),(y-(c[1]+d[1])/2)/((c[1]-d[1])/2))<near)return true
+  return st.kit.some(k=>{const p=pieces[k].pos,o=project(p.x,p.y+.29*tp.s,p.z),t=project(p.x,p.y+.58*tp.s,p.z);return Math.hypot(o[0]-x,o[1]-y)<Math.abs(t[1]-o[1])*1.5})}
+ let rate=1
  const listen=(n,f,o)=>{el.addEventListener(n,f,o);off.push(()=>el.removeEventListener(n,f,o))},off=[]
  el.style.touchAction='none'
- const point=k=>{if(k!==st.over){st.over=k;if(k>=0&&st.view==='library'&&pieces[k].at==='ramp'&&hot!==k){hot=k;on.hot(k)}on.over(k);el.style.cursor=k>=0?'pointer':'';wake()}}
+ const point=k=>{if(k!==st.over){st.over=k;if(k>=0&&st.view==='library'&&pieces[k].at==='ramp'&&hot!==k){hot=k;on.hot(k)}on.over(k);wake()}}
  listen('pointerdown',e=>{if(e.button)return;const [x,y]=at(e);el.setPointerCapture(e.pointerId);const p=pick(x,y);grip={x,y,p,far:0,t:e.timeStamp,touch:e.pointerType!=='mouse',kind:st.view==='skill'?'open':st.view==='kit'||p?.at==='kit'||!p&&onDish(x,y)?'dish':'ramp'}
   if(grip.kind==='ramp'){turn.grab();rate=1/(perUnit()*D*R)}else if(grip.kind==='dish'){dishMove={hand:1,at:dishA};rate=1/(perUnit()*TRAY*tp.s*(st.view==='kit'?1:1.05))}else pieces[st.cur].spin=0
   point(-1);wake()})
  listen('pointermove',e=>{const [x,y]=at(e);if(e.pointerType==='mouse'){M.x=x/W*2-1;M.y=y/H*2-1}
-  if(!grip){if(e.pointerType==='mouse'){point(pick(x,y)?.k??-1);if(st.view==='library')wake()}return}
+  if(!grip){if(e.pointerType==='mouse'){const k=pick(x,y)?.k??-1;point(k);el.style.cursor=k>=0||st.view==='kit'&&!onDish(x,y)?'pointer':'';if(st.view==='library')wake()}return}
   const dx=x-grip.x,dy=y-grip.y,dt=Math.max(4,e.timeStamp-grip.t)/1000;grip.x=x;grip.y=y;grip.t=e.timeStamp;grip.far+=Math.hypot(dx,dy)
   if(grip.kind==='open'){const p=pieces[st.cur],a=dx*.0085;p.turn+=a;p.spin=cl(mix(p.spin,a/dt,.35),-9,9)}
   else if(grip.kind==='dish')dishMove&&(dishMove.at+=dx*rate)
@@ -283,10 +290,10 @@ export function createSpiral(host,{ids,shade,on}){
   wake()})
  const up=e=>{const g=grip;if(!g)return;grip=null;if(g.kind==='ramp')turn.release();else if(g.kind==='dish'&&dishMove)dishMove={};else if(e.timeStamp-g.t>90&&pieces[st.cur])pieces[st.cur].spin=0
   if(g.far<7&&e.type==='pointerup'){const p=g.p
-   if(p&&p.at==='kit'){if(st.view==='library'&&g.touch)on.kit();else if(g.touch&&tapped!==p.k){tapped=p.k;st.over=p.k;on.over(p.k)}else{tapped=-1;point(-1);on.toggle(p.k)}}
-   else if(p&&st.view==='library')on.open(p.k)
+   // a piece opens, wherever it stands. On the small table in the Library a finger cannot tell them apart, so it opens the kit.
+   if(p&&st.view!=='skill'&&!(g.touch&&g.kind==='dish'&&st.view==='library'))on.open(p.k)
    else if(g.kind==='dish'&&st.view==='library')on.kit()
-   else if(g.touch){tapped=-1;point(-1)}}
+   else if(st.view==='kit'&&!onDish(...at(e)))on.leave()}
   wake()}
  listen('pointerup',up);listen('pointercancel',up);listen('pointerleave',()=>{if(!grip)point(-1);M.x=M.y=0;wake()})
  listen('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();const d=cl((Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode===1?18:1),-240,240)
@@ -301,7 +308,7 @@ export function createSpiral(host,{ids,shade,on}){
   async warm(){size();const keep=st.view;look();tone();pieces.forEach(p=>{p.g.visible=!!p.body})
    while(!pieces.some(p=>p.body)){if(dead)return;take();if(!pieces.some(p=>p.body))await new Promise(r=>setTimeout(r,16))}
    const p=pieces.find(p=>p.body);p.g.visible=true;p.refl.forEach(r=>r.visible=true);soft.far.add_(m4,.5);soft.near.add_(m4,.5);rings.far.add_(m4,.5);rings.near.add_(m4,.5);for(const s of[soft,rings]){s.far.done();s.near.done()}
-   p.body.material=faded[0];await gl.compileAsync(scene,cam);p.body.material=clay;await gl.compileAsync(scene,cam);if(dead)return
+   p.body.material=faded[0];tray.children[0].material=fadedGlaze;await gl.compileAsync(scene,cam);p.body.material=clay;tray.children[0].material=glaze;await gl.compileAsync(scene,cam);if(dead)return
    const b=C.blur;C.blur=.15;draw({any:true,back:true});C.blur=1;draw({any:true,back:true});thin.uniforms.e.value.set(-1,-.5,-1,-.5);pass(thin,null);C.blur=b;backdrop=false
    // how fast is this machine? a slower one gets a slightly softer picture instead of dropped frames
    const px=new Uint8Array(4),c=gl.getContext(),read=()=>c.readPixels(0,0,1,1,c.RGBA,c.UNSIGNED_BYTE,px);ramp.updateMatrixWorld();const full=()=>{C.blur=0;draw({any:true,back:true});read()};full();let t=performance.now();for(let i=0;i<3;i++)full();const ms=(performance.now()-t)/3;C.blur=b
@@ -318,10 +325,12 @@ export function createSpiral(host,{ids,shade,on}){
    // when one is taken out the others move up to close the gap
    const before=new Map(pieces.filter(p=>p.at==='kit').map(p=>[p,seat(st.kit.indexOf(p.k))]));st.kit=ks.slice();settle(now)
    if(!now&&!st.calm)for(const [p,q] of before){if(p.at!=='kit'||p.trip)continue;const n=seat(st.kit.indexOf(p.k));if(Math.hypot(n.x-q.x,n.z-q.z)>.01)p.trip=new Trip({x:q.x-n.x,y:0,z:q.z-n.z,yaw:wrap(q.yaw-n.yaw),s:0,tilt:0},{},700,.12)}wake()},
-  show(view,j,now){const was=st.view;st.view=view;st.scroll=0;tapped=-1;point(-1);if(view==='skill'){st.cur=j;const i=list.indexOf(j);if(i>=0&&(now||was==='home'))turn.jump(i);else if(i>=0)turn.to(i)}
-   if(view==='kit'&&!small)st.kit.forEach(k=>ask(k,'close'));settle(now||was==='home');if(now||was==='home'){Object.assign(C,aim());C.vel={};backdrop=false}opened=true;dirty=true;wake()},
+  show(view,j,now){const was=st.view;st.view=view;st.scroll=0;point(-1);el.style.cursor='';if(view==='skill'){st.cur=j;const i=list.indexOf(j);if(i>=0&&(now||was==='home'))turn.jump(i);else if(i>=0)turn.to(i)}
+   if(view==='kit'&&!small)st.kit.forEach(k=>ask(k,'close'));settle(now||was==='home');if(now||was==='home'){fresh=true;Object.assign(C,aim());C.vel={};backdrop=false}opened=true;dirty=true;wake()},
   go(k){const i=list.indexOf(k);if(i>=0){turn.to(i);point(-1);wake()}},
   step(v){turn.to(cl(Math.round(turn.goal??turn.u)+v,0,turn.end()));point(-1);wake()},
+  // a name being pointed at lifts its piece
+  lift(k){if(st.over!==k){st.over=k;wake()}},
   end(v){turn.to(v<0?0:turn.end());wake()},
   night(n){st.night=n?1:0;if(!shown){night=st.night;tone()}wake()},
   calm(b){st.calm=b;wake()},
@@ -333,7 +342,7 @@ export function createSpiral(host,{ids,shade,on}){
   state:()=>({u:turn.u,v:turn.v,goal:turn.goal,view:st.view,hot,ready,blur:C.blur,ratio,ms:api.ms,asleep:!raf,calls:gl.info.render.calls,tris:gl.info.render.triangles}),
   // for the review scripts: run frames by hand
   run(n,dt=1/60){cancelAnimationFrame(raf);raf=1;for(let i=0;i<n;i++)tick(dt);const m={any:true,back:true};dirty=false;draw(m);on.frame()},
-  destroy(){dead=true;cancelAnimationFrame(raf);clearTimeout(api.t);worker?.terminate();off.forEach(f=>f());scene.traverse(o=>{o.geometry?.dispose()});[clay,...faded,glaze,none,under,over,blur,lay,thin,blob,A,B1,B2,scene.environment].forEach(x=>x.dispose());gl.dispose();gl.forceContextLoss();el.remove()},
+  destroy(){dead=true;cancelAnimationFrame(raf);clearTimeout(api.t);worker?.terminate();off.forEach(f=>f());scene.traverse(o=>{o.geometry?.dispose()});[clay,...faded,glaze,fadedGlaze,none,under,over,blur,lay,thin,blob,A,B1,B2,scene.environment].forEach(x=>x.dispose());gl.dispose();gl.forceContextLoss();el.remove()},
  }
  gl.info.autoReset=false
  list=[];pieces.forEach(p=>{p.at=''})

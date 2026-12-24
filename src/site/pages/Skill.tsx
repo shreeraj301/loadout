@@ -10,7 +10,7 @@ import {useSpiral} from '../worlds/spiral/bridge'
 
 // The install command, always in view, with its copy button. `line` keeps a long one (the whole kit) on one row that scrolls.
 export function Command({j=-1,line=false}:{j?:number,line?:boolean}){
- const {m,kit,flash}=useSite(),[done,setDone]=useState(false),code=useRef<HTMLElement>(null)
+ const {m,kit,flash,mode}=useSite(),[done,setDone]=useState(false),code=useRef<HTMLElement>(null)
  const text=j<0?m.whole(kit):m.command(j)
  useEffect(()=>{if(!done)return;const t=setTimeout(()=>setDone(false),1250);return ()=>clearTimeout(t)},[done])
  const copy=async()=>{
@@ -21,7 +21,7 @@ export function Command({j=-1,line=false}:{j?:number,line?:boolean}){
   else flash('Command selected. Copy with '+(/mac/i.test(navigator.platform)?'⌘C':'Ctrl+C'))
  }
  return <div className={'cmd'+(line?' line':'')}><code ref={code} tabIndex={line?0:undefined} aria-label={line?'Install command for your kit':undefined}>{line?text:text.split(' ').map((w,i)=><Fragment key={i}>{i?' ':''}<span>{w}</span></Fragment>)}</code>
-  <button type="button" className="cmdCopy" aria-label={j<0?'Copy the install command for your kit':'Copy install command'} onClick={copy}><Glyph name={done?'check':'copy'} size={16}/><span>{done?'Copied':'Copy'}</span></button><span className="hush" role="status">{done?'Copied':''}</span></div>
+  <button type="button" className="cmdCopy" data-tip={mode===1?(done?'Copied':'Copy'):undefined} aria-label={j<0?'Copy the install command for your kit':'Copy install command'} onClick={copy}><Glyph name={done?'check':'copy'} size={16}/><span>{done?'Copied':'Copy'}</span></button><span className="hush" role="status">{done?'Copied':''}</span></div>
 }
 function DescHead({j}:{j:number}){
  const {m,mode}=useSite(),r=m.rows[j]

@@ -83,7 +83,8 @@ function Chrome({children}:{children:ReactNode}){
  const pages=useRef<HTMLDivElement>(null),lastKey=useRef('')
  useEffect(()=>{
   const key=route+':'+current
-  if(lastKey.current&&lastKey.current!==key&&pages.current){pages.current.scrollTop=0;if(!still&&route!=='home')pages.current.animate([{opacity:.18,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:360,easing:'cubic-bezier(.2,.68,.24,1)'});if(route!=='home')pages.current.focus({preventScroll:true})}
+  if(lastKey.current&&lastKey.current!==key&&pages.current){pages.current.scrollTop=0;if(!still&&route!=='home'){const wait=mode===1&&route==='skill'&&!lastKey.current.startsWith('skill') // Porcelain: the piece flies in first, then the words
+   pages.current.animate([{opacity:wait?0:.18,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:wait?460:360,delay:wait?420:0,fill:'backwards',easing:'cubic-bezier(.2,.68,.24,1)'})};if(route!=='home')pages.current.focus({preventScroll:true})}
   lastKey.current=key
  },[route,current,still])
  useKeys(()=>setSwitching(!switching))

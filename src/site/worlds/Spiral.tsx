@@ -12,7 +12,7 @@ import {beside,spiral,tell,useSpiral,type Api} from './spiral/bridge'
 
 const useEdge=typeof window==='undefined'?useEffect:useLayoutEffect
 export function Spiral(){
- const s=useSite(),{m,route,current,kit,night,still,toggle,skill,visit}=s,sp=useSpiral()
+ const s=useSite(),{m,route,current,kit,night,still,toggle,skill,visit,returnPage}=s,sp=useSpiral()
  const found=useChoices(),all=useRef<number[]>([])
  if(!all.current.length)all.current=m.rows.map((_,j)=>j).sort((a,b)=>(m.rows[b].installCount??-1)-(m.rows[a].installCount??-1)||a-b)
  // a skill opened from outside the current list still has its neighbours
@@ -20,7 +20,7 @@ export function Spiral(){
  const ranked=s.query.trim()?m.find(s.query).map(x=>x.j).filter(j=>found.includes(j)):found
  const list=route==='skill'&&!found.includes(current)?all.current:ranked,top=!!s.query.trim()||s.order!=='Installs'||s.category!=='All'
  const host=useRef<HTMLDivElement>(null),tip=useRef<HTMLDivElement>(null),tags=useRef<HTMLDivElement>(null)
- const live=useRef({toggle,skill,visit,m});live.current={toggle,skill,visit,m}
+ const live=useRef({skill,visit,returnPage});live.current={skill,visit,returnPage}
  const view=['library','skill','kit'].includes(route)?route:'home'
  const [lit,setLit]=useState(false)
  useEffect(()=>{
@@ -30,7 +30,7 @@ export function Spiral(){
     const [{createSpiral},shade]=await Promise.all([import('./spiral/engine.js'),fetch('/objects/porcelain.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})])
     if(gone||!host.current)return
     api=createSpiral(host.current,{ids:m.names,shade:new Uint8Array(shade),on:{
-     hot:(j:number)=>tell({hot:j}),over:(j:number)=>tell({over:j}),open:(j:number)=>live.current.skill(j),toggle:(j:number)=>live.current.toggle(j),kit:()=>live.current.visit('kit'),
+     hot:(j:number)=>tell({hot:j}),over:(j:number)=>tell({over:j}),open:(j:number)=>live.current.skill(j),leave:()=>live.current.returnPage(),kit:()=>live.current.visit('kit'),
      fail:()=>tell({failed:true,on:false}),frame:()=>follow()}}) as unknown as Api
     ;(host.current as any).spiral=api // for the review scripts
     tell({api});await api.warm();if(!gone){setLit(true);tell({on:true})}
@@ -69,9 +69,10 @@ export function Spiral(){
   {view==='library'&&!sp.failed&&<div className="ramp" role="listbox" tabIndex={0} aria-label="Skills on the spiral. Arrow keys turn it, Enter opens." aria-activedescendant={sp.hot>=0?'on-ramp-'+sp.hot:undefined}
    onKeyDown={e=>{const by={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1,PageDown:11,PageUp:-11}[e.key];if(by){e.preventDefault();e.stopPropagation();e.nativeEvent.stopImmediatePropagation();api?.step(by)}else if(e.key==='Home'||e.key==='End'){e.preventDefault();api?.end(e.key==='Home'?-1:1)}else if(e.key==='Enter'&&sp.hot>=0)skill(sp.hot)}}>
    {list.map(j=><div role="option" id={'on-ramp-'+j} key={j} aria-selected={j===sp.hot} onClick={()=>skill(j)}>{m.names[j]}, {m.rows[j].maker}</div>)}</div>}
-  {view==='kit'&&!sp.failed&&<div className="places" ref={tags}>{kit.map((j,i)=><button type="button" key={j} data-i={i} aria-label={'Open '+m.names[j]} onClick={()=>skill(j)}><span>{m.names[j]}</span><small><Num v={m.tokens[j]} k/> tokens</small></button>)}
-   {kit.length<6&&next>=0&&<button type="button" key="add" className="offer" data-i={kit.length} aria-label={'Add '+m.names[next]} onClick={()=>toggle(next)}><span><Glyph name="add" size={14}/>{m.names[next]}</span></button>}</div>}
-  <div className="pieceTip" ref={tip} data-on={sp.over>=0||undefined}>{sp.over>=0&&<>{m.names[sp.over]}{kit.includes(sp.over)&&view!=='skill'&&<small>Click to put back</small>}</>}</div>
+  {view==='kit'&&!sp.failed&&<div className="places" ref={tags}>{kit.map((j,i)=><div className="setting" key={j} data-i={i} data-lit={sp.over===j||undefined} onPointerEnter={e=>{if(e.pointerType==='mouse')api?.lift(j)}} onPointerLeave={()=>api?.lift(-1)}><button type="button" aria-label={'Open '+m.names[j]} onClick={()=>skill(j)}><span>{m.names[j]}</span><small><Num v={m.tokens[j]} k/> tokens</small></button>
+     <button type="button" className="takeOut" aria-label={'Remove '+m.names[j]+' from kit'} onClick={()=>{api?.lift(-1);toggle(j)}}><Glyph name="minus" size={14}/></button></div>)}
+   {kit.length<6&&next>=0&&<div className="setting offer" key="add" data-i={kit.length}><button type="button" aria-label={'Add '+m.names[next]} onClick={()=>toggle(next)}><span><Glyph name="add" size={14}/>{m.names[next]}</span></button></div>}</div>}
+  <div className="pieceTip" ref={tip} data-on={sp.over>=0&&view==='library'||undefined}>{sp.over>=0&&m.names[sp.over]}</div>
   {view!=='kit'&&!(sp.failed&&view!=='home')&&<button type="button" className="kitSum" aria-label="Your kit" onClick={()=>visit('kit')}><strong><Num v={m.cost(kit)} k/></strong><span>Your kit</span></button>}
   {view==='skill'&&<div className="turnSteps"><Btn label="Previous" className="step prev" disabled={prev<0} onClick={()=>visit('skill',prev,true)}><Glyph name="left" size={24}/></Btn><Btn label="Next" className="step next" disabled={after<0} onClick={()=>visit('skill',after,true)}><Glyph name="right" size={24}/></Btn></div>}
  </div>

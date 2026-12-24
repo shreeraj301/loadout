@@ -306,7 +306,12 @@ body.plain,body.plain.night{--accent:var(--ink)}
 .cmd.line code{white-space:nowrap;overflow-x:auto;scrollbar-width:none;outline-offset:-2px;mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
 .cmd.line code::-webkit-scrollbar{display:none}
 .hush{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.obj .cmd{--r:26px}.botany .cmd{--r:0px}.botany .cmdCopy{border-radius:0}.bal .cmd{--r:8px}
+/* Porcelain: a round button the height of Equip, the same distance from the box on three sides, and ends that follow it */
+.obj .cmd{--box:72px;--btn:48px;height:var(--box);padding:0 calc((var(--box) - var(--btn))/2 - 1px) 0 calc(var(--box)*.38);border-radius:calc(var(--box)/2)}
+.obj .cmd code{padding:0;font-size:14px;line-height:20px}
+.obj .cmd button.cmdCopy{width:var(--btn);height:var(--btn);border-radius:50%}.obj .cmdCopy>span{display:none}
+.obj.night .cmd{background:#252629;border-color:#ffffff1c}
+.botany .cmd{--r:0px}.botany .cmdCopy{border-radius:0}.bal .cmd{--r:8px}
 .plain .cmd{border-color:#83858a26;box-shadow:0 4px 16px #161a2108,0 1px 3px #161a210c}
 body:not(.plain) .cmd+.actset{margin-bottom:32px}
 /* in a narrow column the copy button is just its icon, so the command keeps the room */
@@ -610,7 +615,6 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .kitSum{position:absolute;right:var(--g);bottom:32px;flex-direction:column;align-items:flex-end;gap:0;min-height:58px;pointer-events:auto}
 .kitSum strong{font:400 34px/36px newsreader;letter-spacing:-.05em}.kitSum span{font-size:14px;line-height:20px;color:var(--soft)}
 .pieceTip{position:absolute;left:0;top:0;padding:7px 14px 8px;border-radius:18px;background:var(--sheet);box-shadow:0 0 0 1px var(--rule),0 8px 24px #08090c1f;font-size:14px;line-height:20px;font-weight:520;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .14s}.pieceTip[data-on]{opacity:1}
-.pieceTip small{margin-left:8px;font:inherit;font-weight:450;color:var(--soft)}
 #spiral[data-view=skill] .pieceTip{opacity:0}
 /* a skill: the piece on its plinth at the left, everything about it at the right */
 .turnSteps{position:absolute;left:calc(var(--g) - 12px);bottom:32px;display:flex;gap:4px}
@@ -622,20 +626,26 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .obj #pages .turnStudy h1{height:84px;display:flex;align-items:center;margin:0;font:400 min(76px,calc(98cqw/var(--ems)))/1 newsreader;letter-spacing:-.055em;white-space:nowrap}
 .turnStudy .authorship{height:24px;margin:0}
 .turnStudy .intro{min-height:56px;margin:0;font-size:18px;line-height:28px;color:var(--soft);max-width:none}
-.turnStudy .take{margin-top:20px}.obj .turnStudy .cmd{max-width:none;height:72px;--r:32px;padding:5px 7px 5px 24px}.obj .turnStudy .cmdCopy{height:48px}
+.turnStudy .take{margin-top:20px}.obj .turnStudy .cmd{max-width:none}
 .obj .turnStudy .cmd+.actset{margin:12px 0 0}.turnStudy .facts{margin-top:32px;border-top:1px solid var(--rule)}.turnStudy .timeline{margin-top:40px}
 /* the words fade as they pass under the header, and the ground behind them is calmer */
 @media(min-aspect-ratio:1.02/1){.obj #pages:has(.turnStudy){-webkit-mask-image:linear-gradient(transparent calc(var(--nav) + 32px),#000 calc(var(--nav) + 72px),#000 calc(100% - 48px),transparent);mask-image:linear-gradient(transparent calc(var(--nav) + 32px),#000 calc(var(--nav) + 72px),#000 calc(100% - 48px),transparent)}
-#spiral:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s;background:linear-gradient(90deg,transparent 46%,#eceef0d4 66%)}.night #spiral:after{background:linear-gradient(90deg,transparent 46%,#17181ad4 66%)}#spiral[data-view=skill]:after{opacity:1}}
+#spiral:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s;background:linear-gradient(90deg,transparent 46%,#eceef0d4 66%)}.night #spiral:after{background:linear-gradient(90deg,transparent 46%,#17181ad4 66%)}#spiral[data-view=skill]:after{opacity:1;transition-delay:.35s}}
 #spiral>:is(.kitSum,.turnSteps,.places,.pieceTip){z-index:1}
 /* your kit: names stand round the table */
 .turnKit h1{position:absolute;left:0;top:calc(var(--nav) + 64px)}.obj #pages .turnKit h1{font-size:clamp(52px,min(6vw,11vh),88px)}
 .turnKit .kitFoot{position:absolute;left:0;right:0;bottom:32px;display:flex;align-items:flex-end;justify-content:space-between;gap:32px}.turnKit .kitFoot>*{pointer-events:auto}
 .turnKit .weighs{display:flex;align-items:baseline;gap:14px}.turnKit .weighs strong{font:400 clamp(60px,min(7vw,13vh),104px)/.86 newsreader;letter-spacing:-.06em}.turnKit .weighs small{font-size:14px;color:var(--soft)}
-.obj .turnKit .cmd{width:min(560px,46vw);--r:32px;padding:5px 7px 5px 24px}.obj .turnKit .cmdCopy{height:48px}
+.obj .turnKit .cmd{width:min(560px,46vw)}
 .places{position:absolute;inset:0;pointer-events:none}
-.places button{position:absolute;left:0;top:0;flex-direction:column;gap:0;min-height:44px;padding:0 6px;font:440 19px/22px newsreader;letter-spacing:-.035em;pointer-events:auto;transition:opacity .2s}
-.places button{max-width:168px;white-space:normal;text-align:center;text-wrap:balance;overflow-wrap:anywhere}.places button:active{scale:none}.places small{font:450 13px/18px 'dm-sans';letter-spacing:0;color:var(--soft)}.places span{display:inline-flex;align-items:center;gap:6px}.places .offer{color:var(--soft)}.places .offer:hover{opacity:1;color:var(--ink)}
+.setting{position:absolute;left:0;top:0;pointer-events:auto}
+.setting>button:first-child{flex-direction:column;gap:0;min-height:44px;padding:0 6px;font:440 19px/22px newsreader;letter-spacing:-.035em;transition:opacity .2s;max-width:168px;white-space:normal;text-align:center;text-wrap:balance;overflow-wrap:anywhere}.places small{font:450 13px/18px 'dm-sans';letter-spacing:0;color:var(--soft)}.places span{display:inline-flex;align-items:center;gap:6px}.offer.setting button{color:var(--soft)}.offer.setting button:hover{opacity:1;color:var(--ink)}
+/* the minus beside a name: there while you point at the piece or its name, and a moment longer, so you can reach it */
+.takeOut{position:absolute;left:calc(100% + 2px);top:-2px;width:26px;height:26px;min-height:0;border-radius:50%;background:var(--sheet);box-shadow:0 0 0 1px var(--rule);opacity:0;visibility:hidden;scale:.8;transition:opacity .16s .5s,scale .2s .5s,visibility 0s .66s,background-color .16s,color .16s}
+.takeOut:after{content:'';position:absolute;inset:-9px}
+.setting:is([data-lit],:hover,:focus-within) .takeOut{opacity:1;visibility:visible;scale:1;transition-delay:0s}
+.takeOut:hover{background:var(--ink);color:var(--sheet)}
+@media(hover:none){.takeOut{opacity:1;visibility:visible;scale:1}}
 /* light and dark: the sun goes over */
 .obj #header .themeSwitch{width:52px;height:44px;padding:0;border:0;border-radius:12px}.obj .themeThumb{display:none}
 .sunpath{position:absolute;inset:0;overflow:hidden}.sunpath:before{content:'';position:absolute;left:4px;top:12px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);clip-path:inset(0 0 50% 0);opacity:.4}
@@ -652,7 +662,7 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 @media(max-height:480px) and (min-aspect-ratio:1.02/1){
 .obj #pages .turnHead h1,.obj #pages .turnKit h1{font-size:34px;line-height:36px}.turnHead,.turnKit h1{top:calc(var(--nav) + 36px)}.turnHead{width:280px}.obj .turnHead .locate{height:40px;margin:0}.obj .turnHead .facets{margin-top:8px}.obj .turnHead .pickBtn{height:36px}
 .turnCard{height:112px;bottom:10px}.turnCard .by{height:20px;line-height:20px}.turnCard h2{height:38px;font-size:min(30px,calc(97cqw/var(--ems,8)))}.turnCard .acts{margin-top:10px}.obj .turnCard .xbtn{height:44px;min-height:44px}.kitSum,.turnSteps,.turnKit .kitFoot{bottom:10px}.turnKit .weighs strong{font-size:44px}
-.turnStudy article{padding-top:calc(var(--nav) + 44px)}.obj #pages .turnStudy h1{height:44px;font-size:min(40px,calc(98cqw/var(--ems)))}.turnStudy .intro{font-size:15px;line-height:20px;min-height:40px}.turnStudy .take{margin-top:10px}.obj .turnStudy .cmd{height:auto;min-height:72px}.places button{font-size:13px;line-height:15px;min-height:34px;max-width:96px}.places small{display:none}
+.turnStudy article{padding-top:calc(var(--nav) + 44px)}.obj #pages .turnStudy h1{height:44px;font-size:min(40px,calc(98cqw/var(--ems)))}.turnStudy .intro{font-size:15px;line-height:20px;min-height:40px}.turnStudy .take{margin-top:10px}.places{inset:calc(var(--nav) + 40px) var(--g) auto auto;width:236px}.setting{position:relative;display:flex;align-items:center;transform:none!important;border-top:1px solid var(--rule)}.setting>button:first-child{flex:1;min-width:0;max-width:none;text-align:left;align-items:flex-start;justify-content:center;min-height:35px;padding:0;font-size:16px;line-height:18px}.places small{display:none}.takeOut{position:relative;left:auto;top:auto;flex:none;margin-left:8px;opacity:1;visibility:visible;scale:1}.takeOut:after{inset:-4px -9px}
 }
 /* taller than wide: words above, the ramp in the middle, the piece at the front below */
 @media(max-aspect-ratio:1.02/1){
@@ -662,7 +672,7 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .turnCard{right:0;width:auto;bottom:24px}.turnCard .acts{margin-top:16px}
 .kitSum{bottom:126px}
 .obj #pages .turnStudy article{width:100%;padding:52vh 0 32px}
-.obj .turnStudy .cmd{height:64px;gap:8px;padding-left:20px}.obj .turnStudy .cmdCopy{width:48px}.turnStudy .cmdCopy>span{display:none}.turnStudy .cmd code{font-size:13.5px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.obj .cmd{--box:64px;gap:8px}.turnStudy .cmd code{font-size:13.5px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
 .obj #pages:has(.turnStudy){-webkit-mask-image:linear-gradient(transparent calc(var(--nav) + 32px),#000 calc(var(--nav) + 64px));mask-image:linear-gradient(transparent calc(var(--nav) + 32px),#000 calc(var(--nav) + 64px))}
 .turnSteps{left:0;right:0;top:calc(var(--nav) + 40px);bottom:auto;height:calc(52vh - var(--nav) - 64px);align-items:center;justify-content:space-between;padding:0 calc(var(--g) - 12px);pointer-events:none}.turnSteps button{pointer-events:auto}
 #spiral[data-view=skill] .kitSum{display:none}
@@ -674,8 +684,8 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .turnCard{height:142px;bottom:18px}.turnCard h2{height:48px;font-size:min(38px,calc(97cqw/var(--ems,8)))}.turnCard .acts{margin-top:14px}.obj .turnCard .acts .xbtn{flex:1;width:auto}
 .kitSum{bottom:98px}#spiral[data-view=home] .kitSum{bottom:20px}.kitSum strong{font-size:28px;line-height:30px}.turnCard .by{max-width:calc(100% - 84px);overflow:hidden;text-overflow:ellipsis}.turnCard h2{width:calc(100% - 84px);container-type:normal;font-size:min(38px,calc(74cqw/var(--ems,8)))}
 .obj #pages .turnStudy h1{height:52px;font-size:min(46px,calc(98cqw/var(--ems)))}.turnStudy .intro{font-size:15px;line-height:24px;min-height:48px}.turnStudy .take{margin-top:12px}
-.obj .turnStudy .actset .xbtn{width:100%}.obj .turnStudy .cmd{height:56px}.obj .turnStudy .cmdCopy{height:44px}
-.places{inset:auto var(--g) 178px;display:grid;grid-template-columns:1fr 1fr;gap:0 20px;pointer-events:auto}.places button{position:static;max-width:none;text-align:left;transform:none!important;align-items:flex-start;justify-content:center;min-height:56px;padding:0;border-top:1px solid var(--rule);font-size:18px}
+.obj .turnStudy .actset .xbtn{width:100%}.obj .cmd{--box:60px}
+.places{inset:auto var(--g) 178px;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.setting{position:relative;display:flex;align-items:center;transform:none!important;border-top:1px solid var(--rule)}.setting>button:first-child{flex:1;min-width:0;max-width:none;text-align:left;align-items:flex-start;justify-content:center;min-height:56px;padding:0;font-size:18px}.takeOut{position:relative;left:auto;top:auto;flex:none;margin-left:8px;opacity:1;visibility:visible;scale:1}
 .turnKit .weighs strong{font-size:56px}
 .obj #header .themeSwitch{width:52px!important;margin-left:4px}
 }

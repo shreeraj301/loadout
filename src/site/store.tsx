@@ -77,8 +77,8 @@ function useSiteState(snap:Snapshot){
  const returnPage=useCallback(()=>{
   const back=trail.current.at(-1)
   if(back){router.back();return}
-  visit(route==='skill'?'library':'home',current,true)
- },[router,visit,route,current])
+  visit(route==='skill'||route==='kit'&&mode===1?'library':'home',current,true)
+ },[router,visit,route,current,mode])
  const backTo=()=>trail.current.at(-1)||{route:'home',current}
 
  const toggle=useCallback((j:number)=>{

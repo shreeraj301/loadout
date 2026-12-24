@@ -1,0 +1,41 @@
+# Publishes the site. Once a day it reads fresh numbers, lets out the skills whose day has come and lists what is worth
+# adding; on a push to main it only publishes the new code. The result goes to the `live` branch, which Cloudflare
+# builds: main plus one commit of data. `live` is rewritten every time, so never work on it by hand.
+name: Daily
+on:
+ schedule:
+  - cron: '17 1 * * *' # 06:47 in India
+ push:
+  branches: [main, daily-numbers]
+ workflow_dispatch:
+permissions:
+ contents: write
+concurrency:
+ group: publish
+jobs:
+ publish:
+  runs-on: ubuntu-latest
+  timeout-minutes: 25
+  env:
+   LIVE: ${{ github.ref_name == 'main' && 'live' || 'live-test' }}
+  steps:
+   - uses: actions/checkout@v4
+   - uses: actions/setup-node@v4
+     with: {node-version-file: .nvmrc, cache: npm}
+   - name: Take the numbers that are live now
+     run: git fetch -q --depth 1 origin "$LIVE" && git show FETCH_HEAD:data/stats.json > "$RUNNER_TEMP/last.json" || rm -f "$RUNNER_TEMP/last.json"
+   - name: Read, release, list
+     id: read
+     continue-on-error: true
+     run: node ops/daily.mjs --last "$RUNNER_TEMP/last.json" ${{ github.event_name == 'push' && github.ref_name == 'main' && '--release' || '' }}
+   - run: npm ci --no-audit --no-fund
+   - run: npm test
+   - run: npm run build
+   - name: Publish
+     run: |
+      git config user.name "Loadout daily" && git config user.email "actions@users.noreply.github.com"
+      git add data && git commit -q --allow-empty -m "Data for $(TZ=Asia/Kolkata date +%F)"
+      git push -q --force origin HEAD:"$LIVE"
+   - name: Report unread numbers
+     if: steps.read.outcome == 'failure'
+     run: echo "Too many skills could not be read; see the summary. The site kept its last good numbers." && exit 1

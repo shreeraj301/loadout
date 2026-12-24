@@ -8,7 +8,10 @@ let cached:Snapshot|null=null
 export function loadSnapshot(root=process.cwd()):Snapshot{
  if(cached&&root===process.cwd())return cached
  const json=(p:string)=>JSON.parse(readFileSync(join(root,p),'utf8'))
- const listing=json('data/listing.json'),registry=json('art/registry.json')
+ const listing=json('data/listing.json')
+ // LOADOUT_QUEUE=all shows the skills still waiting for their day, to look at them before they go out
+ if(process.env.LOADOUT_QUEUE==='all')for(const q of json('data/queue.json').skills)if(!listing.skills.includes(q.id))listing.skills.push(q.id)
+ const registry=json('art/registry.json')
  const editorial:Record<string,any>={}
  for(const id of listing.skills){const p=`data/editorial/${id}.json`;if(existsSync(join(root,p)))editorial[id]=json(p)}
  const snap=buildSnapshot({catalog:json('core/data/catalog.json'),stats:json('data/stats.json'),listing,editorial,art:registry.skills,mobile:json('art/mobile.json')})

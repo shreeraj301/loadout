@@ -395,7 +395,7 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 
 /* ---- Equilibrium, 24 Dec: everything hangs from the beam across the top ----
    --tilt (set on #scene) is how far the beam tips; everything on it moves by the same angle. */
-.bal{--beam:92px;--rod:#1b1b1d;--shine:#8b8d91;--hang:88px;--pitch:92px;--near:64px;--w:50px;--swing:.9s cubic-bezier(.3,1.55,.5,1)}
+.bal{--beam:92px;--rod:#1b1b1d;--shine:#8b8d91;--ball:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3CradialGradient id='a' cx='.34' cy='.28' r='.78'%3E%3Cstop stop-color='%23f0f0f1'/%3E%3Cstop offset='.22' stop-color='%238d8f93'/%3E%3Cstop offset='.52' stop-color='%232a2b2d'/%3E%3Cstop offset='1' stop-color='%23101011'/%3E%3C/radialGradient%3E%3Ccircle cx='8.5' cy='8.5' r='8.5' fill='url(%23a)'/%3E%3C/svg%3E");--hang:88px;--pitch:92px;--near:64px;--w:50px;--swing:.9s cubic-bezier(.3,1.55,.5,1)}
 .bal.night{--rod:#77797e;--shine:#c9cbd0;--soft:#c1c2c5}
 .bal.sub{background:linear-gradient(124deg,#e3e3e4,#f6f6f6 34%,#e4e4e5 72%,#f2f2f2)}
 .bal.night.sub{background:linear-gradient(124deg,#1a1a1c,#2b2b2d 34%,#1b1b1d 72%,#242426)}
@@ -423,7 +423,9 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .onBeam>button{position:absolute;left:0;top:0;width:var(--pitch);height:var(--hang);margin-left:calc(var(--pitch)/-2);align-items:flex-start;animation:hookOn .8s cubic-bezier(.3,.8,.4,1) backwards;transform-origin:50% 0}
 .onBeam .hung{--wire:calc(12px + var(--cube,1)*7px);width:var(--w);top:var(--wire)}
 .onBeam>button:hover,.trio button:hover,.lift:hover,.hanger .openSkill:hover{opacity:1}
-.hookAdd svg{margin-top:28px}.hookAdd:before{content:'';position:absolute;left:calc(50% - .5px);top:0;width:1px;height:26px;background:var(--ink)}
+/* the suggestion: faint until you point at it, with a plus on it */
+.offer>.hung{opacity:.3;transition:opacity .24s}.offer:is(:hover,:focus-visible){opacity:1}.offer:is(:hover,:focus-visible)>.hung{opacity:.85}
+.offer>svg{position:absolute;left:calc(50% - 9px);top:calc(12px + var(--cube,1)*7px + var(--w)/2 - 9px);transition:opacity .2s}.offer:is(:hover,:focus-visible)>svg{opacity:0}
 .bal .onBeam [data-tip]::after,.trio [data-tip]::after{bottom:auto;top:calc(100% + 2px);border-radius:3px}
 .beamSum{left:var(--mid);width:88px;margin-left:-44px;top:4px;padding-top:24px;flex-direction:column;gap:0;min-height:52px}
 .beamSum:before{content:'';position:absolute;left:calc(50% - .5px);top:0;width:1px;height:20px;background:var(--ink)}
@@ -433,6 +435,8 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 @media(min-width:761px){
 .bal #header .themeSwitch{position:absolute;top:calc(var(--nav)*-1);right:calc(max(22px,var(--g)/2) - 22px - var(--g));width:44px;height:158px;padding:0;border:0;border-radius:0;transition:translate .5s cubic-bezier(.3,1.9,.5,1)}
 .bal #header .themeSwitch:hover{opacity:1;translate:0 4px}.bal #header .themeSwitch:active{translate:0 16px;transform:none;transition-duration:.12s}
+/* the world button keeps 32px clear of the cord at every size */
+.bal #header>.right{margin-right:max(0px,32px - var(--g) + max(22px,var(--g)/2))}
 .cord{position:absolute;left:21.5px;top:-24px;height:146px;width:1px;background:var(--ink)}
 .bal .themeThumb,.bal .themeThumb[data-checked]{left:15px;top:112px;width:14px;height:14px;translate:0 0;background:radial-gradient(circle at 34% 28%,#f0f0f1,#8d8f93 22%,#2a2b2d 52%,#101011)}
 .bal .themeSwitch svg{position:absolute;left:13px;top:134px;width:18px;height:18px;color:var(--ink)!important}
@@ -446,7 +450,16 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .bal .pickBtn{height:48px}
 .rack{--n:7;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));row-gap:40px}
 .hanger{position:relative;min-width:0}
-.hanger:before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(var(--shine),var(--rod) 45%)}
+.hanger{--s:0px;--e:0px;--b:17px}
+.hanger:before{content:'';position:absolute;left:calc(var(--s)/-2);right:calc(var(--e)/-2 - .6px);top:calc((5px - var(--b))/2);height:var(--b);background:
+ var(--ball) 0 0/var(--s) var(--b) no-repeat,var(--ball) 100% 0/var(--e) var(--b) no-repeat,
+ linear-gradient(var(--shine),var(--rod) 45%) center/100% 5px no-repeat}
+/* each row ends in a ball, like the kit's beam; a short last row ends after its last weight */
+.hanger:last-child{--e:var(--b)}
+@media(min-width:1281px){.hanger:nth-child(7n+1){--s:var(--b)}.hanger:nth-child(7n){--e:var(--b)}}
+@media(min-width:1001px) and (max-width:1280px){.hanger:nth-child(6n+1){--s:var(--b)}.hanger:nth-child(6n){--e:var(--b)}}
+@media(min-width:761px) and (max-width:1000px){.hanger:nth-child(4n+1){--s:var(--b)}.hanger:nth-child(4n){--e:var(--b)}}
+@media(max-width:760px){.hanger:nth-child(odd){--s:var(--b)}.hanger:nth-child(even){--e:var(--b)}.hanger{--b:13px}}
 .hanger .openSkill{display:flex;flex-direction:column;justify-content:flex-start;gap:0;width:100%;height:100%;padding:5px 6px 0;white-space:normal}
 .hanger .hung{--wire:calc(12px + var(--cube)*24px);width:min(104px,82%);margin-top:var(--wire);margin-bottom:calc(72px - var(--wire))}
 .hanger strong{font-size:15px;line-height:19px;font-weight:560;text-wrap:balance;overflow-wrap:break-word}
@@ -490,18 +503,17 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .kitMobile:before{content:'';position:absolute;left:calc(50% - .5px);top:0;width:1px;height:var(--y);background:var(--ink)}
 .kitMobile:after{content:'';position:absolute;z-index:1;left:calc(50% - 10px);top:calc(var(--y) - 6px);width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#f0f0f1,#8d8f93 22%,#2a2b2d 52%,#101011)}
 .place{position:relative;min-width:0;--lean:var(--six);--off:calc((var(--i) - 2.5)*var(--span)/6)}
-.lift,.place>.hookAdd,.bare{position:absolute;left:0;right:0;top:4px;translate:0 calc(var(--off)*tan(var(--lean)));transition:translate var(--swing),opacity .2s;animation:hookOn .9s cubic-bezier(.3,.8,.4,1) backwards;transform-origin:50% 0}
-.lift{height:var(--room);align-items:flex-start}
-.lift .hung{--wire:calc(var(--room)*(.05 + var(--cube)*.07));top:var(--wire);width:min(92%,var(--room)*(.36 + var(--cube)*.13))}
-.place>.hookAdd{height:calc(var(--room)*.36);align-items:flex-start}.place>.hookAdd:before{height:calc(var(--room)*.22)}.place>.hookAdd svg{margin-top:calc(var(--room)*.22 + 4px);width:26px;height:26px}
+.lift,.place>.offer,.bare{position:absolute;left:0;right:0;top:4px;translate:0 calc(var(--off)*tan(var(--lean)));transition:translate var(--swing),opacity .2s;animation:hookOn .9s cubic-bezier(.3,.8,.4,1) backwards;transform-origin:50% 0}
+.lift,.place>.offer{height:var(--room);align-items:flex-start}.place>.offer>svg{display:none}
+:is(.lift,.place>.offer) .hung{--wire:calc(var(--room)*(.05 + var(--cube)*.07));top:var(--wire);width:min(92%,var(--room)*(.36 + var(--cube)*.13))}
 .bare:before{content:'';position:absolute;left:calc(50% - .5px);top:0;width:1px;height:calc(var(--room)*.1);background:var(--soft)}
 .tag{position:absolute;top:calc(var(--room)*.92);left:4px;right:4px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .tag strong{font-size:16px;line-height:20px;font-weight:560;text-wrap:balance;overflow-wrap:break-word;max-width:100%}.tag small{margin-top:4px;font-size:13px;line-height:18px;color:var(--soft)}
-.tag.free{color:var(--soft);font-size:16px}
+.tag.free strong{font-weight:480;color:var(--soft)}.place:has(.offer:hover) .tag.free strong{color:var(--ink)}
 .drop1{width:44px;height:36px;border-radius:3px}.drop1:hover{opacity:1;background:var(--ink);color:var(--back)}
 .kitFoot{display:grid;grid-template-columns:auto 1fr minmax(0,536px);align-items:center;gap:clamp(24px,5vw,80px)}
 .bal .kitFoot h1{font-size:clamp(40px,4vw,64px);font-weight:480;letter-spacing:-.075em}.kitFoot .weighs strong{font-size:clamp(44px,5vw,80px)}
-@media(prefers-reduced-motion:reduce){.onBeam>button,.lift,.place>.hookAdd,.bare{animation:none!important}.beam,.onBeam,.beamSum,.spot,.kitMobile .rod,.lift,.place>.hookAdd,.bal #header .themeSwitch{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.onBeam>button,.lift,.place>.offer,.bare{animation:none!important}.beam,.onBeam,.beamSum,.spot,.kitMobile .rod,.lift,.bal #header .themeSwitch{transition:none!important}}
 
 @media(max-width:1280px){.bal{--pitch:84px;--near:58px;--w:44px}.rack{--n:6}}
 @media(max-width:1000px){.bal{--pitch:72px;--near:50px;--w:38px}.beam.aside{--mid:calc(var(--near)*3.1 + 22px)}.rack{--n:4}.bal .libhead .locate{flex:1 1 180px;margin-right:0}.tag strong{font-size:14px;line-height:18px}
@@ -514,7 +526,7 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .bal.sub #pages{top:calc(var(--beam) - 6px)}
 .bal #pages .wrap:not(.profile,.kitHang){padding:calc(var(--hang) + 32px) 0 48px}
 .beam{left:var(--g);right:var(--g)}.beam .rod{--t:5px}.rod:before,.rod:after{width:13px;height:13px;top:calc(var(--t)/2 - 2.5px)}.rod:before{left:-4px}.rod:after{right:-4px}
-.onBeam .hung{--wire:calc(8px + var(--cube,1)*4px)}.hookAdd:before{height:18px}.hookAdd svg{margin-top:20px;width:18px}
+.onBeam .hung{--wire:calc(8px + var(--cube,1)*4px)}.onBeam .offer>svg{top:calc(8px + var(--cube,1)*4px + var(--w)/2 - 9px)}
 .beamSum{width:64px;margin-left:-32px;padding-top:12px;min-height:44px}.beamSum:before{height:10px}.beamSum strong{font-size:20px;line-height:24px}.beamSum span{font-size:12px;line-height:16px}
 .cord{display:none}
 .bal .libhead{flex-wrap:wrap;margin-bottom:24px}.bal .libhead h1{flex:1 0 100%}.bal .libhead .locate{flex:1 0 100%;order:0;height:48px}.bal .libhead .facets{width:100%}.bal .pickBtn{flex:1;justify-content:space-between}
@@ -542,11 +554,14 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .kitMobile .rod{--t:6px;left:0;right:0}.kitMobile .first{rotate:var(--one)}.kitMobile .second{display:block;top:calc(var(--y) + var(--tier));rotate:var(--two)}
 .kitMobile:after{width:14px;height:14px;left:calc(50% - 7px);top:calc(var(--y) - 4px)}
 .place{--lean:var(--one);--off:calc((var(--i) - 1)*var(--span)/3)}.place:nth-of-type(n+6){--lean:var(--two);--off:calc((var(--i) - 4)*var(--span)/3)}
-.lift .hung{--wire:calc(6px + var(--cube)*6px);width:min(92%,var(--room)*(.6 + var(--cube)*.12))}
-.tag{top:calc(var(--room) + 4px)}.tag strong{line-height:17px}.tag small{margin-top:2px}.tag.free{font-size:14px}.drop1{height:32px}
+:is(.lift,.place>.offer) .hung{--wire:calc(6px + var(--cube)*6px);width:min(92%,var(--room)*(.6 + var(--cube)*.12))}
+.tag{top:calc(var(--room) + 4px)}.tag strong{line-height:17px}.tag small{margin-top:2px}.drop1{height:32px}
 }
-@media(min-width:761px) and (max-width:1000px) and (orientation:portrait){.kitMobile{--drop1:132px;--under:210px}.kitMobile .rod{left:4%;right:4%}.lift .hung{--wire:calc(var(--room)*(.06 + var(--cube)*.05))}.beam{right:calc(var(--g) + 16px)}}
+@media(min-width:761px) and (max-width:1000px) and (orientation:portrait){.kitMobile{--drop1:132px;--under:210px}.kitMobile .rod{left:4%;right:4%}:is(.lift,.place>.offer) .hung{--wire:calc(var(--room)*(.06 + var(--cube)*.05))}.beam{right:calc(var(--g) + 16px)}}
 .stub:before{content:'';position:absolute;left:-.5px;top:0;width:1px;height:14px;background:var(--soft)}
 @media(max-width:360px){.bal{--pitch:42px;--near:42px;--w:28px}.tag strong{font-size:12px;line-height:14px}.kitFoot .weighs small{white-space:nowrap;font-size:11px}.bal .kitFoot h1{font-size:28px}}
 /* a phone on its side is too short for the whole kit, so that page scrolls */
 @media(max-height:540px) and (orientation:landscape){.bal{--beam:60px}.bal #pages .kitHang{height:auto}.kitMobile{--y:88px;--room:190px;flex:none;height:calc(var(--y) + var(--room) + 100px)}.bal.sub[class] #pages:has(.kitHang){top:48px}}
+/* home: the total and its label share the right edge */
+.bal .counter{align-items:flex-end;text-align:right}.bal .counter :is(number-flow,number-flow-react){font-variant-numeric:proportional-nums}
+.bal .counter strong{margin-right:.055em}

@@ -87,16 +87,17 @@ export function useTilt(){
 // One weight on its wire. The wire ends where the picture's own hook is.
 export const Hung=({j,m}:{j:number,m:Model})=><span className="hung" style={{['--hook' as string]:(0.5-m.rows[j].art.hook)*100+'%',}}><Pic j={j}/></span>
 const heft=(m:Model,j:number)=>({['--cube' as string]:Math.cbrt(m.tokens[j]).toFixed(3)})
-const Hook=({label}:{label:string})=>{
- const {visit}=useSite()
- return <Btn label={label} className="hookAdd" onClick={()=>{visit('library');setTimeout(()=>document.getElementById('find')?.focus(),60)}}><Glyph name="add" size={20}/></Btn>
+// an empty place: the next one you could add hangs there faintly
+const Offer=({j,tip}:{j:number,tip?:boolean})=>{
+ const {m,toggle}=useSite()
+ return <Btn label={'Add '+m.names[j]} tip={tip} className="offer" onClick={()=>toggle(j)}><Hung j={j} m={m}/><Glyph name="add" size={18}/></Btn>
 }
 
 // places either side of the middle, in steps of one; the total sits at 0
 const seat=(i:number)=>i<3?i-3.1:i-1.9
 
 export function Beam(){
- const {m,kit,skill,visit,route,current}=useSite(),bar=useRef<HTMLDivElement>(null)
+ const {m,kit,skill,visit,route,current}=useSite(),next=m.suggest(kit),bar=useRef<HTMLDivElement>(null)
  // on a phone the skill's own beam hangs from this one and scrolls away; the wire between them goes with it
  useEffect(()=>{
   const p=document.getElementById('pages')!,on=()=>bar.current?.toggleAttribute('data-away',p.scrollTop>4)
@@ -104,7 +105,7 @@ export function Beam(){
  },[route,current])
  return <div className={'beam'+(route==='skill'?' aside':'')} ref={bar} role="group" aria-label="Your kit"><div className="rod"/>
   {kit.map((j,i)=><div className="onBeam" key={j} style={{['--at' as string]:seat(i),...heft(m,j)}}><Btn label={m.names[j]} tip onClick={()=>skill(j)}><Hung j={j} m={m}/></Btn></div>)}
-  {kit.length<6&&<div className="onBeam" key="add" style={{['--at' as string]:seat(kit.length)}}><Hook label="Add from the Library"/></div>}
+  {kit.length<6&&<div className="onBeam" key={'add'+next} style={{['--at' as string]:seat(kit.length),...heft(m,next)}}><Offer j={next} tip/></div>}
   {Array.from({length:Math.max(0,5-kit.length)},(_,i)=><i className="onBeam stub" key={'stub'+i} style={{['--at' as string]:seat(kit.length+1+i)}}/>)}
   <Btn label="Open your kit" className="beamSum" onClick={()=>visit('kit')}><strong><Num v={m.cost(kit)} k/></strong><span>Your kit</span></Btn>
   {route==='skill'&&<i className="link"/>}</div>
@@ -127,12 +128,12 @@ export function Trio({j}:{j:number}){
 
 // The kit page: six places on one hanging beam (two beams of three on a phone).
 export function KitMobile(){
- const {m,kit,skill,toggle}=useSite()
+ const {m,kit,skill,toggle}=useSite(),next=m.suggest(kit)
  const load=(from:number,n:number)=>kit.slice(from,from+n).map((j,i):[number,number]=>[m.tokens[j],n===6?(i-2.5)/2.5:i-1])
  return <div className="kitMobile" style={{['--six' as string]:lean(load(0,6),1.8)+'deg',['--one' as string]:lean(load(0,3),1.8)+'deg',['--two' as string]:lean(load(3,3),1.8)+'deg'}}>
   <div className="rod first"/><div className="rod second"/>
-  {Array.from({length:6},(_,i)=>{const j=kit[i]
-   return <div className="place" key={j??'free'+i} style={{['--i' as string]:i,...(j===undefined?{}:heft(m,j))}}>{j===undefined?(i===kit.length?<><Hook label="Add from the Library"/><span className="tag free">Add another</span></>:<i className="bare"/>)
+  {Array.from({length:6},(_,i)=>{const j=kit[i],free=i===kit.length
+   return <div className="place" key={j??'free'+i+(free?next:'')} style={{['--i' as string]:i,...(j===undefined&&!free?{}:heft(m,j??next))}}>{j===undefined?(free?<><Offer j={next}/><span className="tag free"><strong>Add {m.names[next]}</strong><small><Num v={m.tokens[next]} k/> tokens</small></span></>:<i className="bare"/>)
     :<><Btn label={'Open '+m.names[j]} className="lift" onClick={()=>skill(j)}><Hung j={j} m={m}/></Btn><div className="tag"><strong>{m.names[j]}</strong><small><Num v={m.tokens[j]} k/> tokens</small><Btn label={'Remove '+m.names[j]+' from kit'} className="drop1" onClick={()=>toggle(j)}><Glyph name="minus" size={18}/></Btn></div></>}</div>})}
  </div>
 }

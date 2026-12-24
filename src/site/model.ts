@@ -34,9 +34,11 @@ export function model(snap:Snapshot){
  // lightest to heaviest: how Equilibrium steps from one skill to the next
  const scaleOrder = rows.map((_,j)=>j).sort((a,b)=>tokens[a]-tokens[b]||a-b)
  const beside = (j:number,by:1|-1)=>scaleOrder[scaleOrder.indexOf(j)+by]??-1
+ // what an empty place suggests: the first one you do not have yet
+ const suggest = (kit:number[])=>rows.findIndex((_,j)=>!kit.includes(j))
  const home = snap.home.map(at).filter(j=>j>=0)
  const mobile = snap.mobile.map(s=>({...s,j:at(s.id)}))
- return {snap,rows,at,names,tokens,matchers,weightOf,pic,command,CLASH,FILTERS,auditSummary,pad,home,mobile,beside,
+ return {snap,rows,at,names,tokens,matchers,weightOf,pic,command,CLASH,FILTERS,auditSummary,pad,home,mobile,beside,suggest,
   // Finds skills for what someone typed, best first: name, then maker, category or alias, then a skill made for that task.
   find:(text:string)=>{
    const q=text.trim().toLowerCase(),words=q.split(/\s+/)

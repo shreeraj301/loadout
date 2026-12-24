@@ -1,6 +1,6 @@
 // The review viewer, ported from the portfolio (18 Dec). Every Loadout review happens here.
 // Serves ops/review/viewer.html on http://127.0.0.1:4421/ and passes everything else to the site on :4420.
-// Start the site first: npm run build, then npx next start -p 4420. No dependencies.
+// Start the site first: npm run build, then npm run preview. No dependencies.
 import { createServer, request } from 'node:http';
 import { readFile } from 'node:fs/promises';
 const file = new URL('./viewer.html', import.meta.url);
@@ -13,7 +13,7 @@ createServer(async (req, res) => {
       const h = { ...r.headers }; if (h.location) h.location = h.location.replace(/^https?:\/\/127\.0\.0\.1:\d+/, '');
       res.writeHead(r.statusCode, h); r.pipe(res);
     });
-    up.on('error', () => { res.writeHead(502, { 'content-type': 'text/plain' }).end(`the site is not running on :${SITE} (npm run build, then npx next start -p ${SITE})`); });
+    up.on('error', () => { res.writeHead(502, { 'content-type': 'text/plain' }).end(`the site is not running on :${SITE} (npm run build, then npm run preview)`); });
     req.pipe(up);
     return;
   }

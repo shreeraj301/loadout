@@ -1,4 +1,5 @@
 import type {MetadataRoute} from 'next'
+export const dynamic='force-static'
 // Web app manifest, from the brand kit's launcher icons (standard and maskable kept as separate entries).
 export default function manifest():MetadataRoute.Manifest{
  return {

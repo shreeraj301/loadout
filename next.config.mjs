@@ -1,5 +1,3 @@
-export default {
- devIndicators:false,
- // pictures and typefaces keep their names, so a browser keeps them for a day and then checks quietly while it uses them
- async headers(){return ['/objects/:path*','/favicon/:path*'].map(source=>({source,headers:[{key:'Cache-Control',value:'public, max-age=86400, stale-while-revalidate=2592000'}]}))},
-}
+// The build is a folder of plain files (out/), served by Cloudflare. Caching is in public/_headers; the old names of
+// skills redirect through out/_redirects, which ops/build-data.mjs writes from data/listing.json.
+export default {devIndicators:false,output:'export'}

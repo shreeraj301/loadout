@@ -75,6 +75,10 @@ export function Spiral(){
    const a=h?h.bottom:-99,b=host.current!.clientHeight-c.top-(view==='skill'?document.getElementById('pages')!.scrollTop:0);api.edges([a-6,a+30,b-6,b+44])}
   measure();addEventListener('resize',measure);const t=setTimeout(measure,400);return ()=>{removeEventListener('resize',measure);clearTimeout(t)}},[api,view,pond?sp.hot:0,pond?kit:0])
  useEffect(()=>{const p=document.getElementById('pages');if(!api||!p)return;const f=()=>{api.scroll(p.scrollTop);host.current?.parentElement?.toggleAttribute('data-away',p.scrollTop>40)};f();p.addEventListener('scroll',f,{passive:true});return ()=>p.removeEventListener('scroll',f)},[api,view,current])
+ // on a phone a skill's page lies over the picture so that it can scroll, so a tap on the picture lands on the page
+ useEffect(()=>{const p=document.getElementById('pages');if(!api||!p||view!=='skill')return
+  const tap=(e:MouseEvent)=>{const words=p.querySelector('.turnStudy .authorship');if(words&&e.clientY<words.getBoundingClientRect().top-8&&!(e.target as Element).closest('a,button')&&api.away(e.clientX,e.clientY))live.current.returnPage()}
+  p.addEventListener('click',tap);return ()=>p.removeEventListener('click',tap)},[api,view])
  // the piece at the front is the one likely to be opened, so its page is fetched before the click
  const router=useRouter()
  useEffect(()=>{if(view==='home')return;const t=setTimeout(()=>{if(view!=='kit')router.prefetch('/kit');if(view!=='library')router.prefetch('/library');for(const j of view==='skill'?[beside(current,-1),beside(current,1)]:view==='kit'?kit:[sp.over,sp.hot])if(j>=0)router.prefetch('/skills/'+m.names[j])},180);return ()=>clearTimeout(t)},[view,current,sp.hot,sp.over,kit])

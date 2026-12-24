@@ -274,6 +274,9 @@ export function createSpiral(host,{ids,shade,on}){
  const onDish=(x,y)=>{const r=1.3*tp.s,a=project(tp.x+r,tp.y,tp.z),b=project(tp.x-r,tp.y,tp.z),c=project(tp.x,tp.y-.1*tp.s,tp.z+r),d=project(tp.x,tp.y,tp.z-r),near=st.view==='kit'?1.05:1.3
   if(Math.hypot((x-(a[0]+b[0])/2)/((a[0]-b[0])/2),(y-(c[1]+d[1])/2)/((c[1]-d[1])/2))<near)return true
   return st.kit.some(k=>{const p=pieces[k].pos,o=project(p.x,p.y+.29*tp.s,p.z),t=project(p.x,p.y+.58*tp.s,p.z);return Math.hypot(o[0]-x,o[1]-y)<Math.abs(t[1]-o[1])*1.5})}
+ // on a skill's page: is this the open piece itself, and not the room round it?
+ const onOpen=(x,y)=>{const p=pieces[st.cur];if(!p)return false;const q=project(p.pos.x,p.pos.y+.5*p.s,p.pos.z),o=project(p.pos.x,p.pos.y+p.s,p.pos.z);return Math.hypot(q[0]-x,q[1]-y)<Math.abs(o[1]-q[1])*1.15}
+ const away=(x,y)=>st.view==='kit'?!onDish(x,y):st.view==='skill'&&!onOpen(x,y)
  let rate=1
  const listen=(n,f,o)=>{el.addEventListener(n,f,o);off.push(()=>el.removeEventListener(n,f,o))},off=[]
  el.style.touchAction='none'
@@ -282,7 +285,7 @@ export function createSpiral(host,{ids,shade,on}){
   if(grip.kind==='ramp'){turn.grab();rate=1/(perUnit()*D*R)}else if(grip.kind==='dish'){dishMove={hand:1,at:dishA};rate=1/(perUnit()*TRAY*tp.s*(st.view==='kit'?1:1.05))}else pieces[st.cur].spin=0
   point(-1);wake()})
  listen('pointermove',e=>{const [x,y]=at(e);if(e.pointerType==='mouse'){M.x=x/W*2-1;M.y=y/H*2-1}
-  if(!grip){if(e.pointerType==='mouse'){const k=pick(x,y)?.k??-1;point(k);el.style.cursor=k>=0||st.view==='kit'&&!onDish(x,y)?'pointer':'';if(st.view==='library')wake()}return}
+  if(!grip){if(e.pointerType==='mouse'){const k=pick(x,y)?.k??-1;point(k);el.style.cursor=k>=0||away(x,y)?'pointer':'';if(st.view==='library')wake()}return}
   const dx=x-grip.x,dy=y-grip.y,dt=Math.max(4,e.timeStamp-grip.t)/1000;grip.x=x;grip.y=y;grip.t=e.timeStamp;grip.far+=Math.hypot(dx,dy)
   if(grip.kind==='open'){const p=pieces[st.cur],a=dx*.0085;p.turn+=a;p.spin=cl(mix(p.spin,a/dt,.35),-9,9)}
   else if(grip.kind==='dish')dishMove&&(dishMove.at+=dx*rate)
@@ -293,7 +296,7 @@ export function createSpiral(host,{ids,shade,on}){
    // a piece opens, wherever it stands. On the small table in the Library a finger cannot tell them apart, so it opens the kit.
    if(p&&st.view!=='skill'&&!(g.touch&&g.kind==='dish'&&st.view==='library'))on.open(p.k)
    else if(g.kind==='dish'&&st.view==='library')on.kit()
-   else if(st.view==='kit'&&!onDish(...at(e)))on.leave()}
+   else if(away(...at(e)))on.leave()}
   wake()}
  listen('pointerup',up);listen('pointercancel',up);listen('pointerleave',()=>{if(!grip)point(-1);M.x=M.y=0;wake()})
  listen('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();const d=cl((Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode===1?18:1),-240,240)
@@ -337,6 +340,8 @@ export function createSpiral(host,{ids,shade,on}){
   scroll(y){if(!wide()&&st.view==='skill'&&st.scroll!==y){st.scroll=y;dirty=true;wake()}},
   edges(e){edges=e;dirty=true;wake()},
   size,wake,
+  // would a tap here leave the page?
+  away:(x,y)=>away(...at({clientX:x,clientY:y})),
   where(k){const p=pieces[k];return {base:project(p.pos.x,p.pos.y,p.pos.z),top:project(p.pos.x,p.pos.y+p.s,p.pos.z)}},
   seat(i){const q=seat(i),n=6,a=q.yaw,back=q.z<tp.z+.4*tp.s;return {back,top:project(q.x,q.y+.58*tp.s,q.z),out:project(tp.x+Math.sin(a)*1.62*tp.s,tp.y-.05,tp.z+Math.cos(a)*1.62*tp.s)}},
   state:()=>({u:turn.u,v:turn.v,goal:turn.goal,view:st.view,hot,ready,blur:C.blur,ratio,ms:api.ms,asleep:!raf,calls:gl.info.render.calls,tris:gl.info.render.triangles}),

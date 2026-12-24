@@ -1,6 +1,9 @@
 node_modules/
 .next/
 dist/
+out/
+.wrangler/
+public/_redirects
 tmp/
 .env*
 !.env.example

@@ -1,0 +1,6 @@
+// Cloudflare: serve the built files, and the site's own 404 page for any other address
+{
+ "name": "loadout",
+ "compatibility_date": "2026-12-01",
+ "assets": {"directory": "./out", "not_found_handling": "404-page"}
+}

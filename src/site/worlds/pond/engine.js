@@ -190,10 +190,13 @@ export function createPond(host,{ids,flowers,on}){
  const pick=(x,y)=>{let best=null,b=1e9;const ringed=inRing(x,y);for(const f of F){if(ringed&&f.at!=='kit'||!f.m.visible||f.trip||f.m.material.uniforms.fade.value<.3||f.at==='open'||st.view==='kit'&&f.at!=='kit')continue;const p=project(f.pos.x,f.pos.y,f.pos.z),e=project(f.pos.x,f.pos.y+f.s*f.span*.44,f.pos.z),r=Math.abs(e[1]-p[1]),d=Math.hypot(p[0]-x,p[1]-y);if(d<r){const z=-f.m.renderOrder*1e3+d;if(z<b){b=z;best=f}}}return best}
  const at=e=>{const r=el.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]},rim=()=>{const c=project(K.x,K.y,UP-NEAR),e=project(K.x+K.r,K.y,UP-NEAR);return [c[0],c[1],Math.abs(e[0]-c[0])]}
  const inRing=(x,y)=>{const [a,b,r]=rim();return st.view!=='skill'&&Math.hypot(x-a,y-b)<r*1.06}
+ // on a skill's page: is this the open flower itself, and not the water round it?
+ const onOpen=(x,y)=>{const f=F[st.cur];if(!f)return false;const p=project(f.pos.x,f.pos.y,f.pos.z),e=project(f.pos.x,f.pos.y+f.s*f.span*.5,f.pos.z);return Math.hypot(p[0]-x,p[1]-y)<Math.abs(e[1]-p[1])}
+ const away=(x,y)=>st.view==='kit'?!inRing(x,y):st.view==='skill'&&!onOpen(x,y)
  const point=k=>{if(k!==st.over){st.over=k;if(k>=0&&st.view==='library'&&F[k].at==='home'&&hot!==k){hot=k;on.hot(k);clearTimeout(api.s);api.s=setTimeout(()=>sharp(k),160)}on.over(k)}}
  listen('pointerdown',e=>{if(e.button)return;const [x,y]=at(e);try{el.setPointerCapture(e.pointerId)}catch{};const f=pick(x,y);grip={x,y,f,far:0,touch:e.pointerType!=='mouse',kind:st.view==='kit'||f?.at==='kit'||!f&&inRing(x,y)?'ring':st.view==='library'?'water':'open'};if(grip.kind==='water')turn.grab();else if(grip.kind==='ring'){K.grip=1;K.v=0;const [a,b]=rim();grip.a=Math.atan2(b-y,x-a)}point(-1);wake()})
  listen('pointermove',e=>{const [x,y]=at(e),nx=x/W*2-1,ny=1-y/H*2,dt=Math.max(4,e.timeStamp-(M.t||0))/1000;if(M.in&&dt<.2){M.vx=mix(M.vx,(nx-M.x)/dt,.4);M.vy=mix(M.vy,(ny-M.y)/dt,.4)}M.t=e.timeStamp;M.x=nx;M.y=ny;M.in=e.pointerType==='mouse'||grip?1:0
-  if(!grip){if(e.pointerType==='mouse'){const f=pick(x,y);point(f?f.k:-1);el.style.cursor=f||st.view==='kit'&&!inRing(x,y)||st.view==='library'&&inRing(x,y)?'pointer':''}wake();return}
+  if(!grip){if(e.pointerType==='mouse'){const f=pick(x,y);point(f?f.k:-1);el.style.cursor=f||away(x,y)||st.view==='library'&&inRing(x,y)?'pointer':''}wake();return}
   const dx=x-grip.x,dy=y-grip.y;grip.x=x;grip.y=y;grip.far+=Math.hypot(dx,dy)
   if(grip.kind==='water')turn.drag(-dx/(H/(HALF*UP*2)*GAP()))
   else if(grip.kind==='ring'&&grip.far>4){const [a,b]=rim(),n=Math.atan2(b-y,x-a);let d=n-grip.a;d-=TAU*Math.round(d/TAU);grip.a=n;K.spin+=d;K.v=mix(K.v,cl(d/dt,-9,9),.4)}
@@ -203,7 +206,7 @@ export function createPond(host,{ids,flowers,on}){
    // a flower opens, wherever it floats. In the small ring in the Library a finger cannot tell them apart, so it opens the kit.
    if(g.f&&st.view!=='skill'&&!(g.touch&&g.kind==='ring'&&st.view==='library'))on.open(g.f.k)
    else if(g.kind==='ring'&&st.view==='library')on.kit()
-   else if(st.view==='kit'&&!inRing(...at(e)))on.leave()}
+   else if(away(...at(e)))on.leave()}
   wake()}
  listen('pointerup',up);listen('pointercancel',up);listen('pointerleave',()=>{if(!grip){point(-1);M.in=0}wake()})
  listen('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();const d=cl((Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode===1?18:1),-240,240)
@@ -244,6 +247,8 @@ export function createPond(host,{ids,flowers,on}){
   edges(e){edges=e;hushed();dirty=true;wake()},
   words(w,n){box={words:w,name:n};hushed();dirty=true;wake()},
   size,wake,
+  // would a tap here leave the page?
+  away:(x,y)=>away(...at({clientX:x,clientY:y})),
   where(k){const f=F[k],p=project(f.pos.x,f.pos.y,f.pos.z),t=project(f.pos.x,f.pos.y+f.s*f.span*.5,f.pos.z);return {base:p,top:t}},
   // a name sits just outside the ring, on the side its flower is on
   seat(i){const q=seat(i),[x,y,r]=rim(),c=Math.cos(q.n),s=-Math.sin(q.n);return {at:project(q.x,q.y,q.z),out:[x,y],at0:[x,y],far:r*1.03+20,dir:[c,s]}},

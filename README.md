@@ -14,7 +14,7 @@ npm run typecheck
 npm run dev
 ```
 
-The production build uses `npm run build` followed by `npm start`. The prebuild and predev scripts run the same assembly step. The generated review file is `dist/Loadout-Entrances.html` and opens directly in a browser. Its fonts and imagery are embedded. The hosted build uses individual assets.
+The production build is a folder of plain files: `npm run build` writes `out/`, and `npm run preview` serves it on http://127.0.0.1:4420 the way Cloudflare does. Cloudflare builds and publishes `main` by itself (`wrangler.jsonc`, `public/_headers`). The prebuild and predev scripts run the same assembly step. The generated review file is `dist/Loadout-Entrances.html` and opens directly in a browser. Its fonts and imagery are embedded. The hosted build uses individual assets.
 
 ## Two outputs from one controller
 

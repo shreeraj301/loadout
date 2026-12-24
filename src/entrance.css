@@ -622,7 +622,7 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .obj #pages .turnStudy h1{height:84px;display:flex;align-items:center;margin:0;font:400 min(76px,calc(98cqw/var(--ems)))/1 newsreader;letter-spacing:-.055em;white-space:nowrap}
 .turnStudy .authorship{height:24px;margin:0}
 .turnStudy .intro{min-height:56px;margin:0;font-size:18px;line-height:28px;color:var(--soft);max-width:none}
-.turnStudy .take{margin-top:20px}.obj .turnStudy .cmd{max-width:none;min-height:64px;--r:32px;padding:5px 7px 5px 24px}.obj .turnStudy .cmdCopy{height:48px}
+.turnStudy .take{margin-top:20px}.obj .turnStudy .cmd{max-width:none;height:72px;--r:32px;padding:5px 7px 5px 24px}.obj .turnStudy .cmdCopy{height:48px}
 .obj .turnStudy .cmd+.actset{margin:12px 0 0}.turnStudy .facts{margin-top:32px;border-top:1px solid var(--rule)}.turnStudy .timeline{margin-top:40px}
 /* the words fade as they pass under the header, and the ground behind them is calmer */
 @media(min-aspect-ratio:1.02/1){.obj #pages:has(.turnStudy){-webkit-mask-image:linear-gradient(transparent calc(var(--nav) + 32px),#000 calc(var(--nav) + 72px),#000 calc(100% - 48px),transparent);mask-image:linear-gradient(transparent calc(var(--nav) + 32px),#000 calc(var(--nav) + 72px),#000 calc(100% - 48px),transparent)}
@@ -652,7 +652,7 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 @media(max-height:480px) and (min-aspect-ratio:1.02/1){
 .obj #pages .turnHead h1,.obj #pages .turnKit h1{font-size:34px;line-height:36px}.turnHead,.turnKit h1{top:calc(var(--nav) + 36px)}.turnHead{width:280px}.obj .turnHead .locate{height:40px;margin:0}.obj .turnHead .facets{margin-top:8px}.obj .turnHead .pickBtn{height:36px}
 .turnCard{height:112px;bottom:10px}.turnCard .by{height:20px;line-height:20px}.turnCard h2{height:38px;font-size:min(30px,calc(97cqw/var(--ems,8)))}.turnCard .acts{margin-top:10px}.obj .turnCard .xbtn{height:44px;min-height:44px}.kitSum,.turnSteps,.turnKit .kitFoot{bottom:10px}.turnKit .weighs strong{font-size:44px}
-.turnStudy article{padding-top:calc(var(--nav) + 44px)}.obj #pages .turnStudy h1{height:44px;font-size:min(40px,calc(98cqw/var(--ems)))}.turnStudy .intro{font-size:15px;line-height:20px;min-height:40px}.turnStudy .take{margin-top:10px}.places button{font-size:13px;line-height:15px;min-height:34px;max-width:96px}.places small{display:none}
+.turnStudy article{padding-top:calc(var(--nav) + 44px)}.obj #pages .turnStudy h1{height:44px;font-size:min(40px,calc(98cqw/var(--ems)))}.turnStudy .intro{font-size:15px;line-height:20px;min-height:40px}.turnStudy .take{margin-top:10px}.obj .turnStudy .cmd{height:auto;min-height:72px}.places button{font-size:13px;line-height:15px;min-height:34px;max-width:96px}.places small{display:none}
 }
 /* taller than wide: words above, the ramp in the middle, the piece at the front below */
 @media(max-aspect-ratio:1.02/1){
@@ -662,6 +662,7 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .turnCard{right:0;width:auto;bottom:24px}.turnCard .acts{margin-top:16px}
 .kitSum{bottom:126px}
 .obj #pages .turnStudy article{width:100%;padding:52vh 0 32px}
+.obj .turnStudy .cmd{height:64px;gap:8px;padding-left:20px}.obj .turnStudy .cmdCopy{width:48px}.turnStudy .cmdCopy>span{display:none}.turnStudy .cmd code{font-size:13.5px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
 .obj #pages:has(.turnStudy){-webkit-mask-image:linear-gradient(transparent calc(var(--nav) + 32px),#000 calc(var(--nav) + 64px));mask-image:linear-gradient(transparent calc(var(--nav) + 32px),#000 calc(var(--nav) + 64px))}
 .turnSteps{left:0;right:0;top:calc(var(--nav) + 40px);bottom:auto;height:calc(52vh - var(--nav) - 64px);align-items:center;justify-content:space-between;padding:0 calc(var(--g) - 12px);pointer-events:none}.turnSteps button{pointer-events:auto}
 #spiral[data-view=skill] .kitSum{display:none}
@@ -673,7 +674,7 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .turnCard{height:142px;bottom:18px}.turnCard h2{height:48px;font-size:min(38px,calc(97cqw/var(--ems,8)))}.turnCard .acts{margin-top:14px}.obj .turnCard .acts .xbtn{flex:1;width:auto}
 .kitSum{bottom:98px}#spiral[data-view=home] .kitSum{bottom:20px}.kitSum strong{font-size:28px;line-height:30px}.turnCard .by{max-width:calc(100% - 84px);overflow:hidden;text-overflow:ellipsis}.turnCard h2{width:calc(100% - 84px);container-type:normal;font-size:min(38px,calc(74cqw/var(--ems,8)))}
 .obj #pages .turnStudy h1{height:52px;font-size:min(46px,calc(98cqw/var(--ems)))}.turnStudy .intro{font-size:15px;line-height:24px;min-height:48px}.turnStudy .take{margin-top:12px}
-.obj .turnStudy .actset .xbtn{width:100%}.turnStudy .cmd code{white-space:nowrap;overflow-x:auto;scrollbar-width:none}.obj .turnStudy .cmd{min-height:56px}.obj .turnStudy .cmdCopy{height:44px}
+.obj .turnStudy .actset .xbtn{width:100%}.obj .turnStudy .cmd{height:56px}.obj .turnStudy .cmdCopy{height:44px}
 .places{inset:auto var(--g) 178px;display:grid;grid-template-columns:1fr 1fr;gap:0 20px;pointer-events:auto}.places button{position:static;max-width:none;text-align:left;transform:none!important;align-items:flex-start;justify-content:center;min-height:56px;padding:0;border-top:1px solid var(--rule);font-size:18px}
 .turnKit .weighs strong{font-size:56px}
 .obj #header .themeSwitch{width:52px!important;margin-left:4px}

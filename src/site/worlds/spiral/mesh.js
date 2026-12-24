@@ -7,9 +7,9 @@ export const point=(f,open,s,j,nv)=>{const t=open?j/(nv-1):j/nv;return f(s*TAU,t
 // the piece's own turn (x, then y, then z), from z-up to y-up
 export const turned=([a,b,c])=>{const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cc=Math.cos(c),sc=Math.sin(c)
  return p=>{const y=p[1]*ca-p[2]*sa,z=p[1]*sa+p[2]*ca,X=p[0]*cb+z*sb;return [X*cc-y*sc,-p[0]*sb+z*cb,-(X*sc+y*cc)]}}
-// verts is a budget; the piece's own grid is never exceeded. ao is its 72 by 48 shading, sign which way it faces.
-export function build(f,g,verts,ao,sign,AU=72,AV=48){
- const s=Math.min(1,Math.sqrt(verts/(g.U*g.V))),nu=Math.max(40,Math.round(g.U*s)),nv=Math.max(24,Math.round(g.V*s)),n=nu*nv,P=new Float32Array(n*3),N=new Float32Array(n*3),A=new Float32Array(n),rot=turned(g.turn),open=g.open
+// `scale` makes the piece's own grid finer or coarser. ao is its 72 by 48 shading, sign which way it faces.
+export function build(f,g,scale,ao,sign,AU=72,AV=48){
+ const nu=Math.max(40,Math.round(g.grid[0]*scale)),nv=Math.max(24,Math.round(g.grid[1]*scale)),n=nu*nv,P=new Float32Array(n*3),N=new Float32Array(n*3),A=new Float32Array(n),rot=turned(g.turn),open=g.open
  let x0=9,x1=-9,y0=9,y1=-9,z0=9,z1=-9,q=0
  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const [x,y,z]=rot(point(f,open,i/nu,j,nv));P[q++]=x;P[q++]=y;P[q++]=z;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(z<z0)z0=z;if(z>z1)z1=z}
  const k=1/Math.max(y1-y0,x1-x0),mx=(x0+x1)/2,mz=(z0+z1)/2

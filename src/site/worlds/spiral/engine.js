@@ -17,7 +17,7 @@ float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h
 const OUT='#include <tonemapping_fragment>\n#include <colorspace_fragment>\n'
 
 export function createSpiral(host,{ids,shade,on}){
- const small=Math.min(innerWidth,innerHeight)<620,VERTS=small?9000:16000,CLOSE=small?30000:90000,SHADOW=small?1536:3072
+ const small=Math.min(innerWidth,innerHeight)<620,FINE=small?.55:(navigator.hardwareConcurrency||8)<=4?.72:1,SHADOW=small?1536:3072
  const gl=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})
  gl.toneMapping=T.AgXToneMapping;gl.toneMappingExposure=1.3;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFShadowMap;gl.shadowMap.autoUpdate=false;gl.autoClear=false
  const el=gl.domElement;host.append(el)
@@ -100,7 +100,7 @@ export function createSpiral(host,{ids,shade,on}){
  try{worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});worker.onmessage=e=>{busy--;made.push(e.data);feed();wake()};worker.onerror=()=>{worker?.terminate();worker=null;busy=0;asked.clear();want.length=0;pieces.forEach(p=>p.body||ask(p.k,'body'))}}catch{worker=null}
  const ask=(k,what)=>{const t=k+what;if(asked.has(t))return;asked.add(t);want.push({k,what});feed()}
  const feed=()=>{if(busy>1||!want.length)return
-  want.sort((a,b)=>rank(a)-rank(b));const {k,what}=want.shift(),id=ids[k],ao=shade.slice(k*CELL,k*CELL+CELL),sign=FORMS[id].foot[4],sizes=what==='body'?[VERTS,small?1400:2600]:[CLOSE],job={id,key:{k,what},sizes,ao,sign};busy++
+  want.sort((a,b)=>rank(a)-rank(b));const {k,what}=want.shift(),id=ids[k],ao=shade.slice(k*CELL,k*CELL+CELL),sign=FORMS[id].foot[4],[a,b]=FORMS[id].grid,at=n=>Math.sqrt(n/(a*b)),sizes=what==='body'?[FINE,Math.min(FINE,at(small?1400:2600))]:[cl(at(small?36000:110000),1,2.2)],job={id,key:{k,what},sizes,ao,sign};busy++
   if(worker)worker.postMessage(job);else setTimeout(()=>{busy--;made.push({key:job.key,made:sizes.map(n=>build(FORMS[id].f,FORMS[id],n,ao,sign))});feed();wake()},0)}
  const rank=({k,what})=>(k===st.cur&&st.view==='skill'?-9:0)+(st.kit.includes(k)?2:Math.abs((pieces[k].slot<0?60:pieces[k].slot)-turn.u))+(what==='close'?(st.view==='skill'?-1:30):0)
  const take=()=>{const x=made.shift();if(!x)return;const p=pieces[x.key.k]

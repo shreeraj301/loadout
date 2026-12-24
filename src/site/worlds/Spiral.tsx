@@ -3,6 +3,7 @@
 // names round your kit, the kit's total, previous and next). The drawing itself is in spiral/engine.js.
 // Without WebGL the pages fall back to the pictures.
 import {useEffect,useLayoutEffect,useRef,useState} from 'react'
+import {useRouter} from 'next/navigation'
 import {useSite} from '../store'
 import {Btn,Equip,Glyph,Num} from '../ui'
 import {nameWidth} from '../model'
@@ -53,6 +54,9 @@ export function Spiral(){
    const a=h?h.bottom:-99,b=host.current!.clientHeight-c.top-(view==='skill'?document.getElementById('pages')!.scrollTop:0);api.edges([a-6,a+30,b-6,b+44])}
   measure();addEventListener('resize',measure);const t=setTimeout(measure,400);return ()=>{removeEventListener('resize',measure);clearTimeout(t)}},[api,view])
  useEffect(()=>{const p=document.getElementById('pages');if(!api||!p)return;const f=()=>api.scroll(p.scrollTop);f();p.addEventListener('scroll',f,{passive:true});return ()=>p.removeEventListener('scroll',f)},[api,view,current])
+ // the piece at the front is the one likely to be opened, so its page is fetched before the click
+ const router=useRouter()
+ useEffect(()=>{if(view==='home')return;const t=setTimeout(()=>{if(view!=='kit')router.prefetch('/kit');if(view!=='library')router.prefetch('/library');for(const j of view==='skill'?[beside(current,-1),beside(current,1)]:view==='kit'?kit:[sp.over,sp.hot])if(j>=0)router.prefetch('/skills/'+m.names[j])},180);return ()=>clearTimeout(t)},[view,current,sp.hot,sp.over,kit])
  // names stay on their pieces: placed straight from the drawing, not through React
  const follow=()=>{const a=spiral.api,w=host.current?.clientWidth??0;if(!a)return
   if(spiral.over>=0&&tip.current){const t=a.where(spiral.over).top,h=tip.current.offsetWidth/2+12;tip.current.style.transform=`translate(${Math.max(h,Math.min(w-h,t[0]))}px,${t[1]-12}px) translate(-50%,-100%)`}

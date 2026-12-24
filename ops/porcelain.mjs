@@ -43,15 +43,28 @@ function trace(f,g){
  for(let i=0;i<n;i++)if(P[i*3+1]<.09)foot=Math.max(foot,Math.hypot(P[i*3]-c[0],P[i*3+2]-c[1]))
  return {foot:[c[0],c[1],reach,foot].map(x=>+x.toFixed(3)).concat(sign),ao:ao.toString('base64')}
 }
+// How finely to divide a piece: the smallest grid that still shows its ribs and folds the way the formula has them. A
+// smooth piece needs few points, a finely ribbed one many, and mostly across its ribs.
+function divide(f,g){
+ const at=(s,t)=>f(s*2*Math.PI,t,g.open?Math.PI*(t-.5):t*2*Math.PI,HELP),facing=(s,t,ds,dt)=>{const t0=g.open?Math.min(1-dt,Math.max(dt,t)):t;return HELP.norm(HELP.cross(HELP.minus(at(s+ds,t0),at(s-ds,t0)),HELP.minus(at(s,t0+dt),at(s,t0-dt))))}
+ const spots=Array.from({length:700},(_,i)=>[(i*.754877666)%1,.03+.94*((i*.569840291)%1)]),real=spots.map(([s,t])=>facing(s,t,1e-4,1e-4))
+ const off=(nu,nv)=>{let e=0;spots.forEach(([s,t],i)=>{const m=g.open?nv-1:nv,x=s*nu,y=t*m,a=Math.floor(x),b=Math.floor(y),p=x-a,q=y-b,n=[0,0,0];for(const [c,d,w] of[[0,0,(1-p)*(1-q)],[1,0,p*(1-q)],[0,1,(1-p)*q],[1,1,p*q]]){const v=facing((a+c)/nu,(b+d)/m,1/nu,1/m);for(let k=0;k<3;k++)n[k]+=v[k]*w}
+  const v=HELP.norm(n);e+=Math.min(1,Math.max(0,1-(v[0]*real[i][0]+v[1]*real[i][1]+v[2]*real[i][2])))});return e/spots.length}
+ let best=null
+ for(const size of[5000,8000,12000,18000,26000,38000,54000]){let here=null
+  for(let nu=56;nu<=1500&&size/nu>=28;nu*=1.32){const a=Math.round(nu),b=Math.round(size/nu),e=off(a,b);if(!here||e<here.e)here={e,grid:[a,b]}}
+  if(!best||here.e<best.e*.82)best=here;if(best.e<.0035)break}
+ return best
+}
 // pieces: [{id, src (the formula's text), g:{U,V,open,turn}}], in the site's order
 export function shade(pieces){
  const kept=existsSync(FILE)?JSON.parse(read(FILE,'utf8')):{},next={},made=[]
  for(const {id,src,g} of pieces){
   const mark=createHash('sha256').update(src+JSON.stringify(g)).digest('hex').slice(0,12)
   if(kept[id]?.mark===mark){next[id]=kept[id];continue}
-  next[id]={mark,...trace((0,eval)('('+src.replace(/^\s*\/\/.*$/gm,'').trim().replace(/;$/,'')+')'),g)};made.push(id)
+  const f=(0,eval)('('+src.replace(/^\s*\/\/.*$/gm,'').trim().replace(/;$/,'')+')'),d=divide(f,g);next[id]={mark,grid:d.grid,off:+d.e.toFixed(4),...trace(f,g)};made.push(id)
  }
  for(const id in kept)next[id]??=kept[id]
  if(made.length)write(FILE,JSON.stringify(next,null,1)+'\n')
- return {bytes:Buffer.concat(pieces.map(p=>Buffer.from(next[p.id].ao,'base64'))),feet:pieces.map(p=>next[p.id].foot),made}
+ return {bytes:Buffer.concat(pieces.map(p=>Buffer.from(next[p.id].ao,'base64'))),feet:pieces.map(p=>next[p.id].foot),grids:pieces.map(p=>next[p.id].grid),made}
 }

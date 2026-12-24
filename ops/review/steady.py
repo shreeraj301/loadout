@@ -1,6 +1,6 @@
 # Does anything move when you flip through the skills? Opens every skill page in Blind Emboss, Porcelain and Equilibrium at each screen size and
 # holds the arrows, name, description, command, Equip and tables to one position.
-# Needs Python Playwright. Start the site first, then: python ops/review/steady.py [http://127.0.0.1:4420]
+# Needs Python Playwright. Start the site first, then: python ops/review/steady.py [http://127.0.0.1:4420] [one world's name]
 import json, os, sys
 from playwright.sync_api import sync_playwright
 
@@ -14,11 +14,12 @@ return {place:{arrow:y(arrow),maker:y('.authorship'),name:y(hero+' h1'),intro:y(
  name:h.scrollWidth<=h.clientWidth+1, size:parseFloat(getComputedStyle(h).fontSize), intro:i.scrollHeight<=parseFloat(getComputedStyle(i).minHeight)+1, command:innerWidth<=760?k.height<=49:c.scrollWidth<=c.clientWidth+1&&k.height<=b.height+1}}"""
 bad = 0
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader'])
-    for world, mode, *parts in WORLDS:
+    browser = pw.chromium.launch()
+    for world, mode, *parts in [w for w in WORLDS if len(sys.argv) < 3 or w[0] == sys.argv[2]]:
      print(world)
      for label, w, h in SIZES:
         page = browser.new_context(viewport={'width': w, 'height': h}, reduced_motion='reduce').new_page()
+        page.add_init_script("const f=window.fetch;window.fetch=(u,...a)=>String(u).endsWith('porcelain.bin')?new Promise(()=>{}):f(u,...a)") # the words are what is measured, so the 3D never starts
         page.goto(site); page.wait_for_timeout(600)
         page.evaluate("()=>{const K='loadout:visitor:1',o=JSON.parse(localStorage.getItem(K));o.version=1;o.mode=MODE;localStorage.setItem(K,JSON.stringify(o))}".replace('MODE', str(mode)))
         seen, sizes = {}, []

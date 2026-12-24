@@ -24,16 +24,16 @@ import {beside,spiral} from './worlds/spiral/bridge'
 const esvg=(inner:string,size=20,view=24)=><svg width={size} height={size} viewBox={`0 0 ${view} ${view}`} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" fill="none" aria-hidden="true" dangerouslySetInnerHTML={{__html:inner}}/>
 function Header({switching,setSwitching}:{switching:boolean,setSwitching:(b:boolean)=>void}){
  const s=useSite(),{mode,route,openPane,visit,night,theme,still}=s
- const plain=mode===2 // Herbarium sets the word, without an icon
- const start=mode===1||mode===2?'library':'home'
+ // Porcelain and Herbarium open on the Library, so there the logo is the way back to it and it needs no link of its own
+ const start=mode===1||mode===2?'library':'home',link=start==='home'
  const cur=(k:string)=>route===k||(k==='library'&&route==='skill')?'page':undefined
  return <header id="header">
-  <Btn label="Loadout" onClick={()=>route===start?openPane('about'):visit(start)} className="brand"><Logo/></Btn>
-  <nav className="nav">
-   <button type="button" aria-label="Library" className="underline" aria-current={cur('library')} onClick={()=>openPane('library')}>{!plain&&<LibraryIcon still={still} size={20}/>}Library</button>
-  </nav>
+  <Btn label={link?'Loadout':route===start?'About Loadout':'Loadout, to the Library'} onClick={()=>route===start?openPane('about'):visit(start)} className="brand"><Logo/></Btn>
+  {link&&<nav className="nav">
+   <button type="button" aria-label="Library" className="underline" aria-current={cur('library')} onClick={()=>openPane('library')}><LibraryIcon still={still} size={20}/>Library</button>
+  </nav>}
   <div className="right row">
-   <Btn label="Library" onClick={()=>visit('library')} aria-current={cur('library')} className="smalllib">{plain?'Library':<LibraryIcon still={still}/>}</Btn>
+   {link&&<Btn label="Library" onClick={()=>visit('library')} aria-current={cur('library')} className="smalllib"><LibraryIcon still={still}/></Btn>}
    <WorldMenu open={switching} setOpen={setSwitching}/>
    <Switch.Root className="themeSwitch" checked={night} onCheckedChange={theme} aria-label="Dark theme">{mode===3&&<i className="cord"/>}{mode===1?<i className="sunpath"><b/></i>:mode===2?<Bud/>:mode===3?<SkyIcon sun={night} still={still}/>:<><SkyIcon sun still={still} size={16}/><SkyIcon sun={false} still={still} size={16}/></>}<Switch.Thumb className="themeThumb"/></Switch.Root>
   </div>

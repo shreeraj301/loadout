@@ -657,7 +657,6 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .themeSwitch[data-checked] .sunpath b{rotate:58deg}.themeSwitch:hover .sunpath b:after{scale:1.2}
 .obj #header .themeSwitch:hover{opacity:1}
 /* home: the arrows are only arrows */
-.obj #header .smalllib[aria-current]:after{background:var(--ink)}
 @media(max-height:700px) and (min-aspect-ratio:1.02/1){
 :is(.obj,.botany){--top:calc(var(--nav) + 64px);--low:20px}:is(.obj,.botany) .turnHead .locate{height:44px;margin-top:4px}:is(.obj,.botany) .turnHead .facets{margin-top:12px}
 .turnCard{height:134px}.turnCard h2{height:48px}.turnCard .acts{margin-top:14px}:is(.obj,.botany) #pages .turnStudy h1{height:68px;font-size:min(60px,calc(98cqw/var(--ems)))}
@@ -709,7 +708,7 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .botany .turnStudy .intro{font:390 clamp(18px,1.62vw,23px)/30px italic;letter-spacing:-.02em;color:var(--ink);min-height:60px;margin:0}
 .botany .cmd{height:var(--row);padding:0 10px 0 20px;background:color-mix(in srgb,var(--sheet) 88%,transparent)}.botany .cmd code{padding:0;line-height:20px}
 .botany .cmd button.cmdCopy{width:48px;height:48px}.botany .cmdCopy>span{display:none}
-@media(min-width:761px){:is(.obj,.botany) #header .nav{margin-left:8px}:is(.obj,.botany) #header>.right{gap:32px}}.botany #header .brand svg{align-self:center;margin:0}.botany #header .nav button{font-weight:500}
+@media(min-width:761px){:is(.obj,.botany) #header>.right{gap:32px}}.botany #header .brand svg{align-self:center;margin:0}
 /* the empty place in the ring */
 .hole{position:absolute;left:0;top:0;width:64px;height:64px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--rule);color:var(--soft);pointer-events:auto;transition:box-shadow .2s,color .2s}.hole:hover,.places:has(.offer:hover) .hole{opacity:1;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 @media(min-width:761px){.botany .offer svg{display:none}}
@@ -738,6 +737,6 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .botany .turnSteps .step i{display:none}
 }
 @media(max-width:760px){
-.botany #header .themeSwitch{width:44px!important;margin:0 5px 0 0}.botany #header .smalllib{width:auto!important;padding:0 10px!important;font-size:15px;font-weight:500}
+.botany #header .themeSwitch{width:44px!important;margin:0 5px 0 0}
 .botany .turnStudy .intro{font-size:min(17.4px,4.46vw);line-height:25px;min-height:50px}
 }

@@ -85,7 +85,7 @@ export function useTilt(){
  return lean([...kit.map((j,i):[number,number]=>[m.tokens[j],route==='skill'?-.9+i*.09:[-1,-.7,-.4,.4,.7,1][i]]),...(route==='skill'?[[m.tokens[current],.42] as [number,number]]:[])],.8)
 }
 // One weight on its wire. The wire ends where the picture's own hook is.
-export const Hung=({j,m}:{j:number,m:Model})=><span className="hung" style={{['--hook' as string]:(0.5-m.rows[j].art.hook)*100+'%',}}><Pic j={j}/></span>
+export const Hung=({j,m}:{j:number,m:Model})=><span className="hung" data-w={j} style={{['--hook' as string]:(0.5-m.rows[j].art.hook)*100+'%'}}><Pic j={j}/></span>
 const heft=(m:Model,j:number)=>({['--cube' as string]:Math.cbrt(m.tokens[j]).toFixed(3)})
 // an empty place: the next one you could add hangs there faintly
 const Offer=({j,tip}:{j:number,tip?:boolean})=>{
@@ -93,18 +93,26 @@ const Offer=({j,tip}:{j:number,tip?:boolean})=>{
  return <Btn label={'Add '+m.names[j]} tip={tip} className="offer" onClick={()=>toggle(j)}><Hung j={j} m={m}/><Glyph name="add" size={18}/></Btn>
 }
 
+// A weight in your kit: point at it for its name, click it to take it off. By touch the first tap shows the name and the
+// second takes it off (the kit page has the names written out, so there one tap is enough).
+const Remove=({j,className=''}:{j:number,className?:string})=>{
+ const {m,toggle}=useSite(),[armed,arm]=useState(false),touch=useRef(false)
+ useEffect(()=>{if(!armed)return;const t=setTimeout(()=>arm(false),2600);return ()=>clearTimeout(t)},[armed])
+ return <button type="button" aria-label={'Remove '+m.names[j]+' from kit'} data-tip={className?'Remove':'Remove '+m.names[j]} data-armed={armed||undefined} className={className}
+  onPointerDown={e=>{touch.current=e.pointerType!=='mouse'}} onClick={e=>{if(touch.current&&e.detail&&!armed&&!className){arm(true);return}toggle(j)}}><Hung j={j} m={m}/></button>
+}
 // places either side of the middle, in steps of one; the total sits at 0
 const seat=(i:number)=>i<3?i-3.1:i-1.9
 
 export function Beam(){
- const {m,kit,skill,visit,route,current}=useSite(),next=m.suggest(kit),bar=useRef<HTMLDivElement>(null)
+ const {m,kit,visit,route,current}=useSite(),next=m.suggest(kit),bar=useRef<HTMLDivElement>(null)
  // on a phone the skill's own beam hangs from this one and scrolls away; the wire between them goes with it
  useEffect(()=>{
   const p=document.getElementById('pages')!,on=()=>bar.current?.toggleAttribute('data-away',p.scrollTop>4)
   on();p.addEventListener('scroll',on,{passive:true});return ()=>p.removeEventListener('scroll',on)
  },[route,current])
  return <div className={'beam'+(route==='skill'?' aside':'')} ref={bar} role="group" aria-label="Your kit"><div className="rod"/>
-  {kit.map((j,i)=><div className="onBeam" key={j} style={{['--at' as string]:seat(i),...heft(m,j)}}><Btn label={m.names[j]} tip onClick={()=>skill(j)}><Hung j={j} m={m}/></Btn></div>)}
+  {kit.map((j,i)=><div className="onBeam" key={j} style={{['--at' as string]:seat(i),...heft(m,j)}}><Remove j={j}/></div>)}
   {kit.length<6&&<div className="onBeam" key={'add'+next} style={{['--at' as string]:seat(kit.length),...heft(m,next)}}><Offer j={next} tip/></div>}
   {Array.from({length:Math.max(0,5-kit.length)},(_,i)=><i className="onBeam stub" key={'stub'+i} style={{['--at' as string]:seat(kit.length+1+i)}}/>)}
   <Btn label="Open your kit" className="beamSum" onClick={()=>visit('kit')}><strong><Num v={m.cost(kit)} k/></strong><span>Your kit</span></Btn>
@@ -128,13 +136,13 @@ export function Trio({j}:{j:number}){
 
 // The kit page: six places on one hanging beam (two beams of three on a phone).
 export function KitMobile(){
- const {m,kit,skill,toggle}=useSite(),next=m.suggest(kit)
+ const {m,kit,skill}=useSite(),next=m.suggest(kit)
  const load=(from:number,n:number)=>kit.slice(from,from+n).map((j,i):[number,number]=>[m.tokens[j],n===6?(i-2.5)/2.5:i-1])
  return <div className="kitMobile" style={{['--six' as string]:lean(load(0,6),1.8)+'deg',['--one' as string]:lean(load(0,3),1.8)+'deg',['--two' as string]:lean(load(3,3),1.8)+'deg'}}>
   <div className="rod first"/><div className="rod second"/>
   {Array.from({length:6},(_,i)=>{const j=kit[i],free=i===kit.length
    return <div className="place" key={j??'free'+i+(free?next:'')} style={{['--i' as string]:i,...(j===undefined&&!free?{}:heft(m,j??next))}}>{j===undefined?(free?<><Offer j={next}/><span className="tag free"><strong>Add {m.names[next]}</strong><small><Num v={m.tokens[next]} k/> tokens</small></span></>:<i className="bare"/>)
-    :<><Btn label={'Open '+m.names[j]} className="lift" onClick={()=>skill(j)}><Hung j={j} m={m}/></Btn><div className="tag"><strong>{m.names[j]}</strong><small><Num v={m.tokens[j]} k/> tokens</small><Btn label={'Remove '+m.names[j]+' from kit'} className="drop1" onClick={()=>toggle(j)}><Glyph name="minus" size={18}/></Btn></div></>}</div>})}
+    :<><Remove j={j} className="lift"/><div className="tag"><Btn label={'Open '+m.names[j]} className="openName" onClick={()=>skill(j)}><strong>{m.names[j]}</strong></Btn><small><Num v={m.tokens[j]} k/> tokens</small></div></>}</div>})}
  </div>
 }
 

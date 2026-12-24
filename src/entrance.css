@@ -440,7 +440,6 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .cord{position:absolute;left:21.5px;top:-24px;height:146px;width:1px;background:var(--ink)}
 .bal .themeThumb,.bal .themeThumb[data-checked]{left:15px;top:112px;width:14px;height:14px;translate:0 0;background:radial-gradient(circle at 34% 28%,#f0f0f1,#8d8f93 22%,#2a2b2d 52%,#101011)}
 .bal .themeSwitch svg{position:absolute;left:13px;top:134px;width:18px;height:18px;color:var(--ink)!important}
-.bal .themeSwitch svg:first-of-type,.bal .themeSwitch[data-checked] svg:last-of-type{opacity:0}.bal .themeSwitch[data-checked] svg:first-of-type{opacity:1}
 }
 .bal #header>.nav{margin:0 auto 0 24px}
 
@@ -510,7 +509,8 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .tag{position:absolute;top:calc(var(--room)*.92);left:4px;right:4px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .tag strong{font-size:16px;line-height:20px;font-weight:560;text-wrap:balance;overflow-wrap:break-word;max-width:100%}.tag small{margin-top:4px;font-size:13px;line-height:18px;color:var(--soft)}
 .tag.free strong{font-weight:480;color:var(--soft)}.place:has(.offer:hover) .tag.free strong{color:var(--ink)}
-.drop1{width:44px;height:36px;border-radius:3px}.drop1:hover{opacity:1;background:var(--ink);color:var(--back)}
+.openName{min-height:28px;margin:-4px 0;padding:4px 6px;white-space:normal}.openName:hover{opacity:1;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.lift[data-tip]::after{bottom:auto;top:calc(var(--room)*.8);border-radius:3px}@media(hover:none){.lift[data-tip]::after{display:none}}
 .kitFoot{display:grid;grid-template-columns:auto 1fr minmax(0,536px);align-items:center;gap:clamp(24px,5vw,80px)}
 .bal .kitFoot h1{font-size:clamp(40px,4vw,64px);font-weight:480;letter-spacing:-.075em}.kitFoot .weighs strong{font-size:clamp(44px,5vw,80px)}
 @media(prefers-reduced-motion:reduce){.onBeam>button,.lift,.place>.offer,.bare{animation:none!important}.beam,.onBeam,.beamSum,.spot,.kitMobile .rod,.lift,.bal #header .themeSwitch{transition:none!important}}
@@ -555,7 +555,7 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .kitMobile:after{width:14px;height:14px;left:calc(50% - 7px);top:calc(var(--y) - 4px)}
 .place{--lean:var(--one);--off:calc((var(--i) - 1)*var(--span)/3)}.place:nth-of-type(n+6){--lean:var(--two);--off:calc((var(--i) - 4)*var(--span)/3)}
 :is(.lift,.place>.offer) .hung{--wire:calc(6px + var(--cube)*6px);width:min(92%,var(--room)*(.6 + var(--cube)*.12))}
-.tag{top:calc(var(--room) + 4px)}.tag strong{line-height:17px}.tag small{margin-top:2px}.drop1{height:32px}
+.tag{top:calc(var(--room) + 4px)}.tag strong{line-height:17px}.tag small{margin-top:2px}
 }
 @media(min-width:761px) and (max-width:1000px) and (orientation:portrait){.kitMobile{--drop1:132px;--under:210px}.kitMobile .rod{left:4%;right:4%}:is(.lift,.place>.offer) .hung{--wire:calc(var(--room)*(.06 + var(--cube)*.05))}.beam{right:calc(var(--g) + 16px)}}
 .stub:before{content:'';position:absolute;left:-.5px;top:0;width:1px;height:14px;background:var(--soft)}
@@ -565,3 +565,12 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 /* home: the total and its label share the right edge */
 .bal .counter{align-items:flex-end;text-align:right}.bal .counter :is(number-flow,number-flow-react){font-variant-numeric:proportional-nums}
 .bal .counter strong{margin-right:.055em}
+
+/* a skill in your kit is up on the beam, so its place in the Library hangs empty, with a trace of it */
+.hanger .hung .pic{transition:opacity .2s}.hanger.out .hung .pic{opacity:.13}
+.flying{position:fixed;left:0;top:0;z-index:40;pointer-events:none;object-fit:contain;will-change:transform}.bal.night .flying{filter:brightness(1.12)}
+/* the header icons */
+:is(.plain,.bal) #header .nav button{display:inline-flex;align-items:center;gap:9px}
+.bal #header .themeSwitch .sky{opacity:1!important;rotate:none!important;scale:none!important}
+/* by touch: the first tap names the weight */
+@media(hover:none){[data-armed]::after{content:attr(data-tip);position:absolute;z-index:8;top:calc(100% + 2px);left:50%;transform:translate(-50%,0);padding:4px 10px;border-radius:3px;background:var(--sheet);color:var(--ink);box-shadow:0 0 0 1px var(--rule),0 4px 16px #0000001a;font:500 13px/20px var(--ui);white-space:nowrap}}

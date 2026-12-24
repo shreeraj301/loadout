@@ -17,21 +17,23 @@ import {Panes} from './Panes'
 import {Gate} from './Gate'
 import {Logo} from './Logo'
 import {Swatches} from './Swatches'
+import {LibraryIcon,SkyIcon} from './HeaderIcons'
+import {Flight} from './worlds/Flight'
 
 const esvg=(inner:string,size=20,view=24)=><svg width={size} height={size} viewBox={`0 0 ${view} ${view}`} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" fill="none" aria-hidden="true" dangerouslySetInnerHTML={{__html:inner}}/>
 function Header({switching,setSwitching}:{switching:boolean,setSwitching:(b:boolean)=>void}){
- const s=useSite(),{mode,route,kit,openPane,visit,night,theme}=s
+ const s=useSite(),{mode,route,kit,openPane,visit,night,theme,still}=s
  const own=mode===0||mode===3 // worlds whose own header is built
  const cur=(k:string)=>route===k||(k==='library'&&route==='skill')?'page':undefined
  return <header id="header">
   <Btn label="Loadout" onClick={()=>route==='home'?openPane('about'):visit('home')} className="brand"><Logo/></Btn>
   <nav className="nav">
-   <button type="button" aria-label="Library" className="underline" aria-current={cur('library')} onClick={()=>openPane('library')}>Library</button>
+   <button type="button" aria-label="Library" className="underline" aria-current={cur('library')} onClick={()=>openPane('library')}>{own&&<LibraryIcon still={still} size={20}/>}Library</button>
   </nav>
   <div className="right row">
-   <Btn label="Library" onClick={()=>visit('library')} aria-current={cur('library')} className="smalllib">{own?<Glyph name="library" size={22}/>:'Library'}</Btn>
+   <Btn label="Library" onClick={()=>visit('library')} aria-current={cur('library')} className="smalllib">{own?<LibraryIcon still={still}/>:'Library'}</Btn>
    <WorldMenu open={switching} setOpen={setSwitching}/>
-   {own?<Switch.Root className="themeSwitch" checked={night} onCheckedChange={theme} aria-label="Dark theme">{mode===3&&<i className="cord"/>}<Glyph name="sun" size={16}/><Glyph name="moon" size={16}/><Switch.Thumb className="themeThumb"/></Switch.Root>
+   {own?<Switch.Root className="themeSwitch" checked={night} onCheckedChange={theme} aria-label="Dark theme">{mode===3&&<i className="cord"/>}{mode===3?<SkyIcon sun={night} still={still}/>:<><SkyIcon sun still={still} size={16}/><SkyIcon sun={false} still={still} size={16}/></>}<Switch.Thumb className="themeThumb"/></Switch.Root>
    :<Btn label="Your kit" onClick={()=>openPane('kit')} className="kitbtn"><Glyph name="kit" size={16}/> Kit <span><Num v={kit.length}/>/6</span></Btn>}
    <Btn label="Menu" onClick={()=>openPane('menu')} className="quick"><Glyph name="menu"/></Btn>
   </div>
@@ -95,6 +97,7 @@ function Chrome({children}:{children:ReactNode}){
    <Base/>
    {mode===0&&<KitDock/>}
    {mode===3&&route!=='home'&&route!=='kit'&&<Beam/>}
+   {mode===3&&<Flight kit={s.kit} where={route+s.current} still={s.still} art={j=>s.m.rows[j].art.weight}/>}
   </main>
   <Panes/>
   <div id="notice" role="status" hidden={!notice}>{notice}</div>

@@ -51,7 +51,7 @@ export function Library(){
 }
 
 function Items({set}:{set:number[]}){
- const {mode,m,skill,setQuery,setCategory,still,transit}=useSite()
+ const {mode,m,kit,skill,setQuery,setCategory,still,transit}=useSite()
  const go=(j:number,el:HTMLElement)=>{
   if(!still&&innerWidth>760){const pic=mode===2?document.querySelector(`.fieldfigure button[data-id="${j}"] .pic`):el.querySelector('.pic');if(pic&&pic.clientWidth&&pic.clientHeight)transit.current={j,rect:pic.getBoundingClientRect()}}
   skill(j)
@@ -69,6 +69,6 @@ function Items({set}:{set:number[]}){
     <Open j={j}><small>{m.pad(j)}</small><Pic j={j} cls="leaflet"/><span>{m.names[j]}<small>{r(j).maker}</small></span><Glyph name="out" size={20}/></Open><Equip j={j}/></div>)}</div>
    <div className="fieldfigure">{set.map(j=><button key={j} type="button" data-id={j} aria-label={'Open '+m.names[j]} tabIndex={j===focus?0:-1} className={j===focus?'held':''} onClick={e=>go(j,e.currentTarget)}><Pic j={j}/><span>Fig. {m.pad(j)} 　{r(j).maker}</span></button>)}</div></>
  }
- return <div className="rack">{set.map(j=><div className="hanger" key={j} style={{['--cube' as string]:Math.cbrt(m.tokens[j]).toFixed(3)}}>
+ return <div className="rack">{set.map(j=><div className={'hanger'+(kit.includes(j)?' out':'')} key={j} style={{['--cube' as string]:Math.cbrt(m.tokens[j]).toFixed(3)}}>
   <Open j={j}><Hung j={j} m={m}/><strong>{m.names[j]}</strong><small><Num v={m.tokens[j]} k/> · {r(j).maker}</small></Open><Equip j={j}/></div>)}</div>
 }

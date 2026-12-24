@@ -6,6 +6,7 @@ import Shell from '../src/site/Shell'
 import snapshot from '../src/site/snapshot.generated.json'
 import type {Snapshot} from '../src/catalog'
 import {BAR,BAR_ENTRANCE} from '../src/site/model'
+import {GUEST_WORLD,OWN_NIGHT} from '../src/site/prefs'
 import {HOME,TITLE,facts,share,siteFacts} from '../src/site/share'
 
 export const metadata:Metadata={
@@ -20,9 +21,9 @@ export const metadata:Metadata={
 }
 // The world is the visitor's own choice, kept in their browser. The page is built in Blind Emboss; this runs before
 // the first paint so another world's colours are set at once, and the page stays hidden until it is that world.
-// With no saved world (a first visit) it marks the page for the Aperture entrance instead.
+// With no saved world (a first visit) it marks the home page for the Aperture entrance; any other page opens in Porcelain.
 // It also adds the colour a phone gives its browser bar, which Shell.tsx then keeps in step with the world.
-const early=`var c='${BAR_ENTRANCE}';try{var p=JSON.parse(localStorage.getItem('loadout:visitor:1')||'null');if(!(p&&p.version===1&&p.mode>=0&&p.mode<4)){document.documentElement.classList.add('gating')}else{var n=Array.isArray(p.themes)?p.themes[p.mode]:[false,true,true,false][p.mode];c=${JSON.stringify(BAR)}[p.mode][n?1:0];if(p.mode>0){document.documentElement.classList.add('pending');document.documentElement.style.background=n?'#0a0a0b':'#efefee'}}}catch(e){}var b=document.createElement('meta');b.name='theme-color';b.content=c;document.head.appendChild(b)`
+const early=`var c='${BAR_ENTRANCE}',h=document.documentElement,p=null;try{p=JSON.parse(localStorage.getItem('loadout:visitor:1')||'null')}catch(e){}if(!p||p.version!==1)p={};var m=p.mode>=0&&p.mode<4?p.mode:location.pathname==='/'?-1:${GUEST_WORLD};if(m<0){h.classList.add('gating')}else{var n=Array.isArray(p.themes)?p.themes[m]:${JSON.stringify(OWN_NIGHT)}[m];c=${JSON.stringify(BAR)}[m][n?1:0];if(m>0){h.classList.add('pending');h.style.background=n?'#0a0a0b':'#efefee'}}var b=document.createElement('meta');b.name='theme-color';b.content=c;document.head.appendChild(b)`
 
 export default function Root({children}:{children:ReactNode}){
  const snap=snapshot as unknown as Snapshot

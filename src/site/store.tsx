@@ -6,7 +6,7 @@ import {createContext,useContext,useEffect,useMemo,useRef,useState,useCallback,t
 import {usePathname,useRouter} from 'next/navigation'
 import type {Snapshot} from '../catalog'
 import {model} from './model'
-import {KEY,SLOTS,OWN_NIGHT,decode,encode,nextKit,routeOf as route0,pathOf as path0} from './prefs'
+import {KEY,SLOTS,OWN_NIGHT,GUEST_WORLD,decode,encode,nextKit,routeOf as route0,pathOf as path0} from './prefs'
 
 export type Pane={kind:'about',j?:number}|null
 const routeOf=(path:string,m:ReturnType<typeof model>)=>route0(path,m.at,m.snap.aliases,m.snap.focus)
@@ -17,7 +17,7 @@ function useSiteState(snap:Snapshot){
  const router=useRouter(),path=usePathname()||'/'
  const {route:at,current}=routeOf(path,m)
  // saved preference (read after mount; the server renders Blind Emboss)
- const [mode,setMode]=useState(0)
+ const [mode,put]=useState(0)
  // Porcelain and Herbarium have no home page of their own: they open on the Library
  const route=at==='home'&&(mode===1||mode===2)?'library':at
  const [themes,setThemes]=useState(OWN_NIGHT.slice())
@@ -28,20 +28,25 @@ function useSiteState(snap:Snapshot){
  // first visit: no saved world yet, so the Aperture entrance is shown (the server renders it; CSS hides it unless the
  // early script in the layout found no saved world)
  const [choosing,setChoosing]=useState(true)
+ // a first visit by a link to a page (a search result, a shared skill) skips the entrance and sees that page in
+ // Porcelain. It is not the visitor's choice, so it is not saved as one: the home page still shows the entrance.
+ const [guest,setGuest]=useState(false)
+ const setMode=useCallback((n:number)=>{put(n);setGuest(false)},[])
  useEffect(()=>{
   let p:unknown=null;try{p=JSON.parse(localStorage.getItem(KEY)||'null')}catch{}
   const saved=decode(p,matchMedia('(prefers-reduced-motion: reduce)').matches)
-  setChoosing(!saved.known)
-  if(!saved.known)document.documentElement.classList.add('gating')
-  setMode(saved.mode);setThemes(saved.themes);setStill(saved.still)
+  const linked=!saved.known&&location.pathname!=='/'
+  setChoosing(!saved.known&&!linked);setGuest(linked)
+  if(!saved.known&&!linked)document.documentElement.classList.add('gating')
+  put(linked?GUEST_WORLD:saved.mode);setThemes(saved.themes);setStill(saved.still)
   if(saved.kit)setKit(saved.kit.map(m.at).filter(j=>j>=0).slice(0,SLOTS))
   gate.current=saved.gate
   setReady(true)
  },[m])
  useEffect(()=>{
   if(!ready)return
-  try{localStorage.setItem(KEY,JSON.stringify(encode({choosing,mode,gate:gate.current,kit:kit.map(j=>m.names[j]),themes,still})))}catch{}
- },[ready,choosing,mode,themes,still,kit,m])
+  try{localStorage.setItem(KEY,JSON.stringify(encode({choosing:choosing||guest,mode,gate:gate.current,kit:kit.map(j=>m.names[j]),themes,still})))}catch{}
+ },[ready,choosing,guest,mode,themes,still,kit,m])
  useEffect(()=>{if(ready)document.documentElement.classList.remove('pending')},[ready])
  const enter=useCallback((n:number)=>{setMode(n);setChoosing(false);document.documentElement.classList.remove('gating')},[])
 

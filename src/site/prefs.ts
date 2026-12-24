@@ -3,6 +3,8 @@
 export const KEY='loadout:visitor:1'
 export const SLOTS=6
 export const OWN_NIGHT=[false,true,true,false]
+// the world a first visit by a link opens in: Porcelain
+export const GUEST_WORLD=1
 const PAGES=['library','kit']
 
 export type Saved={known:boolean,mode:number,gate:number,themes:boolean[],still:boolean,kit:string[]|null}

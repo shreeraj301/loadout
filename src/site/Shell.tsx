@@ -1,11 +1,11 @@
 'use client'
-// The frame around every page: the world's home scene, the page layer, header, tools, pager, the pane, the notice
+// The frame around every page: the world's home scene, the page layer, header, the pane, the notice
 // and the world switcher. Same DOM and class names as the old reader, so the existing styles apply unchanged.
 import {useEffect,useRef,useState,type ReactNode} from 'react'
 import {Menu} from '@base-ui/react/menu'
 import {Switch} from '@base-ui/react/switch'
 import {SiteProvider,useSite} from './store'
-import {Btn,Glyph,Num,Pager} from './ui'
+import {Btn} from './ui'
 import {WORLDS,BODY,ROUTE_LABEL} from './model'
 import type {Snapshot} from '../catalog'
 import {EmbossHome,KitDock} from './worlds/Emboss'
@@ -17,40 +17,27 @@ import {Panes} from './Panes'
 import {Gate} from './Gate'
 import {Logo} from './Logo'
 import {Swatches} from './Swatches'
-import {LibraryIcon,SkyIcon} from './HeaderIcons'
+import {Bud,LibraryIcon,SkyIcon} from './HeaderIcons'
 import {Flight} from './worlds/Flight'
 import {Spiral} from './worlds/Spiral'
 import {beside,spiral} from './worlds/spiral/bridge'
 
 const esvg=(inner:string,size=20,view=24)=><svg width={size} height={size} viewBox={`0 0 ${view} ${view}`} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" fill="none" aria-hidden="true" dangerouslySetInnerHTML={{__html:inner}}/>
 function Header({switching,setSwitching}:{switching:boolean,setSwitching:(b:boolean)=>void}){
- const s=useSite(),{mode,route,kit,openPane,visit,night,theme,still}=s
- const own=mode!==2 // worlds whose own header is built
+ const s=useSite(),{mode,route,openPane,visit,night,theme,still}=s
+ const plain=mode===2 // Herbarium sets the word, without an icon
  const cur=(k:string)=>route===k||(k==='library'&&route==='skill')?'page':undefined
  return <header id="header">
   <Btn label="Loadout" onClick={()=>route==='home'?openPane('about'):visit('home')} className="brand"><Logo/></Btn>
   <nav className="nav">
-   <button type="button" aria-label="Library" className="underline" aria-current={cur('library')} onClick={()=>openPane('library')}>{own&&<LibraryIcon still={still} size={20}/>}Library</button>
+   <button type="button" aria-label="Library" className="underline" aria-current={cur('library')} onClick={()=>openPane('library')}>{!plain&&<LibraryIcon still={still} size={20}/>}Library</button>
   </nav>
   <div className="right row">
-   <Btn label="Library" onClick={()=>visit('library')} aria-current={cur('library')} className="smalllib">{own?<LibraryIcon still={still}/>:'Library'}</Btn>
+   <Btn label="Library" onClick={()=>visit('library')} aria-current={cur('library')} className="smalllib">{plain?'Library':<LibraryIcon still={still}/>}</Btn>
    <WorldMenu open={switching} setOpen={setSwitching}/>
-   {own?<Switch.Root className="themeSwitch" checked={night} onCheckedChange={theme} aria-label="Dark theme">{mode===3&&<i className="cord"/>}{mode===1?<i className="sunpath"><b/></i>:mode===3?<SkyIcon sun={night} still={still}/>:<><SkyIcon sun still={still} size={16}/><SkyIcon sun={false} still={still} size={16}/></>}<Switch.Thumb className="themeThumb"/></Switch.Root>
-   :<Btn label="Your kit" onClick={()=>openPane('kit')} className="kitbtn"><Glyph name="kit" size={16}/> Kit <span><Num v={kit.length}/>/6</span></Btn>}
-   <Btn label="Menu" onClick={()=>openPane('menu')} className="quick"><Glyph name="menu"/></Btn>
+   <Switch.Root className="themeSwitch" checked={night} onCheckedChange={theme} aria-label="Dark theme">{mode===3&&<i className="cord"/>}{mode===1?<i className="sunpath"><b/></i>:mode===2?<Bud/>:mode===3?<SkyIcon sun={night} still={still}/>:<><SkyIcon sun still={still} size={16}/><SkyIcon sun={false} still={still} size={16}/></>}<Switch.Thumb className="themeThumb"/></Switch.Root>
   </div>
  </header>
-}
-
-function Base(){
- const s=useSite(),{route,mode,night,theme}=s
- return <div className="base">
-  {route==='skill'&&mode===2&&<div id="xbottom"><Pager/></div>}
-  {mode===2&&<div className="tools" id="tools">
-   <Btn label={night?'Light theme':'Dark theme'} tip onClick={theme}><Glyph name={night?'sun':'moon'} size={18}/></Btn>
-  </div>}
-  <div id="returnGate"></div>
- </div>
 }
 
 // The world switcher: a menu under the header button. Opens on hover, click, tap, Enter or V; Base UI handles the
@@ -83,7 +70,7 @@ function Chrome({children}:{children:ReactNode}){
  const pages=useRef<HTMLDivElement>(null),lastKey=useRef('')
  useEffect(()=>{
   const key=route+':'+current
-  if(lastKey.current&&lastKey.current!==key&&pages.current){pages.current.scrollTop=0;if(!still&&route!=='home'){const wait=mode===1&&route==='skill'&&!lastKey.current.startsWith('skill') // Porcelain: the piece flies in first, then the words
+  if(lastKey.current&&lastKey.current!==key&&pages.current){pages.current.scrollTop=0;if(!still&&route!=='home'){const wait=(mode===1||mode===2)&&route==='skill'&&!lastKey.current.startsWith('skill') // Porcelain: the piece flies in first, then the words
    pages.current.animate([{opacity:wait?0:.18,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:wait?460:360,delay:wait?420:0,fill:'backwards',easing:'cubic-bezier(.2,.68,.24,1)'})};if(route!=='home')pages.current.focus({preventScroll:true})}
   lastKey.current=key
  },[route,current,still])
@@ -94,11 +81,10 @@ function Chrome({children}:{children:ReactNode}){
    <section id="objects" hidden={mode!==1}>{mode===1&&<ObjectsHome/>}</section>
    <section id="garden" hidden={mode!==2}>{mode===2&&<GardenHome/>}</section>
    <section id="balance" hidden={mode!==3}>{mode===3&&<BalanceHome/>}</section>
-   {mode===1&&<Spiral/>}
+   {(mode===1||mode===2)&&<Spiral key={mode}/>}
    <div id="pages" tabIndex={-1} data-page={route} ref={pages}>{route==='home'?null:children}</div>
    <div className="noise"></div>
    <Header switching={switching} setSwitching={setSwitching}/>
-   <Base/>
    {mode===0&&<KitDock/>}
    {mode===3&&route!=='home'&&route!=='kit'&&<Beam/>}
    {mode===3&&<Flight kit={s.kit} where={route+s.current} still={s.still} art={j=>s.m.rows[j].art.weight}/>}
@@ -138,8 +124,8 @@ function useKeys(toggleSwitch:()=>void){
    if(k==='escape'&&s.route!=='home'){s.returnPage();return}
    if(k==='arrowleft'||k==='arrowright'){
     const v=k==='arrowleft'?-1:1,n=s.m.rows.length
-    if(s.route==='library'&&s.mode===1){e.preventDefault();spiral.api?.step(v);return}
-    if(s.route!=='home'){if(s.route==='skill'){e.preventDefault();const to=s.mode===3?s.m.beside(s.current,v):s.mode===1&&spiral.on?beside(s.current,v):(s.current+n+v)%n;if(to>=0)s.visit('skill',to,true)}return}
+    if(s.route==='library'&&(s.mode===1||s.mode===2)&&spiral.on){e.preventDefault();spiral.api?.step(v);return}
+    if(s.route!=='home'){if(s.route==='skill'){e.preventDefault();const to=s.mode===3?s.m.beside(s.current,v):(s.mode===1||s.mode===2)&&spiral.on?beside(s.current,v):(s.current+n+v)%n;if(to>=0)s.visit('skill',to,true)}return}
     e.preventDefault()
     if(s.mode===1)s.setIdx(i=>(i+v+n)%n)
     else if(s.mode===2){const h=s.m.home.slice(0,10),k2=h.indexOf(s.plant);s.setPlant(h[((k2<0?0:k2)+v+h.length)%h.length])}

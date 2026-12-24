@@ -46,7 +46,7 @@ export function Library(){
  const {mode}=useSite(),set=useChoices(),spiral=useSpiral()
  const title=<h1>Library<sup id="numLib"><Num v={set.length}/></sup></h1>
  const panel=<div id="shelf"><Items set={set}/></div>
- if(mode===1&&!spiral.failed)return <div className="directory wrap turnLib"><div className="turnHead">{title}<Look/><Facets/></div><Card none={!set.length}/></div>
+ if((mode===1||mode===2)&&!spiral.failed)return <div className="directory wrap turnLib"><div className="turnHead">{title}<Look/><Facets/></div><Card none={!set.length}/></div>
  return <div className="directory wrap">{mode===2
   ?<><div className="fieldhead">{title}<Look/><Facets/></div>{panel}</>
   :<><div className="libhead">{title}<Look/>{mode!==1&&<Facets/>}</div>{mode===1&&<Facets/>}{panel}</>}
@@ -69,8 +69,8 @@ function Items({set}:{set:number[]}){
  if(mode===2){
   const focus=set.includes(held)?held:set[0]
   return <><div className="ledger">{set.map(j=><div key={j} data-id={j} className={j===focus?'held':''} onPointerEnter={e=>{if(e.pointerType==='mouse')setHeld(j)}} onFocus={()=>setHeld(j)}>
-    <Open j={j}><small>{m.pad(j)}</small><Pic j={j} cls="leaflet"/><span>{m.names[j]}<small>{r(j).maker}</small></span><Glyph name="out" size={20}/></Open><Equip j={j}/></div>)}</div>
-   <div className="fieldfigure">{set.map(j=><button key={j} type="button" data-id={j} aria-label={'Open '+m.names[j]} tabIndex={j===focus?0:-1} className={j===focus?'held':''} onClick={e=>go(j,e.currentTarget)}><Pic j={j}/><span>Fig. {m.pad(j)} 　{r(j).maker}</span></button>)}</div></>
+    <Open j={j}><small>{m.pad(m.byInstalls.indexOf(j))}</small><Pic j={j} cls="leaflet"/><span>{m.names[j]}<small>{r(j).maker}</small></span><Glyph name="out" size={20}/></Open><Equip j={j}/></div>)}</div>
+   <div className="fieldfigure">{set.map(j=><button key={j} type="button" data-id={j} aria-label={'Open '+m.names[j]} tabIndex={j===focus?0:-1} className={j===focus?'held':''} onClick={e=>go(j,e.currentTarget)}><Pic j={j}/><span>Fig. {m.byInstalls.indexOf(j)+1} 　{r(j).maker}</span></button>)}</div></>
  }
  return <div className="rack">{set.map(j=><div className={'hanger'+(kit.includes(j)?' out':'')} key={j} style={{['--cube' as string]:Math.cbrt(m.tokens[j]).toFixed(3)}}>
   <Open j={j}><Hung j={j} m={m}/><strong>{m.names[j]}</strong><small><Num v={m.tokens[j]} k/> · {r(j).maker}</small></Open><Equip j={j}/></div>)}</div>

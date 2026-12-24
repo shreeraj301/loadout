@@ -1,5 +1,5 @@
 'use client'
-// The one dialog (#pane): the menu and about.
+// The one dialog (#pane): about.
 import {useEffect,useRef,type ReactNode} from 'react'
 import {useSite} from './store'
 import {Btn,Glyph} from './ui'
@@ -21,7 +21,6 @@ function NavLink({to,label}:{to:string,label:string}){
 export function Panes(){
  const {pane}=useSite()
  if(!pane)return <dialog id="pane"/>
- if(pane.kind==='menu')return <Frame title="Loadout">{[['home','Home'],['library','Library'],['about','About']].map(([k,l])=><NavLink key={k} to={k} label={l}/>)}</Frame>
  if(pane.kind==='about')return <Frame title="Loadout"><p>Hand-picked skills by <a href="https://shreerajnarwade.com" target="_blank" rel="noopener">Shreeraj Narwade</a>.</p><NavLink to="library" label="Library"/><p><small>Token costs are estimates.</small></p></Frame>
  return <dialog id="pane"/>
 }

@@ -25,7 +25,7 @@ export function Command({j=-1,line=false}:{j?:number,line?:boolean}){
 }
 function DescHead({j}:{j:number}){
  const {m,mode}=useSite(),r=m.rows[j]
- return <><div className="authorship"><MakerLogo repo={r.repo}/><Outside href={'https://github.com/'+r.repo}>{r.maker}</Outside></div><h1 style={{['--ems' as string]:nameWidth(r.id,mode===1).toFixed(3)}}>{r.id}</h1><p className="intro">{r.intro}</p><div className="take"><Command j={j}/><div className="actset"><Equip j={j} large/></div></div></>
+ return <><div className="authorship">{mode===2&&<i className="fig">Fig. {m.byInstalls.indexOf(j)+1}</i>}<MakerLogo repo={r.repo}/><Outside href={'https://github.com/'+r.repo}>{r.maker}</Outside></div><h1 style={{['--ems' as string]:nameWidth(r.id,mode===1||mode===2).toFixed(3)}}>{r.id}</h1><p className="intro">{r.intro}</p><div className="take"><Command j={j}/><div className="actset"><Equip j={j} large/></div></div></>
 }
 export function LabelTable({j}:{j:number}){
  const {m}=useSite(),r=m.rows[j],{always,fires}=r.tokens
@@ -69,9 +69,9 @@ export function Skill(){
  const art=<DetailImage j={j}/>
  let body
  if(mode===0)body=<><div className="stampHero">{art}<div><DescHead j={j}/></div></div><div className="spreadsheet"><div><h3>Label</h3><LabelTable j={j}/></div><div><Chronology j={j}/></div></div></>
- else if(mode===1&&!spiral.failed)body=<div className="turnStudy"><article><DescHead j={j}/><LabelTable j={j}/><Chronology j={j}/></article></div>
+ else if((mode===1||mode===2)&&!spiral.failed)body=<div className="turnStudy"><article><DescHead j={j}/><LabelTable j={j}/><Chronology j={j}/></article></div>
  else if(mode===1)body=<div className="objectStudy"><div className="artColumn">{art}</div><article><DescHead j={j}/><LabelTable j={j}/><Chronology j={j}/></article></div>
- else if(mode===2)body=<div className="folioStudy"><div className="artColumn">{art}<i>Fig. {m.pad(j)}</i></div><article><DescHead j={j}/><h3>Label</h3><LabelTable j={j}/><Chronology j={j}/></article></div>
+ else if(mode===2)body=<div className="folioStudy"><div className="artColumn">{art}</div><article><DescHead j={j}/><h3>Label</h3><LabelTable j={j}/><Chronology j={j}/></article></div>
  else body=<div className="hangStudy"><div className="hangSide"><Trio j={j}/><div className="weighs"><strong><Num v={m.tokens[j]} k/></strong><small>tokens est.</small></div></div><article><DescHead j={j}/><LabelTable j={j}/><Chronology j={j}/></article></div>
  return <div className="wrap profile" ref={ref}>{body}</div>
 }

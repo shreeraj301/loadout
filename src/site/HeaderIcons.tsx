@@ -70,3 +70,5 @@ export function SkyIcon({sun,still,size=22}:{sun:boolean,still:boolean,size?:num
  return <svg ref={svg} className="sky" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
   <path d={disc(first[0],first[1])}/>{[1,2,3,4,5,6,7,8].map(i=><path key={i} d={ray(i,first[2])} style={{opacity:first[2]}}/>)}</svg>
 }
+// Herbarium: a flower that is open by day and shut at night. Pointing at it starts it on its way. The movement is in CSS.
+export const Bud=()=><i className="bud"><svg viewBox="-14 -14 28 28" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">{[0,1,2,3,4].map(i=><g key={i} transform={`rotate(${i*72})`}><path d="M0 0C-5.4-3.4-5-10.6 0-12.4C5-10.6 5.4-3.4 0 0Z"/></g>)}<circle r="1.9"/></svg></i>

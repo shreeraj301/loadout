@@ -71,4 +71,3 @@ export function PageNo(){
  const {m,current}=useSite()
  return <span className="pageNo"><Num v={current+1} f="pad"/><i>/</i>{m.pad(m.rows.length-1)}</span>
 }
-export const Pager=()=><><Step by={-1}/><PageNo/><Step by={1}/></>

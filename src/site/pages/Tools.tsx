@@ -30,7 +30,7 @@ export function Kit(){
  // nothing to add once the six slots are taken
  const extra=kit.length>=6?null:next<0?<Go to="library" label="Browse library" cl="vacant"><Glyph name="add" size={16}/></Go>:<Btn label={'Add '+m.names[next]} onClick={()=>toggle(next)} className="vacant">{'Add '+m.names[next]}<Glyph name="add" size={16}/></Btn>
  const kitControl=<><div className="kitBottom">{install}</div></>
- if(mode===1&&!spiral.failed)return <div className="wrap turnKit"><h1>Your kit</h1><div className="kitFoot"><div className="weighs"><strong><Num v={m.cost(kit)} k/></strong><small>tokens if all fire · est.</small></div>{install}</div></div>
+ if((mode===1||mode===2)&&!spiral.failed)return <div className="wrap turnKit"><h1>Your kit</h1><div className="kitFoot"><div className="weighs"><strong><Num v={m.cost(kit)} k/></strong><small>tokens if all fire · est.</small></div>{install}</div></div>
  if(mode===1)return <div className="wrap kitShelf"><div className="pair"><h1>Your kit</h1><div className="shelfBudget"><Budget/></div></div>
   <div className="collectionKit">{Array.from({length:6},(_,i)=>{const j=kit[i]
    return j===undefined?<div className="unused" key={i}>{i===kit.length&&next>=0?<Btn label={'Add '+m.names[next]} onClick={()=>toggle(next)}><Seal j={-1} size={48}/>{m.names[next]}</Btn>:<Btn label="Library" onClick={()=>visit('library')}><Seal j={-1} size={40}/></Btn>}</div>

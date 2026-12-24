@@ -36,9 +36,11 @@ export function model(snap:Snapshot){
  const beside = (j:number,by:1|-1)=>scaleOrder[scaleOrder.indexOf(j)+by]??-1
  // what an empty place suggests: the first one you do not have yet
  const suggest = (kit:number[])=>rows.findIndex((_,j)=>!kit.includes(j))
+ // most installed first: also the number each flower has in Herbarium
+ const byInstalls = rows.map((_,j)=>j).sort((a,b)=>(rows[b].installCount??-1)-(rows[a].installCount??-1)||a-b)
  const home = snap.home.map(at).filter(j=>j>=0)
  const mobile = snap.mobile.map(s=>({...s,j:at(s.id)}))
- return {snap,rows,at,names,tokens,matchers,weightOf,pic,command,CLASH,FILTERS,auditSummary,pad,home,mobile,beside,suggest,
+ return {snap,rows,at,names,tokens,matchers,weightOf,pic,command,CLASH,FILTERS,auditSummary,pad,home,mobile,beside,suggest,byInstalls,
   // Finds skills for what someone typed, best first: name, then maker, category or alias, then a skill made for that task.
   find:(text:string)=>{
    const q=text.trim().toLowerCase(),words=q.split(/\s+/)

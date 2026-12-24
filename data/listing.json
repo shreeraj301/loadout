@@ -55,13 +55,7 @@
   "taste": "taste-skill"
  },
  "focus": "emil-design-eng",
- "startingKit": [
-  "frontend-design",
-  "taste-skill",
-  "emil-design-eng",
-  "gsap-scrolltrigger",
-  "squeeze"
- ],
+ "startingKit": [],
  "trending": {
   "week": null,
   "ids": []

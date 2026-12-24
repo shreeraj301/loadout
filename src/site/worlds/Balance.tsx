@@ -26,7 +26,7 @@ export function Mobile(){
   }
   const up=()=>{const p=pin.current;if(p.i>=0){const i=p.i;p.i=-1;if(p.distance<=6)live.current.toggle(live.current.m.mobile[i].j);show(-1)}}
   const frame=(dt:number)=>{
-   const s=live.current,{m}=s,MOB=m.mobile.map(x=>x.j),w=MOB.map(j=>s.kit.includes(j)?0:m.weightOf(j)),t=P.clock
+   const s=live.current,{m}=s,MOB=m.mobile.map(x=>x.j),any=MOB.some(j=>s.kit.includes(j)),w=MOB.map(j=>!any||s.kit.includes(j)?0:m.weightOf(j)),t=P.clock
    const target=[w[0]*1.25+.65*w[1]-1.5*w[2]-.65*w[3]-.9*w[4],w[3]*1.5+w[4]*1.2-1.9*w[2],w[3]*4.8-w[4]*7.2]
    for(let i=0;i<3;i++){
     if(s.still){P.ba[i]=target[i];P.vel[i]=0;continue}
@@ -53,6 +53,8 @@ export function Mobile(){
  },[])
  const disk=(x:number,y:number,r=6)=><circle cx={x} cy={y} r={r} fill="url(#steel)"/>
  const beam=(x1:number,y1:number,x2:number,y2:number,x3:number,y3:number)=><><path className="rod" d={`M${x1} ${y1}L${x2} ${y2}`}/>{disk(x3,y3,8)}{disk(x1,y1)}{disk(x2,y2)}</>
+ // with none of them in the kit they all hang in full, as on a first visit; once one is, the others go faint
+ const any=m.mobile.some(x=>kit.includes(x.j))
  const pend=(i:number)=>{
   const {x,y,cy,w,j}=m.mobile[i],r=m.rows[j],fy=cy-w*r.art.hook,on=kit.includes(j)
   return <g id={'swing'+i} className="current" tabIndex={0} role="button" aria-label={m.names[j]} aria-pressed={on}
@@ -60,7 +62,7 @@ export function Mobile(){
    onPointerEnter={e=>{if(e.pointerType==='mouse')show(i)}} onPointerLeave={()=>{if(pin.current.i<0)show(-1)}} onFocus={()=>show(i)} onBlur={()=>show(-1)}
    onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();s.toggle(j)}}}>
    <path className="wire" d={`M${x} ${y}V${fy}`}/><circle cx={x} cy={fy} r="4" className="hook"/>{disk(x,fy+1,3)}
-   <g className="weight" id={'weight'+i} data-out={on?undefined:''}><image x={x-w/2} y={cy-w/2} width={w} height={w} preserveAspectRatio="xMidYMid meet" href={s.route==='home'?r.art.weight:small(r.art.weight)}/></g>
+   <g className="weight" id={'weight'+i} data-out={on||!any?undefined:''}><image x={x-w/2} y={cy-w/2} width={w} height={w} preserveAspectRatio="xMidYMid meet" href={s.route==='home'?r.art.weight:small(r.art.weight)}/></g>
    <circle className="focusring" fill="transparent" cx={x} cy={cy} r={w*.42}/></g>
  }
  // the hover name sits under the weight, as before

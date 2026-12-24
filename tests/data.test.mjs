@@ -26,11 +26,13 @@ test('Order and membership come from the listing, and identity travels with the 
 })
 
 test('Unknown numbers stay unknown and real ones are formatted, not invented',()=>{
- const snap=buildSnapshot(inputs())
+ const stats=json('data/stats.json');delete stats.skills.squeeze // set here, because the daily job changes the real file
+ stats.skills['emil-design-eng']={...stats.skills['emil-design-eng'],installs:547200,audits:[{provider:'Snyk',status:'warn'}]}
+ const snap=buildSnapshot(inputs({stats}))
  const squeeze=snap.skills.find(s=>s.id==='squeeze')
  assert.equal(squeeze.installs,null);assert.equal(squeeze.stars,null);assert.equal(squeeze.first,null)
  const emil=snap.skills.find(s=>s.id==='emil-design-eng'),core=catalog.skills.find(r=>r.id==='emil-design-eng')
- assert.equal(emil.installs,compact(core.activity.installs.value))
+ assert.equal(emil.installs,'547.2K')
  assert.equal(emil.tokens.fires,core.usage.onTrigger.tokens)
  assert.ok(emil.audits.some(a=>a.status==='Warning'),'a warning from skills.sh shows as a warning')
  assert.equal(compact(547200),'547.2K');assert.equal(compact(1300000),'1.3M');assert.equal(compact(null),null)

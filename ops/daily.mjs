@@ -114,7 +114,7 @@ async function main(){
   try{
    const front=readFront((await get('')).html)
    if(!front?.length)throw new Error('no list on the front page')
-   const skills=worthAdding(front,new Set(ids));save('data/found.json',{readAt:now,skills})
+   const skills=worthAdding(front,new Set([...ids,...Object.keys(listing.aliases)]));save('data/found.json',{readAt:now,skills})
    say(`Worth adding: ${skills.slice(0,10).map(s=>`${s.id} (${s.lastWeek} last week${s.change==null?'':`, ${s.change>0?'+':''}${s.change}%`})`).join(', ')}`)
   }catch(e){say(`- front page: ${e.message}`);bad+=ids.length}
   if(bad>ids.length/4)process.exitCode=1 // the workflow still publishes what is good, then reports the failure

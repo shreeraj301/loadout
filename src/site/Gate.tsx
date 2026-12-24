@@ -6,6 +6,7 @@ import {useEffect,useRef,useState} from 'react'
 import {useSite} from './store'
 import {WORLDS} from './model'
 import {Logo} from './Logo'
+import {spiral} from './worlds/spiral/bridge'
 
 const ART=['pleats','form4','leaf3','porbit']
 const esvg=(body:string,size:number,view=24)=><svg width={size} height={size} viewBox={`0 0 ${view} ${view}`} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" fill="none" aria-hidden="true" dangerouslySetInnerHTML={{__html:body}}/>
@@ -18,13 +19,19 @@ export function Gate(){
  const [picked,setPicked]=useState<number|null>(null)
  const busy=useRef(false),focusWorld=useRef(0)
  const live=useRef(s);live.current=s
- // these two open on a 3D Library, so it starts to load while you are still pointing at them
- useEffect(()=>{if(focus===1){import('./worlds/spiral/engine.js');fetch('/objects/porcelain.bin').catch(()=>{})}if(focus===2)import('./worlds/pond/engine.js')},[focus])
+ // two worlds open on a 3D Library, so their code starts to load as soon as the entrance itself is up
+ useEffect(()=>{const load=()=>{import('./worlds/pond/engine.js');import('./worlds/spiral/engine.js');fetch('/objects/porcelain.bin').catch(()=>{})}
+  const t=setTimeout(load,document.readyState==='complete'?300:1500);return ()=>clearTimeout(t)},[])
 
  async function choose(n:number){
   const gate=ref.current;if(busy.current||!gate)return
   busy.current=true;setPicked(n);setFocus(n)
   const scene=document.getElementById('scene')
+  // the chosen world is put in place behind the entrance, which only opens once there is something to see. It never waits
+  // longer than this, and what it opens on is always that world.
+  live.current.setMode(n)
+  const from=performance.now(),there=()=>live.current.mode===n&&(n===0||n===3||spiral.on||spiral.failed)
+  do await new Promise(r=>setTimeout(r,60));while(!there()&&performance.now()-from<6000)
   if(!live.current.still){
    const img=gate.querySelector<HTMLElement>(`[data-world="${n}"] img`)
    if(img?.clientWidth){

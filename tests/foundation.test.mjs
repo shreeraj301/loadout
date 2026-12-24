@@ -45,3 +45,9 @@ test('A seventh skill is refused, never swapped in for one',()=>{
  assert.deepEqual(nextKit(full,2),{kit:[0,1,3,4,5],full:false})
  assert.deepEqual(nextKit([0],1),{kit:[0,1],full:false})
 })
+
+test('every small picture the menu and the entrance ask for is made by the build',()=>{
+ const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),names=(f,key)=>[...read(f).match(new RegExp(`const ${key}=\\[([^\\]]+)\\]`))[1].matchAll(/'([^']+)'/g)].map(m=>m[1])
+ assert.deepEqual(names('ops/thumbs.mjs','MENU'),names('src/site/Shell.tsx','SWITCH_ART'))
+ assert.deepEqual(names('ops/thumbs.mjs','ENTRANCE'),names('src/site/Gate.tsx','ART'))
+})

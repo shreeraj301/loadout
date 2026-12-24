@@ -738,3 +738,5 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 @media(max-height:480px) and (orientation:landscape){.plain{--dock:48px;--dockAt:6px}.plain .dock{padding:2px;border-radius:18px}.plain .dock button{min-height:0;height:44px;border-radius:14px}.plain .stampHero{margin-top:0}.plain .stampHero .cmd{height:46px}.plain #pages .profile{padding-top:4px}}
 /* taller than wide: once a skill's page is scrolled its words run under the arrows, so the arrows step aside */
 .turnSteps{transition:opacity .2s}@media(max-aspect-ratio:1.02/1){#spiral[data-away] .turnSteps{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}}
+/* a world has been chosen and is being put in place behind the entrance: its picture keeps moving closer until it opens */
+.gate1[aria-busy] .g-film:not(.picked) img{filter:brightness(.5) contrast(1.18) saturate(.6)!important}.gate1[aria-busy] .picked img{scale:1.16;transition:scale 6s cubic-bezier(.2,.5,.4,1),filter .7s}

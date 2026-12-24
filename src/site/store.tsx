@@ -37,12 +37,12 @@ function useSiteState(snap:Snapshot){
   if(saved.kit)setKit(saved.kit.map(m.at).filter(j=>j>=0).slice(0,SLOTS))
   gate.current=saved.gate
   setReady(true)
-  document.documentElement.classList.remove('pending')
  },[m])
  useEffect(()=>{
   if(!ready)return
   try{localStorage.setItem(KEY,JSON.stringify(encode({choosing,mode,gate:gate.current,kit:kit.map(j=>m.names[j]),themes,still})))}catch{}
  },[ready,choosing,mode,themes,still,kit,m])
+ useEffect(()=>{if(ready)document.documentElement.classList.remove('pending')},[ready])
  const enter=useCallback((n:number)=>{setMode(n);setChoosing(false);document.documentElement.classList.remove('gating')},[])
 
  const [task,setTask]=useState('')

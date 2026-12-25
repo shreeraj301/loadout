@@ -1,6 +1,9 @@
 {
  "note": "What a kit must hold (want: all of these; any: at least one of these) and must not hold (not). `tune` was used while writing the rules in data/kits.json; `blind` was written at the same time and only run afterwards.",
  "tune": [
+  {"task":"build an online shop","any":["frontend-design","hallmark"],"want":["seo-audit"],"not":["prisma-client-api","remotion-best-practices"]},
+  {"task":"write a blog","want":["copywriting"],"not":["seo-audit","frontend-design"]},
+  {"task":"animate my homepage","any":["emil-design-eng","gsap-scrolltrigger"],"not":["copywriting","remotion-best-practices"]},
   {"task":"I'm building a landing page for my SaaS","want":["copywriting"],"any":["frontend-design","hallmark"],"not":["prisma-client-api","vercel-react-native-skills","remotion-best-practices"]},
   {"task":"redo my pricing page so it feels premium","any":["impeccable","frontend-design","hallmark"],"not":["prisma-client-api","handoff"]},
   {"task":"add scroll animations to my homepage","want":["gsap-scrolltrigger"],"not":["remotion-best-practices","canvas-design"]},

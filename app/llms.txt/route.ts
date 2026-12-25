@@ -11,6 +11,7 @@ export function GET(){
 Picked by Shreeraj Narwade (https://shreerajnarwade.com). Installs come from skills.sh, read ${snapshot.asOf?.slice(0,10)}. Token costs are estimates of what a skill adds when used. Each skill belongs to its maker.
 
 - [Library](${SITE}/library): every skill, by installs
+- [MCP](${SITE}/mcp): a remote MCP server at the same address, no key. It suggests a kit for a task. [How it works](${SITE}/mcp/guide)
 - [Source](https://github.com/shreeraj301/loadout)
 
 `+cats.map(c=>`## ${c}\n\n`+snapshot.skills.filter(s=>s.category===c).map(s=>`- [${s.id}](${SITE}/skills/${s.id}) by ${s.maker}: ${s.summary} ${costOf(s.tokens)||'Cost not measured'}. \`${s.install}\``).join('\n')).join('\n\n')+'\n'

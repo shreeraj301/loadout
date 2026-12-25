@@ -18,6 +18,7 @@ import {Gate} from './Gate'
 import {Logo} from './Logo'
 import {Swatches} from './Swatches'
 import {LibraryIcon,Moonrise,SkyIcon} from './HeaderIcons'
+import {McpMenu} from './Mcp'
 import {Flight} from './worlds/Flight'
 import {Spiral} from './worlds/Spiral'
 import {beside,spiral} from './worlds/spiral/bridge'
@@ -35,6 +36,7 @@ function Header({switching,setSwitching}:{switching:boolean,setSwitching:(b:bool
   </nav>}
   <div className="right row">
    {link&&<Btn label="Library" href="/library" onClick={()=>visit('library')} aria-current={cur('library')} className="smalllib"><LibraryIcon still={still}/></Btn>}
+   <McpMenu/>
    <WorldMenu open={switching} setOpen={setSwitching}/>
    <Switch.Root className="themeSwitch" checked={night} onCheckedChange={theme} aria-label="Dark theme">{mode===3&&<i className="cord"/>}{mode===1?<i className="sunpath"><b/></i>:mode===2?<Moonrise night={night} still={still}/>:mode===3?<SkyIcon sun={night} still={still}/>:<><SkyIcon sun still={still} size={16}/><SkyIcon sun={false} still={still} size={16}/></>}<Switch.Thumb className="themeThumb"/></Switch.Root>
   </div>
@@ -67,7 +69,7 @@ function Chrome({children}:{children:ReactNode}){
  // body classes drive the world's whole look, as before
  useEffect(()=>{document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content=choosing?BAR_ENTRANCE:BAR[mode][night?1:0]},[mode,night,choosing])
  useEffect(()=>{document.body.className=BODY[mode]+(night?' night':'')+(still?' frozen':'')+(route!=='home'?' sub':'')},[mode,night,still,route])
- useEffect(()=>{document.title=s.atHome?TITLE.home:(route==='skill'?skillTitle(m.rows[current]):route==='library'?TITLE.library:ROUTE_LABEL[route]||'Not found')+' / Loadout'},[route,s.atHome,current,m])
+ useEffect(()=>{document.title=s.atHome?TITLE.home:(route==='skill'?skillTitle(m.rows[current]):route==='library'?TITLE.library:route==='mcp'?TITLE.mcp:route==='guide'?TITLE.guide:ROUTE_LABEL[route]||'Not found')+' / Loadout'},[route,s.atHome,current,m])
  // page entrance, as before: a short rise when the page changes
  const pages=useRef<HTMLDivElement>(null),lastKey=useRef('')
  useEffect(()=>{
@@ -86,7 +88,7 @@ function Chrome({children}:{children:ReactNode}){
    <div className="noise"></div>
    <Header switching={switching} setSwitching={setSwitching}/>
    {mode===0&&<KitDock/>}
-   {mode===3&&route!=='home'&&route!=='kit'&&<Beam/>}
+   {mode===3&&route!=='home'&&route!=='kit'&&route!=='mcp'&&<Beam/>}
    {mode===3&&<Flight kit={s.kit} where={route+s.current} still={s.still} art={j=>s.m.rows[j].art.weight}/>}
   </main>
   <Panes/>

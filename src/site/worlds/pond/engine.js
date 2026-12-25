@@ -107,7 +107,8 @@ export function createPond(host,{ids,flowers,on}){
  const spot=(x,y,d)=>{const t=HALF*d;return {x:cam.position.x+x*t*asp,y:cam.position.y+y*t,z:UP-d}},tall=(f,d)=>f*2*HALF*d
  // the ring in pixels: small above the kit's total, and on the kit's page in the room between the title and what is below
  const small_=()=>{const r=wide?H*(H<480?.13:.155):Math.min(H*.095,W*.15),low=wide?H<480?68:H<=700?78:90:(edges?edges[2]+6:150);return [W-(wide?Math.max(24,Math.min(96,W*.0444)):20)-r*1.03,H-low-16-r*1.03,r]}
- const dock=()=>{if(wide)return H<480?[W*.36,H*.52,H*.3]:[W/2,(H-36)/2,Math.min(H*.3,(H-164)/2-H*.07)];const a=(edges?edges[0]+6:120)+(W>760?44:12),b=H-(edges?edges[2]+6:H*.36)-(W>760?56:16),r=Math.max(56,Math.min((b-a)/2,W>760?W/2-190:W*.41));return [W/2,W>760?a+(b-a)*.44:(a+b)/2,r]}
+ let asideAt=[0,0,1],still_=false
+ const dock=()=>{if(wide)return H<480?[W*.36,H*.52,H*.3]:[W/2*(1+asideAt[0]),(H-36)/2-H/2*asideAt[1],Math.min(H*.3,(H-164)/2-H*.07)*asideAt[2]];const a=(edges?edges[0]+6:120)+(W>760?44:12),b=H-(edges?edges[2]+6:H*.36)-(W>760?56:16),r=Math.max(56,Math.min((b-a)/2,W>760?W/2-190:W*.41));return [W/2,W>760?a+(b-a)*.44:(a+b)/2,r]}
  // how far night reaches, in pixels, and how dark a spot is, softened over its own size
  const reach=()=>{const [x,y]=S.at;return mix(-40,Math.hypot(Math.max(x,W-x),Math.max(y,H-y))+40,S.x)},dark=(x,y,soft)=>1-sm(-soft,soft,Math.hypot(x-S.at[0],y-S.at[1])-reach())
  const V=new T.Vector3,project=(x,y,z)=>{V.set(x,y,z).project(cam);return [(V.x+1)/2*W,(1-V.y)/2*H]}
@@ -192,7 +193,7 @@ export function createPond(host,{ids,flowers,on}){
  const inRing=(x,y)=>{const [a,b,r]=rim();return st.view!=='skill'&&Math.hypot(x-a,y-b)<r*1.06}
  // on a skill's page: is this the open flower itself, and not the water round it?
  const onOpen=(x,y)=>{const f=F[st.cur];if(!f)return false;const p=project(f.pos.x,f.pos.y,f.pos.z),e=project(f.pos.x,f.pos.y+f.s*f.span*.5,f.pos.z);return Math.hypot(p[0]-x,p[1]-y)<Math.abs(e[1]-p[1])}
- const away=(x,y)=>st.view==='kit'?!inRing(x,y):st.view==='skill'&&!onOpen(x,y)
+ const away=(x,y)=>!still_&&(st.view==='kit'?!inRing(x,y):st.view==='skill'&&!onOpen(x,y))
  const point=k=>{if(k!==st.over){st.over=k;if(k>=0&&st.view==='library'&&F[k].at==='home'&&hot!==k){hot=k;on.hot(k);clearTimeout(api.s);api.s=setTimeout(()=>sharp(k),160)}on.over(k)}}
  listen('pointerdown',e=>{if(e.button)return;const [x,y]=at(e);try{el.setPointerCapture(e.pointerId)}catch{};const f=pick(x,y);grip={x,y,f,far:0,touch:e.pointerType!=='mouse',kind:st.view==='kit'||f?.at==='kit'||!f&&inRing(x,y)?'ring':st.view==='library'?'water':'open'};if(grip.kind==='water')turn.grab();else if(grip.kind==='ring'){K.grip=1;K.v=0;const [a,b]=rim();grip.a=Math.atan2(b-y,x-a)}point(-1);wake()})
  listen('pointermove',e=>{const [x,y]=at(e),nx=x/W*2-1,ny=1-y/H*2,dt=Math.max(4,e.timeStamp-(M.t||0))/1000;if(M.in&&dt<.2){M.vx=mix(M.vx,(nx-M.x)/dt,.4);M.vy=mix(M.vy,(ny-M.y)/dt,.4)}M.t=e.timeStamp;M.x=nx;M.y=ny;M.in=e.pointerType==='mouse'||grip?1:0
@@ -244,6 +245,8 @@ export function createPond(host,{ids,flowers,on}){
   spread:()=>S.x===st.night?null:reach(),
   calm(c){st.calm=c;dirty=true;wake()},
   scroll(y){if(!wide&&st.view==='skill'&&st.scroll!==y){st.scroll=y;dirty=true;wake()}},
+  // on a page with words of its own the ring floats to one side: across, up, how large
+  aside(a){asideAt=a??[0,0,1];still_=!!a;dirty=true;wake()},
   edges(e){edges=e;hushed();dirty=true;wake()},
   words(w,n){box={words:w,name:n};hushed();dirty=true;wake()},
   size,wake,

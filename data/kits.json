@@ -2,8 +2,8 @@
  "note":"How the MCP chooses a kit. kinds: a kind of work and the words that mean it. skills: job (two skills with the same job never share a kit), words of their own, kinds they help with and how much, packages that hint at them, packages they are useless without, and words that rule them out. cleared: skills that fail a skills.sh check, read by hand on the date given; a finding that is not in the list puts the skill back out. A star matches the rest of a word, or any few words when it stands alone.",
  "kinds":{
   "landing":["landing page*","marketing page*","marketing site*","home ?page*","pricing page*","product page*","hero","waitlist","coming soon","launch page*","saas site*","sales page*"],
-  "site":["website*","web site*","web page*","portfolio site*","personal site*","my site","our site","blog site*","microsite*"],
-  "webapp":["web app*","dashboard*","saas","admin panel*","internal tool*","frontend","front end","ui","interface*","web application*"],
+  "site":["website*","web site*","web page*","portfolio site*","personal site*","my site","our site","blog site*","microsite*", "site", "blog", "online shop*", "web shop*", "online store*", "storefront*", "e ?commerce", "docs site*", "documentation site*"],
+  "webapp":["web app*","dashboard*","saas","admin panel*","internal tool*","frontend","front end","ui","interface*","web application*", "chat app*", "todo app*", "ai app*", "marketplace*", "customer portal*"],
   "react":["react","next ?js","nextjs"],
   "mobile":["react native","expo","ios","android","mobile app*","iphone app*","native app*"],
   "backend":["backend","back end","api","apis","database*","schema*","postgres*","sql","server side"],
@@ -16,7 +16,7 @@
   "feature":["new feature*","add a feature","ship a feature","implement*","end to end","feature end"],
   "test":["tests?","testing","tdd","unit test*","test coverage","tested"],
   "idea":["idea*","brainstorm*","don't know where to start","not sure what to build","figure out what","explore options","where to start"],
-  "write":["copy","copywriting","headline*","tagline*","call to action","cta","blog post*","newsletter*","article*","email copy","rewrite*"],
+  "write":["copy","copywriting","headline*","tagline*","call to action","cta","blog post*","newsletter*","article*","email copy","rewrite*", "blog"],
   "market":["convert*","conversion*","persua*","marketing","customers? hesitate","objection*","funnel*","psychology"],
   "review":["pull request*","pr","code review","review my","review the","review our"]
  },
@@ -26,7 +26,7 @@
   "taste-skill":{"job":"look","words":["visual hierarchy","spacing","sharper typography"],"kinds":{"redesign":3,"landing":1.5}},
   "ui-ux-pro-max":{"job":"palette","words":["palette*","colou?r scheme*","colou?rs and fonts","fonts?","type pairing*","font pairing*","design system for","style guide*"],"kinds":{"webapp":1}},
   "impeccable":{"job":"polish","words":["refine","polish the","design quality","audit the design"],"kinds":{"redesign":3}},
-  "emil-design-eng":{"job":"feel","words":["feel dead","feels? better","press state*","button feedback","easing","interactions? feel","hover state*","feel alive"],"kinds":{"motion":1.5,"redesign":1}},
+  "emil-design-eng":{"job":"feel","words":["feel dead","feels? better","press state*","button feedback","easing","interactions? feel","hover state*","feel alive"],"kinds":{"motion":2,"redesign":1}},
   "apple-design":{"job":"feel","words":["gesture*","swipe*","momentum","drag","spring*","fluid","touch","sheet","interruptible"],"kinds":{"motion":1}},
   "algorithmic-art":{"job":"generative","words":["generative","p5","particle*","algorithmic","creative coding","flow field*","seeded"],"kinds":{}},
   "canvas-design":{"job":"poster","words":["poster*","flyer*","print design","album cover*","book cover*","visual art"],"kinds":{}},

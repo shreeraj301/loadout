@@ -10,8 +10,11 @@ import {useSpiral} from '../worlds/spiral/bridge'
 
 // The install command, always in view, with its copy button. `line` keeps a long one (the whole kit) on one row that scrolls.
 export function Command({j=-1,line=false}:{j?:number,line?:boolean}){
- const {m,kit,flash,mode}=useSite(),[done,setDone]=useState(false),code=useRef<HTMLElement>(null)
- const text=j<0?m.whole(kit):m.command(j)
+ const {m,shown}=useSite()
+ return <CopyLine text={j<0?m.whole(shown):m.command(j)} line={line} name={j<0?'the install command for '+(line?'your':'this')+' kit':'install command'}/>
+}
+export function CopyLine({text,line=false,name}:{text:string,line?:boolean,name:string}){
+ const {flash,mode}=useSite(),[done,setDone]=useState(false),code=useRef<HTMLElement>(null)
  useEffect(()=>{if(!done)return;const t=setTimeout(()=>setDone(false),1250);return ()=>clearTimeout(t)},[done])
  const copy=async()=>{
   try{await navigator.clipboard.writeText(text);setDone(true);return}catch{}
@@ -20,8 +23,8 @@ export function Command({j=-1,line=false}:{j?:number,line?:boolean}){
   if(document.execCommand?.('copy')){sel.removeAllRanges();setDone(true)}
   else flash('Command selected. Copy with '+(/mac/i.test(navigator.platform)?'⌘C':'Ctrl+C'))
  }
- return <div className={'cmd'+(line?' line':'')}><code ref={code} tabIndex={0} aria-label={line?'Install command for your kit':undefined}>{line?text:text.split(' ').map((w,i)=><Fragment key={i}>{i?' ':''}<span>{w}</span></Fragment>)}</code>
-  <button type="button" className="cmdCopy" data-tip={mode===1?(done?'Copied':'Copy'):undefined} aria-label={j<0?'Copy the install command for your kit':'Copy install command'} onClick={copy}><Glyph name={done?'check':'copy'} size={16}/><span>{done?'Copied':'Copy'}</span></button><span className="hush" role="status">{done?'Copied':''}</span></div>
+ return <div className={'cmd'+(line?' line':'')}><code ref={code} tabIndex={0} aria-label={line?name[0].toUpperCase()+name.slice(1):undefined}>{line?text:text.split(' ').map((w,i)=><Fragment key={i}>{i?' ':''}<span>{w}</span></Fragment>)}</code>
+  <button type="button" className="cmdCopy" data-tip={mode===1?(done?'Copied':'Copy'):undefined} aria-label={'Copy '+name} onClick={copy}><Glyph name={done?'check':'copy'} size={16}/><span>{done?'Copied':'Copy'}</span></button><span className="hush" role="status">{done?'Copied':''}</span></div>
 }
 function DescHead({j}:{j:number}){
  const {m,mode}=useSite(),r=m.rows[j]

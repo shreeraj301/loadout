@@ -6,7 +6,7 @@ import {createContext,useContext,useEffect,useMemo,useRef,useState,useCallback,t
 import {usePathname,useRouter} from 'next/navigation'
 import type {Snapshot} from '../catalog'
 import {model} from './model'
-import {KEY,SLOTS,OWN_NIGHT,GUEST_WORLD,decode,encode,nextKit,routeOf as route0,pathOf as path0} from './prefs'
+import {KEY,SLOTS,OWN_NIGHT,GUEST_WORLD,decode,encode,nextKit,sharedKit,routeOf as route0,pathOf as path0} from './prefs'
 
 export type Pane={kind:'about',j?:number}|null
 const routeOf=(path:string,m:ReturnType<typeof model>)=>route0(path,m.at,m.snap.aliases,m.snap.focus)
@@ -50,6 +50,10 @@ function useSiteState(snap:Snapshot){
  useEffect(()=>{if(ready)document.documentElement.classList.remove('pending')},[ready])
  const enter=useCallback((n:number)=>{setMode(n);setChoosing(false);document.documentElement.classList.remove('gating')},[])
 
+ // two pages can show a kit that is not the visitor's own: one someone shared, and the one the MCP page suggests
+ const [shared,setShared]=useState<{kit:number[],missing:number}|null>(null),[trial,setTrial]=useState<number[]>([])
+ useEffect(()=>{setShared(at==='kit'?sharedKit(location.search,m.at,m.snap.aliases):null)},[at,m])
+ const fixed=route==='mcp'||(route==='kit'&&!!shared),shown=route==='mcp'?trial:shared&&route==='kit'?shared.kit:kit
  const [task,setTask]=useState('')
  const [hover,setHover]=useState(-1)
  const [pane,setPane]=useState<Pane>(null)
@@ -94,13 +98,18 @@ function useSiteState(snap:Snapshot){
   setHover(-1)
  },[flash,m])
 
+ // take the kit on the page as your own, or go back to yours
+ const use=useCallback((k:number[])=>{setKit(k.slice(0,SLOTS));setShared(null);visit('kit',current,route==='kit')},[visit,current,route])
+ const keep=useCallback(()=>{setShared(null);visit('kit',current,true)},[visit,current])
+
  const night=themes[mode]
  return {m,mode,setMode,choosing,enter,night,themes,setThemes,still,setStill,kit,setKit,ready,task,setTask,hover,setHover,pane,setPane,notice,flash,
   query,setQuery,category,setCategory,order,setOrder,
+  shown,fixed,shared,setTrial,use,keep,
   route,atHome:at==='home',current,transit,visit,skill,returnPage,backTo,toggle,
   theme:()=>setThemes(t=>t.map((b,i)=>i===mode?!b:b)),
   motion:()=>setStill(s=>!s),
-  openPane:(k:string,j?:number)=>{if(['library','kit','home'].includes(k)){visit(k);return}setPane({kind:k as any,j})},
+  openPane:(k:string,j?:number)=>{if(['library','kit','home','mcp'].includes(k)){visit(k);return}setPane({kind:k as any,j})},
   closePane:()=>{setPane(null);setHover(-1)},
   hits:()=>m.hits(task),
  }

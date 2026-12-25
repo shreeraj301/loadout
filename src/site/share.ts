@@ -10,9 +10,11 @@ export function share({title,description,path,image='/og/default.jpg',alt='Loado
  return {description,alternates:{canonical:path},openGraph:{type:'website',siteName:'Loadout',title,description,url:path,images},twitter:{card:'summary_large_image',title,description,images}}
 }
 // The words a search result shows. Shell.tsx uses the same titles when moving between pages.
-export const TITLE={home:'Loadout: hand-picked skills for AI agents',library:'Library of agent skills, by installs and token cost'}
+export const TITLE={home:'Loadout: hand-picked skills for AI agents',library:'Library of agent skills, by installs and token cost',mcp:'Loadout MCP: your agent picks its own skills',guide:'How the Loadout MCP works: setup, privacy and terms'}
 export const HOME='A hand-picked library of skills for AI coding agents. Equip up to six, see what they cost in tokens, and copy one install command.'
 export const LIBRARY='Every skill in Loadout with its maker, installs, GitHub stars and token cost. Search by name or task, then add the ones you want to your kit.'
+export const MCP='Connect Claude Code, Codex, Cursor or Claude to Loadout. Say what you are building and get up to six skills, their token cost and the install commands.'
+export const GUIDE='How to set up the Loadout MCP, what to ask it, how it chooses a kit, and what happens to what your agent sends.'
 type Tokens={always:number|null,fires:number|null}
 // the number the site shows: what is always loaded plus what loads when the skill runs
 export const costOf=({always,fires}:Tokens)=>{const n=(always??0)+(fires??0);return fires==null?'':n<100?n+' tokens':(n/1000).toFixed(1)+'k tokens'}

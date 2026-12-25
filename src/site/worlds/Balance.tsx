@@ -138,13 +138,13 @@ export function Trio({j}:{j:number}){
 
 // The kit page: six places on one hanging beam (two beams of three on a phone).
 export function KitMobile(){
- const {m,kit,skill}=useSite(),next=m.suggest(kit)
+ const {m,shown:kit,fixed,skill}=useSite(),next=m.suggest(kit)
  const load=(from:number,n:number)=>kit.slice(from,from+n).map((j,i):[number,number]=>[m.tokens[j],n===6?(i-2.5)/2.5:i-1])
  return <div className="kitMobile" style={{['--six' as string]:lean(load(0,6),1.8)+'deg',['--one' as string]:lean(load(0,3),1.8)+'deg',['--two' as string]:lean(load(3,3),1.8)+'deg'}}>
   <div className="rod first"/><div className="rod second"/>
-  {Array.from({length:6},(_,i)=>{const j=kit[i],free=i===kit.length
+  {Array.from({length:6},(_,i)=>{const j=kit[i],free=i===kit.length&&!fixed
    return <div className="place" key={j??'free'+i+(free?next:'')} style={{['--i' as string]:i,...(j===undefined&&!free?{}:heft(m,j??next))}}>{j===undefined?(free?<><Offer j={next}/><span className="tag free"><strong>Add {m.names[next]}</strong><small><Num v={m.tokens[next]} k/> tokens</small></span></>:<i className="bare"/>)
-    :<><Remove j={j} className="lift"/><div className="tag"><Btn label={'Open '+m.names[j]} href={m.link(j)} className="openName" onClick={()=>skill(j)}><strong>{m.names[j]}</strong></Btn><small><Num v={m.tokens[j]} k/> tokens</small></div></>}</div>})}
+    :<>{fixed?<Btn label={'Open '+m.names[j]} className="lift drops" onClick={()=>skill(j)}><Hung j={j} m={m}/></Btn>:<Remove j={j} className="lift"/>}<div className="tag"><Btn label={'Open '+m.names[j]} href={m.link(j)} className="openName" onClick={()=>skill(j)}><strong>{m.names[j]}</strong></Btn><small><Num v={m.tokens[j]} k/> tokens</small></div></>}</div>})}
  </div>
 }
 

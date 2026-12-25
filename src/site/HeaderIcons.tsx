@@ -50,6 +50,16 @@ export function LibraryIcon({still,size=22}:{still:boolean,size?:number}){
   {BOOKS.map(([x,h,l],i)=><path key={i} d={`M${x} 20v${-h}`} transform={`rotate(0 12 30) translate(0 0) rotate(${l} ${x} 20)`}/>)}</svg>
 }
 
+// The terminal: point at it and the prompt leans in while the cursor writes a longer line; open, the line stays written.
+export function TerminalIcon({still,open,size=20}:{still:boolean,open:boolean,size?:number}){
+ const svg=useRef<SVGSVGElement>(null)
+ const draw=([p,w]:Spring[])=>{const a=svg.current?.querySelectorAll('path');if(!a)return;a[0].setAttribute('transform',`translate(${p.at.toFixed(2)} 0)`);a[1].setAttribute('d',`M12.8 14.6h${Math.max(.2,w.at).toFixed(2)}`)}
+ const rig=useRig(()=>[spring(0,420,.5),spring(3.4,240,.6)],draw,still),to=(on:boolean)=>{rig.s[0].go=on?.9:0;rig.s[1].go=on?5:3.4;rig.go()}
+ useHover(svg,on=>to(on||open));useEffect(()=>to(open),[open])
+ return <svg ref={svg} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <rect x="2.8" y="4.3" width="18.4" height="15.4" rx="3.6"/><path d="M7.2 9.4l2.6 2.6-2.6 2.6"/><path d="M12.8 14.6h3.4"/></svg>
+}
+
 // One body for both: a disc, a shadow that slides off it, and rays that grow.
 const SUN=[4,1,1],MOON=[9,0,0] // radius, how far the shadow is gone (1 = all), ray length
 function disc(R:number,gone:number){

@@ -8,7 +8,6 @@ type Cleared = {on:string,providers:string[],findings:string[],note:string}
 export type Data = {asOf:string|null,skills:Item[],rules:{kinds:Record<string,string[]>,skills:Record<string,Rule>,cleared:Record<string,Cleared>}}
 
 export const SITE='https://loadout.shreerajnarwade.com',SIX=6
-const KIT_LINKS=false // on as soon as the site can open /kit?with=...
 export const AGENTS={'claude-code':'Claude Code',codex:'Codex',cursor:'Cursor','github-copilot':'GitHub Copilot','gemini-cli':'Gemini CLI',opencode:'OpenCode',windsurf:'Windsurf',cline:'Cline'} as const
 export type Agent = keyof typeof AGENTS
 // Two sorts of request. "Build a landing page" wants a whole kit, so skills that only support the work come too. "Why is
@@ -63,7 +62,7 @@ export function engine(data:Data){
  }
  const total=(skills:Item[])=>({always:skills.reduce((n,s)=>n+(s.tokens.always??0),0),all:skills.reduce((n,s)=>n+(cost(s.tokens)??0),0)})
  const page=(s:Item)=>s.onSite?`${SITE}/skills/${s.id}`:`https://github.com/${s.repo}`
- const link=(skills:Item[])=>{const on=skills.filter(s=>s.onSite);return KIT_LINKS&&on.length?`${SITE}/kit?with=${on.map(s=>s.id).join(',')}`:null}
+ const link=(skills:Item[])=>{const on=skills.filter(s=>s.onSite);return on.length?`${SITE}/kit?with=${on.map(s=>s.id).join(',')}`:null}
 
  function kit(ask:{task:string,agent?:Agent,installed?:string[],packages?:string[],max_tokens?:number,include?:string[],leave_out?:string[]}){
   const have=(ask.installed??[]).map(get).filter(s=>!!s),haveIds=new Set(have.map(s=>s.id)),out=new Set((ask.leave_out??[]).map(n=>get(n)?.id??n))

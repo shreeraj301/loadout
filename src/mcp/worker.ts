@@ -32,8 +32,8 @@ known.kit({task:'build a landing page'})
 
 export default {
  async fetch(req:Request,env:Env,later:Later):Promise<Response>{
-  // a person who opens the address in a browser gets the page about it
-  if((req.method==='GET'||req.method==='HEAD')&&/text\/html/.test(req.headers.get('accept')??''))return env.ASSETS.fetch(req)
+  // a person who opens the address, or an app that previews it, gets the page about it; an MCP client asks for a stream
+  if((req.method==='GET'||req.method==='HEAD')&&!/event-stream/.test(req.headers.get('accept')??''))return env.ASSETS.fetch(req)
   if(req.method==='POST'&&env.LIMIT){
    const {success}=await env.LIMIT.limit({key:req.headers.get('cf-connecting-ip')??'nobody'})
    if(!success)return new Response(JSON.stringify({jsonrpc:'2.0',error:{code:-32000,message:'Too many requests. Please wait a minute.'}}),{status:429,headers:{'content-type':'application/json','retry-after':'60','access-control-allow-origin':'*'}})

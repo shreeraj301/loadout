@@ -2,7 +2,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {decode,encode,nextKit,routeOf,pathOf,SLOTS} from '../src/site/prefs.ts'
+import {decode,encode,nextKit,routeOf,pathOf,sharedKit,SLOTS} from '../src/site/prefs.ts'
 
 const json=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'))
 const ids=json('data/listing.json').skills
@@ -50,4 +50,15 @@ test('every small picture the menu and the entrance ask for is made by the build
  const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),names=(f,key)=>[...read(f).match(new RegExp(`const ${key}=\\[([^\\]]+)\\]`))[1].matchAll(/'([^']+)'/g)].map(m=>m[1])
  assert.deepEqual(names('ops/thumbs.mjs','MENU'),names('src/site/Shell.tsx','SWITCH_ART'))
  assert.deepEqual(names('ops/thumbs.mjs','ENTRANCE'),names('src/site/Gate.tsx','ART'))
+})
+
+test('a shared kit is read from its address, and anything not on Loadout is counted, never shown',()=>{
+ const ids=['a','b','c','d','e','f','g'],at=id=>ids.indexOf(id),read=q=>sharedKit(q,at,{old:'b'})
+ assert.equal(read(''),null);assert.equal(read('?with='),null)
+ assert.deepEqual(read('?with=a,old,a, c ,nope,<b>'),{kit:[0,1,2],missing:2})
+ assert.deepEqual(read('?with=a,b,c,d,e,f,g').kit.length,SLOTS)
+})
+test('the MCP pages have their own addresses, and nothing else under them does',()=>{
+ assert.equal(route('/mcp').route,'mcp');assert.equal(route('/mcp/guide').route,'guide');assert.equal(route('/mcp/x').route,'missing')
+ assert.equal(pathOf('guide',0,[]),'/mcp/guide');assert.equal(pathOf('mcp',0,[]),'/mcp')
 })

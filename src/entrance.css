@@ -740,3 +740,111 @@ body:not(.plain) .cmd+.actset{margin-bottom:32px}
 .turnSteps{transition:opacity .2s}@media(max-aspect-ratio:1.02/1){#spiral[data-away] .turnSteps{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}}
 /* a world has been chosen and is being put in place behind the entrance: its picture keeps moving closer until it opens */
 .gate1[aria-busy] .g-film:not(.picked) img{filter:brightness(.5) contrast(1.18) saturate(.6)!important}.gate1[aria-busy] .picked img{scale:1.16;transition:scale 6s cubic-bezier(.2,.5,.4,1),filter .7s}
+
+/* ---- Connecting an agent, 25 Dec ---- */
+/* the header button: the same type as the world's name beside it */
+#header .mcpBtn{font:500 14px/20px var(--ui);letter-spacing:-.02em;gap:8px;height:40px;min-height:0}#header .mcpBtn:hover{opacity:1}
+/* pick an agent, copy its line. The row, the line and the hint each keep their size, so nothing moves on a switch */
+.ways{display:flex;outline:0}.way{display:flex;align-items:center;cursor:pointer;user-select:none;outline-offset:2px;font-weight:500;white-space:nowrap}.way:focus-visible{outline:2px solid currentColor}
+.way i{flex:none}.connect .cmd{height:52px;padding:0 4px 0 16px}.connect .cmd code{padding:0;font-size:13px;line-height:20px}.connect .cmd .cmdCopy{width:88px;height:42px}
+.wayHint{margin:12px 0 0;font:460 14px/20px var(--ui);letter-spacing:-.01em;color:var(--soft)}
+
+.mcpDrop{padding:24px;overflow:visible;letter-spacing:-.01em}
+.mcpTitle{margin:0;font-weight:560;text-wrap:balance}.mcpSay{margin:0;font-weight:460;color:var(--soft)}
+.mcpDrop .mcpMore{min-height:24px;margin-top:16px;font-size:14px;line-height:20px;font-weight:540}.mcpMore svg,.tryGuide svg{transition:translate .24s var(--ease)}:is(.mcpMore,.tryGuide):hover{opacity:1}:is(.mcpMore,.tryGuide):hover svg{translate:4px 0}
+.frozen :is(.mcpMore,.tryGuide) svg{transition:none}
+
+/* Blind Emboss: the agents sit in a pressed tray and the picked one is raised */
+.plain .ways{padding:4px;border-radius:14px;background:color-mix(in srgb,var(--ink) 5%,var(--sheet));box-shadow:inset 0 1px 3px #161a211c}.plain.night .ways{background:#101113;box-shadow:inset 0 1px 3px #000a}
+.plain .way{flex:1 1 auto;justify-content:center;height:36px;padding:0 10px;border-radius:10px;font-size:13px;line-height:18px;color:var(--soft);transition:color .2s,background-color .2s,box-shadow .2s}.plain .way i{display:none}
+.plain .way:hover{color:var(--ink)}.plain .way[data-checked]{color:var(--ink);background:var(--sheet);box-shadow:0 1px 4px #161a2126,0 0 0 1px #161a210a}.plain.night .way[data-checked]{background:#2a2b2e;box-shadow:0 1px 4px #000a,inset 0 1px #ffffff14}
+.plain .ways+.cmd{margin-top:12px}.plain .connect .cmd{--r:14px}
+.mcp0{width:452px;--r:24px!important}.mcp0 .mcpTitle{font-size:22px;line-height:28px;letter-spacing:-.035em}.mcp0 .mcpSay{margin:4px 0 20px;font-size:14px}
+
+/* Porcelain: a glazed tag, with a round glazed button for each agent */
+.obj .way{gap:12px;height:40px;padding:0 10px;border-radius:20px;font-size:15px;transition:background-color .2s}.obj .way:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.obj .way i{width:18px;height:18px;border-radius:50%;background:linear-gradient(150deg,#fff,#d5dae1);box-shadow:0 2px 4px #2a303a38,inset 0 1px 1px #fff,0 0 0 1px #2a303a14;transition:box-shadow .2s}.obj .way i:after{content:'';display:block;width:8px;height:8px;margin:5px;border-radius:50%;background:#1a1b1e;scale:0;transition:scale .28s cubic-bezier(.3,1.6,.5,1)}.obj .way[data-checked] i:after{scale:1}
+.obj .connect .cmd{--box:60px;--btn:44px}.obj .connect .cmd .cmdCopy{width:44px;height:44px}
+.mcp1{width:340px;padding:28px 28px 24px;--r:44px!important;background:linear-gradient(160deg,#fff,#eceef1);box-shadow:0 30px 70px #2a303a2e,0 6px 18px #2a303a14,inset 0 2px 1px #fff,inset 0 -3px 8px #aab1bd38,0 0 0 1px #2a303a0d}.night .mcp1{background:linear-gradient(160deg,#303136,#212225);box-shadow:0 30px 70px #000a,inset 0 1px 1px #ffffff38,inset 0 -3px 8px #0005}
+.mcp1 .mcpTitle{font:400 30px/34px newsreader;letter-spacing:-.035em}.mcp1 .mcpSay{margin:8px 0 16px;font-size:14px}.mcp1 .ways{display:grid;gap:2px;margin:0 -10px 16px}
+
+/* Herbarium: a specimen label, ruled and square */
+.botany .way{font-size:15px;transition:color .2s}.botany .way i{order:2;width:12px;height:7px;margin:-4px 2px 0 auto;border:solid;border-width:0 0 1.5px 1.5px;rotate:-45deg;opacity:0;transition:opacity .2s}.botany .way[data-checked] i{opacity:1}
+.botany .connect .cmd{height:50px;padding:0 0 0 14px}.botany .connect .cmd .cmdCopy{width:48px;height:48px}
+.mcp2{width:380px;padding:24px 28px;--r:0px!important}.mcp2 .fig{font:italic 400 15px/20px newsreader;color:var(--soft)}.mcp2 .mcpTitle{margin-top:4px;font:italic 400 32px/36px newsreader;letter-spacing:-.035em}.mcp2 .mcpSay{margin:8px 0 16px;font-size:14px}
+.mcp2 .ways{display:block;margin-bottom:20px;border-top:1px solid var(--rule)}.mcp2 .way{height:40px;border-bottom:1px solid var(--rule)}
+
+/* Equilibrium: the agents hang from the panel's own rod, and the picked one hangs lower with the red ball */
+.bal .ways{position:relative;justify-content:space-between;height:88px}.bal .ways:before{content:'';position:absolute;left:0;right:0;top:0;height:5px;border-radius:3px;background:linear-gradient(#73777c,#1a1a1b 60%)}.bal.night .ways:before{background:linear-gradient(#e2e3e5,#8b8e94 60%)}
+.bal .way{--drop:26px;position:relative;align-items:flex-start;padding-top:46px;font-size:14px;line-height:20px;color:var(--soft);transition:color .2s}.bal .way:hover{color:var(--ink)}.bal .way[data-checked]{color:var(--ink);font-weight:500}
+.bal .way:before,.bal .way i,.bal .way span{transition:translate .5s cubic-bezier(.3,1.5,.5,1),scale .3s,background-color .2s}.bal .way:before{content:'';position:absolute;left:50%;top:5px;width:1px;height:38px;margin-left:-.5px;background:currentColor;clip-path:inset(0 0 14px)}.bal .way[data-checked]:before{clip-path:none}.bal .way:before{transition:clip-path .5s cubic-bezier(.3,1.5,.5,1)}
+.bal .way i{position:absolute;left:calc(50% - 5px);top:26px;width:10px;height:10px;border-radius:50%;background:var(--ink);scale:.7}.bal .way[data-checked] i{translate:0 14px;scale:1.1;background:var(--accent)}.bal .way span{translate:0 -4px}.bal .way[data-checked] span{translate:0 12px}
+.bal .connect .cmd{height:52px}.mcp3{width:520px;padding:0 28px 24px;--r:4px!important}.mcp3 .ways{margin:0 -28px;padding:0 28px}.mcp3 .ways:before{border-radius:4px 4px 0 0}
+.mcp3{display:grid}.mcp3 .mcpTitle{order:2;margin-top:12px;font-size:26px;line-height:32px;letter-spacing:-.05em}.mcp3 .mcpSay{order:3;margin:4px 0 16px;font-size:14px}.mcp3 .connect{display:contents}.mcp3 .ways{order:1}.mcp3 .cmd{order:4}.mcp3 .wayHint{order:5}.mcp3 .mcpMore{order:6;justify-self:start}
+.frozen :is(.way,.way *,.way:before,.way i:after){transition:none!important}@media(prefers-reduced-motion:reduce){.way,.way *,.way:before,.way i:after{transition:none!important}}
+
+/* the MCP page: what you are building, the kit it would get, and the line to connect it */
+.tryBox{pointer-events:auto}.tryBox label{display:block;font:460 14px/20px var(--ui);color:var(--soft)}
+.tryBox input{width:100%;height:52px;border-bottom:1px solid var(--rule);font-size:20px;letter-spacing:-.03em;outline:0;border-radius:0;transition:border-color .2s}.tryBox input:focus{border-color:var(--ink);box-shadow:0 1px var(--ink)}
+.tries{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px}.tries button{min-height:28px;font-size:14px;color:var(--soft)}.tries button:hover{opacity:1;color:var(--ink)}.tries button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.tryUse{height:48px;min-height:48px;width:136px;padding:0}.trySay{min-height:20px;margin:12px 0 0;font:460 14px/20px var(--ui);color:var(--soft);text-wrap:pretty}
+.tryTop{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.tryTop h2{font-size:20px;line-height:24px;font-weight:540;letter-spacing:-.04em}.tryGuide{font-size:14px;font-weight:500}
+
+.plain.sub #pages .tryPress{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);grid-template-rows:minmax(0,1fr);gap:clamp(40px,7vw,128px);height:var(--stageH);padding:clamp(0px,2.4vh,24px) 0 0}
+.trySide{display:flex;flex-direction:column;min-height:0}.plain .trySide h1{font-size:clamp(44px,min(4.7vw,7.6vh),80px);text-wrap:balance}.plain .trySide .tryBox{margin-top:clamp(16px,4vh,40px)}.trySide .tryConnect{margin-top:auto}
+.tryArt{display:flex;flex-direction:column;min-height:0}.tryGrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:16px 24px}
+.tryCell{position:relative;min-height:0}.tryCell>.btn{position:absolute;inset:0;display:flex;flex-direction:column;gap:0;border-radius:20px}.tryCell .pic{flex:1;min-height:0;filter:drop-shadow(0 8px 8px #12151d1a)}.tryCell strong{margin-top:8px;font-size:15px;line-height:20px;font-weight:540;max-width:100%;overflow:hidden;text-overflow:ellipsis}.tryCell small{line-height:20px}
+.tryCell .spare{position:absolute;inset:0 0 48px;display:grid;place-items:center;color:color-mix(in srgb,var(--ink) 32%,transparent)}
+.tryCell>.btn{animation:pressIn .5s var(--ease) both}@keyframes pressIn{from{opacity:0;scale:1.12}}.tryCell:nth-child(2)>.btn{animation-delay:.05s}.tryCell:nth-child(3)>.btn{animation-delay:.1s}.tryCell:nth-child(4)>.btn{animation-delay:.15s}.tryCell:nth-child(5)>.btn{animation-delay:.2s}.tryCell:nth-child(6)>.btn{animation-delay:.25s}
+.frozen .tryCell>.btn{animation:none}@media(prefers-reduced-motion:reduce){.tryCell>.btn{animation:none}}
+.plain .tryTotal{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 24px;margin-top:20px}.plain .tryTotal .weighs strong{font-size:48px}
+
+/* Porcelain and Herbarium: the kit lands on the table, or drifts into the ring */
+:is(.obj,.botany) #pages .tryKit h1{width:clamp(280px,25vw,400px);font-size:clamp(40px,min(4.2vw,7.4vh),64px);line-height:1;text-wrap:balance}.botany #pages :is(.tryKit,.isShared) h1{margin-left:-.03em!important}
+.tryKit .tryBox{position:absolute;left:0;top:calc(var(--top) + clamp(40px,min(4.2vw,7.4vh),64px)*2 + 28px);width:clamp(280px,23vw,360px)}:is(.obj,.botany) .tryBox input{font:400 24px/32px newsreader;letter-spacing:-.03em}
+:is(.obj,.botany) .tryTotal{display:grid;justify-items:start;gap:16px;width:clamp(200px,23vw,320px)}:is(.obj,.botany) .tryUse{border-radius:24px;font-size:15px}.botany .tryUse{border-radius:0!important}
+:is(.obj,.botany) .tryTop h2{font:400 26px/32px newsreader;letter-spacing:-.04em}.tryKit .tryConnect{width:clamp(400px,30vw,420px)}@media(max-height:799px){.tryKit .tryConnect .wayHint{display:none}}:is(.obj,.botany) .turnKit.tryKit .cmd{width:100%}
+.obj .tryConnect .ways{flex-wrap:wrap;justify-content:space-between;margin:0 -4px 12px}.obj .tryConnect .way{gap:6px;padding:0 2px;font-size:14px;letter-spacing:-.02em}.obj .tryConnect .way i{width:16px;height:16px}.obj .tryConnect .way i:after{margin:4px}.botany .tryConnect .ways{gap:20px;margin-bottom:12px}.botany .tryConnect .way{height:32px;font-size:14px;color:var(--soft);border-bottom:1px solid transparent}.botany .tryConnect .way[data-checked]{color:var(--ink);border-color:var(--ink)}.botany .tryConnect .way i{display:none}
+
+/* Equilibrium: the kit hangs from the long rod */
+.tryFoot{display:grid;grid-template-columns:minmax(0,1.15fr) auto minmax(0,1.2fr);align-items:end;gap:clamp(24px,5vw,80px)}.bal .tryBox{position:relative}.bal .trySay{position:absolute;left:0;right:0;top:100%;margin-top:6px}.bal #pages .tryHang h1{font-size:clamp(32px,3vw,48px);line-height:1.05;font-weight:480;letter-spacing:-.07em;margin-bottom:16px}
+.tryHang .tryTotal{display:grid;gap:12px;width:176px}.tryHang .weighs{display:grid;gap:4px}.tryHang .weighs strong{font-size:clamp(44px,4.6vw,72px)}.tryHang .kitMobile{--room:clamp(180px,min(38vh,25vw),400px)}.lift.drops{cursor:pointer}
+
+/* how it works, privacy, terms and support */
+.guide{color:var(--ink)}.guide p{max-width:64ch;font-size:16px;line-height:26px;letter-spacing:-.01em;color:var(--soft);text-wrap:pretty}.guide p+p{margin-top:12px}.guide section{position:static;scroll-margin-top:120px}.guide h2{font-size:24px;line-height:32px;font-weight:540;letter-spacing:-.04em}#pages .guide h3{margin:0 0 4px;font-size:16px;line-height:24px;font-weight:560;letter-spacing:-.02em;font-family:var(--ui)}
+.guide a:not(.btn){text-decoration:underline;color:var(--ink)}.guide .outside{display:inline-flex;align-items:center;gap:4px;font-size:inherit;line-height:inherit}.setup{padding-bottom:28px}.setup .cmd{margin-top:12px}.guide .cmd{height:56px;padding:0 6px 0 18px}.guide .cmd .cmdCopy{height:42px}
+.asks{list-style:none;margin:0;padding:0}.asks li{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:14px 0;border-top:1px solid var(--rule);font-size:16px;line-height:24px}.asks li:last-child{border-bottom:1px solid var(--rule)}.asks small{font-family:'dm-sans';white-space:nowrap}
+.guideHead .intro{color:var(--ink)}.guideHead .xbtn{width:136px;height:48px;min-height:48px}
+:is(.plain,.bal) .guide article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);gap:64px clamp(40px,7vw,128px);align-items:start}:is(.plain,.bal) .guide section{grid-column:2}
+.plain .guideHead{position:sticky;top:0;grid-row:1/span 6}.plain .guideHead .intro{margin:24px 0;font-size:18px;line-height:28px}.plain .guide h1{font-size:clamp(44px,min(4.7vw,7.6vh),80px)}.plain .guide h2{margin-bottom:16px}
+.bal .guide article{gap:0;display:block}.bal .guideHead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:0 clamp(40px,7vw,128px);padding-bottom:56px}.bal .guideHead .xbtn{grid-column:2;margin-top:24px}.bal .guideHead .intro{font-size:18px;line-height:28px}.bal #pages .guide h1{font-size:clamp(40px,4.4vw,72px);line-height:1;font-weight:480;letter-spacing:-.075em}
+.bal .guide section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:0 clamp(40px,7vw,128px);padding:32px 0 40px;border-top:1px solid var(--rule)}.bal .guide section>*{grid-column:2}.bal .guide section>h2{grid-column:1;grid-row:1/span 9;letter-spacing:-.055em}
+:is(.obj,.botany) .guide section{margin-top:56px}:is(.obj,.botany) #pages .guide h2{margin-bottom:12px;font:400 32px/36px newsreader;letter-spacing:-.045em}:is(.obj,.botany) .guideHead .intro{margin:0 0 20px}
+#header .mcpBtn[aria-current]:after{content:'';position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor}#header .mcpBtn{position:relative}
+.mcpCord{top:-44px;width:1px;height:44px;background:var(--ink)}.mcpCord:after{content:'';position:absolute;left:-6px;bottom:-9px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#f0f0f1,#8d8f93 22%,#2a2b2d 52%,#101011)}
+.botany #pages .guide h1{font-style:italic;letter-spacing:-.05em;margin-left:-.02em}
+
+/* a kit someone shared: use it, or keep your own */
+.sharedActs{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px}.sharedActs .xbtn{width:136px;height:48px;min-height:48px;padding:0}.sharedActs p{flex:1 0 100%;margin:0;font:460 14px/20px var(--ui);color:var(--soft);text-align:right}.plain .sharedActs{justify-content:flex-start}.plain .sharedActs p{text-align:left}:is(.obj,.botany) .turnKit .sharedActs{align-self:flex-end}
+
+@media(max-width:760px){
+:is(.plain,.bal,.obj,.botany) #header .mcpBtn>span{display:none}:is(.plain,.bal,.obj,.botany) #header .mcpBtn>svg{width:22px;height:22px}#header .mcpBtn[aria-current]:after{left:11px;right:11px;bottom:4px}
+.mcpDrop{width:calc(100vw - 32px)}.mcp0 .way{padding:0 6px}.mcp3{padding-inline:20px}.mcp3 .ways{margin-inline:-20px;padding-inline:20px}.bal .way,.botany .tryConnect .way{font-size:13px}.botany .tryConnect .ways{gap:14px}
+.sharedActs .xbtn{flex:1}.connect .cmd .cmdCopy{width:42px}.connect .cmd .cmdCopy>span{display:none}
+:is(.plain,.bal) .guide article,.bal .guideHead,.bal .guide section{display:block}.guide section>h2{margin-bottom:12px}.plain .guideHead{position:static}:is(.plain,.obj,.botany) .guide section{margin-top:48px}.bal .guideHead .intro{margin-top:16px}
+}
+/* narrower than the page needs: it scrolls, the words one under the other with the kit between them */
+@media(max-width:1000px) and (orientation:portrait),(max-width:760px){
+.plain.sub #pages .tryPress{display:flex;flex-direction:column;gap:32px;height:auto;padding-top:0}.trySide{display:contents}.plain .trySide h1{order:1}.trySide .tryBox{order:2;margin:0!important}.tryArt{order:3}.trySide .tryConnect{order:4;margin:0}
+.tryGrid{grid-template-rows:none;grid-auto-rows:clamp(150px,44vw,340px);grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+.bal #pages .tryHang{height:auto;padding-bottom:32px}.tryHang .kitMobile{flex:none;--under:260px;height:calc(var(--y) + var(--tier)*2)}.tryFoot{grid-template-columns:minmax(0,1fr);gap:40px}.tryHang .tryTotal{grid-template-columns:1fr auto;align-items:end;width:auto}
+}
+@media(max-aspect-ratio:1.02/1){
+:is(.obj,.botany) #pages:has(.tryKit){overflow:auto;pointer-events:auto}:is(.obj,.botany) #pages .wrap.tryKit{height:auto;min-height:100%;padding:var(--top) 0 32px}.turnKit.tryKit h1{position:static;width:auto!important}.tryKit .tryBox{position:static;width:auto;margin-top:20px}
+.turnKit.tryKit .kitFoot{position:static;margin-top:44vh}.tryKit .tryTotal{grid-template-columns:1fr auto;align-items:end;width:100%!important}.tryKit .tryConnect{width:100%;margin-top:16px}#spiral:has(~#pages .tryKit) .places{display:none}
+#spiral:has(~#pages .guide) .stand{opacity:0!important;pointer-events:none}:is(.obj,.botany) #pages .guide .turnStudy article{padding-top:var(--top)}
+}
+/* the names round the table and the ring come with the picture they belong to */
+#spiral:not([data-lit]) .places{visibility:hidden}
+@media(max-width:1100px) and (min-width:761px){.tryCell strong{font-size:14px;letter-spacing:-.03em}}
+@media(max-aspect-ratio:1.02/1){:is(.obj,.botany) #pages:has(.tryKit){-webkit-mask-image:linear-gradient(transparent calc(var(--nav) + 24px),#000 calc(var(--nav) + 52px));mask-image:linear-gradient(transparent calc(var(--nav) + 24px),#000 calc(var(--nav) + 52px))}}

@@ -129,9 +129,11 @@ export function createSpiral(host,{ids,shade,on}){
  // ---- the camera: a point, how far away, and where on the screen that point sits
  const C={x:0,y:0,z:0,pitch:0,d:20,fov:27,ax:0,ay:0,blur:0,vel:{}},M={x:0,y:0,sx:0,sy:0,vel:{}}
  const far=(w,h,fov)=>Math.max(h/2/Math.tan(fov*PI/360),w/2/(Math.tan(fov*PI/360)*W/H))
+ // the kit's table can stand to one side and further back, for a page with words of its own: across, up, how large
+ let asideAt=[0,0,1],still_=false
  function aim(){const w=wide()
   if(st.view==='skill')return {x:SPOT[0],y:SPOT[1]+.7,z:SPOT[2],pitch:-.1,d:w?Math.max(7.4,far(5.9,0,26)):far(2.15,4.7,26),fov:26,ax:w?-.4:0,ay:w?.05:.44,blur:1}
-  if(st.view==='kit')return {x:tp.x,y:tp.y+.22*tp.s,z:tp.z,pitch:-.34,d:far(w?4.9*tp.s:3.05*tp.s,w?(H<480?3.2:2.95)*tp.s:3.9*tp.s,28),fov:28,ax:w&&H<480?-.24:0,ay:w?(H<480?.16:.1):.3,blur:1}
+  if(st.view==='kit')return {x:tp.x,y:tp.y+.22*tp.s,z:tp.z,pitch:-.34,d:(w?1/asideAt[2]:1)*far(w?4.9*tp.s:3.05*tp.s,w?(H<480?3.2:2.95)*tp.s:3.9*tp.s,28),fov:28,ax:w?asideAt[0]+(H<480?-.24:0):0,ay:w?asideAt[1]+(H<480?.16:.1):.3+asideAt[1],blur:1}
   // on a short, wide window the words at the left need the same room, so the ramp moves over a little more
   return w?{x:0,y:-.45,z:0,pitch:-.2,d:far(12.6,7.5,27),fov:27,ax:cl(.12+(1.5-W/H)*.12,.08,.17),ay:0,blur:0}:{x:0,y:-.75,z:0,pitch:-.2,d:far(7.3,8.6,27),fov:27,ax:0,ay:.02,blur:0}}
  const F=new T.Vector3(),X=new T.Vector3(),U=new T.Vector3()
@@ -276,7 +278,7 @@ export function createSpiral(host,{ids,shade,on}){
   return st.kit.some(k=>{const p=pieces[k].pos,o=project(p.x,p.y+.29*tp.s,p.z),t=project(p.x,p.y+.58*tp.s,p.z);return Math.hypot(o[0]-x,o[1]-y)<Math.abs(t[1]-o[1])*1.5})}
  // on a skill's page: is this the open piece itself, and not the room round it?
  const onOpen=(x,y)=>{const p=pieces[st.cur];if(!p)return false;const q=project(p.pos.x,p.pos.y+.5*p.s,p.pos.z),o=project(p.pos.x,p.pos.y+p.s,p.pos.z);return Math.hypot(q[0]-x,q[1]-y)<Math.abs(o[1]-q[1])*1.15}
- const away=(x,y)=>st.view==='kit'?!onDish(x,y):st.view==='skill'&&!onOpen(x,y)
+ const away=(x,y)=>!still_&&(st.view==='kit'?!onDish(x,y):st.view==='skill'&&!onOpen(x,y))
  let rate=1
  const listen=(n,f,o)=>{el.addEventListener(n,f,o);off.push(()=>el.removeEventListener(n,f,o))},off=[]
  el.style.touchAction='none'
@@ -338,6 +340,7 @@ export function createSpiral(host,{ids,shade,on}){
   night(n){st.night=n?1:0;if(!shown){night=st.night;tone()}wake()},
   calm(b){st.calm=b;wake()},
   scroll(y){if(!wide()&&st.view==='skill'&&st.scroll!==y){st.scroll=y;dirty=true;wake()}},
+  aside(a){asideAt=a??[0,0,1];still_=!!a;dirty=true;wake()},
   edges(e){edges=e;dirty=true;wake()},
   size,wake,
   // would a tap here leave the page?

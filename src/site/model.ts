@@ -11,7 +11,7 @@ export const SECTION = ['emboss','objects','garden','balance'] as const
 // the colour a phone's browser gives its bar, to match the top of the page: [day, night] for each world, and the entrance
 export const BAR = [['#f6f7f7','#151618'],['#e0e2e5','#1a1b1e'],['#cfd3d7','#131416'],['#ececec','#272729']] as const, BAR_ENTRANCE = '#0b0c0e'
 export {OWN_NIGHT,SLOTS} from './prefs'
-export const ROUTE_LABEL: Record<string,string> = {home:'Home',library:'Library',skill:'Skill',map:'Clash map',rules:'Rules',duel:'Duel',scan:'Stack scan',kit:'Kit'}
+export const ROUTE_LABEL: Record<string,string> = {home:'Home',library:'Library',skill:'Skill',map:'Clash map',rules:'Rules',duel:'Duel',scan:'Stack scan',kit:'Kit',mcp:'MCP',guide:'Guide'}
 
 export function model(snap:Snapshot){
  const rows = snap.skills

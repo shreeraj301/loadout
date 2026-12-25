@@ -22,7 +22,7 @@ function NavLink({to,label}:{to:string,label:string}){
 export function Panes(){
  const {pane,m}=useSite(),asOf=day(m.snap.asOf)
  if(!pane)return <dialog id="pane"/>
- if(pane.kind==='about')return <Frame title="Loadout"><p>Hand-picked skills by <a href="https://shreerajnarwade.com" target="_blank" rel="noopener">Shreeraj Narwade</a>.</p><NavLink to="library" label="Library"/><h3>Credits</h3>
+ if(pane.kind==='about')return <Frame title="Loadout"><p>Hand-picked skills by <a href="https://shreerajnarwade.com" target="_blank" rel="noopener">Shreeraj Narwade</a>.</p><NavLink to="library" label="Library"/><NavLink to="mcp" label="MCP"/><h3>Credits</h3>
   <p>Installs, stars, dates and security checks are from <a href="https://skills.sh" target="_blank" rel="noopener noreferrer">skills.sh</a>{asOf&&', read on '+asOf}. Token costs are estimates.</p>
   <p>Each skill belongs to its maker, under the licence on its page. Logos belong to their companies.</p>
   <p>Typefaces and code: <a href="/licences.txt" target="_blank">licences</a>.</p></Frame>

@@ -1,7 +1,7 @@
 {
  "version": 1,
- "source": "loadout-core snapshot 6e5a21e64a504cdc",
- "retrievedAt": "2026-12-18T10:16:06.940Z",
+ "source": "skills.sh",
+ "retrievedAt": "2026-12-25T18:42:16.621Z",
  "skills": {
   "3-statement-model": {
    "installs": 2500,
@@ -56,30 +56,37 @@
    ]
   },
   "agent-browser": {
-   "installs": 2100000,
-   "stars": 56500,
+   "installs": 2256712,
+   "stars": 56800,
    "firstListed": "2026-01-19",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    87021,
+    103316,
+    103012,
+    111619,
+    120011,
+    120740,
+    135891,
+    140150
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-11-13",
      "report": "https://skills.sh/vercel-labs/agent-browser/agent-browser/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-11-14",
      "report": "https://skills.sh/vercel-labs/agent-browser/agent-browser/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "warn",
-     "date": "2026-12-15",
      "report": "https://skills.sh/vercel-labs/agent-browser/agent-browser/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "agent-legible": {
    "installs": null,
@@ -219,30 +226,37 @@
    ]
   },
   "algorithmic-art": {
-   "installs": 108100,
-   "stars": 209100,
+   "installs": 110220,
+   "stars": 212100,
    "firstListed": "2026-01-20",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    2101,
+    2161,
+    2468,
+    2573,
+    2577,
+    2649,
+    2677,
+    2214
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-09-14",
      "report": "https://skills.sh/anthropics/skills/algorithmic-art/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-09-14",
      "report": "https://skills.sh/anthropics/skills/algorithmic-art/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-09-14",
      "report": "https://skills.sh/anthropics/skills/algorithmic-art/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "animate": {
    "installs": 306300,
@@ -375,30 +389,37 @@
    ]
   },
   "apple-design": {
-   "installs": 388100,
-   "stars": 66400,
+   "installs": 401410,
+   "stars": 67900,
    "firstListed": "2026-07-09",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    19778,
+    18972,
+    20969,
+    18423,
+    19662,
+    18543,
+    17538,
+    15114
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-13",
      "report": "https://skills.sh/emilkowalski/skills/apple-design/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-14",
      "report": "https://skills.sh/emilkowalski/skills/apple-design/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-12-13",
      "report": "https://skills.sh/emilkowalski/skills/apple-design/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "art-bible": {
    "installs": 1100,
@@ -531,30 +552,43 @@
    ]
   },
   "brainstorming": {
-   "installs": 471700,
-   "stars": 339800,
+   "installs": 477581,
+   "stars": 343300,
    "firstListed": "2026-01-19",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    8117,
+    8169,
+    8548,
+    8571,
+    8850,
+    9075,
+    9870,
+    6833
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-12",
      "report": "https://skills.sh/obra/superpowers/brainstorming/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-13",
      "report": "https://skills.sh/obra/superpowers/brainstorming/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "fail",
-     "date": "2026-12-12",
-     "report": "https://skills.sh/obra/superpowers/brainstorming/security/snyk"
+     "report": "https://skills.sh/obra/superpowers/brainstorming/security/snyk",
+     "findings": [
+      "E004",
+      "W007",
+      "W011",
+      "W013"
+     ]
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "brand-guidelines": {
    "installs": 131800,
@@ -635,30 +669,37 @@
    ]
   },
   "canvas-design": {
-   "installs": 156200,
-   "stars": 209100,
+   "installs": 160680,
+   "stars": 212100,
    "firstListed": "2026-01-19",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    3355,
+    3726,
+    4077,
+    4689,
+    4873,
+    5144,
+    5199,
+    4484
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-09-14",
      "report": "https://skills.sh/anthropics/skills/canvas-design/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-09-14",
      "report": "https://skills.sh/anthropics/skills/canvas-design/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-09-14",
      "report": "https://skills.sh/anthropics/skills/canvas-design/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "caveman": {
    "installs": 685700,
@@ -947,30 +988,37 @@
    ]
   },
   "copywriting": {
-   "installs": 293100,
-   "stars": 66900,
+   "installs": 299765,
+   "stars": 68300,
    "firstListed": "2026-01-19",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    7459,
+    6753,
+    7120,
+    7854,
+    7876,
+    8040,
+    8025,
+    7211
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-09",
      "report": "https://skills.sh/coreyhaines31/marketingskills/copywriting/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-10",
      "report": "https://skills.sh/coreyhaines31/marketingskills/copywriting/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-12-09",
      "report": "https://skills.sh/coreyhaines31/marketingskills/copywriting/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "data-visualization": {
    "installs": 17000,
@@ -1025,30 +1073,41 @@
    ]
   },
   "deploy-to-vercel": {
-   "installs": 232100,
-   "stars": 36100,
+   "installs": 239386,
+   "stars": 36300,
    "firstListed": "2026-03-06",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    9054,
+    7850,
+    7592,
+    7833,
+    7687,
+    8508,
+    8091,
+    8428
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-10-28",
      "report": "https://skills.sh/vercel-labs/agent-skills/deploy-to-vercel/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-10-28",
      "report": "https://skills.sh/vercel-labs/agent-skills/deploy-to-vercel/security/socket"
     },
     {
      "provider": "Snyk",
-     "status": "warn",
-     "date": "2026-10-28",
-     "report": "https://skills.sh/vercel-labs/agent-skills/deploy-to-vercel/security/snyk"
+     "status": "fail",
+     "report": "https://skills.sh/vercel-labs/agent-skills/deploy-to-vercel/security/snyk",
+     "findings": [
+      "W007",
+      "W013"
+     ]
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "design-md": {
    "installs": 74000,
@@ -1207,30 +1266,37 @@
    ]
   },
   "domain-modeling": {
-   "installs": 1100000,
-   "stars": 350700,
+   "installs": 1152595,
+   "stars": 357200,
    "firstListed": "2026-06-04",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    36477,
+    33611,
+    30217,
+    30086,
+    32854,
+    31425,
+    30530,
+    28307
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-04",
      "report": "https://skills.sh/mattpocock/skills/domain-modeling/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-05",
      "report": "https://skills.sh/mattpocock/skills/domain-modeling/security/socket"
     },
     {
      "provider": "Snyk",
-     "status": "fail",
-     "date": "2026-12-04",
+     "status": "pass",
      "report": "https://skills.sh/mattpocock/skills/domain-modeling/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "drift-guard": {
    "installs": null,
@@ -1292,30 +1358,37 @@
    ]
   },
   "emil-design-eng": {
-   "installs": 547200,
-   "stars": 66400,
+   "installs": 562530,
+   "stars": 67900,
    "firstListed": "2026-03-16",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    21061,
+    20798,
+    22605,
+    20206,
+    21887,
+    20566,
+    20545,
+    17708
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-13",
      "report": "https://skills.sh/emilkowalski/skills/emil-design-eng/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-14",
      "report": "https://skills.sh/emilkowalski/skills/emil-design-eng/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "warn",
-     "date": "2026-12-13",
      "report": "https://skills.sh/emilkowalski/skills/emil-design-eng/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "equity-research": {
    "installs": 3700,
@@ -1422,30 +1495,37 @@
    ]
   },
   "figma-use": {
-   "installs": 11500,
-   "stars": 2600,
+   "installs": 11774,
+   "stars": 2700,
    "firstListed": "2026-03-24",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    320,
+    337,
+    272,
+    330,
+    290,
+    288,
+    316,
+    339
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-16",
      "report": "https://skills.sh/figma/mcp-server-guide/figma-use/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-17",
      "report": "https://skills.sh/figma/mcp-server-guide/figma-use/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-12-16",
      "report": "https://skills.sh/figma/mcp-server-guide/figma-use/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "find-animation-opportunities": {
    "installs": 331300,
@@ -1500,30 +1580,42 @@
    ]
   },
   "find-skills": {
-   "installs": 4900000,
-   "stars": 44100,
+   "installs": 4920796,
+   "stars": 45000,
    "firstListed": "2026-01-26",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    115285,
+    110096,
+    109742,
+    112607,
+    108632,
+    104479,
+    97404,
+    87889
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-15",
      "report": "https://skills.sh/vercel-labs/skills/find-skills/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-16",
      "report": "https://skills.sh/vercel-labs/skills/find-skills/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "fail",
-     "date": "2026-12-15",
-     "report": "https://skills.sh/vercel-labs/skills/find-skills/security/snyk"
+     "report": "https://skills.sh/vercel-labs/skills/find-skills/security/snyk",
+     "findings": [
+      "E004",
+      "W011",
+      "W013"
+     ]
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "firebase-auth-basics": {
    "installs": 199700,
@@ -1630,30 +1722,37 @@
    ]
   },
   "fixing-accessibility": {
-   "installs": 25100,
-   "stars": 12400,
+   "installs": 25142,
+   "stars": 12700,
    "firstListed": "2026-01-22",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    763,
+    792,
+    587,
+    545,
+    548,
+    43,
+    0,
+    0
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-09-15",
      "report": "https://skills.sh/ibelick/ui-skills/fixing-accessibility/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-09-15",
      "report": "https://skills.sh/ibelick/ui-skills/fixing-accessibility/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-09-15",
      "report": "https://skills.sh/ibelick/ui-skills/fixing-accessibility/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "fixing-metadata": {
    "installs": 20900,
@@ -1760,30 +1859,37 @@
    ]
   },
   "frontend-design": {
-   "installs": 1300000,
-   "stars": 209100,
+   "installs": 1297382,
+   "stars": 212100,
    "firstListed": "2026-01-19",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    30354,
+    30893,
+    30153,
+    31137,
+    31845,
+    31105,
+    32279,
+    29966
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-09-15",
      "report": "https://skills.sh/anthropics/skills/frontend-design/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-09-15",
      "report": "https://skills.sh/anthropics/skills/frontend-design/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-09-15",
      "report": "https://skills.sh/anthropics/skills/frontend-design/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "frontend-ui-engineering": {
    "installs": 100900,
@@ -1942,56 +2048,76 @@
    ]
   },
   "google-agents-cli-adk-code": {
-   "installs": 647500,
+   "installs": 661878,
    "stars": 6600,
    "firstListed": "2026-04-21",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    21580,
+    24054,
+    17139,
+    14866,
+    14158,
+    14213,
+    15657,
+    17177
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-09",
      "report": "https://skills.sh/google/agents-cli/google-agents-cli-adk-code/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-09",
      "report": "https://skills.sh/google/agents-cli/google-agents-cli-adk-code/security/socket"
     },
     {
      "provider": "Snyk",
-     "status": "warn",
-     "date": "2026-12-09",
-     "report": "https://skills.sh/google/agents-cli/google-agents-cli-adk-code/security/snyk"
+     "status": "fail",
+     "report": "https://skills.sh/google/agents-cli/google-agents-cli-adk-code/security/snyk",
+     "findings": [
+      "GEMINI_API_KEY",
+      "W007",
+      "W011",
+      "W013"
+     ]
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "grill-me": {
-   "installs": 1700000,
-   "stars": 350700,
+   "installs": 1766724,
+   "stars": 357200,
    "firstListed": "2026-03-13",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    43368,
+    41260,
+    38630,
+    37978,
+    39604,
+    38332,
+    38872,
+    34949
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-09-14",
      "report": "https://skills.sh/mattpocock/skills/grill-me/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-09-14",
      "report": "https://skills.sh/mattpocock/skills/grill-me/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-09-14",
      "report": "https://skills.sh/mattpocock/skills/grill-me/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "gsap-core": {
    "installs": 119600,
@@ -2072,30 +2198,37 @@
    ]
   },
   "gsap-scrolltrigger": {
-   "installs": 114200,
-   "stars": 20100,
+   "installs": 120565,
+   "stars": 20400,
    "firstListed": "2026-03-20",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    4909,
+    4504,
+    5018,
+    5062,
+    5908,
+    6062,
+    6449,
+    6577
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-09-14",
      "report": "https://skills.sh/greensock/gsap-skills/gsap-scrolltrigger/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-09-14",
      "report": "https://skills.sh/greensock/gsap-skills/gsap-scrolltrigger/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-09-14",
      "report": "https://skills.sh/greensock/gsap-skills/gsap-scrolltrigger/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "gsap-timeline": {
    "installs": 110800,
@@ -2124,56 +2257,70 @@
    ]
   },
   "hallmark": {
-   "installs": 164400,
-   "stars": 71200,
+   "installs": 173885,
+   "stars": 72600,
    "firstListed": "2026-05-19",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    14378,
+    12588,
+    10844,
+    11748,
+    10081,
+    14693,
+    12164,
+    11285
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
-     "status": "warn",
-     "date": "2026-11-10",
+     "status": "pass",
      "report": "https://skills.sh/nutlope/hallmark/hallmark/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-11-11",
      "report": "https://skills.sh/nutlope/hallmark/hallmark/security/socket"
     },
     {
      "provider": "Snyk",
-     "status": "pass",
-     "date": "2026-11-10",
+     "status": "warn",
      "report": "https://skills.sh/nutlope/hallmark/hallmark/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "handoff": {
-   "installs": 1300000,
-   "stars": 350700,
+   "installs": 1286119,
+   "stars": 357200,
    "firstListed": "2026-05-06",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    35344,
+    32356,
+    27123,
+    25991,
+    27151,
+    27060,
+    26397,
+    25246
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-05",
      "report": "https://skills.sh/mattpocock/skills/handoff/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-06",
      "report": "https://skills.sh/mattpocock/skills/handoff/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-12-05",
      "report": "https://skills.sh/mattpocock/skills/handoff/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "handoff-set": {
    "installs": null,
@@ -2183,30 +2330,37 @@
    "audits": []
   },
   "hyperframes": {
-   "installs": 2000000,
-   "stars": 109600,
+   "installs": 2020534,
+   "stars": 113600,
    "firstListed": "2026-04-06",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    121306,
+    103215,
+    104944,
+    97471,
+    93639,
+    86351,
+    82751,
+    72602
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-17",
      "report": "https://skills.sh/heygen-com/hyperframes/hyperframes/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-05",
      "report": "https://skills.sh/heygen-com/hyperframes/hyperframes/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "warn",
-     "date": "2026-12-17",
      "report": "https://skills.sh/heygen-com/hyperframes/hyperframes/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "imagegen": {
    "installs": 7500,
@@ -2261,30 +2415,37 @@
    ]
   },
   "impeccable": {
-   "installs": 496600,
-   "stars": 127700,
+   "installs": 511992,
+   "stars": 130600,
    "firstListed": "2026-04-08",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    18109,
+    15779,
+    16177,
+    16910,
+    17955,
+    19667,
+    19551,
+    17636
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-15",
      "report": "https://skills.sh/pbakaus/impeccable/impeccable/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
-     "status": "warn",
-     "date": "2026-12-15",
+     "status": "pass",
      "report": "https://skills.sh/pbakaus/impeccable/impeccable/security/socket"
     },
     {
      "provider": "Snyk",
-     "status": "fail",
-     "date": "2026-12-15",
+     "status": "warn",
      "report": "https://skills.sh/pbakaus/impeccable/impeccable/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "improve": {
    "installs": 45200,
@@ -2339,30 +2500,41 @@
    ]
   },
   "improve-codebase-architecture": {
-   "installs": 1400000,
-   "stars": 350700,
+   "installs": 1416899,
+   "stars": 357200,
    "firstListed": "2026-03-13",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    38379,
+    33691,
+    28230,
+    26504,
+    27832,
+    26920,
+    26760,
+    24200
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-14",
      "report": "https://skills.sh/mattpocock/skills/improve-codebase-architecture/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-15",
      "report": "https://skills.sh/mattpocock/skills/improve-codebase-architecture/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "fail",
-     "date": "2026-12-14",
-     "report": "https://skills.sh/mattpocock/skills/improve-codebase-architecture/security/snyk"
+     "report": "https://skills.sh/mattpocock/skills/improve-codebase-architecture/security/snyk",
+     "findings": [
+      "E004",
+      "W011"
+     ]
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "interface-design": {
    "installs": 38600,
@@ -2521,30 +2693,37 @@
    ]
   },
   "marketing-psychology": {
-   "installs": 204400,
-   "stars": 66900,
+   "installs": 208854,
+   "stars": 68300,
    "firstListed": "2026-01-19",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    4755,
+    4555,
+    4949,
+    5610,
+    5533,
+    5621,
+    5630,
+    4969
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-11-10",
      "report": "https://skills.sh/coreyhaines31/marketingskills/marketing-psychology/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-11-11",
      "report": "https://skills.sh/coreyhaines31/marketingskills/marketing-psychology/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-11-10",
      "report": "https://skills.sh/coreyhaines31/marketingskills/marketing-psychology/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "mcp-builder": {
    "installs": 159700,
@@ -3041,30 +3220,37 @@
    ]
   },
   "prisma-client-api": {
-   "installs": 488300,
+   "installs": 499957,
    "stars": 87,
    "firstListed": "2026-02-04",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    14660,
+    12374,
+    12108,
+    14298,
+    12458,
+    12305,
+    11005,
+    11280
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-11",
      "report": "https://skills.sh/prisma/skills/prisma-client-api/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-12",
      "report": "https://skills.sh/prisma/skills/prisma-client-api/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-12-11",
      "report": "https://skills.sh/prisma/skills/prisma-client-api/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "prisma-database-setup": {
    "installs": 485200,
@@ -3211,82 +3397,111 @@
    "audits": []
   },
   "remotion-best-practices": {
-   "installs": 1100000,
-   "stars": 9600,
+   "installs": 1164689,
+   "stars": 10200,
    "firstListed": "2026-01-19",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    45239,
+    47586,
+    56019,
+    59194,
+    63110,
+    64544,
+    59660,
+    54679
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-14",
      "report": "https://skills.sh/remotion-dev/skills/remotion-best-practices/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-15",
      "report": "https://skills.sh/remotion-dev/skills/remotion-best-practices/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "fail",
-     "date": "2026-12-14",
-     "report": "https://skills.sh/remotion-dev/skills/remotion-best-practices/security/snyk"
+     "report": "https://skills.sh/remotion-dev/skills/remotion-best-practices/security/snyk",
+     "findings": [
+      "W007",
+      "W008",
+      "W011",
+      "W013",
+      "YOUR_API_KEY",
+      "YOUR_MAPBOX_ACCESS_TOKEN"
+     ]
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "remotion-captions": {
-   "installs": 610900,
-   "stars": 9600,
+   "installs": 658333,
+   "stars": 10200,
    "firstListed": "2026-07-11",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    41122,
+    44022,
+    51886,
+    55271,
+    59236,
+    60687,
+    55648,
+    50384
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-14",
      "report": "https://skills.sh/remotion-dev/skills/remotion-captions/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-15",
      "report": "https://skills.sh/remotion-dev/skills/remotion-captions/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "warn",
-     "date": "2026-12-14",
      "report": "https://skills.sh/remotion-dev/skills/remotion-captions/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "research": {
-   "installs": 923800,
-   "stars": 350700,
+   "installs": 944766,
+   "stars": 357200,
    "firstListed": "2026-07-02",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    34879,
+    30995,
+    26450,
+    24999,
+    26395,
+    24487,
+    24182,
+    23086
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-10-29",
      "report": "https://skills.sh/mattpocock/skills/research/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-10-29",
      "report": "https://skills.sh/mattpocock/skills/research/security/socket"
     },
     {
      "provider": "Snyk",
-     "status": "pass",
-     "date": "2026-10-29",
+     "status": "warn",
      "report": "https://skills.sh/mattpocock/skills/research/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "resend": {
    "installs": 26300,
@@ -3315,30 +3530,37 @@
    ]
   },
   "review-animations": {
-   "installs": 391200,
-   "stars": 66400,
+   "installs": 403685,
+   "stars": 67900,
    "firstListed": "2026-06-18",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    18236,
+    18032,
+    19660,
+    17079,
+    18531,
+    17595,
+    16644,
+    13924
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-13",
      "report": "https://skills.sh/emilkowalski/skills/review-animations/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-14",
      "report": "https://skills.sh/emilkowalski/skills/review-animations/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-12-13",
      "report": "https://skills.sh/emilkowalski/skills/review-animations/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "sanity-best-practices": {
    "installs": 38000,
@@ -3549,30 +3771,37 @@
    ]
   },
   "seo-audit": {
-   "installs": 289300,
-   "stars": 66900,
+   "installs": 295497,
+   "stars": 68300,
    "firstListed": "2026-01-19",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    6276,
+    5905,
+    6359,
+    7424,
+    7343,
+    7226,
+    7273,
+    6377
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-11",
      "report": "https://skills.sh/coreyhaines31/marketingskills/seo-audit/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-12",
      "report": "https://skills.sh/coreyhaines31/marketingskills/seo-audit/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "warn",
-     "date": "2026-12-11",
      "report": "https://skills.sh/coreyhaines31/marketingskills/seo-audit/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "shadcn": {
    "installs": 192300,
@@ -3627,30 +3856,37 @@
    ]
   },
   "skill-creator": {
-   "installs": 466800,
-   "stars": 209100,
+   "installs": 473880,
+   "stars": 212100,
    "firstListed": "2026-01-19",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    6097,
+    5974,
+    6057,
+    6428,
+    6595,
+    6893,
+    7919,
+    8222
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-09-15",
      "report": "https://skills.sh/anthropics/skills/skill-creator/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "warn",
-     "date": "2026-09-15",
      "report": "https://skills.sh/anthropics/skills/skill-creator/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-09-15",
      "report": "https://skills.sh/anthropics/skills/skill-creator/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "sound-effects": {
    "installs": 24200,
@@ -3745,30 +3981,40 @@
    ]
   },
   "subagent-driven-development": {
-   "installs": 290500,
-   "stars": 339800,
+   "installs": 295010,
+   "stars": 343300,
    "firstListed": "2026-01-19",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    5982,
+    6232,
+    6794,
+    6733,
+    7055,
+    7148,
+    8060,
+    5292
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-12",
      "report": "https://skills.sh/obra/superpowers/subagent-driven-development/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-13",
      "report": "https://skills.sh/obra/superpowers/subagent-driven-development/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "fail",
-     "date": "2026-12-12",
-     "report": "https://skills.sh/obra/superpowers/subagent-driven-development/security/snyk"
+     "report": "https://skills.sh/obra/superpowers/subagent-driven-development/security/snyk",
+     "findings": [
+      "E004"
+     ]
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "supabase": {
    "installs": 394200,
@@ -3797,30 +4043,37 @@
    ]
   },
   "supabase-postgres-best-practices": {
-   "installs": 524600,
-   "stars": 3200,
+   "installs": 530891,
+   "stars": 3300,
    "firstListed": "2026-01-21",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    9359,
+    8672,
+    8615,
+    7902,
+    7696,
+    8494,
+    8401,
+    7297
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-09-15",
      "report": "https://skills.sh/supabase/agent-skills/supabase-postgres-best-practices/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-09-15",
      "report": "https://skills.sh/supabase/agent-skills/supabase-postgres-best-practices/security/socket"
     },
     {
      "provider": "Snyk",
-     "status": "pass",
-     "date": "2026-09-15",
+     "status": "warn",
      "report": "https://skills.sh/supabase/agent-skills/supabase-postgres-best-practices/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "supply-chain-risk-auditor": {
    "installs": 11800,
@@ -3849,30 +4102,37 @@
    ]
   },
   "systematic-debugging": {
-   "installs": 381500,
-   "stars": 339800,
+   "installs": 389670,
+   "stars": 343300,
    "firstListed": "2026-01-19",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    8558,
+    8867,
+    9724,
+    9120,
+    9838,
+    10395,
+    11178,
+    8854
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-12",
      "report": "https://skills.sh/obra/superpowers/systematic-debugging/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-13",
      "report": "https://skills.sh/obra/superpowers/systematic-debugging/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-12-12",
      "report": "https://skills.sh/obra/superpowers/systematic-debugging/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "tailwind-design-system": {
    "installs": 79900,
@@ -3908,56 +4168,75 @@
    "audits": []
   },
   "taste-skill": {
-   "installs": 914300,
-   "stars": 130300,
+   "installs": 933550,
+   "stars": 133300,
    "firstListed": "2026-02-21",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    39089,
+    34196,
+    32522,
+    31009,
+    29576,
+    28875,
+    26972,
+    22933
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "fail",
-     "date": "2026-11-02",
-     "report": "https://skills.sh/leonxlnx/taste-skill/design-taste-frontend/security/agent-trust-hub"
+     "report": "https://skills.sh/leonxlnx/taste-skill/design-taste-frontend/security/agent-trust-hub",
+     "findings": [
+      "COMMAND_EXECUTION",
+      "EXTERNAL_DOWNLOADS",
+      "INDIRECT_PROMPT_INJECTION"
+     ]
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-11-02",
      "report": "https://skills.sh/leonxlnx/taste-skill/design-taste-frontend/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "warn",
-     "date": "2026-11-02",
      "report": "https://skills.sh/leonxlnx/taste-skill/design-taste-frontend/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "tdd": {
-   "installs": 1400000,
-   "stars": 350700,
+   "installs": 1395621,
+   "stars": 357200,
    "firstListed": "2026-02-10",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    35932,
+    32876,
+    28168,
+    27037,
+    28884,
+    27625,
+    27471,
+    26329
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-11",
      "report": "https://skills.sh/mattpocock/skills/tdd/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-12",
      "report": "https://skills.sh/mattpocock/skills/tdd/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-12-11",
      "report": "https://skills.sh/mattpocock/skills/tdd/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "terraform-style-guide": {
    "installs": 14800,
@@ -4194,30 +4473,37 @@
    ]
   },
   "to-spec": {
-   "installs": 935200,
-   "stars": 350700,
+   "installs": 957301,
+   "stars": 357200,
    "firstListed": "2026-07-02",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    32683,
+    31231,
+    27333,
+    26274,
+    27910,
+    26235,
+    25963,
+    25052
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-08-19",
      "report": "https://skills.sh/mattpocock/skills/to-spec/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-08-19",
      "report": "https://skills.sh/mattpocock/skills/to-spec/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-08-19",
      "report": "https://skills.sh/mattpocock/skills/to-spec/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "turborepo": {
    "installs": 99300,
@@ -4272,30 +4558,37 @@
    ]
   },
   "ui-ux-pro-max": {
-   "installs": 520800,
-   "stars": 165000,
+   "installs": 533879,
+   "stars": 170000,
    "firstListed": "2026-01-19",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    14025,
+    12691,
+    12199,
+    12623,
+    14042,
+    14389,
+    15827,
+    15015
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-17",
      "report": "https://skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-17",
      "report": "https://skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-12-17",
      "report": "https://skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "upgrading-react-native": {
    "installs": 16200,
@@ -4350,82 +4643,103 @@
    ]
   },
   "vercel-composition-patterns": {
-   "installs": 514100,
-   "stars": 36100,
+   "installs": 525105,
+   "stars": 36300,
    "firstListed": "2026-01-26",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    14209,
+    12446,
+    11943,
+    11587,
+    12206,
+    13339,
+    12218,
+    12117
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-11",
      "report": "https://skills.sh/vercel-labs/agent-skills/vercel-composition-patterns/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-12",
      "report": "https://skills.sh/vercel-labs/agent-skills/vercel-composition-patterns/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-12-11",
      "report": "https://skills.sh/vercel-labs/agent-skills/vercel-composition-patterns/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "vercel-react-best-practices": {
-   "installs": 1000000,
-   "stars": 36100,
+   "installs": 1019081,
+   "stars": 36300,
    "firstListed": "2026-01-19",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    22802,
+    20702,
+    20633,
+    21289,
+    20421,
+    21834,
+    20604,
+    19658
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-11",
      "report": "https://skills.sh/vercel-labs/agent-skills/vercel-react-best-practices/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-12",
      "report": "https://skills.sh/vercel-labs/agent-skills/vercel-react-best-practices/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-12-11",
      "report": "https://skills.sh/vercel-labs/agent-skills/vercel-react-best-practices/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "vercel-react-native-skills": {
-   "installs": 315500,
-   "stars": 36100,
+   "installs": 322734,
+   "stars": 36300,
    "firstListed": "2026-01-26",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    8654,
+    7700,
+    7643,
+    8030,
+    7823,
+    8353,
+    7493,
+    7519
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-11",
      "report": "https://skills.sh/vercel-labs/agent-skills/vercel-react-native-skills/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-11",
      "report": "https://skills.sh/vercel-labs/agent-skills/vercel-react-native-skills/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-12-11",
      "report": "https://skills.sh/vercel-labs/agent-skills/vercel-react-native-skills/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "vercel-react-view-transitions": {
    "installs": 230000,
@@ -4454,30 +4768,37 @@
    ]
   },
   "verification-before-completion": {
-   "installs": 320900,
-   "stars": 339800,
+   "installs": 328057,
+   "stars": 343300,
    "firstListed": "2026-01-19",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    7960,
+    8085,
+    9053,
+    8486,
+    8983,
+    9574,
+    10455,
+    7697
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-09-15",
      "report": "https://skills.sh/obra/superpowers/verification-before-completion/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-09-16",
      "report": "https://skills.sh/obra/superpowers/verification-before-completion/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-09-15",
      "report": "https://skills.sh/obra/superpowers/verification-before-completion/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "video-use": {
    "installs": 9300,
@@ -4513,30 +4834,37 @@
    "audits": []
   },
   "web-design-guidelines": {
-   "installs": 996800,
-   "stars": 36100,
+   "installs": 1021340,
+   "stars": 36300,
    "firstListed": "2026-01-19",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    28740,
+    26986,
+    26859,
+    27323,
+    28415,
+    28828,
+    28006,
+    26273
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-11-20",
      "report": "https://skills.sh/vercel-labs/agent-skills/web-design-guidelines/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-11-20",
      "report": "https://skills.sh/vercel-labs/agent-skills/web-design-guidelines/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-11-20",
      "report": "https://skills.sh/vercel-labs/agent-skills/web-design-guidelines/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "web-perf": {
    "installs": 159700,
@@ -4565,30 +4893,37 @@
    ]
   },
   "webapp-testing": {
-   "installs": 236900,
-   "stars": 209100,
+   "installs": 242826,
+   "stars": 212100,
    "firstListed": "2026-01-19",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    6780,
+    5784,
+    5454,
+    5809,
+    5981,
+    7184,
+    6945,
+    6903
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-09-14",
      "report": "https://skills.sh/anthropics/skills/webapp-testing/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "warn",
-     "date": "2026-09-14",
      "report": "https://skills.sh/anthropics/skills/webapp-testing/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "warn",
-     "date": "2026-09-14",
      "report": "https://skills.sh/anthropics/skills/webapp-testing/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "webgpu-threejs-tsl": {
    "installs": 2000,
@@ -4747,30 +5082,37 @@
    ]
   },
   "writing-plans": {
-   "installs": 342300,
-   "stars": 339800,
+   "installs": 347766,
+   "stars": 343300,
    "firstListed": "2026-01-19",
-   "retrievedAt": "2026-12-18T09:54:33Z",
+   "weekly": [
+    6521,
+    6981,
+    7594,
+    7586,
+    7967,
+    8198,
+    9005,
+    6214
+   ],
    "audits": [
     {
      "provider": "Gen Agent Trust Hub",
      "status": "pass",
-     "date": "2026-12-12",
      "report": "https://skills.sh/obra/superpowers/writing-plans/security/agent-trust-hub"
     },
     {
      "provider": "Socket",
      "status": "pass",
-     "date": "2026-12-13",
      "report": "https://skills.sh/obra/superpowers/writing-plans/security/socket"
     },
     {
      "provider": "Snyk",
      "status": "pass",
-     "date": "2026-12-12",
      "report": "https://skills.sh/obra/superpowers/writing-plans/security/snyk"
     }
-   ]
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   },
   "xlsx": {
    "installs": 221000,
@@ -4797,6 +5139,141 @@
      "report": "https://skills.sh/anthropics/skills/xlsx/security/snyk"
     }
    ]
+  },
+  "agentation": {
+   "installs": 14294,
+   "stars": 5700,
+   "firstListed": "2026-01-22",
+   "weekly": [
+    124,
+    87,
+    76,
+    67,
+    50,
+    89,
+    73,
+    56
+   ],
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "status": "pass",
+     "report": "https://skills.sh/benjitaylor/agentation/agentation/security/agent-trust-hub"
+    },
+    {
+     "provider": "Socket",
+     "status": "pass",
+     "report": "https://skills.sh/benjitaylor/agentation/agentation/security/socket"
+    },
+    {
+     "provider": "Snyk",
+     "status": "pass",
+     "report": "https://skills.sh/benjitaylor/agentation/agentation/security/snyk"
+    }
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
+  },
+  "web-artifacts-builder": {
+   "installs": 135238,
+   "stars": 212100,
+   "firstListed": "2026-01-19",
+   "weekly": [
+    2396,
+    2466,
+    2642,
+    2751,
+    2823,
+    2759,
+    2860,
+    2549
+   ],
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "status": "pass",
+     "report": "https://skills.sh/anthropics/skills/web-artifacts-builder/security/agent-trust-hub"
+    },
+    {
+     "provider": "Socket",
+     "status": "warn",
+     "report": "https://skills.sh/anthropics/skills/web-artifacts-builder/security/socket"
+    },
+    {
+     "provider": "Snyk",
+     "status": "fail",
+     "report": "https://skills.sh/anthropics/skills/web-artifacts-builder/security/snyk",
+     "findings": [
+      "E004"
+     ]
+    }
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
+  },
+  "karpathy-guidelines": {
+   "installs": 55007,
+   "stars": 243000,
+   "firstListed": "2026-01-28",
+   "weekly": [
+    1307,
+    1443,
+    1518,
+    1547,
+    1517,
+    1466,
+    1402,
+    1444
+   ],
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "status": "pass",
+     "report": "https://skills.sh/multica-ai/andrej-karpathy-skills/karpathy-guidelines/security/agent-trust-hub"
+    },
+    {
+     "provider": "Socket",
+     "status": "pass",
+     "report": "https://skills.sh/multica-ai/andrej-karpathy-skills/karpathy-guidelines/security/socket"
+    },
+    {
+     "provider": "Snyk",
+     "status": "pass",
+     "report": "https://skills.sh/multica-ai/andrej-karpathy-skills/karpathy-guidelines/security/snyk"
+    }
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
+  },
+  "humanizer": {
+   "installs": 18167,
+   "stars": 84200,
+   "firstListed": "2026-01-20",
+   "weekly": [
+    944,
+    828,
+    880,
+    842,
+    860,
+    921,
+    908,
+    877
+   ],
+   "audits": [
+    {
+     "provider": "Gen Agent Trust Hub",
+     "status": "pass",
+     "report": "https://skills.sh/blader/humanizer/humanizer/security/agent-trust-hub"
+    },
+    {
+     "provider": "Socket",
+     "status": "pass",
+     "report": "https://skills.sh/blader/humanizer/humanizer/security/socket"
+    },
+    {
+     "provider": "Snyk",
+     "status": "pass",
+     "report": "https://skills.sh/blader/humanizer/humanizer/security/snyk"
+    }
+   ],
+   "retrievedAt": "2026-12-25T18:42:16.621Z"
   }
  }
 }

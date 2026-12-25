@@ -5,6 +5,7 @@
 //   node ops/daily.mjs                    read the numbers, release, list
 //   node ops/daily.mjs --release          only release (used when code is pushed)
 //   --last <file>                         the stats that are live now, which may be newer than this branch's
+//   --had <file>                          the listing that is live now, so a new skill is announced only once
 import {existsSync,readFileSync,writeFileSync,appendFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 
@@ -89,6 +90,7 @@ async function main(){
   if((live.retrievedAt??'')>(stats.retrievedAt??'')){stats.retrievedAt=live.retrievedAt;stats.source=live.source}
  }
 
+ const hadFile=arg.includes('--had')?arg[arg.indexOf('--had')+1]:null,had=new Set(hadFile&&existsSync(hadFile)?JSON.parse(readFileSync(hadFile,'utf8')).skills:[])
  const {listing,out,waiting}=release(json('data/listing.json'),queue,today)
  save('data/listing.json',listing)
  say(`New on the site: ${out.join(', ')||'none'}. Waiting in the queue: ${waiting}.`)
@@ -120,7 +122,8 @@ async function main(){
   if(bad>ids.length/4)process.exitCode=1 // the workflow still publishes what is good, then reports the failure
  }
  save('data/stats.json',stats)
- if(process.env.GITHUB_OUTPUT&&out.length)appendFileSync(process.env.GITHUB_OUTPUT,'new='+['/library',...out.map(id=>'/skills/'+id)].join(' ')+'\n')
+ const fresh=out.filter(id=>!had.has(id))
+ if(process.env.GITHUB_OUTPUT&&fresh.length)appendFileSync(process.env.GITHUB_OUTPUT,'new='+['/library',...fresh.map(id=>'/skills/'+id)].join(' ')+'\n')
  if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,said.join('\n\n')+'\n')
 }
 if(process.argv[1]===fileURLToPath(import.meta.url))await main()

@@ -1,10 +1,14 @@
 # Publishes the site. Once a day it reads fresh numbers, lets out the skills whose day has come and lists what is worth
 # adding; on a push to main it only publishes the new code. The result goes to the `live` branch, which Cloudflare
 # builds: main plus one commit of data. `live` is rewritten every time, so never work on it by hand.
+# GitHub's timer can be hours late or miss a day, so there are two later times as well. They stop at once when the
+# numbers were already read that day.
 name: Daily
 on:
  schedule:
   - cron: '17 1 * * *' # 06:47 in India
+  - cron: '17 6 * * *' # 11:47, only if the first did not happen
+  - cron: '17 12 * * *' # 17:47, the same
  push:
   branches: [main]
  workflow_dispatch:
@@ -13,7 +17,26 @@ permissions:
 concurrency:
  group: publish
 jobs:
+ due:
+  runs-on: ubuntu-latest
+  timeout-minutes: 2
+  outputs:
+   go: ${{ steps.today.outputs.go }}
+  steps:
+   - id: today
+     env:
+      TZ: Asia/Kolkata
+      STATS: https://raw.githubusercontent.com/${{ github.repository }}/live/data/stats.json
+     run: |
+      go=true
+      if [ "${{ github.event_name }}" = schedule ]; then
+       read_at=$(curl -fsS "$STATS" | jq -r '.retrievedAt // empty' || true)
+       if [ -n "$read_at" ] && [ "$(date -d "$read_at" +%F)" = "$(date +%F)" ]; then go=false; fi
+      fi
+      echo "go=$go" | tee -a "$GITHUB_OUTPUT"
  publish:
+  needs: due
+  if: needs.due.outputs.go == 'true'
   runs-on: ubuntu-latest
   timeout-minutes: 25
   env:
@@ -22,12 +45,14 @@ jobs:
    - uses: actions/checkout@v5
    - uses: actions/setup-node@v5
      with: {node-version-file: .nvmrc, cache: npm}
-   - name: Take the numbers that are live now
-     run: git fetch -q --depth 1 origin "$LIVE" && git show FETCH_HEAD:data/stats.json > "$RUNNER_TEMP/last.json" || rm -f "$RUNNER_TEMP/last.json"
+   - name: Take the numbers and the list that are live now
+     run: |
+      git fetch -q --depth 1 origin "$LIVE" && git show FETCH_HEAD:data/stats.json > "$RUNNER_TEMP/last.json" || rm -f "$RUNNER_TEMP/last.json"
+      git show FETCH_HEAD:data/listing.json > "$RUNNER_TEMP/had.json" || rm -f "$RUNNER_TEMP/had.json"
    - name: Read, release, list
      id: read
      continue-on-error: true
-     run: node ops/daily.mjs --last "$RUNNER_TEMP/last.json" ${{ github.event_name == 'push' && '--release' || '' }}
+     run: node ops/daily.mjs --last "$RUNNER_TEMP/last.json" --had "$RUNNER_TEMP/had.json" ${{ github.event_name == 'push' && '--release' || '' }}
    - run: npm ci --no-audit --no-fund
    - run: npm test
    - run: npm run build

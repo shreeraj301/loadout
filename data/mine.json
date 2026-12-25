@@ -1,0 +1,143 @@
+{
+ "commit": "53eda5ac1972686a0ce9fe69dea61c4721456b7a",
+ "date": "2026-12-12",
+ "tokenizer": "o200k_base (js-tiktoken)",
+ "skills": [
+  {
+   "id": "state-sheet",
+   "maker": "Shreeraj Narwade",
+   "category": "Design",
+   "intro": "List every state a screen needs, from empty to offline, with the words for each one.",
+   "summary": "Turns one Figma frame or screenshot into a sheet of every state the screen needs (loading, empty, error, offline, long text and more) with copy and a handoff table. Use before building a screen.",
+   "repo": "shreeraj301/claude-skills",
+   "install": "npx skills add shreeraj301/claude-skills --skill state-sheet",
+   "licence": "CC-BY-NC-4.0",
+   "ships": "7 files, 0 scripts",
+   "shell": "None seen",
+   "network": "Instructions mention URLs or downloads",
+   "tokens": {
+    "always": 51,
+    "fires": 1404
+   }
+  },
+  {
+   "id": "drift-guard",
+   "maker": "Shreeraj Narwade",
+   "category": "Design",
+   "intro": "Check new UI against the tokens, components and screens the product already has.",
+   "summary": "Checks a PR, diff or new screen against the codebase's design tokens, components and peer screens, and sorts drift into misuse or new pattern. Use when reviewing AI-built or vibe-coded UI.",
+   "repo": "shreeraj301/claude-skills",
+   "install": "npx skills add shreeraj301/claude-skills --skill drift-guard",
+   "licence": "CC-BY-NC-4.0",
+   "ships": "9 files, 1 scripts",
+   "shell": "Instructions contain shell commands",
+   "network": "None seen",
+   "tokens": {
+    "always": 48,
+    "fires": 1653
+   }
+  },
+  {
+   "id": "handoff-set",
+   "maker": "Shreeraj Narwade",
+   "category": "Workflow",
+   "intro": "Turn a coded prototype into a handoff that says what is real, what is mock and what is dead.",
+   "summary": "Turns a coded prototype into a developer handoff: screens, real vs mock data, dead buttons, states, tokens and a Playwright acceptance test. Use when handing a vibe-coded prototype to engineers.",
+   "repo": "shreeraj301/claude-skills",
+   "install": "npx skills add shreeraj301/claude-skills --skill handoff-set",
+   "licence": "CC-BY-NC-4.0",
+   "ships": "20 files, 11 scripts",
+   "shell": "Ships scripts meant to be run",
+   "network": "Scripts reference network calls or URLs",
+   "tokens": {
+    "always": 48,
+    "fires": 688
+   }
+  },
+  {
+   "id": "taste-lock",
+   "maker": "Shreeraj Narwade",
+   "category": "Design",
+   "intro": "Keep a record of the designs you approved and rejected, so rejected ones stay gone.",
+   "summary": "Keeps a per-project journal of approved and rejected UI choices and catches rejected patterns, even disguised ones, that come back. Use when a project has .taste-lock/ or on request.",
+   "repo": "shreeraj301/claude-skills",
+   "install": "npx skills add shreeraj301/claude-skills --skill taste-lock",
+   "licence": "CC-BY-NC-4.0",
+   "ships": "9 files, 1 scripts",
+   "shell": "Instructions contain shell commands",
+   "network": "None seen",
+   "tokens": {
+    "always": 44,
+    "fires": 2205
+   }
+  },
+  {
+   "id": "receipts",
+   "maker": "Shreeraj Narwade",
+   "category": "Research",
+   "intro": "Check interview quotes word for word against the transcripts and recount claims like “most users”.",
+   "summary": "Checks interview quotes word for word against transcripts, recounts claims like “most users” by participant, and flags paraphrased or misattributed quotes. Use when auditing research synthesis.",
+   "repo": "shreeraj301/claude-skills",
+   "install": "npx skills add shreeraj301/claude-skills --skill receipts",
+   "licence": "CC-BY-NC-4.0",
+   "ships": "13 files, 4 scripts",
+   "shell": "Ships scripts meant to be run",
+   "network": "None seen",
+   "tokens": {
+    "always": 43,
+    "fires": 643
+   }
+  },
+  {
+   "id": "agent-legible",
+   "maker": "Shreeraj Narwade",
+   "category": "AI & Agents",
+   "intro": "Run real tasks on a site the way an AI agent sees it, then fix what blocks it.",
+   "summary": "Runs real user tasks on a website through a browser agent's accessibility tree, shows what people see next to what the agent sees, fixes blockers and re-runs. Use to test if AI agents can use a UI.",
+   "repo": "shreeraj301/claude-skills",
+   "install": "npx skills add shreeraj301/claude-skills --skill agent-legible",
+   "licence": "CC-BY-NC-4.0",
+   "ships": "11 files, 4 scripts",
+   "shell": "Ships scripts meant to be run",
+   "network": "Scripts reference network calls or URLs",
+   "tokens": {
+    "always": 52,
+    "fires": 1687
+   }
+  },
+  {
+   "id": "wayfind",
+   "maker": "Shreeraj Narwade",
+   "category": "Frontend",
+   "intro": "Ask three things of every screen: where am I, how do I go on, and what does Back do.",
+   "summary": "Audits each screen in a flow for where am I, how do I go forward and what Back does, tests Back in a real browser and flags filler copy. Use when reviewing navigation in a web app.",
+   "repo": "shreeraj301/claude-skills",
+   "install": "npx skills add shreeraj301/claude-skills --skill wayfind",
+   "licence": "CC-BY-NC-4.0",
+   "ships": "14 files, 5 scripts",
+   "shell": "Ships scripts meant to be run",
+   "network": "Scripts reference network calls or URLs",
+   "tokens": {
+    "always": 49,
+    "fires": 801
+   }
+  },
+  {
+   "id": "real-case-study",
+   "maker": "Shreeraj Narwade",
+   "category": "Writing & Marketing",
+   "intro": "Get interviewed for the cuts and failures a case study usually leaves out, then write it in your voice.",
+   "summary": "Interviews a designer for the cuts, disagreements, failures and constraints AI case studies leave out, keeps a sourced claims ledger, and writes in their voice. Use for portfolio or UX case studies.",
+   "repo": "shreeraj301/claude-skills",
+   "install": "npx skills add shreeraj301/claude-skills --skill real-case-study",
+   "licence": "CC-BY-NC-4.0",
+   "ships": "7 files, 0 scripts",
+   "shell": "None seen",
+   "network": "None seen",
+   "tokens": {
+    "always": 46,
+    "fires": 1810
+   }
+  }
+ ]
+}

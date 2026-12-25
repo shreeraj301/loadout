@@ -32,6 +32,13 @@ export function readPage(html,url){
   audits:audits.map((a,i)=>({provider:a[1],status:a[2].toLowerCase(),report:reports[i]??null}))}
 }
 
+// A report that failed: the codes of what it found, such as W007 or COMMAND_EXECUTION. The MCP needs them, because a skill
+// that was read and cleared by hand (data/kits.json) is only cleared for the findings that were read.
+export function readReport(html){
+ const flat=html.replace(/<script.*?<\/script>/gs,'').replace(/<[^>]+>/g,'|')
+ return [...new Set(flat.match(/\b(?:[EW]\d{3}|[A-Z]+(?:_[A-Z]+)+)\b/g)??[])].sort()
+}
+
 // What to keep for one skill. All-time installs only go up, so a fall of more than a tenth, or five times as many in a
 // day, is held back. If skills.sh says the same three days running, it is believed: they correct their counts too.
 export function settle(last,page,now){
@@ -105,6 +112,10 @@ async function main(){
    const path=/^skills\.sh:(.+)@/.exec(ref??'')?.[1]??`${r.identity.repository}/${id}`
    let page=null,note=null
    try{const p=await get(path);page=readPage(p.html,p.url)}catch(e){note=e.message}
+   for(const a of page?.audits??[])if(a.status==='fail'&&a.report){
+    try{a.findings=readReport((await get(new URL(a.report).pathname.slice(1))).html)}catch{a.findings=stats.skills[id]?.audits.find(x=>x.provider===a.provider)?.findings}
+    await wait(700)
+   }
    const s=settle(stats.skills[id],page,now)
    if(s.row)stats.skills[id]=s.row
    note??=s.note

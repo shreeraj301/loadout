@@ -1,6 +1,12 @@
-// Cloudflare: serve the built files, and the site's own 404 page for any other address
+// Cloudflare: serve the built files, and the site's own 404 page for any other address. Only /mcp runs code.
 {
  "name": "loadout",
+ "main": "src/mcp/worker.ts",
  "compatibility_date": "2026-12-01",
- "assets": {"directory": "./out", "not_found_handling": "404-page"}
+ "assets": {"directory": "./out", "not_found_handling": "404-page", "binding": "ASSETS", "run_worker_first": ["/mcp"]},
+ "vars": {"LOOKUP_URL": "https://loadout-lookup.vercel.app/api/skills"},
+ // LOOKUP_KEY is a secret, set in the dashboard
+ "ratelimits": [{"name": "LIMIT", "namespace_id": "1001", "simple": {"limit": 60, "period": 60}}],
+ "analytics_engine_datasets": [{"binding": "COUNTS", "dataset": "loadout_mcp"}],
+ "observability": {"enabled": false}
 }

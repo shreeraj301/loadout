@@ -1,0 +1,545 @@
+{
+ "readAt": "2027-01-01T19:48:57.661Z",
+ "skills": [
+  {
+   "id": "hyperframes-cli",
+   "source": "heygen-com/hyperframes",
+   "installs": 2115029,
+   "lastWeek": 66602,
+   "change": -18,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "media-use",
+   "source": "heygen-com/hyperframes",
+   "installs": 1986971,
+   "lastWeek": 65466,
+   "change": -19,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "remotion-render",
+   "source": "remotion-dev/skills",
+   "installs": 709743,
+   "lastWeek": 45524,
+   "change": -19,
+   "weeksListed": 8,
+   "official": true
+  },
+  {
+   "id": "remotion-create",
+   "source": "remotion-dev/skills",
+   "installs": 705841,
+   "lastWeek": 45366,
+   "change": -19,
+   "weeksListed": 8,
+   "official": true
+  },
+  {
+   "id": "grilling",
+   "source": "mattpocock/skills",
+   "installs": 1360198,
+   "lastWeek": 28650,
+   "change": -29,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "grill-with-docs",
+   "source": "mattpocock/skills",
+   "installs": 1513977,
+   "lastWeek": 20581,
+   "change": -31,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "microsoft-foundry",
+   "source": "microsoft/azure-skills",
+   "installs": 972668,
+   "lastWeek": 18040,
+   "change": -57,
+   "weeksListed": 8,
+   "official": true
+  },
+  {
+   "id": "entra-app-registration",
+   "source": "microsoft/azure-skills",
+   "installs": 959245,
+   "lastWeek": 18022,
+   "change": -57,
+   "weeksListed": 8,
+   "official": true
+  },
+  {
+   "id": "higgsfield-generate",
+   "source": "higgsfield-ai/skills",
+   "installs": 328829,
+   "lastWeek": 13921,
+   "change": 24,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "higgsfield-youtube-thumbnail",
+   "source": "higgsfield-ai/skills",
+   "installs": 209436,
+   "lastWeek": 13554,
+   "change": 24,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "google-agents-cli-deploy",
+   "source": "google/agents-cli",
+   "installs": 672442,
+   "lastWeek": 12742,
+   "change": -16,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "google-agents-cli-publish",
+   "source": "google/agents-cli",
+   "installs": 672277,
+   "lastWeek": 12731,
+   "change": -17,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "improve-animations",
+   "source": "emilkowalski/skills",
+   "installs": 373919,
+   "lastWeek": 10399,
+   "change": -34,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "prisma-cli",
+   "source": "prisma/skills",
+   "installs": 501755,
+   "lastWeek": 10227,
+   "change": -12,
+   "weeksListed": 8,
+   "official": true
+  },
+  {
+   "id": "prisma-orm-setup",
+   "source": "prisma/skills",
+   "installs": 180345,
+   "lastWeek": 10200,
+   "change": -12,
+   "weeksListed": 8,
+   "official": true
+  },
+  {
+   "id": "break-ui",
+   "source": "emilkowalski/skills",
+   "installs": 207442,
+   "lastWeek": 9961,
+   "change": -34,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "caveman",
+   "source": "juliusbrussee/caveman",
+   "installs": 702436,
+   "lastWeek": 8295,
+   "change": -29,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "playwright-stealth-verify",
+   "source": "liarjsdev/liarjs-skills",
+   "installs": 179078,
+   "lastWeek": 7979,
+   "change": 0,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "fingerprint-failure-triage",
+   "source": "liarjsdev/liarjs-skills",
+   "installs": 178895,
+   "lastWeek": 7977,
+   "change": 1,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "lark-shared",
+   "source": "larksuite/cli",
+   "installs": 533977,
+   "lastWeek": 7432,
+   "change": 27,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "lark-doc",
+   "source": "larksuite/cli",
+   "installs": 537577,
+   "lastWeek": 7419,
+   "change": 27,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "workers-best-practices",
+   "source": "cloudflare/skills",
+   "installs": 194769,
+   "lastWeek": 7342,
+   "change": 2,
+   "weeksListed": 8,
+   "official": true
+  },
+  {
+   "id": "cloudflare",
+   "source": "cloudflare/skills",
+   "installs": 207572,
+   "lastWeek": 7328,
+   "change": 1,
+   "weeksListed": 8,
+   "official": true
+  },
+  {
+   "id": "shadcn",
+   "source": "shadcn-ui/ui",
+   "installs": 207449,
+   "lastWeek": 7319,
+   "change": -25,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "ponytail",
+   "source": "dietrichgebert/ponytail",
+   "installs": 189098,
+   "lastWeek": 6561,
+   "change": -31,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "vercel-react-view-transitions",
+   "source": "vercel-labs/agent-skills",
+   "installs": 242932,
+   "lastWeek": 6496,
+   "change": -19,
+   "weeksListed": 8,
+   "official": true
+  },
+  {
+   "id": "gsap-core",
+   "source": "greensock/gsap-skills",
+   "installs": 132374,
+   "lastWeek": 6239,
+   "change": -6,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "gsap-timeline",
+   "source": "greensock/gsap-skills",
+   "installs": 123119,
+   "lastWeek": 6005,
+   "change": -4,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "writing-guidelines",
+   "source": "vercel-labs/agent-skills",
+   "installs": 174772,
+   "lastWeek": 5806,
+   "change": -19,
+   "weeksListed": 8,
+   "official": true
+  },
+  {
+   "id": "neon-postgres",
+   "source": "neondatabase/agent-skills",
+   "installs": 348541,
+   "lastWeek": 5053,
+   "change": -9,
+   "weeksListed": 8,
+   "official": true
+  },
+  {
+   "id": "test-driven-development",
+   "source": "obra/superpowers",
+   "installs": 329191,
+   "lastWeek": 5002,
+   "change": -36,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "sentry-cli",
+   "source": "sentry/dev",
+   "installs": 232956,
+   "lastWeek": 4905,
+   "change": -22,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "neon",
+   "source": "neondatabase/agent-skills",
+   "installs": 300731,
+   "lastWeek": 4825,
+   "change": -11,
+   "weeksListed": 8,
+   "official": true
+  },
+  {
+   "id": "caveman-compress",
+   "source": "juliusbrussee/caveman",
+   "installs": 483545,
+   "lastWeek": 4679,
+   "change": -39,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "ai-seo",
+   "source": "coreyhaines31/marketingskills",
+   "installs": 202756,
+   "lastWeek": 4474,
+   "change": -23,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "executing-plans",
+   "source": "obra/superpowers",
+   "installs": 306616,
+   "lastWeek": 4417,
+   "change": -38,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "content-strategy",
+   "source": "coreyhaines31/marketingskills",
+   "installs": 214683,
+   "lastWeek": 4365,
+   "change": -23,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "supabase",
+   "source": "supabase/agent-skills",
+   "installs": 403179,
+   "lastWeek": 4260,
+   "change": -26,
+   "weeksListed": 8,
+   "official": true
+  },
+  {
+   "id": "security-audit",
+   "source": "cloudflare/security-audit-skill",
+   "installs": 163722,
+   "lastWeek": 4003,
+   "change": -54,
+   "weeksListed": 8,
+   "official": true
+  },
+  {
+   "id": "modern-web-guidance",
+   "source": "googlechrome/modern-web-guidance",
+   "installs": 126850,
+   "lastWeek": 3990,
+   "change": -58,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "ponytail-review",
+   "source": "dietrichgebert/ponytail",
+   "installs": 105447,
+   "lastWeek": 3983,
+   "change": -27,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "design-system",
+   "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "installs": 83169,
+   "lastWeek": 3917,
+   "change": -19,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "ui-styling",
+   "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "installs": 79611,
+   "lastWeek": 3730,
+   "change": -20,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "pdf",
+   "source": "anthropics/skills",
+   "installs": 261272,
+   "lastWeek": 3689,
+   "change": -26,
+   "weeksListed": 8,
+   "official": true
+  },
+  {
+   "id": "pptx",
+   "source": "anthropics/skills",
+   "installs": 288985,
+   "lastWeek": 3666,
+   "change": -31,
+   "weeksListed": 8,
+   "official": true
+  },
+  {
+   "id": "weread-skills",
+   "source": "tencent/wechatreading",
+   "installs": 76554,
+   "lastWeek": 3514,
+   "change": 34,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "playwright-cli",
+   "source": "microsoft/playwright-cli",
+   "installs": 254985,
+   "lastWeek": 3345,
+   "change": -46,
+   "weeksListed": 8,
+   "official": true
+  },
+  {
+   "id": "code-review-and-quality",
+   "source": "addyosmani/agent-skills",
+   "installs": 116158,
+   "lastWeek": 3266,
+   "change": -23,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "security-and-hardening",
+   "source": "addyosmani/agent-skills",
+   "installs": 112254,
+   "lastWeek": 3062,
+   "change": -26,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "archify",
+   "source": "tt-a1i/archify",
+   "installs": 212918,
+   "lastWeek": 2943,
+   "change": -7,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "last30days",
+   "source": "mvanhorn/last30days-skill",
+   "installs": 88490,
+   "lastWeek": 2801,
+   "change": -34,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "wind-mcp-skill",
+   "source": "wind-alice/alicemarket",
+   "installs": 290865,
+   "lastWeek": 2721,
+   "change": -61,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "solana-dev",
+   "source": "solana-foundation/solana-dev-skill",
+   "installs": 134752,
+   "lastWeek": 2667,
+   "change": -29,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "notion-api",
+   "source": "intellectronica/agent-skills",
+   "installs": 128870,
+   "lastWeek": 2558,
+   "change": -36,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "firebase-security-rules-auditor",
+   "source": "firebase/agent-skills",
+   "installs": 169039,
+   "lastWeek": 2499,
+   "change": -19,
+   "weeksListed": 8,
+   "official": true
+  },
+  {
+   "id": "seo",
+   "source": "iannuttall/seo",
+   "installs": 77060,
+   "lastWeek": 2486,
+   "change": -72,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "firebase-auth-basics",
+   "source": "firebase/agent-skills",
+   "installs": 204827,
+   "lastWeek": 2480,
+   "change": -18,
+   "weeksListed": 8,
+   "official": true
+  },
+  {
+   "id": "better-typography",
+   "source": "jakubkrehel/skills",
+   "installs": 62076,
+   "lastWeek": 2360,
+   "change": -24,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "better-ui",
+   "source": "jakubkrehel/skills",
+   "installs": 66677,
+   "lastWeek": 2284,
+   "change": -25,
+   "weeksListed": 8,
+   "official": false
+  },
+  {
+   "id": "playwright-best-practices",
+   "source": "currents-dev/playwright-best-practices-skill",
+   "installs": 127599,
+   "lastWeek": 2143,
+   "change": -35,
+   "weeksListed": 8,
+   "official": false
+  }
+ ]
+}
